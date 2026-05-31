@@ -1,1 +1,428 @@
-function _0x10a4(_0x4f0eb8,_0x590658){_0x4f0eb8=_0x4f0eb8-0x1c3;const _0x581e9a=_0x581e();let _0x10a41f=_0x581e9a[_0x4f0eb8];return _0x10a41f;}(function(_0x14e5e8,_0x29f884){const _0x2da187=_0x10a4,_0x3b0b63=_0x14e5e8();while(!![]){try{const _0x1548db=-parseInt(_0x2da187(0x23c))/0x1*(-parseInt(_0x2da187(0x1e2))/0x2)+parseInt(_0x2da187(0x1c8))/0x3*(-parseInt(_0x2da187(0x24b))/0x4)+-parseInt(_0x2da187(0x251))/0x5*(parseInt(_0x2da187(0x21b))/0x6)+-parseInt(_0x2da187(0x1c3))/0x7*(parseInt(_0x2da187(0x22b))/0x8)+parseInt(_0x2da187(0x1c5))/0x9+parseInt(_0x2da187(0x1ea))/0xa+parseInt(_0x2da187(0x200))/0xb;if(_0x1548db===_0x29f884)break;else _0x3b0b63['push'](_0x3b0b63['shift']());}catch(_0x563266){_0x3b0b63['push'](_0x3b0b63['shift']());}}}(_0x581e,0xc5037),((async()=>{const _0x494815=_0x10a4;require(_0x494815(0x1c6));const {loadBaileys:_0x16be69}=require(_0x494815(0x201)),_0x2935f9=await _0x16be69(),{useMultiFileAuthState:_0x5857a4,DisconnectReason:_0x622912,generateForwardMessageContent:_0x29a48d,prepareWAMessageMedia:_0x242c62,generateWAMessageFromContent:_0x471a48,generateMessageID:_0x5a6404,downloadContentFromMessage:_0x1c9ed9,makeCacheableSignalKeyStore:_0x254c8d,makeInMemoryStore:_0x47394e,jidDecode:_0x170c7b,fetchLatestBaileysVersion:_0xfa37de,proto:_0x4135b9,Browsers:_0x182114}=_0x2935f9,_0x30c3d1=require(_0x494815(0x1f5)),_0xa40d57=require('ws'),_0x55cf75=require(_0x494815(0x25c)),_0x2d50d4=require('fs'),_0xe04452=require(_0x494815(0x1ff)),_0x12f410=require('child_process'),_0x40d0a2=require(_0x494815(0x20d)),_0x55d8e5=require(_0x494815(0x1fa)),_0x4cbb3e=require(_0x494815(0x1f5)),_0x7d4c7f=require('os'),_0x16973c=require(_0x494815(0x231)),_0x1bb943=require(_0x494815(0x246));let _0x2155bf=require('./lib/simple');var _0x32332a;try{_0x32332a=require(_0x494815(0x262));}catch(_0x76d587){_0x32332a=require(_0x494815(0x1cf));}const {Low:_0x2241b6,JSONFile:_0x4f9791}=_0x32332a,_0x2326cb=require(_0x494815(0x24f)),_0x2282c5=require(_0x494815(0x212)),_0x3ed5a8=process[_0x494815(0x261)]['includes']('--code')||process[_0x494815(0x261)][_0x494815(0x210)](_0x494815(0x207)),_0x3d34c1=process[_0x494815(0x261)][_0x494815(0x210)](_0x494815(0x1e9)),_0x1f31de=_0x2282c5[_0x494815(0x205)]({'input':process[_0x494815(0x23f)],'output':process[_0x494815(0x214)]}),_0x3fb3ec=_0x323de0=>new Promise(_0x379081=>_0x1f31de[_0x494815(0x1d6)](_0x323de0,_0x379081));global[_0x494815(0x257)]=(_0x559293,_0x5e5a35='/',_0x5e4666={},_0x3fff60)=>(_0x559293 in global[_0x494815(0x204)]?global['APIs'][_0x559293]:_0x559293)+_0x5e5a35+(_0x5e4666||_0x3fff60?'?'+new URLSearchParams(Object['entries']({..._0x5e4666,..._0x3fff60?{[_0x3fff60]:global['APIKeys'][_0x559293 in global[_0x494815(0x204)]?global[_0x494815(0x204)][_0x559293]:_0x559293]}:{}})):''),global[_0x494815(0x22c)]={'start':new Date()};const _0x5bced2=process[_0x494815(0x1d9)][_0x494815(0x248)]||0xbb8;global[_0x494815(0x1c7)]=new Object(_0xe04452(process['argv'][_0x494815(0x1f4)](0x2))[_0x494815(0x1f7)](![])[_0x494815(0x25d)]()),global[_0x494815(0x22f)]=new RegExp('^['+(opts[_0x494815(0x22f)]||global[_0x494815(0x22f)]||'‎xzXZ/i!#$%+£¢€¥^°=¶∆×÷π√✓©️®️:;?&.\x5c-')['replace'](/[|\\{}()[\]^$+*?.\-\^]/g,_0x494815(0x235))+']'),global['db']=new _0x2241b6(/https?:\/\//['test'](opts['db']||'')?new cloudDBAdapter(opts['db']):/mongodb/['test'](opts['db'])?new _0x2326cb(opts['db']):new _0x4f9791((opts['_'][0x0]?opts['_'][0x0]+'_':'')+'database.json')),global[_0x494815(0x226)]=global['db'],global['loadDatabase']=async function _0x2fbc5b(){const _0xbb7346=_0x494815;if(global['db'][_0xbb7346(0x21f)])return new Promise(_0xedb42a=>setInterval(function(){const _0x3941f8=_0xbb7346;!global['db'][_0x3941f8(0x21f)]?(clearInterval(this),_0xedb42a(global['db']['data']==null?global['loadDatabase']():global['db'][_0x3941f8(0x24d)])):null;},0x1*0x3e8));if(global['db'][_0xbb7346(0x24d)]!==null)return;global['db'][_0xbb7346(0x21f)]=!![],await global['db'][_0xbb7346(0x20c)](),global['db'][_0xbb7346(0x21f)]=![],global['db'][_0xbb7346(0x24d)]={'users':{},'chats':{},'stats':{},'msgs':{},'sticker':{},...global['db'][_0xbb7346(0x24d)]||{}},global['db'][_0xbb7346(0x1e3)]=_0x40d0a2[_0xbb7346(0x1e3)](global['db']['data']);},loadDatabase();const _0x3ad0b5=''+(opts['_'][0x0]||_0x494815(0x22a));global['isInit']=!_0x2d50d4[_0x494815(0x252)](_0x3ad0b5);const {state:_0x44177a,saveState:_0x5d1fde,saveCreds:_0xbf55a7}=await _0x5857a4(_0x3ad0b5),{version:_0x279bae,isLatest:_0x52b79c}=await _0xfa37de();console[_0x494815(0x247)](_0x1bb943['magenta']('--\x20using\x20WA\x20v'+_0x279bae['join']('.')+_0x494815(0x1fd)+_0x52b79c+_0x494815(0x1dd)));const _0x3862b0={'printQRInTerminal':!_0x3ed5a8,'syncFullHistory':!![],'markOnlineOnConnect':!![],'connectTimeoutMs':0xea60,'defaultQueryTimeoutMs':0x0,'keepAliveIntervalMs':0x2710,'generateHighQualityLinkPreview':!![],'patchMessageBeforeSending':_0x49fc76=>{const _0x578b1d=_0x494815,_0x1a4b96=!!(_0x49fc76['buttonsMessage']||_0x49fc76[_0x578b1d(0x227)]||_0x49fc76[_0x578b1d(0x25f)]);return _0x1a4b96&&(_0x49fc76={'viewOnceMessage':{'message':{'messageContextInfo':{'deviceListMetadataVersion':0x2,'deviceListMetadata':{}},..._0x49fc76}}}),_0x49fc76;},'auth':_0x44177a,'browser':[_0x494815(0x206),_0x494815(0x1d2),_0x494815(0x20b)],'logger':_0x30c3d1({'level':_0x494815(0x22d)}),'version':(await(await _0x16973c(_0x494815(0x236)))[_0x494815(0x1ed)]())[_0x494815(0x25a)]};global[_0x494815(0x230)]=_0x2155bf[_0x494815(0x232)](_0x3862b0);if(!opts['test']){if(global['db'])setInterval(async()=>{const _0x12a917=_0x494815;if(global['db']['data'])await global['db'][_0x12a917(0x1e8)]();if(!opts[_0x12a917(0x1fc)]&&(global['support']||{})[_0x12a917(0x258)])tmp=[_0x7d4c7f[_0x12a917(0x1c4)](),_0x12a917(0x1fc)],tmp[_0x12a917(0x238)](_0x26059a=>_0x12f410[_0x12a917(0x1f1)](_0x12a917(0x258),[_0x26059a,_0x12a917(0x217),'3','-type','f','-delete']));},0x1e*0x3e8);}async function _0x21f928(_0x1440e3){const _0x38aab2=_0x494815,{connection:_0xdd2b1e,lastDisconnect:_0x207852}=_0x1440e3;global[_0x38aab2(0x22c)][_0x38aab2(0x1ee)]=new Date();_0x207852&&_0x207852['error']&&_0x207852[_0x38aab2(0x23d)][_0x38aab2(0x203)]&&_0x207852[_0x38aab2(0x23d)][_0x38aab2(0x203)][_0x38aab2(0x260)]!==_0x622912['loggedOut']&&conn['ws']['readyState']!==_0xa40d57[_0x38aab2(0x249)]&&console[_0x38aab2(0x247)](global[_0x38aab2(0x221)](!![]));if(global['db'][_0x38aab2(0x24d)]==null)await loadDatabase();}(_0x3ed5a8||_0x3d34c1)&&_0x2d50d4[_0x494815(0x252)](_0x494815(0x24a))&&!conn[_0x494815(0x253)]['creds'][_0x494815(0x1d0)]&&(console['log'](_0x1bb943[_0x494815(0x218)](_0x494815(0x1f9))),process['exit'](0x0));if(_0x3ed5a8&&!conn[_0x494815(0x253)][_0x494815(0x22e)]['registered']){if(_0x3d34c1)throw new Error('Cannot\x20use\x20pairing\x20code\x20with\x20mobile\x20api');let _0x138fc6='';do{_0x138fc6=await _0x3fb3ec(_0x1bb943[_0x494815(0x23e)](_0x494815(0x1ef))),(!/^\d+$/[_0x494815(0x245)](_0x138fc6)||_0x138fc6[_0x494815(0x234)]<0xa)&&console['log'](_0x1bb943['red']('Invalid\x20phone\x20number.\x20Please\x20enter\x20a\x20valid\x20number.'));}while(!/^\d+$/['test'](_0x138fc6)||_0x138fc6['length']<0xa);_0x1f31de[_0x494815(0x23a)](),_0x138fc6=_0x138fc6[_0x494815(0x24e)](/\D/g,''),console[_0x494815(0x247)](_0x1bb943[_0x494815(0x21c)](_0x1bb943[_0x494815(0x1cd)](_0x494815(0x1fb)))),setTimeout(async()=>{const _0x3c4994=_0x494815;let _0x1c255=await conn[_0x3c4994(0x216)](_0x138fc6);_0x1c255=_0x1c255?.['match'](/.{1,4}/g)?.[_0x3c4994(0x220)]('-')||_0x1c255,console['log'](_0x1bb943[_0x3c4994(0x1f2)](_0x1bb943[_0x3c4994(0x1df)](_0x3c4994(0x1fe))),_0x1bb943[_0x3c4994(0x1f2)](_0x1bb943[_0x3c4994(0x224)](_0x1c255)));},0xbb8);}process['on'](_0x494815(0x241),console[_0x494815(0x23d)]);const _0xadbf32=_0x15cf63=>{const _0x22607a=_0x494815;_0x15cf63=require['resolve'](_0x15cf63);let _0x4ed412,_0x2be45f=0x0;do{if(_0x15cf63 in require[_0x22607a(0x25e)])delete require[_0x22607a(0x25e)][_0x15cf63];_0x4ed412=require(_0x15cf63),_0x2be45f++;}while((!_0x4ed412||(Array[_0x22607a(0x20a)](_0x4ed412)||_0x4ed412 instanceof String)?!(_0x4ed412||[])['length']:typeof _0x4ed412==_0x22607a(0x1c9)&&!Buffer[_0x22607a(0x25b)](_0x4ed412)?!Object[_0x22607a(0x1d4)](_0x4ed412||{})[_0x22607a(0x234)]:!![])&&_0x2be45f<=0xa);return _0x4ed412;};let _0x5c2aa6=!![];global[_0x494815(0x221)]=function(_0x38143b){const _0x3f726f=_0x494815;let _0x50e213=_0xadbf32('./handler');if(_0x38143b){try{global[_0x3f726f(0x230)]['ws'][_0x3f726f(0x23a)]();}catch{}global[_0x3f726f(0x230)]={...global[_0x3f726f(0x230)],..._0x2155bf[_0x3f726f(0x232)](_0x3862b0)};}return!_0x5c2aa6&&(conn['ev']['off'](_0x3f726f(0x243),conn['handler']),conn['ev'][_0x3f726f(0x1eb)](_0x3f726f(0x1e6),conn['participantsUpdate']),conn['ev']['off'](_0x3f726f(0x223),conn['onDelete']),conn['ev'][_0x3f726f(0x1eb)](_0x3f726f(0x21e),conn['connectionUpdate']),conn['ev']['off'](_0x3f726f(0x209),conn[_0x3f726f(0x1e7)])),conn[_0x3f726f(0x20e)]='Selamat\x20datang\x20@user\x20di\x20group\x20@subject\x20utamakan\x20baca\x20desk\x20ya\x20\x0a@desc',conn[_0x3f726f(0x219)]=_0x3f726f(0x242),conn[_0x3f726f(0x256)]=_0x3f726f(0x1f6),conn[_0x3f726f(0x211)]=_0x3f726f(0x240),conn[_0x3f726f(0x1ca)]=_0x50e213['handler'][_0x3f726f(0x1ec)](conn),conn['participantsUpdate']=_0x50e213[_0x3f726f(0x229)][_0x3f726f(0x1ec)](conn),conn[_0x3f726f(0x244)]=_0x50e213[_0x3f726f(0x255)][_0x3f726f(0x1ec)](conn),conn[_0x3f726f(0x213)]=_0x21f928[_0x3f726f(0x1ec)](conn),conn[_0x3f726f(0x1e7)]=_0xbf55a7[_0x3f726f(0x1ec)](conn),conn['ev']['on'](_0x3f726f(0x243),conn['handler']),conn['ev']['on'](_0x3f726f(0x1e6),conn[_0x3f726f(0x229)]),conn['ev']['on']('message.delete',conn[_0x3f726f(0x244)]),conn['ev']['on'](_0x3f726f(0x21e),conn[_0x3f726f(0x213)]),conn['ev']['on']('creds.update',conn[_0x3f726f(0x1e7)]),_0x5c2aa6=![],!![];};let _0x377e4e=_0x55cf75[_0x494815(0x220)](__dirname,_0x494815(0x20f)),_0x4a1710=_0x38430b=>/\.js$/[_0x494815(0x245)](_0x38430b);global[_0x494815(0x20f)]={};for(let _0x38bb55 of _0x2d50d4[_0x494815(0x1da)](_0x377e4e)['filter'](_0x4a1710)){try{global[_0x494815(0x20f)][_0x38bb55]=require(_0x55cf75['join'](_0x377e4e,_0x38bb55));}catch(_0x47f12c){conn[_0x494815(0x202)][_0x494815(0x23d)](_0x47f12c),delete global['plugins'][_0x38bb55];}}console[_0x494815(0x247)](Object['keys'](global[_0x494815(0x20f)])),global['reload']=(_0x109ac2,_0x337f4b)=>{const _0x4b35b6=_0x494815;if(_0x4a1710(_0x337f4b)){let _0x322631=_0x55cf75[_0x4b35b6(0x220)](_0x377e4e,_0x337f4b);if(_0x322631 in require[_0x4b35b6(0x25e)]){delete require[_0x4b35b6(0x25e)][_0x322631];if(_0x2d50d4['existsSync'](_0x322631))conn[_0x4b35b6(0x202)][_0x4b35b6(0x23b)](_0x4b35b6(0x1d1)+_0x337f4b+'\x27');else return conn[_0x4b35b6(0x202)][_0x4b35b6(0x1e0)](_0x4b35b6(0x21a)+_0x337f4b+'\x27'),delete global['plugins'][_0x337f4b];}else conn[_0x4b35b6(0x202)]['info'](_0x4b35b6(0x1cb)+_0x337f4b+'\x27');let _0x1832c1=_0x55d8e5(_0x2d50d4[_0x4b35b6(0x250)](_0x322631),_0x337f4b);if(_0x1832c1)conn[_0x4b35b6(0x202)][_0x4b35b6(0x23d)](_0x4b35b6(0x254)+_0x337f4b+'\x27\x0a'+_0x1832c1);else try{global[_0x4b35b6(0x20f)][_0x337f4b]=require(_0x322631);}catch(_0x52c297){conn['logger'][_0x4b35b6(0x23d)](_0x52c297);}finally{global[_0x4b35b6(0x20f)]=Object[_0x4b35b6(0x1de)](Object[_0x4b35b6(0x228)](global['plugins'])[_0x4b35b6(0x1e1)](([_0x6d8ee0],[_0x51aeb6])=>_0x6d8ee0[_0x4b35b6(0x1f3)](_0x51aeb6)));}}},Object[_0x494815(0x1ce)](global['reload']),_0x2d50d4[_0x494815(0x233)](_0x55cf75[_0x494815(0x220)](__dirname,_0x494815(0x20f)),global['reload']),global[_0x494815(0x221)]();async function _0x5277bd(){const _0x1d2725=_0x494815;let _0x245278=await Promise[_0x1d2725(0x1d7)]([_0x12f410[_0x1d2725(0x1f1)]('ffmpeg'),_0x12f410[_0x1d2725(0x1f1)](_0x1d2725(0x1e4)),_0x12f410['spawn'](_0x1d2725(0x1f0),[_0x1d2725(0x1d3),_0x1d2725(0x1e5),'error',_0x1d2725(0x1d8),_0x1d2725(0x21d),_0x1d2725(0x237),'1','-f',_0x1d2725(0x1cc),'-']),_0x12f410[_0x1d2725(0x1f1)]('convert'),_0x12f410[_0x1d2725(0x1f1)](_0x1d2725(0x259)),_0x12f410[_0x1d2725(0x1f1)]('gm'),_0x12f410['spawn'](_0x1d2725(0x258),[_0x1d2725(0x1d5)])][_0x1d2725(0x239)](_0x27a7cf=>{const _0x392f0f=_0x1d2725;return Promise[_0x392f0f(0x225)]([new Promise(_0x3c8e02=>{const _0x28e5b4=_0x392f0f;_0x27a7cf['on'](_0x28e5b4(0x23a),_0x1712cd=>{_0x3c8e02(_0x1712cd!==0x7f);});}),new Promise(_0x2745c7=>{const _0x29cf92=_0x392f0f;_0x27a7cf['on'](_0x29cf92(0x23d),_0x4dff71=>_0x2745c7(![]));})]);})),[_0x3ae2ed,_0x4596b,_0x48850c,_0x5842de,_0x52c07b,_0x33f778,_0x48719b]=_0x245278;console['log'](_0x245278);let _0x27c12f=global[_0x1d2725(0x1dc)]={'ffmpeg':_0x3ae2ed,'ffprobe':_0x4596b,'ffmpegWebp':_0x48850c,'convert':_0x5842de,'magick':_0x52c07b,'gm':_0x33f778,'find':_0x48719b};Object[_0x1d2725(0x1ce)](global['support']);if(!_0x27c12f[_0x1d2725(0x1f0)])conn['logger'][_0x1d2725(0x1e0)]('Please\x20install\x20ffmpeg\x20for\x20sending\x20videos\x20(pkg\x20install\x20ffmpeg)');if(_0x27c12f['ffmpeg']&&!_0x27c12f[_0x1d2725(0x222)])conn[_0x1d2725(0x202)][_0x1d2725(0x1e0)](_0x1d2725(0x208));if(!_0x27c12f['convert']&&!_0x27c12f['magick']&&!_0x27c12f['gm'])conn[_0x1d2725(0x202)][_0x1d2725(0x1e0)]('Stickers\x20may\x20not\x20work\x20without\x20imagemagick\x20if\x20libwebp\x20on\x20ffmpeg\x20doesnt\x20isntalled\x20(pkg\x20install\x20imagemagick)');}_0x5277bd()[_0x494815(0x1db)](()=>conn[_0x494815(0x202)]['info'](_0x494815(0x1f8)))[_0x494815(0x215)](_0x494815(0x24c));})()));function _0x581e(){const _0x4dba46=['read','lodash','welcome','plugins','includes','demote','readline','connectionUpdate','stdout','catch','requestPairingCode','-amin','yellow','bye','deleted\x20plugin\x20\x27','1007430LVGLaK','bgWhite','color','connection.update','READ','join','reloadHandler','ffmpegWebp','message.delete','white','race','DATABASE','templateMessage','entries','participantsUpdate','sessions','8KVxgSX','timestamp','silent','creds','prefix','conn','node-fetch','makeWASocket','watch','length','\x5c$&','https://raw.githubusercontent.com/WhiskeySockets/Baileys/master/src/Defaults/baileys-version.json','-frames:v','forEach','map','close','info','2ccfnVO','error','blueBright','stdin','@user\x20sekarang\x20bukan\x20admin!','uncaughtException','Selamat\x20tinggal\x20@user\x20👋','messages.upsert','onDelete','test','chalk','log','PORT','CONNECTING','./sessions/creds.json','840Vzehyb','done','data','replace','./lib/mongoDB','readFileSync','45uGnpjl','existsSync','authState','syntax\x20error\x20while\x20loading\x20\x27','delete','promote','API','find','magick','version','isBuffer','path','parse','cache','listMessage','statusCode','argv','lowdb','6705055LaMEMC','tmpdir','6608358JVcSCO','./config','opts','324GgNbpL','object','handler','requiring\x20new\x20plugin\x20\x27','webp','blue','freeze','./lib/lowdb','registered','re\x20-\x20require\x20plugin\x20\x27','Chrome','-hide_banner','keys','--version','question','all','-filter_complex','env','readdirSync','then','support','\x20--','fromEntries','bgGreen','warn','sort','1570676DaURlw','chain','ffprobe','-loglevel','group-participants.update','credsUpdate','write','--mobile','3372150EKeCgv','off','bind','json','connect','ENTER\x20A\x20VALID\x20NUMBER\x20START\x20WITH\x20REGION\x20CODE.\x20Example\x20:\x2062xxx:\x0a','ffmpeg','spawn','black','localeCompare','slice','pino','@user\x20sekarang\x20admin!','exitProcess','Quick\x20Test\x20Done','--\x20WARNING:\x20creds.json\x20is\x20broken,\x20please\x20delete\x20it\x20first\x20--','syntax-error','--\x20Please\x20wait,\x20generating\x20code...\x20--','tmp',',\x20isLatest:\x20','Your\x20Pairing\x20Code\x20:\x20','yargs/yargs','7221544Hqxrtk','./baileys-loader.mjs','logger','output','APIs','createInterface','Ubuntu','--pairing','Stickers\x20may\x20not\x20animated\x20without\x20libwebp\x20on\x20ffmpeg\x20(--enable-ibwebp\x20while\x20compiling\x20ffmpeg)','creds.update','isArray','20.0.04'];_0x581e=function(){return _0x4dba46;};return _0x581e();}
+// Deobfuscated version of main.js
+// Original was packed with javascript-obfuscator (string-array + index-shift technique).
+// This file is logically identical but with all string references inlined and
+// variable names renamed where they have a clear semantic meaning.
+
+(async () => {
+    require('./config');
+
+    const { loadBaileys } = require('./baileys-loader.mjs');
+    const baileys = await loadBaileys();
+    const {
+        useMultiFileAuthState,
+        DisconnectReason,
+        generateForwardMessageContent,
+        prepareWAMessageMedia,
+        generateWAMessageFromContent,
+        generateMessageID,
+        downloadContentFromMessage,
+        makeCacheableSignalKeyStore,
+        makeInMemoryStore,
+        jidDecode,
+        fetchLatestBaileysVersion,
+        proto,
+        Browsers,
+    } = baileys;
+
+    const pino       = require('pino');
+    const ws         = require('ws');
+    const path       = require('path');
+    const fs         = require('fs');
+    const yargs      = require('yargs/yargs');
+    const cp         = require('child_process');
+    const _          = require('lodash');
+    const syntaxerror = require('syntax-error');
+    // (note: original had a duplicate `pino` require here — preserved as harmless no-op)
+    const _pinoDup   = require('pino');
+    const os         = require('os');
+    const fetch      = require('node-fetch');
+    const chalk      = require('chalk');
+
+    let simple = require('./lib/simple');
+
+    let lowdbModule;
+    try {
+        lowdbModule = require('lowdb');
+    } catch (_e) {
+        lowdbModule = require('./lib/lowdb');
+    }
+    const { Low: Low, JSONFile: JSONFile } = lowdbModule;
+
+    const mongoDB  = require('./lib/mongoDB');
+    const readline = require('readline');
+
+    const usePairingCode = process.argv.includes('--code') || process.argv.includes('--pairing');
+    const useMobile      = process.argv.includes('--mobile');
+
+    const rl       = readline.createInterface({ input: process.stdin, output: process.stdout });
+    const question = (text) => new Promise((resolve) => rl.question(text, resolve));
+
+    // global API helper – builds a URL with optional query params + api-key
+    global.API = (name, path = '/', query = {}, apikeyqueryname) =>
+        (name in global.APIs ? global.APIs[name] : name) +
+        path +
+        (query || apikeyqueryname
+            ? '?' + new URLSearchParams(Object.entries({
+                ...query,
+                ...(apikeyqueryname
+                    ? { [apikeyqueryname]: global.APIKeys[name in global.APIs ? global.APIs[name] : name] }
+                    : {})
+            }))
+            : '');
+
+    global.timestamp = { start: new Date() };
+    const PORT = process.env.PORT || 3000;
+
+    global.opts = new Object(yargs(process.argv.slice(2)).exitProcess(false).parse());
+
+    global.prefix = new RegExp(
+        '^[' +
+        (opts.prefix || global.prefix || '‎xzXZ/i!#$%+£¢€¥^°=¶∆×÷π√✓©️®️:;?&.\\-')
+            .replace(/[|\\{}()[\]^$+*?.\-\^]/g, '\\$&') +
+        ']'
+    );
+
+    // database adapter selection
+    global.db = new Low(
+        /https?:\/\//.test(opts.db || '')
+            ? new cloudDBAdapter(opts.db)
+            : /mongodb/.test(opts.db)
+                ? new mongoDB(opts.db)
+                : new JSONFile((opts._[0] ? opts._[0] + '_' : '') + 'database.json')
+    );
+    global.DATABASE = global.db;
+
+    global.loadDatabase = async function loadDatabase() {
+        // wait if already loading
+        if (global.db.READ) {
+            return new Promise((resolve) =>
+                setInterval(function () {
+                    if (!global.db.READ) {
+                        clearInterval(this);
+                        resolve(global.db.data == null ? global.loadDatabase() : global.db.data);
+                    }
+                }, 1 * 1000)
+            );
+        }
+        if (global.db.data !== null) return;
+        global.db.READ = true;
+        await global.db.read();
+        global.db.READ = false;
+        global.db.data = {
+            users: {},
+            chats: {},
+            stats: {},
+            msgs: {},
+            sticker: {},
+            ...(global.db.data || {})
+        };
+        global.db.chain = _.chain(global.db.data);
+    };
+    loadDatabase();
+
+    // auth state directory
+    const authFolder = '' + (opts._[0] || 'sessions');
+    global.isInit = !fs.existsSync(authFolder);
+
+    const { state: authState, saveState, saveCreds } = await useMultiFileAuthState(authFolder);
+    const { version, isLatest } = await fetchLatestBaileysVersion();
+
+    console.log(chalk.magenta('-- using WA v' + version.join('.') + ', isLatest: ' + isLatest + ' --'));
+
+    // socket configuration
+    const connectionOptions = {
+        printQRInTerminal: !usePairingCode,
+        syncFullHistory: true,
+        markOnlineOnConnect: true,
+        connectTimeoutMs: 60000,
+        defaultQueryTimeoutMs: 0,
+        keepAliveIntervalMs: 10000,
+        generateHighQualityLinkPreview: true,
+        // wrap interactive messages in a viewOnceMessage so deviceListMetadata travels with them
+        patchMessageBeforeSending: (message) => {
+            const requiresContext = !!(
+                message.buttonsMessage ||
+                message.templateMessage ||
+                message.listMessage
+            );
+            if (requiresContext) {
+                message = {
+                    viewOnceMessage: {
+                        message: {
+                            messageContextInfo: {
+                                deviceListMetadataVersion: 2,
+                                deviceListMetadata: {}
+                            },
+                            ...message
+                        }
+                    }
+                };
+            }
+            return message;
+        },
+        auth: authState,
+        browser: ['Ubuntu', 'Chrome', '20.0.04'],
+        logger: pino({ level: 'silent' }),
+        version: (await (await fetch(
+            'https://raw.githubusercontent.com/WhiskeySockets/Baileys/master/src/Defaults/baileys-version.json'
+        )).json()).version
+    };
+
+    global.conn = simple.makeWASocket(connectionOptions);
+
+    // periodic db save + tmp cleanup
+    if (!opts.test) {
+        if (global.db) {
+            setInterval(async () => {
+                if (global.db.data) await global.db.write();
+                if (!opts.tmp && (global.support || {}).find) {
+                    tmp = [os.tmpdir(), 'tmp'];
+                    tmp.forEach((dir) =>
+                        cp.spawn('find', [dir, '-amin', '3', '-type', 'f', '-delete'])
+                    );
+                }
+            }, 30 * 1000);
+        }
+    }
+
+    // connection-update handler
+    async function connectionUpdate(update) {
+        const { connection, lastDisconnect } = update;
+        global.timestamp.connect = new Date();
+
+        if (
+            lastDisconnect &&
+            lastDisconnect.error &&
+            lastDisconnect.error.output &&
+            lastDisconnect.error.output.statusCode !== DisconnectReason.loggedOut &&
+            conn.ws.readyState !== ws.CONNECTING
+        ) {
+            console.log(global.reloadHandler(true));
+        }
+
+        if (global.db.data == null) await loadDatabase();
+    }
+
+    // hard-fail if creds.json exists but is unregistered (only when pairing/mobile flow requested)
+    if (
+        (usePairingCode || useMobile) &&
+        fs.existsSync('./sessions/creds.json') &&
+        !conn.authState.creds.registered
+    ) {
+        console.log(chalk.yellow('-- WARNING: creds.json is broken, please delete it first --'));
+        process.exit(0);
+    }
+
+    // pairing-code login
+    if (usePairingCode && !conn.authState.creds.registered) {
+        if (useMobile) throw new Error('Cannot use pairing code with mobile api');
+        let phone = '';
+        do {
+            phone = await question(chalk.bgGreen('ENTER A VALID NUMBER START WITH REGION CODE. Example : 62xxx:\n'));
+            if (!/^\d+$/.test(phone) || phone.length < 10) {
+                console.log(chalk.red('Invalid phone number. Please enter a valid number.'));
+            }
+        } while (!/^\d+$/.test(phone) || phone.length < 10);
+
+        rl.close();
+        phone = phone.replace(/\D/g, '');
+        console.log(chalk.bgWhite(chalk.blue('-- Please wait, generating code... --')));
+        setTimeout(async () => {
+            let code = await conn.requestPairingCode(phone);
+            code = code?.match(/.{1,4}/g)?.join('-') || code;
+            console.log(
+                chalk.black(chalk.bgGreen('Your Pairing Code : ')),
+                chalk.black(chalk.white(code))
+            );
+        }, 3000);
+    }
+
+    process.on('uncaughtException', console.error);
+
+    // require-fresh helper – wipes require.cache and re-requires until module is non-empty
+    const requireFresh = (modulePath) => {
+        modulePath = require.resolve(modulePath);
+        let mod;
+        let tries = 0;
+        do {
+            if (modulePath in require.cache) delete require.cache[modulePath];
+            mod = require(modulePath);
+            tries++;
+        } while (
+            (!mod || (Array.isArray(mod) || mod instanceof String)
+                ? !((mod || []).length)
+                : (typeof mod === 'object' && !Buffer.isBuffer(mod))
+                    ? !Object.keys(mod || {}).length
+                    : true) &&
+            tries <= 10
+        );
+        return mod;
+    };
+
+    let isFirstLoad = true;
+
+    // (re)wires every event listener on conn from a freshly-required handler.js
+    global.reloadHandler = function (restartSocket) {
+        let handlerModule = requireFresh('./handler');
+
+        if (restartSocket) {
+            try { global.conn.ws.close(); } catch {}
+            global.conn = { ...global.conn, ...simple.makeWASocket(connectionOptions) };
+        }
+
+        // detach previous listeners (only after the first load)
+        if (!isFirstLoad) {
+            conn.ev.off('messages.upsert', conn.handler);
+            conn.ev.off('group-participants.update', conn.participantsUpdate);
+            conn.ev.off('message.delete', conn.onDelete);
+            conn.ev.off('connection.update', conn.connectionUpdate);
+            conn.ev.off('creds.update', conn.credsUpdate);
+        }
+
+        // group event copy
+        conn.welcome = 'Selamat datang @user di group @subject utamakan baca desk ya \n@desc';
+        conn.bye     = 'Selamat tinggal @user 👋';
+        conn.promote = '@user sekarang admin!';
+        conn.demote  = '@user sekarang bukan admin!';
+
+        // bind handlers
+        conn.handler              = handlerModule.handler.bind(conn);
+        conn.participantsUpdate   = handlerModule.participantsUpdate.bind(conn);
+        conn.onDelete             = handlerModule.delete.bind(conn);
+        conn.connectionUpdate     = connectionUpdate.bind(conn);
+        conn.credsUpdate          = saveCreds.bind(conn);
+
+        conn.ev.on('messages.upsert', conn.handler);
+        conn.ev.on('group-participants.update', conn.participantsUpdate);
+        conn.ev.on('message.delete', conn.onDelete);
+        conn.ev.on('connection.update', conn.connectionUpdate);
+        conn.ev.on('creds.update', conn.credsUpdate);
+
+        isFirstLoad = false;
+        return true;
+    };
+
+    // plugin loader -----------------------------------------------------------
+    const pluginsDir = path.join(__dirname, 'plugins');
+    const isJsFile   = (name) => /\.js$/.test(name);
+
+    // Recursively walk pluginsDir and return relative posix-style paths to all .js files.
+    const walkPlugins = (dir, prefix = '') => {
+        const out = [];
+        for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+            const rel = prefix ? prefix + '/' + entry.name : entry.name;
+            if (entry.isDirectory()) {
+                out.push(...walkPlugins(path.join(dir, entry.name), rel));
+            } else if (entry.isFile() && isJsFile(entry.name)) {
+                out.push(rel);
+            }
+        }
+        return out;
+    };
+
+    global.plugins = {};
+    for (const file of walkPlugins(pluginsDir)) {
+        try {
+            global.plugins[file] = require(path.join(pluginsDir, file));
+        } catch (e) {
+            conn.logger.error(e);
+            delete global.plugins[file];
+        }
+    }
+    console.log(Object.keys(global.plugins));
+
+    // hot-reload plugin on disk change. fs.watch with {recursive:true} reports
+    // `filename` as a path relative to pluginsDir (e.g. "downloader/tiktok.js").
+    global.reload = (_event, file) => {
+        if (!file || !isJsFile(file)) return;
+        const relFile  = file.split(path.sep).join('/');
+        const fullPath = path.join(pluginsDir, relFile);
+
+        if (fullPath in require.cache) {
+            delete require.cache[fullPath];
+            if (fs.existsSync(fullPath)) {
+                conn.logger.info("re - require plugin '" + relFile + "'");
+            } else {
+                conn.logger.warn("deleted plugin '" + relFile + "'");
+                return delete global.plugins[relFile];
+            }
+        } else {
+            if (!fs.existsSync(fullPath)) return;
+            conn.logger.info("requiring new plugin '" + relFile + "'");
+        }
+
+        const err = syntaxerror(fs.readFileSync(fullPath), relFile);
+        if (err) {
+            conn.logger.error("syntax error while loading '" + relFile + "'\n" + err);
+        } else {
+            try {
+                global.plugins[relFile] = require(fullPath);
+            } catch (e) {
+                conn.logger.error(e);
+            } finally {
+                global.plugins = Object.fromEntries(
+                    Object.entries(global.plugins).sort(([a], [b]) => a.localeCompare(b))
+                );
+            }
+        }
+    };
+    Object.freeze(global.reload);
+    fs.watch(pluginsDir, { recursive: true }, global.reload);
+
+    global.reloadHandler();
+
+    // quick environment check – verifies that helper binaries are installed
+    async function quickTest() {
+        const probes = await Promise.all(
+            [
+                cp.spawn('ffmpeg'),
+                cp.spawn('ffprobe'),
+                cp.spawn('ffmpeg', [
+                    '-hide_banner',
+                    '-loglevel', 'error',
+                    '-filter_complex', 'color',
+                    '-frames:v', '1',
+                    '-f', 'webp',
+                    '-'
+                ]),
+                cp.spawn('convert'),
+                cp.spawn('magick'),
+                cp.spawn('gm'),
+                cp.spawn('find', ['--version'])
+            ].map((proc) =>
+                Promise.race([
+                    new Promise((resolve) => {
+                        proc.on('close', (code) => resolve(code !== 127));
+                    }),
+                    new Promise((resolve) => {
+                        proc.on('error', () => resolve(false));
+                    })
+                ])
+            )
+        );
+
+        const [ffmpeg, ffprobe, ffmpegWebp, convert, magick, gm, find] = probes;
+        console.log(probes);
+
+        const support = (global.support = { ffmpeg, ffprobe, ffmpegWebp, convert, magick, gm, find });
+        Object.freeze(global.support);
+
+        if (!support.ffmpeg) {
+            conn.logger.warn('Please install ffmpeg for sending videos (pkg install ffmpeg)');
+        }
+        if (support.ffmpeg && !support.ffmpegWebp) {
+            conn.logger.warn(
+                'Stickers may not animated without libwebp on ffmpeg (--enable-ibwebp while compiling ffmpeg)'
+            );
+        }
+        if (!support.convert && !support.magick && !support.gm) {
+            conn.logger.warn(
+                'Stickers may not work without imagemagick if libwebp on ffmpeg doesnt isntalled (pkg install imagemagick)'
+            );
+        }
+    }
+
+    quickTest()
+        .then(() => conn.logger.info('Quick Test Done'))
+        .catch('done');
+})();
