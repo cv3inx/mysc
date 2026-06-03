@@ -25,6 +25,11 @@ import { dirname } from "path";
 import * as simple from "./lib/simple.js";
 import mongoDB from "./lib/mongoDB.js";
 import * as localLowdb from "./lib/lowdb/index.js";
+import api from "./lib/api.js";
+
+// Short API client so plugins can call api.get("/downloader/tiktok", { url })
+// instead of repeating the full betabotz URL + apikey. See lib/api.js.
+global.api = api;
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
