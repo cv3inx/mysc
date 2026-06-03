@@ -1048,7 +1048,7 @@ module.exports = {
         if (!plugin) continue;
         if (plugin.disabled) continue;
         if (!opts["restrict"])
-          if (plugin.tags && plugin.tags.includes("admin")) {
+          if (plugin.category && plugin.category.includes("admin")) {
             // global.dfail('restrict', m, this)
             continue;
           }

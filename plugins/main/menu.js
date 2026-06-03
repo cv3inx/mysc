@@ -120,7 +120,7 @@ let handler = async (m, { conn, usedPrefix: _p, args = [], command }) => {
         let help = Object.values(global.plugins).filter(plugin => !plugin.disabled).map(plugin => {
             return {
                 help: Array.isArray(plugin.help) ? plugin.help : [plugin.help],
-                tags: Array.isArray(plugin.tags) ? plugin.tags : [plugin.tags],
+                tags: Array.isArray(plugin.category) ? plugin.category : [plugin.category],
                 prefix: 'customPrefix' in plugin,
                 limit: plugin.limit,
                 premium: plugin.premium,
