@@ -192,7 +192,7 @@ try {
 }
 
 handler.help = ['masak <masakan> <args>', 'cook <masakan> <args>']
-handler.tags = ['rpg']
+handler.category = ['rpg']
 handler.group = true
 handler.command = /^(masak|cook)$/i
 handler.rpg = true

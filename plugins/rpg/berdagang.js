@@ -45,7 +45,7 @@ let dapat = (Math.floor(Math.random() * 5000))
 }else conn.reply(m.chat, `Anda Sudah Berdagang , tunggu ${timers} lagi..`, m)
 }
 handler.help = ['berdagang *@tag*']
-handler.tags = ['rpg']
+handler.category = ['rpg']
 handler.command = /^berdagang$/
 handler.register = true
 handler.group = true

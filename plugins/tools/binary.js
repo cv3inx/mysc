@@ -11,7 +11,7 @@ let handler = async(m, { conn, text }) => {
 	})
 }
 handler.help = ['binary'].map(v => v + ' <teks>')
-handler.tags = ['tools']
+handler.category = ['tools']
 handler.command = /^(binary)$/i
 handler.owner = false
 handler.mods = false

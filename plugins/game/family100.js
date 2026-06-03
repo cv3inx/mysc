@@ -45,7 +45,7 @@ async function handler(m) {
     }
 }
 handler.help = ['family100']
-handler.tags = ['game']
+handler.category = ['game']
 handler.group = true
 handler.command = /^family100$/i
 

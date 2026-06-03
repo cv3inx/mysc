@@ -8,7 +8,7 @@ let handler = async (m, { conn, usedPrefix, text }) => {
   m.reply(`Kamu Mendapatkan 50.000 Money`)
 }
 handler.help = ['gajian']
-handler.tags = ['rpg']
+handler.category = ['rpg']
 handler.command = /^(gaji|gajian)/i
 handler.register = true
 handler.rpg = true

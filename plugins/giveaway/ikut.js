@@ -17,7 +17,7 @@ let handler = async (m, { usedPrefix }) => {
     let list = absen.map((v, i) => `│ ${i + 1}. @${v.split`@`[0]}`).join('\n')
 }
 handler.help = ['ikutgiveaway']
-handler.tags = ['group']
+handler.category = ['group']
 handler.command = /^(ikut|ikutgiveaway)$/i
 handler.group = true
 module.exports = handler

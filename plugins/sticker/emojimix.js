@@ -20,7 +20,7 @@ let handler = async (m, { conn, text, args }) => {
 }
 
 handler.help = ['emojimix']
-handler.tags = ['sticker']
+handler.category = ['sticker']
 handler.command = /^(emojimix)$/i
 handler.limit = true
 module.exports = handler

@@ -27,7 +27,7 @@ conn.sendMessage(m.chat, {
     }, {})
 }
 handler.help = ['gore']
-handler.tags = ['internet', 'downloader'];
+handler.category = ['internet', 'downloader'];
 handler.command = /^(gore)$/i
 handler.owner = false
 handler.mods = false

@@ -22,7 +22,7 @@ async function handler(m, { conn, usedPrefix, command }) {
 }
 
 handler.help = ['remini'];
-handler.tags = ['tools'];
+handler.category = ['tools'];
 handler.command = ['remini'];
 handler.premium = false;
 handler.limit = false;

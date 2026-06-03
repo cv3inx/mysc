@@ -14,7 +14,7 @@ let handler = async (m, { conn }) => {
     }
 };
 
-handler.tags = ['image', 'internet'];
+handler.category = ['image', 'internet'];
 handler.help = ['wallpaper']; 
 handler.command = /^(wallpaper)$/i; 
 handler.limit = true;

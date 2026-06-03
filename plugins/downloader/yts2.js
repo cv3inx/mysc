@@ -81,7 +81,7 @@ handler.before = async (m, { conn }) => {
      }
 };
 handler.help = ['yts3 <pencarian>'];
-handler.tags = ['downloader'];
+handler.category = ['downloader'];
 handler.command = /^(yts3)$/i;
 handler.limit = true;
 module.exports = handler;

@@ -48,7 +48,7 @@ let handler = async (m, { conn, args }) => {
 }
 
 handler.help = ['acc *option*']
-handler.tags = ['group']
+handler.category = ['group']
 handler.command = /^(acc)$/i
 handler.group = true
 handler.admin = true

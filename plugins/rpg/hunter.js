@@ -105,7 +105,7 @@ Berkurang -${healing} Health, Tersisa ${player.health} Health
 }
 
 handler.help = ['hunter']
-handler.tags = ['rpg']
+handler.category = ['rpg']
 handler.command = /^hunter/i
 handler.limit = true
 handler.group = true

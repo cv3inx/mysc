@@ -6,5 +6,5 @@ let handler = async (m, { conn, command }) => {
 }
 
 handler.help = handler.command = ['donasi','donate','sewa','sewabot','belibot']
-handler.tags = ['main']
+handler.category = ['main']
 module.exports = handler

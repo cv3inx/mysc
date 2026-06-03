@@ -66,7 +66,7 @@ let handler = async (m, { conn }) => {
   await conn.reply(m.chat, "Kamu adalah: " + user.role, m)
 }
 handler.help = ['role']
-handler.tags = ['info']
+handler.category = ['info']
 handler.command = /^(role|levelrole)$/i
 handler.register = true
 handler.rpg = true

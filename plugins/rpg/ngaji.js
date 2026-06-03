@@ -74,7 +74,7 @@ Ngasih tau, kalo qalqalah itu dipantulkan
     }
 }
 handler.help = ['mengaji', 'ngaji']
-handler.tags = ['rpg']
+handler.category = ['rpg']
 handler.command = /^(mengajikeliling|mengaji|ngaji|ustad|ustadz|ustaz)$/i
 handler.register = true
 handler.rpg = true

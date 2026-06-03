@@ -13,7 +13,7 @@ throw `Internal server eror!`
 }
   
     handler.help = ['niatashar']
-    handler.tags = ['islamic']
+    handler.category = ['islamic']
     handler.command = /^(niatashar)$/i
     handler.group = true
     

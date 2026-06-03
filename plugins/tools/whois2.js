@@ -21,6 +21,6 @@ const handler = async (m, { text, usedPrefix, command }) => {
   }
 };
 handler.command = ['whois2'];
-handler.tags = ['internet'];
+handler.category = ['internet'];
 handler.premium = false;
 module.exports = handler;

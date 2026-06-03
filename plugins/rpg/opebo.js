@@ -39,7 +39,7 @@ Dan Gratis Boba + Nasi Padang
 	} else conn.reply(m.chat, `*Kamu Sudah Kecapekan*\n*Silahkan Istirahat Dulu Selama* ${timers}`, m)
 }
 handler.help = ['openbo']
-handler.tags = ['rpg']
+handler.category = ['rpg']
 handler.command = /^(openbo)$/i
 handler.group = true
 handler.rpg = true

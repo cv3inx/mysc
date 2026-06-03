@@ -5,7 +5,7 @@ let handler = async (m, { conn, args, command }) => {
         await conn.groupLeave(group)
         }
 handler.command = handler.help = ['out', 'leavegc']
-handler.tags = ['group']
+handler.category = ['group']
 
 handler.owner = true
 

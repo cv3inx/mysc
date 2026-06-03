@@ -13,7 +13,7 @@ let handler = async (m, { conn, text }) => {
 
 }
 handler.help = ['addowner [@user]']
-handler.tags = ['owner']
+handler.category = ['owner']
 handler.command = /^(add|tambah|\+)owner$/i
 
 handler.owner = true

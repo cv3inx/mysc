@@ -47,7 +47,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
 
 handler.help = ['xiaohongshu', 'rednote'];
 handler.command = /^(xiaohongshu|xhs|xhsdl|rednote)$/i;
-handler.tags = ['downloader'];
+handler.category = ['downloader'];
 handler.limit = true;
 handler.premium = false;
 

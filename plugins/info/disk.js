@@ -16,7 +16,7 @@ let handler = async (m, { conn}) => {
     }
 }
 handler.help = ['disk']
-handler.tags = ['info']
+handler.category = ['info']
 handler.command = /^(disk)$/i
 handler.premium = false
 module.exports = handler

@@ -33,7 +33,7 @@
   }
 
   handler.help = ['tebakmeme']
-  handler.tags = ['game']
+  handler.category = ['game']
   handler.command = /^tebakmeme/i
   handler.limit = false
   handler.group = true

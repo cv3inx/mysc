@@ -17,7 +17,7 @@ let handler = async (m, { conn, usedPrefix, command }) => {
  } else throw `Reply audio/video with command ${usedPrefix + command}`
 }
 handler.help = ['whatmusic']
-handler.tags = ['tools']
+handler.category = ['tools']
 handler.command = /^(whatmusic)$/i
 handler.limit = true;
 

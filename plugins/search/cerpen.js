@@ -109,7 +109,7 @@ let handler = async (m, {conn, command}) => {
 
 
 handler.help = handler.command = ['remaja', 'anak', 'budaya', 'misteri', 'romantis', 'cinta', 'gokil', 'galau', 'Kehidupan', 'inspiratif', 'sastra', 'cerjapan', 'cerkorea', 'keluarga', 'persahabatan', 'kristen', 'ramadhan', 'liburan', 'lingkungan', 'mengharukan'];
-handler.tags = ['cerpen']
+handler.category = ['cerpen']
 handler.group = false;
 handler.limit = true;
 module.exports = handler;

@@ -9,7 +9,7 @@ ${res.hasl}
 conn.reply(m.chat, anu, m) 
 }
 handler.help = ['bacot']
-handler.tags = ['quotes']
+handler.category = ['quotes']
 handler.command = /^(bacot)$/i
 handler.owner = false
 handler.mods = false

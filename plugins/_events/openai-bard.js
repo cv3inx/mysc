@@ -16,6 +16,6 @@ try {
 }
 }
 handler.command = handler.help = ['bard','bardai'];
-handler.tags = ['tools'];
+handler.category = ['tools'];
 handler.premium = false
 module.exports = handler;

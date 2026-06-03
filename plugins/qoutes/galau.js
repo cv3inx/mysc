@@ -9,7 +9,7 @@ ${res.senja}
 m.reply(anu) 
 }
 handler.help = ['galau']
-handler.tags = ['quotes']
+handler.category = ['quotes']
 handler.command = /^(galau)$/i
 handler.owner = false
 handler.mods = false

@@ -15,7 +15,7 @@ let handler = async (m, { args, usedPrefix, command }) => {
 
 }
 handler.help = ['gitclone <url>']
-handler.tags = ['github']
+handler.category = ['github']
 handler.command = /gitclone/i
 
 handler.limit = true

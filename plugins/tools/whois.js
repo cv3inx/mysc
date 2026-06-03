@@ -22,7 +22,7 @@ let handler = async (m, { text, usedPrefix, command }) => {
 
 handler.command = ['whois', 'whoislookup'];
 handler.help = ['whois', 'whoislookup'];
-handler.tags = ['tools'];
+handler.category = ['tools'];
 handler.premium = false;
 handler.limit = true
 module.exports = handler;

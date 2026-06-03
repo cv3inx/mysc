@@ -27,7 +27,7 @@ let handler = async (m, { conn, args, usedPrefix, command }) => {
 };
 
 handler.help = ['mediafire'].map(v => v + ' <url>');
-handler.tags = ['downloader'];
+handler.category = ['downloader'];
 handler.command = /^(mediafire|mf)$/i;
 
 handler.limit = true;

@@ -13,7 +13,7 @@ let handler = async (m, { conn, text }) => {
     })
 }
 handler.help = ['delowner [@user]']
-handler.tags = ['owner']
+handler.category = ['owner']
 handler.command = /^(del|hapus|-)owner$/i
 handler.owner = true
 module.exports = handler

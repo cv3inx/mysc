@@ -17,7 +17,7 @@ ${media.length} Byte(s)
 ${isTele ? '(Tidak Ada Tanggal Kedaluwarsa)' : '(Expired 24 hours)'}`)
 }
 handler.help = ['tourl <reply image>']
-handler.tags = ['sticker']
+handler.category = ['sticker']
 handler.command = /^(upload|tourl)$/i
 
 module.exports = handler

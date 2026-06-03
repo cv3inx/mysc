@@ -574,7 +574,7 @@ let handler  = async (m, { conn, command, args, usedPrefix, DevMode }) => {
 }
 
 handler.help = ['pasar *<sell>|<args>*']
-handler.tags = ['rpg']
+handler.category = ['rpg']
     
 handler.command = /^(pasar|jual)$/i
 handler.rpg = true

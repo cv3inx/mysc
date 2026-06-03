@@ -28,7 +28,7 @@ let handler = async (m, { conn, usedPrefix, command }) => {
 
 handler.help = ['tosdmtinggi', 'sdmtinggi', 'sdm'];
 handler.command = ['tosdmtinggi', 'sdmtinggi', 'sdm'];
-handler.tags = ['maker'];
+handler.category = ['maker'];
 handler.premium = false;
 handler.limit = true;
 

@@ -24,7 +24,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
             return !0
         })
 }
-handler.tags = ['fun']
+handler.category = ['fun']
 handler.help = ['menfess']
 handler.command = /^(menfess|menfes)$/i
 handler.private = true

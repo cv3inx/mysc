@@ -12,7 +12,7 @@ Gunakan Command ${usedPrefix}sell Untuk Menjual Buah !`
 conn.reply(m.chat, buah, m)
 }
 handler.help = ['buah']
-handler.tags = ['rpg']
+handler.category = ['rpg']
 handler.command = /^(buah|listbuah)$/i
 handler.rpg = true
 

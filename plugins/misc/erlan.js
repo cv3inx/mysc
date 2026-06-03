@@ -2007,7 +2007,7 @@ let handler = async (m, { conn, command }) => {
      conn.reply(m.chat,`${pickRandom(global.anu)}`);;
 }
 handler.help = ['erlan']
-handler.tags = ['info']
+handler.category = ['info']
 handler.command = ['erlan']
 module.exports = handler
 

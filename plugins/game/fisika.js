@@ -39,7 +39,7 @@ ${options}
     ]
 }
 handler.help = ['fisika']
-handler.tags = ['game']
+handler.category = ['game']
 handler.command = /^fisika/i
 handler.register = false
 handler.group = true

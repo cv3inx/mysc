@@ -7,7 +7,7 @@ let handler = async (m, { conn, text }) => {
   m.reply('Selesai Broadcast All Group :)')
 }
 handler.help = ['broadcastgroup', 'bcgc'].map(v => v + ' <teks>')
-handler.tags = ['owner']
+handler.category = ['owner']
 handler.command = /^(broadcast|bc)(group|grup|gc)$/i
 
 handler.owner = true

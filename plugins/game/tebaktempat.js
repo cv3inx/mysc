@@ -46,7 +46,7 @@ ${options}
     ]
 }
 handler.help = ['tebaktempat']
-handler.tags = ['game']
+handler.category = ['game']
 handler.command = /^tebaktempat/i
 handler.register = false
 handler.group = true

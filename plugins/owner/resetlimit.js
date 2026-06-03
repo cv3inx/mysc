@@ -6,7 +6,7 @@ let handler = async (m, { conn, args }) => {
 		conn.reply(m.chat, `*Limit berhasil direset ${lim} / user*`, m)
 }
 handler.help = ['limit'].map(v => 'reset' + v)
-handler.tags = ['owner']
+handler.category = ['owner']
 handler.command = /^(resetlimit|risetlimit)$/i
 
 handler.owner = true

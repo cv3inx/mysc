@@ -40,7 +40,7 @@ let handler = async (m, { text, usedPrefix }) => {
     }
 }
 handler.help = ['suit']
-handler.tags = ['game']
+handler.category = ['game']
 handler.command = /^(suit)$/i
 
 module.exports = handler

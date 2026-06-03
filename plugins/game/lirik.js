@@ -33,7 +33,7 @@ ${json.question}
     ]
 }
 handler.help = ['tebaklirik']
-handler.tags = ['game']
+handler.category = ['game']
 handler.command = /^tebaklirik/i
 handler.register = false
 handler.group = true

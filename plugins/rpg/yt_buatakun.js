@@ -41,7 +41,7 @@ let handler = async (m, { conn, command, args, usedPrefix }) => {
 
 // Metadata
 handler.help = ['createakunyt', 'deleteakun']; // Add 'deleteakun' to help commands
-handler.tags = ['rpg'];
+handler.category = ['rpg'];
 handler.command = /^(createakunyt|deleteakun)$/i; // Modify to include deleteakun command
 handler.register = true;
 handler.group = true;

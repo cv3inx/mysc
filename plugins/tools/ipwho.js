@@ -12,7 +12,7 @@ let handler = async (m, { text, usedPrefix, command }) => {
   }
 }
 handler.command = handler.help = ['ip','ipwho'];
-handler.tags = ['tools'];
+handler.category = ['tools'];
 handler.premium = false;
 module.exports = handler;
 

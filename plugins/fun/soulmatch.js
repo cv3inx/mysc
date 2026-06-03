@@ -144,7 +144,7 @@ ${generateSoulReading(compatibility)}
 };
 
 handler.help = ['soulmatch'];
-handler.tags = ['fun'];
+handler.category = ['fun'];
 handler.command = /^soulmatch$/i;
 handler.group = true;
 handler.limit = 1;

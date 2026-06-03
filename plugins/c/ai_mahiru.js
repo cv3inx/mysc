@@ -130,7 +130,7 @@ Dia mandiri dan sangat terampil dalam pekerjaan rumah tangga, seperti memasak da
 
 handler.command = /^(mahiru)$/i
 handler.help = ["mahiru"];
-handler.tags = ["ai"];
+handler.category = ["ai"];
 handler.limit = true;
 handler.owner = false;
 handler.group = true

@@ -25,7 +25,7 @@ async function handler(m, { conn, usedPrefix, command, text }) {
 }
 
 handler.help = ['remini2 <scale>'];
-handler.tags = ['tools'];
+handler.category = ['tools'];
 handler.command = ['remini2'];
 handler.premium = false;
 handler.limit = false;

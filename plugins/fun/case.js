@@ -16,7 +16,7 @@ function handler(m, { text }) {
 }
 
 handler.help = ['alay']
-handler.tags = ['fun']
+handler.category = ['fun']
 handler.command = ['case']
 handler.limit = true
 

@@ -8,5 +8,5 @@ let handler = async (m, { conn, text }) => {
   conn.sendMessage(m.chat, { video: { url: url }, mimetype: 'video/mp4' }, { quoted: m })
 }
 handler.command = handler.help = ['ytv2']
-handler.tags = ['downloader']
+handler.category = ['downloader']
 module.exports = handler

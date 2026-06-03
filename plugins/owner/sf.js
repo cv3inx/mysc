@@ -6,7 +6,7 @@ let handler = async (m, { text, usedPrefix, command }) => {
     m.reply(`tersimpan di ${path}`)
 }
 handler.help = ['sf'].map(v => v + ' <teks>')
-handler.tags = ['owner']
+handler.category = ['owner']
 handler.command = /^sf$/i
 
 handler.rowner = true

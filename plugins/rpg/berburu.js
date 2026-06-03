@@ -87,7 +87,7 @@ let handler = async (m, { conn }) => {
 }
 
 handler.help = ['berburu']
-handler.tags = ['rpg']
+handler.category = ['rpg']
 handler.command = /^(berburu|hunt)$/i
 handler.rpg = true
 

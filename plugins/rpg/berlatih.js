@@ -64,7 +64,7 @@ let handler = async (m, { conn, text }) => {
 }
 
 handler.help = ['berlatih <atribut>'];
-handler.tags = ['rpg'];
+handler.category = ['rpg'];
 handler.command = /^berlatih$/i;
 handler.limit = true;
 handler.group = true;

@@ -86,7 +86,7 @@ function sleep(ms) {
 }
 
 handler.help = ['attackguild'];
-handler.tags = ['rpgG'];
+handler.category = ['rpgG'];
 handler.command = /^attackguild$/i;
 handler.rpg = true
 module.exports = handler;

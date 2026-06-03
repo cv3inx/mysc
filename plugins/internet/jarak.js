@@ -34,6 +34,6 @@ let handler = async (m, {
 	}
 }
 handler.command = handler.help = ['jarak']
-handler.tags = ['internet']
+handler.category = ['internet']
 handler.limit = true
 module.exports = handler

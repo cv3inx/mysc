@@ -6,7 +6,7 @@ let handler = async (m, { conn, usedPrefix }) => {
     m.reply(`Done!`)
 }
 handler.help = ['hapusabsen']
-handler.tags = ['absen']
+handler.category = ['absen']
 handler.command = /^(delete|hapus)absen$/i
 handler.group = true
 handler.admin = true

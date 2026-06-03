@@ -15,7 +15,7 @@ let handler = async (m, { text, usedPrefix, command }) => {
 }
 
 handler.command = handler.help = ['c-ai','character-ai']
-handler.tags = ['tools']
+handler.category = ['tools']
 handler.owner = false
 handler.limit = false
 handler.group = false

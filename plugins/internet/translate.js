@@ -16,6 +16,6 @@ let handler = async (m, { args, usedPrefix, command }) => {
     m.reply(result.text.toString())
 }
 handler.help = ['tr <leng> <text>']
-handler.tags = ['tools']
+handler.category = ['tools']
 handler.command = ['translate', 'tl', 'trid', 'tr']
 module.exports = handler

@@ -43,7 +43,7 @@ key
 }
 
 handler.help = ["bomb"];
-handler.tags = ["game"];
+handler.category = ["game"];
 handler.command = /^(bomb)$/i;
 
 module.exports = handler;

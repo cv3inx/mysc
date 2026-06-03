@@ -21,7 +21,7 @@ let handler = async (m, { text, usedPrefix, command }) => {
 };
 
 handler.command = handler.help = ['checkredirect', 'cekredirect'];
-handler.tags = ['tools'];
+handler.category = ['tools'];
 handler.limit = true;
 
 module.exports = handler;

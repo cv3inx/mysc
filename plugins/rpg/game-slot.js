@@ -73,7 +73,7 @@ Berapa banyak yang ingin Anda pertaruhkan?
     return await m.reply(end);
 }
 handler.help = ['slot <apuesta>']
-handler.tags = ['game']
+handler.category = ['game']
 handler.command = ['slot']
 handler.group = true
 handler.rpg = true

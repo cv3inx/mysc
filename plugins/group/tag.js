@@ -6,7 +6,7 @@ let handler = async (m, { conn, text, isAdmin, participants}) => {
 }
 
 handler.help = ['totag']
-handler.tags = ['group']
+handler.category = ['group']
 handler.command = /^(totag|tag)$/i
 
 handler.admin = true

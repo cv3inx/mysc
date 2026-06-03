@@ -54,7 +54,7 @@ let handler = async (m, { conn, text }) => {
 }
 
 handler.help = ['reset']
-handler.tags = ['owner']
+handler.category = ['owner']
 handler.command = /^reset$/i
 handler.owner = true
 handler.group = false

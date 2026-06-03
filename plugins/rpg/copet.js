@@ -96,7 +96,7 @@ setTimeout(() => {
                     else m.reply(`Sepertinya anda sudah kecapekan silahkan istirahat dulu sekitar\n*${timers}*`)
 }
 handler.help = ['copet']
-handler.tags = ['rpg']
+handler.category = ['rpg']
 handler.command = /^(copet)$/i
 handler.group = true
 handler.rpg = true

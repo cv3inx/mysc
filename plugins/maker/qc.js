@@ -49,7 +49,7 @@ const apiColor = randomColor[Math.floor(Math.random() * randomColor.length)];
 }
 
 handler.help = ['qc']
-handler.tags = ['sticker']
+handler.category = ['sticker']
 handler.command = /^(qc|quotely)$/i
 
 module.exports = handler

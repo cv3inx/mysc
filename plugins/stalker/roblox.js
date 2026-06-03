@@ -59,7 +59,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
 };
 
 handler.help = ['stalkroblox <username>'];
-handler.tags = ['tools', 'stalk'];
+handler.category = ['tools', 'stalk'];
 handler.command = /^(roblox|stalkroblox|rbx)$/i;
 handler.limit = true;
 

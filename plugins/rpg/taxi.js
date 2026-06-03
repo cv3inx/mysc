@@ -96,7 +96,7 @@ let handler = async (m, { conn }) => {
     } else m.reply(`kamu kecapean, istirahat dulu selama ${timers}, baru gas ngorder lagi`)
 }
 handler.help = ['taxi']
-handler.tags = ['rpg']
+handler.category = ['rpg']
 handler.command = /^(taxi)$/i
 handler.register = true
 handler.group = true

@@ -7,7 +7,7 @@ Hai ${ye} Bot Ini Menggunakan Script :\n• https://github.com/ERLANRAHMAT/BETAB
   m.reply(esce);
 };
 handler.help = ["sc", "sourcecode"];
-handler.tags = ["info"];
+handler.category = ["info"];
 handler.command = /^(sc|sourcecode)$/i;
 
 module.exports = handler;

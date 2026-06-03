@@ -51,7 +51,7 @@ let handler = async (m, { conn, usedPrefix, command }) => {
 }
 
 handler.command = handler.help = ['hd', 'hd2', 'hd3','removebg','nobg'];
-handler.tags = ['tools'];
+handler.category = ['tools'];
 handler.premium = false;
 handler.limit = false;
 

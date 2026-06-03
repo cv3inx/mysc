@@ -909,7 +909,7 @@ Nyawa ${P} masing masing berkurang *-${healt * 1}*, dan durability Sword kalian 
 };
 
 handler.help = ["dungeon"].map((v) => v + " *[nama room]*");
-handler.tags = ["rpg"];
+handler.category = ["rpg"];
 handler.command = /^(dungeon)$/i;
 handler.rpg = true;
 handler.mods = false;

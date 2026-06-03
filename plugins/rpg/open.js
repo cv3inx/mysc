@@ -447,7 +447,7 @@ Anda telah membuka *Legendary crate* dan mendapatkan:${lm3 > 0 ? `\nmoney: ${lm3
   }
 }
 handler.help = ['open <crate>']
-handler.tags = ['rpg']
+handler.category = ['rpg']
 handler.command = /^(open|buka)$/i
 handler.register = true
 handler.rpg = true

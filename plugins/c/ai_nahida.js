@@ -119,7 +119,7 @@ handler.before = async (m, { conn }) => {
 
 handler.command = /^(nahida)$/i
 handler.help = ["nahida"];
-handler.tags = ["ai"];
+handler.category = ["ai"];
 handler.limit = true;
 handler.owner = false;
 handler.group = true

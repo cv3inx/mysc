@@ -16,6 +16,6 @@ try {
 }
 }
 handler.command = handler.help = ['blackbox','blackboxai','aicoding'];
-handler.tags = ['tools'];
+handler.category = ['tools'];
 handler.premium = false
 module.exports = handler;

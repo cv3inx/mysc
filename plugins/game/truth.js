@@ -6,7 +6,7 @@ let handler = async (m, { conn }) => {
 	conn.sendFile(m.chat, img, 'truth.png', `*TRUTH*\n\n“${truth.result}”`, m)
 }
 handler.help = ['truth']
-handler.tags = ['fun']
+handler.category = ['fun']
 handler.command = /^(truth|kebenaran|kejujuran)$/i
 handler.limit = true
 

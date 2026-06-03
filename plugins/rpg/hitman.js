@@ -79,7 +79,7 @@ let handler = async (m, { conn }) => {
     } else m.reply(`Silahkan Menunggu Selama ${timers}, Untuk Menyelesaikan Misi Kembali`)
 }
 handler.help = ['hitman']
-handler.tags = ['rpg']
+handler.category = ['rpg']
 handler.command = /^(bunuh|hitman)$/i
 handler.register = true
 handler.group = true

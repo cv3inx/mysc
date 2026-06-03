@@ -27,7 +27,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
 }
 
 handler.help = ['rejekiweton']
-handler.tags = ['fun']
+handler.category = ['fun']
 handler.command = /^(rejekiweton)$/i
 handler.group = true
 

@@ -62,7 +62,7 @@ let handler = async (m, { conn, text, args }) => {
 }
 
 handler.help = ['dec']
-handler.tags = ['tools']
+handler.category = ['tools']
 handler.command = /^dec$/i
 handler.premium = true;
 

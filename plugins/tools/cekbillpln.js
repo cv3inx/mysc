@@ -29,6 +29,6 @@ let handler = async (m, {
 };
 
 handler.command = handler.help = ['cekbillpln','tagihanpln','pln'];
-handler.tags = ['tools'];
+handler.category = ['tools'];
 handler.limit = true;
 module.exports = handler;

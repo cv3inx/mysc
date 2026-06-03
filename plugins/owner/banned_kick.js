@@ -115,7 +115,7 @@ handler.before = function (m, { conn, isAdmin }) {
 };
 
 handler.help = ['blacklist', 'unblacklist', 'listblacklist'];
-handler.tags = ['group'];
+handler.category = ['group'];
 handler.command = ['blacklist', 'unblacklist', 'listbl', 'listblacklist'];
 handler.admin = handler.group = true;
 handler.owner = true;

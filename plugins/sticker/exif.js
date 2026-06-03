@@ -14,5 +14,5 @@ var handler = async (m) => {
 	}
 };
 handler.command = handler.help = ['getexif'];
-handler.tags = ['sticker'];
+handler.category = ['sticker'];
 module.exports = handler;

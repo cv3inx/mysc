@@ -11,7 +11,7 @@ let handler = async (m, { conn }) => {
 };
 
 handler.help = ['storyanime'];
-handler.tags = ['downloader'];
+handler.category = ['downloader'];
 handler.command = /^(storyanime)$/i;
 handler.limir = true 
 module.exports = handler;

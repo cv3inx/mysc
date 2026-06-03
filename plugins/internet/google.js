@@ -28,7 +28,7 @@ let handler = async (m, { conn, command, args }) => {
 };
 
 handler.help = ['google'].map(v => v + ' <pencarian>');
-handler.tags = ['internet'];
+handler.category = ['internet'];
 handler.command = /^google$/i;
 handler.limit = true;
 

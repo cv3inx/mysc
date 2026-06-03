@@ -38,7 +38,7 @@ let handler = async (m, { conn }) => {
 };
 
 handler.command = handler.help = ['server'];
-handler.tags = ['info'];
+handler.category = ['info'];
 handler.owner = true;
 
 module.exports = handler;

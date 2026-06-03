@@ -97,7 +97,7 @@ let handler = async (m, { conn, command, usedPrefix, text, participants }) => {
         }
      };
   handler.help = ['addsewa','delsewa','setsewa']
-  handler.tags = ['owner']
+  handler.category = ['owner']
   handler.command = /^(addsewa|delsewa|setsewa)$/i
      
   handler.owner = true

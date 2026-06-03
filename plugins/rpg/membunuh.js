@@ -24,7 +24,7 @@ let nomors = m.sender
 }
 
 handler.help = ['membunuh *@user*']
-handler.tags = ['rpg']
+handler.category = ['rpg']
 handler.command = /^membunuh$/
 handler.limit = true
 handler.group = true

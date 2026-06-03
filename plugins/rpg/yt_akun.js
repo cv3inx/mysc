@@ -49,7 +49,7 @@ let handler = async (m, { conn, command, args, usedPrefix }) => {
     }
 };
 handler.help = ['akunyt [nomor]'];
-handler.tags = ['rpg'];
+handler.category = ['rpg'];
 handler.command = /^(akunyt)$/i;
 handler.register = true;
 handler.group = true;

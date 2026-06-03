@@ -49,7 +49,7 @@ let handler = async (m, { conn, args, participants }) => {
     })
   }
   handler.help = ['leaderboard <jumlah user>']
-  handler.tags = ['info']
+  handler.category = ['info']
   handler.command = /^(leaderboard|lb)$/i
   handler.owner = false
   handler.mods = false

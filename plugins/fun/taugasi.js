@@ -6,7 +6,7 @@ let handler = async (m, { conn }) => {
 };
 
 handler.help = ['taugasih'];
-handler.tags = ['fun'];
+handler.category = ['fun'];
 handler.command = /^(taugasih)$/i;
 handler.limit = true;
 handler.admin = false;

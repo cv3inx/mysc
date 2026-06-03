@@ -26,7 +26,7 @@ ${list}
 _${global.wm}_`, m, { contextInfo: { mentionedJid: absen } })
 }
 handler.help = ['cekgiveaway']
-handler.tags = ['adminry', 'group']
+handler.category = ['adminry', 'group']
 handler.command = /^cekgiveaway$/i
 handler.admin = true
 module.exports = handler

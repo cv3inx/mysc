@@ -127,7 +127,7 @@ Sifat Pemimpin: Sebagai seorang pemimpin, Alisa memiliki kemampuan untuk memimpi
 
 handler.command = /^(Kujou)$/i
 handler.help = ["Kujou"];
-handler.tags = ["ai"];
+handler.category = ["ai"];
 handler.limit = true;
 handler.owner = false;
 handler.group = true

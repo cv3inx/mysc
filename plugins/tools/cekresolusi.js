@@ -24,7 +24,7 @@ m.reply(`*_RESOLUSI:_* ${width} x ${height}
 *> Link :* ${link}`)
 }
 handler.help = ['cekresolution *<foto>*', 'cekreso *<foto>*']
-handler.tags = ['tools']
+handler.category = ['tools']
 handler.command = /^(cekreso(lution)?)$/i
 
 module.exports = handler

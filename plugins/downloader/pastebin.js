@@ -18,7 +18,7 @@ let handler = async (m, { text, usedPrefix, command }) => {
 };
 
 handler.command = ['pastebindl', 'pastebin'];
-handler.tags = ['downloader'];
+handler.category = ['downloader'];
 handler.help = ['pastebindl', 'pastebin'].map(a => a + ' <url>');
 handler.limit = true;
 

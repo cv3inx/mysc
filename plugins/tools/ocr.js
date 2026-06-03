@@ -16,7 +16,7 @@ let handler = async (m, { conn, text }) => {
 }
 
 handler.help = ['ocr', 'totext']
-handler.tags = ['tools']
+handler.category = ['tools']
 handler.command = /^(ocr|totext)$/i
 handler.limit = true
 

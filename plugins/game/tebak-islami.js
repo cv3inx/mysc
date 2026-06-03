@@ -39,7 +39,7 @@ ${options}
     ]
 }
 handler.help = ['tebakislami']
-handler.tags = ['game']
+handler.category = ['game']
 handler.command = /^tebakislami/i
 handler.register = false
 handler.group = true

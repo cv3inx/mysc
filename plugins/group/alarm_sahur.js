@@ -34,7 +34,7 @@ let handler = async (m, { conn, command, args, isOwner, isAdmin }) => {
 
 handler.command = /^(alarmsahur|deletealarmsahur|editalarmsahur)$/i;
 handler.help = ['alarmsahur jam|menit|pesan', 'deletealarmsahur', 'editalarmsahur jam|menit|pesan'];
-handler.tags = ['group'];
+handler.category = ['group'];
 handler.admin = true;
 handler.group = true;
 

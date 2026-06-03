@@ -75,7 +75,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
 }
 
 handler.help = ["claimredeem *[code redeem]*"]
-handler.tags = ["rpg"]
+handler.category = ["rpg"]
 handler.command = ["claimredeem"]
 module.exports = handler
 

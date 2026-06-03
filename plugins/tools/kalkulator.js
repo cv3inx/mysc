@@ -31,7 +31,7 @@ let handler = async (m, { conn, text }) => {
   }
 }
 handler.help = ['kalkulator <soal>']
-handler.tags = ['tools']
+handler.category = ['tools']
 handler.command = /^(calc(ulat(e|or))?|kalk(ulator)?)$/i
 handler.exp = 5
 handler.register = false

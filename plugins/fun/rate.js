@@ -12,7 +12,7 @@ let handler = async (m, { args, conn }) => {
 }
 
 handler.help = ['rate']
-handler.tags = ['fun']
+handler.category = ['fun']
 handler.command = /^(rate|seberapa|cocok|kece)$/i
 handler.group = true
 handler.limit = true

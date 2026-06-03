@@ -65,7 +65,7 @@ Ketik nama kata kunci untuk melihat isi nya!`;
 };
 
 handler.help = ['editsetlist'];
-handler.tags = ['store'];
+handler.category = ['store'];
 handler.command = /^editsetlist$/i;
 handler.owner = true;
 module.exports = handler;

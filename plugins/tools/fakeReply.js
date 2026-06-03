@@ -17,7 +17,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
   })
 }
 handler.help = ['fake <text> @user <text2>']
-handler.tags = ['tools']
+handler.category = ['tools']
 handler.command = /^(fitnah|fakereply|fake)$/
 
 module.exports = handler

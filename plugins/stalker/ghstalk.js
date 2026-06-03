@@ -32,7 +32,7 @@ let handler = async (m, { text, usedPrefix, command }) => {
     }
 }
 handler.help = ['ghstalk <username>']
-handler.tags = ['stalk']
+handler.category = ['stalk']
 handler.command = /^(ghstalk|githubstalk)$/i
 handler.limit = true
 

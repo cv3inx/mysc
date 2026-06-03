@@ -94,7 +94,7 @@ delete ut[m.chat]
 
 handler.command = /^(ulartangga|ut)$/i
 handler.help = "ulartangga";
-handler.tags = "game";
+handler.category = "game";
 handler.owner = false
 
 handler.before = async function (m, { conn, text, command }) {

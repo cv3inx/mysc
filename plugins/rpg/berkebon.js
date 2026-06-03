@@ -41,7 +41,7 @@ const timeout = 1800000
                   } else conn.reply(m.chat, `Pastikan bibit mangga kamu *500* untuk bisa berkebon`, m)
               }
 handler.help = ['berkebon']
-handler.tags = ['rpg']
+handler.category = ['rpg']
 handler.command = /^(berkebon)/i
 handler.owner = false
 handler.mods = false

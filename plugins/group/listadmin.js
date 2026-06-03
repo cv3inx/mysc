@@ -8,7 +8,7 @@ let handler = async (m, { conn, args, participants }) => {
         conn.reply(m.chat, txt, m, { mentions: await conn.parseMention(txt) })
 }
 handler.help = ['listadmin']
-handler.tags = ['group']
+handler.category = ['group']
 handler.command = /^(adminlist|listadmin)$/i
 handler.group = true
 handler.register = false

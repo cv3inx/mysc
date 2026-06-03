@@ -21,7 +21,7 @@ let handler = async (m, { text, usedPrefix, command }) => {
 };
 
 handler.help = ['kodepos'];
-handler.tags = ['internet'];
+handler.category = ['internet'];
 handler.command = /^(kodepos)$/i;
 
 module.exports = handler;

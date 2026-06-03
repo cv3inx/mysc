@@ -20,7 +20,7 @@ let handler = async (m, { conn, text, usedPrefix }) => {
 };
 
 handler.help = ['unprem'];
-handler.tags = ['owner'];
+handler.category = ['owner'];
 handler.command = /^(unprem|delprem)$/i;
 handler.owner = true;
 handler.fail = null;

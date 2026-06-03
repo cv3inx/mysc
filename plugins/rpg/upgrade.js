@@ -236,7 +236,7 @@ const handler = async (m, {
 };
 
 handler.help = ['uptool'];
-handler.tags = ['rpg'];
+handler.category = ['rpg'];
 handler.command = /^(up(tool)?)$/i;
 handler.fail = null;
 handler.group = true;

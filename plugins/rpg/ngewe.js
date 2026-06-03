@@ -58,7 +58,7 @@ global.db.data.users[m.sender].ngewe += 1
     } else m.reply(`Kamu sudah ngewe dengan seseorang cewe\nHarap tunggu ${timers} untuk kembali ngewe`)
 }
 handler.help = ['ngewe']
-handler.tags = ['rpg']
+handler.category = ['rpg']
 handler.command = /^(ngewe|anu)$/i
 handler.register = true
 handler.premium = false

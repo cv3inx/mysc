@@ -41,7 +41,7 @@ let handler = async (m, { conn }) => {
 }
 
 handler.help = ['dailymisi']
-handler.tags = ['rpg']
+handler.category = ['rpg']
 handler.limit = true
 handler.command = /^dailymisi$/i
 handler.rpg = true

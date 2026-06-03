@@ -87,7 +87,7 @@ let handler = async (m, {
 }
 
 handler.command = handler.help = ['attp', 'ttp', 'brat', 'bratvideo']
-handler.tags = ['sticker']
+handler.category = ['sticker']
 handler.limit = true
 handler.group = false
 

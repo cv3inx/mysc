@@ -187,7 +187,7 @@ function interpretDream(dreamData) {
 
 // Metadata command
 handler.help = ['dreamworld', 'dream', 'mimpi', 'dreamexp'];
-handler.tags = ['fun'];
+handler.category = ['fun'];
 handler.command = /^dreamworld|dream|mimpi$/i;
 handler.group = true;
 handler.limit = 1;

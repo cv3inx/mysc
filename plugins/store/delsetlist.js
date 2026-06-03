@@ -33,7 +33,7 @@ const handler = async (message, { isOwner, usedPrefix }) => {
 };
 
 handler.help = ['delsetlist'];
-handler.tags = ['store'];
+handler.category = ['store'];
 handler.command = /^delsetlist$/i;
 handler.owner = true;
 module.exports = handler;

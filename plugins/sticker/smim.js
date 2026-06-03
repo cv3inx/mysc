@@ -25,7 +25,7 @@ try {
   }
 }
 handler.help = ['smim <teks atas>|<teks bawah>']
-handler.tags = ['sticker']
+handler.category = ['sticker']
 handler.command = /^(smim)$/i
 
 handler.limit = false

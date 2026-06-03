@@ -43,7 +43,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
     }
 };
 handler.help = handler.command = ['tiktok', 'tt', 'ttdl', 'ttnowm', 'tiktokdl', 'tiktoknowm', 'douyin', 'douyindl'];
-handler.tags = ['downloader'];
+handler.category = ['downloader'];
 handler.limit = true;
 handler.group = false;
 handler.premium = false;

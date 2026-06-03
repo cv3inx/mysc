@@ -31,7 +31,7 @@
 //     }, timeout), poin, poin_lose, timeout
 //   }
 // }
-// handler.tags = ['game']
+// handler.category = ['game']
 // handler.help = ['suitpvp', 'suit2'].map(v => v + ' @tag')
 // handler.command = /^suit(pvp|2)$/i
 // handler.limit = false

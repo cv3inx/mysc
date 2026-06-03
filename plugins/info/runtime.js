@@ -11,7 +11,7 @@ Runtime : ${tio}
 m.reply(ct)
 }
 handler.help = ['runtime']
-handler.tags = ['info']
+handler.category = ['info']
 handler.command = /^(uptime|runtime)$/i
 
 module.exports = handler

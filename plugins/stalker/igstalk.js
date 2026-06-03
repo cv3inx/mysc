@@ -25,7 +25,7 @@ let handler = async (m, { text, usedPrefix, command }) => {
 }
 
 handler.help = ['igstalk <username>']
-handler.tags = ['stalk']
+handler.category = ['stalk']
 handler.command = /^(igstalk)$/i
 handler.limit = true
 

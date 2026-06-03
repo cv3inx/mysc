@@ -14,7 +14,7 @@ let handler = async (m, { conn, text }) => {
     conn.sendMessage(m.chat, { react: { text: '☑️', key: m.key }})
 }
 handler.help = ['bebaskan']
-handler.tags = ['rpg']
+handler.category = ['rpg']
 handler.command = /^bebaskan$/i
 handler.owner = false
 handler.admin = false

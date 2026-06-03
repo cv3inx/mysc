@@ -31,7 +31,7 @@ let handler  = async (m, _2) => {
   }
 }
 handler.help = ['> ', '=> ']
-handler.tags = ['advanced']
+handler.category = ['advanced']
 handler.customPrefix = /^=?> /
 handler.command = /(?:)/i
 handler.owner = true

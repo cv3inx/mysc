@@ -34,7 +34,7 @@ let handler = async (m, { conn, usedPrefix }) => {
 }
 
 handler.help = ['tebakmakanan']
-handler.tags = ['game']
+handler.category = ['game']
 handler.command = /^tebakmakanan/i
 handler.limit = false
 handler.group = true

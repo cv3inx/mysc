@@ -1499,7 +1499,7 @@ Contoh penggunaan: *${usedPrefix}shop buy potion 1*
 }
 
 handler.help = ['shop <sell|buy> <args>']
-handler.tags = ['rpg']
+handler.category = ['rpg']
     
 handler.command = /^(shop|toko|buy|beli|sell|jual)$/i
 handler.limit = true

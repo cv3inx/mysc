@@ -52,5 +52,5 @@ conn.sendMessage(m.chat, { audio: { url: audio }, mimetype: 'audio/mpeg' }, { qu
 
 handler.customPrefix = /^(betabotz)$/i 
 handler.command = new RegExp
-handler.tags = ['main']
+handler.category = ['main']
 module.exports = handler

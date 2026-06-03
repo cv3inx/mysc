@@ -97,7 +97,7 @@ ${options}
 };
 
 handler.help = ['math <mode>'];
-handler.tags = ['game'];
+handler.category = ['game'];
 handler.command = /^math/i;
 
 module.exports = handler;

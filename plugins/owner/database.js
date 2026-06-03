@@ -5,7 +5,7 @@ let db = fs.readFileSync('./database.json')
 conn.sendFile(m.chat, db, 'database.json', m)
 }
 handler.help = ['getdb','getdatabase'].map(v => v + ' <teks>')
-handler.tags = ['owner']
+handler.category = ['owner']
 handler.command = /^(db|getdb)$/i
 handler.owner = true
 handler.mods = false

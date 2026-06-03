@@ -8,7 +8,7 @@ throw `Error ${eror}`
  }
 }
 handler.command = /^(meme)$/i
-handler.tags = ['fun']
+handler.category = ['fun']
 handler.help = ['meme']
 handler.limit = true
 module.exports = handler

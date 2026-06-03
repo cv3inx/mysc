@@ -15,7 +15,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
 };
 handler.help = ['videy'];
 handler.command = /^(videy|videydl)$/i
-handler.tags = ['downloader'];
+handler.category = ['downloader'];
 handler.limit = true;
 
 module.exports = handler;

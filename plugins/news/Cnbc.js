@@ -16,7 +16,7 @@ throw `Internal server eror!`
 }
   
     handler.help = ['cnbc']
-    handler.tags = ['news']
+    handler.category = ['news']
     handler.command = /^(cnbc)$/i
     handler.group = true
     

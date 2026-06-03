@@ -91,7 +91,7 @@ let handler = async (m, { conn, args }) => {
 };
 
 handler.help = ["inventory *@user*"];
-handler.tags = ["rpg"];
+handler.category = ["rpg"];
 handler.command = /^inv|inventory$/i;
 handler.rpg = true;
 module.exports = handler;

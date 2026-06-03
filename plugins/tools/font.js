@@ -18,7 +18,7 @@ ${x.result}\n`
 }
 
 handler.help = ['font','styletext'].map(v => v + ' <text>')
-handler.tags = ['tools']
+handler.category = ['tools']
 handler.command = /^(font|styletext)$/i
 handler.owner = false
 handler.mods = false

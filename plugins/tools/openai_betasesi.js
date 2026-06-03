@@ -130,7 +130,7 @@ Please Don't Delete Wm*/
 };
  
 handler.command = ['betaai'];
-handler.tags = ['ai'];
+handler.category = ['ai'];
 handler.help = ['betaai [on/off]'];
  
 module.exports = handler;

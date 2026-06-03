@@ -24,7 +24,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
     }
 }
 handler.help = ['lapor', 'laporowner'].map(v => v + ' <teks>');
-handler.tags = ['main'];
+handler.category = ['main'];
 handler.command = /^(lapor|laporowner)$/i;
 module.exports = handler;
 
@@ -57,7 +57,7 @@ module.exports = handler;
 //     }
 // }
 // handler.help = ['payapi', 'pay'].map(v => v + ' <teks>');
-// handler.tags = ['main'];
+// handler.category = ['main'];
 // handler.command = /^(pay|payapi)$/i;
 // handler.private = true;
 // module.exports = handler;

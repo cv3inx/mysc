@@ -14,7 +14,7 @@ let handler = async (m, { conn, command }) => {
 };
 
 handler.help = ["self", "public"]
-handler.tags = ["owner"]
+handler.category = ["owner"]
 
 handler.owner = true
 

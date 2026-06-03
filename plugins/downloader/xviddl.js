@@ -15,5 +15,5 @@ throw `*Server Error!*`
 }
   }                                                    
 handler.command = handler.help = ['xvideosdown','xdown'];
-handler.tags = ['internet'];
+handler.category = ['internet'];
 module.exports = handler;

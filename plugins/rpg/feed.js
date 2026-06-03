@@ -164,7 +164,7 @@ let pesan = pickRandom(['ɴʏᴜᴍᴍᴍ~', 'ᴛʜᴀɴᴋs', 'ᴛʜᴀɴᴋʏ�
     }
 }
 handler.help = ['feed']
-handler.tags = ['rpg']
+handler.category = ['rpg']
 handler.command = /^(feed(ing)?)$/i
 
 handler.register = true

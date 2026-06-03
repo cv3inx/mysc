@@ -17,7 +17,7 @@ let handler = async (m, { isPrems }) => {
         global.db.data.users[m.sender].lastmonthly = new Date * 1
     }
 handler.help = ['monthly']
-handler.tags = ['rpgabsen']
+handler.category = ['rpgabsen']
 handler.command = /^(monthly)$/i
 handler.limit = true
 handler.rpg = true

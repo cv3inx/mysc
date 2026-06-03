@@ -54,7 +54,7 @@ let handler = async (m, { text, usedPrefix, command }) => {
 };
 
 handler.help = ['cekewallet'].map(v => v + ' nomor|ewallet');
-handler.tags = ['tools'];
+handler.category = ['tools'];
 handler.command = /^(cekewallet|cekwallet|saldoewallet)$/i;
 handler.limit = true;
 

@@ -107,7 +107,7 @@ let handler = async (m, { conn, usedPrefix, command, text }) => {
 };
 
 handler.help = handler.command = ['jadidisney', 'todisney', 'jadipixar', 'topixar', 'jadicartoon', 'tocartoon', 'jadicyberpunk', 'tocyberpunk', 'jadivangogh', 'tovangogh', 'jadipixelart', 'topixelart', 'jadicomicbook', 'tocomicbook', 'jadihijab', 'tohijab', 'jadihitam', 'hitamkan', 'tohitam', 'jadiputih', 'toputih', 'jadighibili', 'toghibili', 'imageedit', 'imgedit', 'img2img', 'editimg'];
-handler.tags = ['maker'];
+handler.category = ['maker'];
 handler.premium = false;
 handler.limit = true;
 

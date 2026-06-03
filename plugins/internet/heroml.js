@@ -97,7 +97,7 @@ let handler = async (m, { conn, usedPrefix, text, command }) => {
 };
 
 handler.command = /^heroml$/i;
-handler.tags = ['internet'];
+handler.category = ['internet'];
 handler.help = ['heroml <hero_name>'];
 handler.limit = true;
 

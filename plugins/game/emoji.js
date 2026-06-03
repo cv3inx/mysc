@@ -35,7 +35,7 @@ Emoji nya: ${json.emoticon}
     ]
 }
 handler.help = ['tebakemoji']
-handler.tags = ['game']
+handler.category = ['game']
 handler.command = /^tebakemoji/i
 handler.register = false
 handler.group = true

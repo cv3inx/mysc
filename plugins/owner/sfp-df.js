@@ -16,7 +16,7 @@ let handler = async (m, { text, usedPrefix, command }) => {
 };
 
 handler.help = ['sfp', 'df'].map(v => v + ' <teks>');
-handler.tags = ['owner'];
+handler.category = ['owner'];
 handler.command = /^(sf|df)$/i;
 handler.rowner = true;
 

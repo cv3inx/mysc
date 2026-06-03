@@ -55,7 +55,7 @@ let handler = async m => m.reply(`
 ┗━━━━━━━━━━━━━━━━
 `.trim()) // Tambah sendiri kalo mau
 handler.help = ['kodebahasa']
-handler.tags = ['internet']
+handler.category = ['internet']
 handler.command = /^kodebahasa$/i
 
 module.exports = handler

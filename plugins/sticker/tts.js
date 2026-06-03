@@ -21,7 +21,7 @@ let handler = async (m, { conn, args }) => {
   }
 };
 handler.help = ['tts <teks>'];
-handler.tags = ['tools'];
+handler.category = ['tools'];
 handler.command = /^tts$/i;
 module.exports = handler;
 

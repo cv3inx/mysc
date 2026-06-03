@@ -45,7 +45,7 @@ let handler = async (m, { text, usedPrefix, command }) => {
 };
 
 handler.help = ['hitungmundur'];
-handler.tags = ['tools'];
+handler.category = ['tools'];
 handler.command = /^(hitungmundur)$/i;
 
 module.exports = handler;

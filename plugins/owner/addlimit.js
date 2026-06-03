@@ -54,7 +54,7 @@ let handler = async (m, { conn, text }) => {
 };
 
 handler.help = ['addlimit @user <jumlah limit>'];
-handler.tags = ['xp'];
+handler.category = ['xp'];
 handler.command = /^addlimit$/i;
 handler.owner = true;
 

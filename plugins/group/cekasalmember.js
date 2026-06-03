@@ -35,7 +35,7 @@ Jumlah Anggota Grup Berdasarkan Negara:
 
   m.reply(replyMessage);
 }
-handler.tags = ['group']
+handler.category = ['group']
 handler.help = ['cekasalmember']
 handler.command = ['cekasalmember', 'asalmember']
 handler.group = true

@@ -21,7 +21,7 @@ let handler = async (m, { conn, args, text, usedPrefix, command }) => {
 }
 
 handler.help = ['penjara']
-handler.tags = ['rpg']
+handler.category = ['rpg']
 handler.command = /^penjara$/i
 handler.register = true
 handler.rpg = true

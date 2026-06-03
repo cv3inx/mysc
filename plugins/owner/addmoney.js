@@ -44,7 +44,7 @@ let handler = async (m, { conn, text }) => {
 };
 
 handler.help = ['addmoney @user <jumlah money>'];
-handler.tags = ['xp'];
+handler.category = ['xp'];
 handler.command = /^addmoney$/i;
 handler.owner = true;
 

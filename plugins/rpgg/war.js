@@ -20,7 +20,7 @@ let handler = async (m, { conn, args }) => {
 };
 
 handler.help = ['guildwar <nama_guild>'];
-handler.tags = ['rpgG'];
+handler.category = ['rpgG'];
 handler.command = /^(guildwar)$/i;
 handler.rpg = true;
 module.exports = handler;

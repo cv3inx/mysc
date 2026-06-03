@@ -82,7 +82,7 @@ Internet OUT : *${netsOut}*
     }
 }
 handler.help = ['', 'bot'].map(v => 'status' + v)
-handler.tags = ['info']
+handler.category = ['info']
 handler.command = /^(bot)?stat(us)?(bot)?$/i
 
 module.exports = handler

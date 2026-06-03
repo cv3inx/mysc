@@ -25,7 +25,7 @@ let handler = async (m, {conn, text, usedPrefix, command}) => {
 }
 
 handler.help = ['ringtone']
-handler.tags = ['internet']
+handler.category = ['internet']
 handler.command = /^(ringtone)$/i
 handler.group = false
 handler.limit = true

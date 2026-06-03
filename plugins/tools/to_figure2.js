@@ -36,7 +36,7 @@ let handler = async (m, { conn, usedPrefix, command }) => {
 };
 
 handler.help = ['tofigure2'];
-handler.tags = ['maker', 'tools'];
+handler.category = ['maker', 'tools'];
 handler.command = /^(tofigure2)$/i;
 
 module.exports = handler;

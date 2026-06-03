@@ -25,6 +25,6 @@ throw `Can't find data!`
  };
 
 handler.command = ['xnxxsearch'];
-handler.tags = ['internet'];
+handler.category = ['internet'];
 
 module.exports = handler;

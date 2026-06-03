@@ -20,7 +20,7 @@ let handler = async(m, {conn, command, usedPrefix, text}) => {
 }
 
 handler.help = ['buatcatatan <title|isi>']
-handler.tags = ['internet']
+handler.category = ['internet']
 handler.command = /^buatcatatan$/i
 
 module.exports = handler

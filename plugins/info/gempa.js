@@ -11,7 +11,7 @@ var handler = async (m, { conn }) => {
   }
 };
 handler.command = handler.help = ['infogempa', 'gempa'];
-handler.tags = ['info'];
+handler.category = ['info'];
 handler.premium = false;
 handler.limit = true;
 module.exports = handler;

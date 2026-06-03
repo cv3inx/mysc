@@ -36,7 +36,7 @@ const handler = async (m) => {
 }
 
 handler.help = ['loadplugin']
-handler.tags = ['owner']
+handler.category = ['owner']
 handler.command = /^loadplug(in)?$/i
 handler.owner = true
 

@@ -16,7 +16,7 @@ throw `Internal server eror!\n\nulangi lagi perintah`
 }
   
     handler.help = ['artinama']
-    handler.tags = ['fun']
+    handler.category = ['fun']
     handler.command = /^(artinama)$/i
     handler.group = true
     

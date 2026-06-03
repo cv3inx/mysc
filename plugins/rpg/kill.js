@@ -15,7 +15,7 @@ let bank = global.db.data.users[m.sender].bank += 1000000
   conn.reply(m.chat, `Selamat kamu mendapatkan : \n+${money} Money\n+${kardus} Kardus\n+${exp} Exp\n+${bank} Bank\n+${nabung} Nabung`, m)
 }
 handler.help = ['kill']
-handler.tags = ['rpg']
+handler.category = ['rpg']
 handler.command = /^(kill)/i
 handler.owner = false
 handler.mods = false

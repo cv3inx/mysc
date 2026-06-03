@@ -15,7 +15,7 @@ let handler = async (m, { conn, command }) => {
     }
 };
 handler.help = ['del', 'delete'];
-handler.tags = ['tools'];
+handler.category = ['tools'];
 handler.botaadmin = true;
 handler.command = ['del', 'delete', 'unsend'];
 

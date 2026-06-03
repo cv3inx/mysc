@@ -47,7 +47,7 @@ let handler = async (m, { conn, text, args, usedPrefix, command }) => {
 };
 
 handler.command = handler.help = ['aimusic', 'musicgen', 'sunoai'];
-handler.tags = ['ai'];
+handler.category = ['ai'];
 handler.limit = true;
 
 module.exports = handler;

@@ -15,7 +15,7 @@ Gunakan *${usedPrefix}sell* untuk dijual`
 }
 
 handler.help = ['karung']
-handler.tags = ['rpg']
+handler.category = ['rpg']
 handler.command = /^(karung)$/i
 handler.rpg = true
 

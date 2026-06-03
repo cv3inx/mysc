@@ -65,7 +65,7 @@ let handler = async (m, { conn, args, usedPrefix }) => {
 }
 
 handler.help = ['ngepet']
-handler.tags = ['rpg']
+handler.category = ['rpg']
 handler.command = /^(ngepet|ngefet)$/i
 handler.premium = true
 handler.group = true

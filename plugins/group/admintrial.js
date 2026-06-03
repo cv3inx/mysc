@@ -74,7 +74,7 @@ let handler = async (m, { conn, args, command, participants }) => {
 
 handler.help = ['jadiadmin @user <waktu>', 'unadmin @user <waktu>', 'kick2 @user <waktu>'];
 handler.command = /^(jadiadmin|unadmin|kick2)$/i;
-handler.tags = ['group'];
+handler.category = ['group'];
 handler.group = true;
 handler.admin = true; 
 handler.botAdmin = true; 

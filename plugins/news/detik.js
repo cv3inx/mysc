@@ -25,7 +25,7 @@ throw `Internal server eror!`
 }
   
     handler.help = ['detik']
-    handler.tags = ['news']
+    handler.category = ['news']
     handler.command = /^(detik)$/i
     handler.group = true
     

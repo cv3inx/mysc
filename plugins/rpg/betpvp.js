@@ -29,7 +29,7 @@ let handler = async (m, { conn, args, usedPrefix, command }) => {
     }
 }
 handler.help = ['judipvp <type> <count> <tag>']
-handler.tags = ['rpg']
+handler.category = ['rpg']
 handler.command = /^(judipvp)$/i
 handler.register = true
 handler.group = true

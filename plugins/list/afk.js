@@ -26,7 +26,7 @@ function listAfkHandler(m, { conn }) {
 }
 
 listAfkHandler.help = ['listafk']
-listAfkHandler.tags = ['group']
+listAfkhandler.category = ['group']
 listAfkHandler.command = /^listafk$/i
 
 module.exports = listAfkHandler;

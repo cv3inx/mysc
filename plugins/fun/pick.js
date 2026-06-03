@@ -9,7 +9,7 @@ ${new Array(Math.min(users.length, args[0])).fill().map(() => {
 }).join`\n`.replace(/@s.whatsapp.net/g,'')}`)
 }
 handler.help = ['pick <jumlah> <teks>']
-handler.tags = ['fun']
+handler.category = ['fun']
 handler.command = /^pick/i
 
 module.exports = handler

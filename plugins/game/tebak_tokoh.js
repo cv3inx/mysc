@@ -34,7 +34,7 @@ ${json.soal}
 }
 
 handler.help = ['tebaktokoh']
-handler.tags = ['game']
+handler.category = ['game']
 handler.command = /^tebaktokoh/i
 handler.limit = false
 handler.group = true

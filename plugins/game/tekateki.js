@@ -36,7 +36,7 @@ conn.tekateki[id] = [
 ]
 }
 handler.help = ['tekateki']
-handler.tags = ['game']
+handler.category = ['game']
 handler.command = /^tekateki/i
 handler.group = true
 

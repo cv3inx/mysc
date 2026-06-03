@@ -29,7 +29,7 @@ var handler = async (m, {
 };
 handler.help = ['telesticker'];
 handler.command = /^(telestick|stele)$/i;
-handler.tags = ['downloader'];
+handler.category = ['downloader'];
 handler.limit = 100;
 handler.fail = null;
 module.exports = handler;

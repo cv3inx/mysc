@@ -55,7 +55,7 @@ let handler = async (m, { text, usedPrefix, command }) => {
 };
 
 handler.help = ['slideshare'].map(v => v + ' <url>');
-handler.tags = ['downloader'];
+handler.category = ['downloader'];
 handler.command = /^(slideshare|dlslideshare|slidesdl)$/i;
 handler.limit = true;
 

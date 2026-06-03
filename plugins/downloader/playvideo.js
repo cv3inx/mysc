@@ -54,7 +54,7 @@ let handler = async (m, { conn, text, usedPrefix }) => {
 };
 
 handler.command = handler.help = ['playvid'];
-handler.tags = ['downloader'];
+handler.category = ['downloader'];
 
 handler.limit = true;
 handler.premium = false;
@@ -154,7 +154,7 @@ let handler = async (m, { conn, text }) => {
 };
 
 handler.command = handler.help = ['play', 'song', 'ds'];
-handler.tags = ['downloader'];
+handler.category = ['downloader'];
 handler.premium = false;
 handler.limit = false;
 

@@ -33,7 +33,7 @@ ${m.isGroup ? nama : 'Kamu'} adalah user *Premium*
 }
 
 handler.help = ['cekprem', 'cekpremium', 'premium']
-handler.tags = ['info']
+handler.category = ['info']
 handler.command = /^(cekprem(ium)?|premium)$/i
 
 module.exports = handler

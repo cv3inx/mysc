@@ -22,7 +22,7 @@
 
 // handler.command = /^(aktif|mati)$/i;
 // handler.help = ['aktif autogc jam tutup|jam buka', 'mati autogc'];
-// handler.tags = ['group'];
+// handler.category = ['group'];
 // handler.admin = true;
 // handler.group = true;
 

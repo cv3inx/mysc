@@ -26,7 +26,7 @@ ${list}
 _${global.wm}_`, m, { contextInfo: { mentionedJid: absen } })
 }
 handler.help = ['cekabsen']
-handler.tags = ['absen']
+handler.category = ['absen']
 handler.command = /^cekabsen$/i
 handler.group = true
 

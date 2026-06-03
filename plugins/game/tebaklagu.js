@@ -33,7 +33,7 @@ Penyanyi: ${json.artis}
    
 }
 handler.help = ['tebaklagu']
-handler.tags = ['game']
+handler.category = ['game']
 handler.command = /^tebaklagu/i
 handler.limit = true
 

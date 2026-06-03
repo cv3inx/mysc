@@ -64,7 +64,7 @@ handler.before = async (m, { conn }) => {
 };
 
 handler.command = ['autoai'];
-handler.tags = ["ai"];
+handler.category = ["ai"];
 handler.help = ['autoai'].map(a => a + " *[on/off]*");
 
 module.exports = handler;

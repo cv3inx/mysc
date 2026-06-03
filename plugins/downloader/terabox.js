@@ -64,7 +64,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
 }
 
 handler.help = ['teraboxdl'].map(v => v + ' <url>')
-handler.tags = ['downloader']
+handler.category = ['downloader']
 handler.command = /^(teraboxdl|terabox)$/i
 handler.limit = true
 handler.premium = false

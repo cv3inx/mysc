@@ -15,7 +15,7 @@ try {
  }
 }
 handler.command = handler.help = ['lepton'];
-handler.tags = ['ai'];
+handler.category = ['ai'];
 handler.premium = false
 handler.limit = true;
 module.exports = handler;

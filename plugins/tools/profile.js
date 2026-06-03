@@ -259,7 +259,7 @@ let handler = async (m, { conn, usedPrefix, command, text }) => {
 };
 
 handler.help = ["profile", "profil [@user]"];
-handler.tags = ["info"];
+handler.category = ["info"];
 handler.command = /^profile?|profil$/i;
 
 module.exports = handler;

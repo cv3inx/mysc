@@ -4,6 +4,6 @@ let handler = async (m) => {
     m.reply(`*Jumlah database saat ini ${totalreg} user*`)
 }
 handler.help = ['database', 'user']
-handler.tags = ['info']
+handler.category = ['info']
 handler.command = /^(database|jumlahdatabase|user)$/i
 module.exports = handler

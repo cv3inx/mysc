@@ -40,7 +40,7 @@ var handler = async (m, { conn, command, args }) => {
   }
 }
 handler.help = ['sshp', 'sshandphone', 'sstablet'];
-handler.tags = ['tools'];
+handler.category = ['tools'];
 handler.command = ['sshp', 'sshandphone', 'sstablet',]
 
 handler.limit = true;

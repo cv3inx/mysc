@@ -15,7 +15,7 @@ let handler = async (m, { conn, text }) => {
   }
 }
 handler.help = ['tahta <teks>']
-handler.tags = ['tools']
+handler.category = ['tools']
 handler.command = /^((harta)?tahta)$/i
 handler.limit = false
 

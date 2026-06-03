@@ -18,7 +18,7 @@ let handler = async (m, { isPrems }) => {
     }
     
 handler.help = ['weekly']
-handler.tags = ['rpgabsen']
+handler.category = ['rpgabsen']
 handler.command = /^(weekly)$/i
 handler.limit = true
 handler.fail = null

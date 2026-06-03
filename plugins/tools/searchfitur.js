@@ -23,7 +23,7 @@ let handler = async (m, { conn, args, command, usedPrefix }) => {
 }
 
 handler.help = ['searchfitur']
-handler.tags = ['tools']
+handler.category = ['tools']
 handler.command = ['searchfitur']
 
 module.exports = handler;

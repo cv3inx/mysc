@@ -25,7 +25,7 @@ command
 };
 handler.help = ['ss2code'];
 handler.command = ['ss2code'];
-handler.tags = ['tools'];
+handler.category = ['tools'];
 handler.premium = false;
 handler.limit = true;
 

@@ -28,7 +28,7 @@ Tanggal: ${date}
 _*Note:* Hapus giveaway setelah selesai dengan menulis *.hapusgiveaway*_`, m, { contextInfo: { mentionedJid: absen } })
 }
 handler.help = ['rollgiveaway']
-handler.tags = ['adminry', 'group']
+handler.category = ['adminry', 'group']
 handler.command = /^(rolling|rollgiveaway|rollinggiveaway)$/i
 handler.admin = true
 module.exports = handler

@@ -165,7 +165,7 @@ _Example_ :
 };
 
 handler.help = ['repair', 'perbaiki']
-handler.tags = ['rpg']
+handler.category = ['rpg']
 handler.group = true
 handler.command = /^(repair|perbaiki)/i
 handler.rpg = true

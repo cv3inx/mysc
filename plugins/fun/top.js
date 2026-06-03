@@ -25,7 +25,7 @@ function handler(m, { groupMetadata, command, conn, text, usedPrefix }) {
 }
 
 handler.help = handler.command = ['top'];
-handler.tags = ['fun'];
+handler.category = ['fun'];
 handler.group = true;
 handler.limit = 2;
 

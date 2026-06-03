@@ -332,7 +332,7 @@ let handler = async (m, {
     }
 }
 handler.help = ['werewolf'];
-handler.tags = ['game'];
+handler.category = ['game'];
 handler.command = ['ww','werewolf'];
 handler.group = true;
 module.exports = handler

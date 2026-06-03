@@ -7,7 +7,7 @@ let mentionedJid = [m.sender]
   conn.reply(m.chat, tag, m, { contextInfo: { mentionedJid }})
 }
 handler.help = ['tagme']
-handler.tags = ['group']
+handler.category = ['group']
 handler.command = /^tagme$/i
 
 handler.group = true

@@ -35,7 +35,7 @@ async function handler(m, { conn, usedPrefix, command }) {
 }
 
 handler.help = ['img2prompt'];
-handler.tags = ['tools'];
+handler.category = ['tools'];
 handler.command = ['img2prompt'];
 handler.premium = false;
 handler.limit = false;

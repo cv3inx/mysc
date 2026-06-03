@@ -17,7 +17,7 @@ for (let id of chats) {
   m.reply('Broadcast selesai')
 }
 handler.help = ['broadcast','bc'].map(v => v + ' <teks>')
-handler.tags = ['owner']
+handler.category = ['owner']
 handler.command = /^(broadcast|bc)$/i
 handler.owner = true
 handler.mods = false

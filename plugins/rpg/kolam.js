@@ -33,7 +33,7 @@ conn.reply(m.chat, dann, m)
 }
 
 handler.help = ['kolam']
-handler.tags = ['rpg']
+handler.category = ['rpg']
 handler.command = /^(kolam)$/i
 handler.group = true
 handler.rpg = true

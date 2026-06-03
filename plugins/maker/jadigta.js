@@ -27,7 +27,7 @@ command
 	}
 };
 handler.help = handler.command = ['jadigta','togta'];
-handler.tags = ['maker'];
+handler.category = ['maker'];
 handler.premium = false;
 handler.limit = true;
 module.exports = handler;

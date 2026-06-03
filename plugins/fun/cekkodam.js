@@ -21,7 +21,7 @@ Khodam : *${result.name}*
 }
 
 handler.command = handler.help = ['cekkhodam','cekhodam','cekodam'];
-handler.tags = ['fun'];
+handler.category = ['fun'];
 handler.limit = true;
 handler.group = true
 

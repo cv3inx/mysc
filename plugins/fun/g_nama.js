@@ -32,7 +32,7 @@ function handler(m, { text }) {
     }))
 }
 handler.help = ['namaninja <teks>']
-handler.tags = ['fun']
+handler.category = ['fun']
 handler.command =  /^(namaninja|namae)$/i
 
 module.exports = handler

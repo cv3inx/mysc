@@ -11,7 +11,7 @@ let handler = async (m, { conn, usedPrefix, text }) => {
     ]
 }
 handler.help = ['mulaiabsen [teks]']
-handler.tags = ['absen']
+handler.category = ['absen']
 handler.command = /^(start|mulai)absen$/i
 handler.group = true
 handler.admin = true

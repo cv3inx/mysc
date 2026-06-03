@@ -6,7 +6,7 @@ let res = JavaScriptObfuscator.obfuscate(text)
 conn.reply(m.chat, res.getObfuscatedCode(), m)
 }
 handler.help = ['enc']
-handler.tags = ['tools']
+handler.category = ['tools']
 handler.command = /^enc$/i
 
 module.exports = handler

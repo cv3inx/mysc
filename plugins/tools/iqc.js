@@ -20,7 +20,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
 };
 
 handler.help = ['iqc <teks>'];
-handler.tags = ['maker', 'tools'];
+handler.category = ['maker', 'tools'];
 handler.command = /^(iqc|imagequote)$/i;
 
 module.exports = handler;

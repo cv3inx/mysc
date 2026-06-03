@@ -35,7 +35,7 @@ const handler = async (message, { text, isOwner, usedPrefix }) => {
 };
 
 handler.help = ['addlist'];
-handler.tags = ['store'];
+handler.category = ['store'];
 handler.command = /^addlist$/i;
 handler.owner = false;
 module.exports = handler;

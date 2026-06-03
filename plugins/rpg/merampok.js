@@ -21,7 +21,7 @@ let nomors = m.sender
 }else conn.reply(m.chat, `Anda Sudah merampok dan berhasil sembunyi , tunggu ${timers} untuk merampok lagi`, m)
 }
 handler.help = ['merampok *@user*']
-handler.tags = ['rpg']
+handler.category = ['rpg']
 handler.command = /^merampok$/
 handler.limit = true
 handler.group = true

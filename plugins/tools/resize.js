@@ -43,7 +43,7 @@ let handler = async (m, { conn, usedPrefix, args }) => {
 }
 
 handler.help = ['resize <width> <height> (reply|caption)']
-handler.tags = ['tools']
+handler.category = ['tools']
 handler.command = /^(resize)$/i
 
 module.exports = handler

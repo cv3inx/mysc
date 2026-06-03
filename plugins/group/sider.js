@@ -59,7 +59,7 @@ let handler = async (m, { conn, text, args, groupMetadata }) => {
 }
 
 handler.help = ['sider']
-handler.tags = ['group']
+handler.category = ['group']
 handler.command = /^(sider|gcsider)$/i
 handler.group = true
 handler.admin = true

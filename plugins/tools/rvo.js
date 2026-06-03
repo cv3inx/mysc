@@ -9,7 +9,7 @@ let handler = async (m, { conn }) => {
 }
 
 handler.help = ['readviewonce']
-handler.tags = ['tools']
+handler.category = ['tools']
 handler.command = ['readviewonce', 'read', 'rvo', 'liat', 'readvo']
 handler.premium = false
 handler.register = false

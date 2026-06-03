@@ -109,7 +109,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
 handler.command = handler.help = ['texttorusia', 'texttoindo', 'texttoeng', 'texttojp', 'texttofr', 'texttopny', 'texttomy', 'texttojrmn', 'texttoitly', 'texttokr', 'texttothai', 'texttoindia'];
 // handler.help = ['texttorusia'];
 // handler.command = /^(texttorusia)$/i
-handler.tags = ['tools'];
+handler.category = ['tools'];
 handler.limit = true;
 handler.group = true;
 handler.fail = null;

@@ -50,7 +50,7 @@ let handler = async (m, { conn, isROwner }) => {
 };
 
 handler.help = ["backupsc"];
-handler.tags = ["owner"];
+handler.category = ["owner"];
 handler.command = ["backupsc"];
 handler.owner = true;
 

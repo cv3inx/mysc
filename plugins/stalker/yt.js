@@ -27,7 +27,7 @@ let handler = async (m, { text, usedPrefix, command }) => {
 }
 
 handler.help = ['ytstalk <username>']
-handler.tags = ['stalk']
+handler.category = ['stalk']
 handler.command = /^(ytstalk)$/i
 handler.limit = true
 

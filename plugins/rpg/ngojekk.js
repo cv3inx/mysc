@@ -39,7 +39,7 @@ let handler = async (m, { conn }) => {
   } else m.reply(`Sepertinya anda sudah kecapekan silahkan istirahat dulu sekitar\n*${timers}*`)
 }
 handler.help = ['ojek']
-handler.tags = ['rpg']
+handler.category = ['rpg']
 handler.command = /^(ojek|ngojek|gojek)$/i
 handler.register = true
 handler.rpg = true

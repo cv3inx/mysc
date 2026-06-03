@@ -19,7 +19,7 @@ let handler = async (m, { conn, usedPrefix, command }) => {
 }
 
 handler.help = ['setppbot'].map(v => v + ' <caption / reply image>')
-handler.tags = ['adminry']
+handler.category = ['adminry']
 handler.command = /^(setppbot)$/i
 handler.rowner = true
 
@@ -61,7 +61,7 @@ module.exports = handler
 // };
 
 // handler.help = ['setbotpp'];
-// handler.tags = ['owner'];
+// handler.category = ['owner'];
 // handler.command = /^(set(botpp|ppbot))$/i;
 
 // handler.owner = true;

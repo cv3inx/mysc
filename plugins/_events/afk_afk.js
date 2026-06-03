@@ -74,7 +74,7 @@ let handler = async (m, { conn, text, isAdmin, isBotAdmin }) => {
 `)
 }
 handler.help = ['afk [alasan]']
-handler.tags = ['main']
+handler.category = ['main']
 handler.command = /^afk$/i
 
 module.exports = handler

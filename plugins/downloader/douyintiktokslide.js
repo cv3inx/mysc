@@ -41,7 +41,7 @@ let handler = async (m, {
 };
 
 handler.command = handler.help = ['douyinslide', 'douyinfoto','ttslide','tiktokslide'];
-handler.tags = ['downloader'];
+handler.category = ['downloader'];
 handler.limit = true;
 
 module.exports = handler;

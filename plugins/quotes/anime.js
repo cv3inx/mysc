@@ -21,7 +21,7 @@ let handler = async (m, { conn }) => {
 };
 
 handler.help = ['anime'];
-handler.tags = ['quotes'];
+handler.category = ['quotes'];
 handler.command = /^(anime)$/i;
 
 module.exports = handler;

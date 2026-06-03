@@ -15,7 +15,7 @@ function handler(m, { text }) {
     }))
 }
 handler.help = ['alay']
-handler.tags = ['fun']
+handler.category = ['fun']
 handler.command = ['alay']
 
 module.exports = handler

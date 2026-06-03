@@ -25,7 +25,7 @@ throw `Internal server eror!\n\nulangi lagi perintah dengan nomor surat lain!`
 }
   
     handler.help = ['surah']
-    handler.tags = ['islamic']
+    handler.category = ['islamic']
     handler.command = /^(surah)$/i
     handler.group = true
     

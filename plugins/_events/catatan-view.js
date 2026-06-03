@@ -23,7 +23,7 @@ conn.reply(m.chat, `${isi}`, m, false, {
 }
 
 handler.help = ['lihatcatatan <title>']
-handler.tags = ['internet']
+handler.category = ['internet']
 handler.command = /^lihatcatatan$/i
 
 module.exports = handler

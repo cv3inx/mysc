@@ -22,7 +22,7 @@ let handler = async (m, { text, command, usedPrefix }) => {
 }
 
 handler.help = ['chord <judul lagu>']
-handler.tags = ['internet']
+handler.category = ['internet']
 handler.command = /^(chord)$/i
 handler.limit = true
 module.exports = handler

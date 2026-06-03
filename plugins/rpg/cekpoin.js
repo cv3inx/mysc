@@ -4,7 +4,7 @@ let handler = async (m) => {
 }
 
 handler.help = ['cekpoin']
-handler.tags = ['rpg']
+handler.category = ['rpg']
 handler.command = /^cekpoin$/i
 handler.register = true
 handler.rpg = true

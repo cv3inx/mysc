@@ -17,7 +17,7 @@ let handler = async (m, { conn }) => {
 }
 
 handler.help = ['putus']
-handler.tags = ['fun']
+handler.category = ['fun']
 handler.command = /^(putus)$/i
 handler.group = true
 module.exports = handler

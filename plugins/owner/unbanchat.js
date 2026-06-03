@@ -21,7 +21,7 @@ let handler = async (m, { conn, isOwner, text }) => {
   }
 }
 handler.help = ['unban']
-handler.tags = ['owner']
+handler.category = ['owner']
 handler.command = /^unban(chat)?$/i
 
 handler.owner = true

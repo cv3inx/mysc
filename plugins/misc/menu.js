@@ -240,7 +240,7 @@ let handler = async (m, { conn, usedPrefix: _p, args = [], command }) => {
 }
 
 handler.help = ['menu']
-handler.tags = ['main']
+handler.category = ['main']
 handler.command = /^(menu|help)$/i
 handler.exp = 3
 

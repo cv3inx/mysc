@@ -21,7 +21,7 @@ ${repo.open_issues} Issue${repo.description ? `
     m.reply(str)
 }
 handler.help = ['githubsearch'].map(v => v + ' <pencarian>')
-handler.tags = ['tools']
+handler.category = ['tools']
 
 handler.command = /^g(ithub|h)search$/i
 

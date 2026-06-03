@@ -46,7 +46,7 @@ ${txt}
 }
 
 handler.help = ['grouplist'];
-handler.tags = ['group'];
+handler.category = ['group'];
 handler.command = /^(group(s|list)|(s|list)group)$/i;
 
 module.exports = handler;

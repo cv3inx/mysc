@@ -83,7 +83,7 @@ pp.push(b.id)
 };
 
 handler.help = commandList;
-handler.tags = ["owner"];
+handler.category = ["owner"];
 handler.rowner = true;
 handler.command = new RegExp(`^(${commandList.join("|")})$`, "i");
 

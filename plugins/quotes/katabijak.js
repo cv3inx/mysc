@@ -11,7 +11,7 @@ ${res.result}
 m.reply(anu) 
 }
 handler.help = ['katabijak']
-handler.tags = ['quotes']
+handler.category = ['quotes']
 handler.command = /^(katabijak)$/i
 handler.owner = false
 handler.mods = false

@@ -72,7 +72,7 @@ let handler = async (m, { text, conn, usedPrefix, command }) => {
 };
 
 handler.command = handler.help = ['spek','gsmarena','spesifikasi'];
-handler.tags = ['internet'];
+handler.category = ['internet'];
 handler.premium = false;
 handler.group = false;
 handler.limit = true;

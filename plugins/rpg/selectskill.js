@@ -63,7 +63,7 @@ let handler = async (m, { conn, usedPrefix, text, command }) => {
 }
 
 handler.help = ['selectskill <type>']
-handler.tags = ['rpg']
+handler.category = ['rpg']
 handler.command = /^(selectskill)$/i
 handler.register = true
 handler.group = true

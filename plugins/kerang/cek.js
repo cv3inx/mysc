@@ -10,7 +10,7 @@ Tetap *SYUKURI* itu`
 m.reply(anu)
 }
 handler.help = ['gay', 'pintar', 'cantik', 'ganteng', 'gabut', 'gila', 'lesbi', 'stress', 'bucin', 'jones', 'sadboy'].map(v => v + 'cek')
-handler.tags = ['kerang']
+handler.category = ['kerang']
 handler.command = /^(gay|pintar|cantik|ganteng|gabut|gila|lesbi|stress?|bucin|jones|sadboy)cek/i
 handler.owner = false
 handler.mods = false

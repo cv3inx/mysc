@@ -29,7 +29,7 @@ let handler = async (m, { text, usedPrefix, command }) => {
 };
 
 handler.help = ['scribd'].map(v => v + ' <url>');
-handler.tags = ['downloader'];
+handler.category = ['downloader'];
 handler.command = /^(scribd|scribddl|dlscribd)$/i;
 handler.limit = true;
 

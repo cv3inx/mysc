@@ -21,7 +21,7 @@ gunakan *.profile* untuk mengecek
 }
 
 handler.help = ['levelup']
-handler.tags = ['xp']
+handler.category = ['xp']
 
 handler.command = /^level(|up)$/i
 

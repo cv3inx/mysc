@@ -49,6 +49,6 @@ const sentMsg  = await conn.sendMessage(
 )
 await conn.reply(m.chat, "Itu Adalah nomor owner Bot", sentMsg)}
 handler.command = handler.help = ['owner', 'creator'];
-handler.tags = ['info'];
+handler.category = ['info'];
 handler.limit = true;
 module.exports = handler;

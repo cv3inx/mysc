@@ -23,7 +23,7 @@ cek .balance jumlah xp mu!
 }
 
 handler.help = handler.command = ['daily'];
-handler.tags = ['rpg'];
+handler.category = ['rpg'];
 handler.rpg = true
 
 module.exports = handler;

@@ -43,7 +43,7 @@ let handler = async (m, { conn, usedPrefix, command }) => {
 
 handler.help = ['jadianime'];
 handler.command = ['toanime', 'jadianime'];
-handler.tags = ['maker'];
+handler.category = ['maker'];
 handler.premium = false;
 handler.limit = true;
 

@@ -23,6 +23,6 @@ let handler = async (m, {
 };
 
 handler.command = handler.help = ['2fa', 'authenticator', 'autentikator'];
-handler.tags = ['tools'];
+handler.category = ['tools'];
 handler.limit = true;
 module.exports = handler;

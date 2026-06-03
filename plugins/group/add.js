@@ -52,7 +52,7 @@
 //     }
 // }
 // handler.help = ['add', '+'].map(v => v + ' @user')
-// handler.tags = ['group']
+// handler.category = ['group']
 // handler.command = /^(add|\+)$/i
 
 // handler.admin = true

@@ -33,7 +33,7 @@ ${json.soal}
     ]
 }
 handler.help = ['kuismerdeka']
-handler.tags = ['game']
+handler.category = ['game']
 handler.command = /^kuismerdeka/i
 handler.register = false
 handler.group = true

@@ -28,7 +28,7 @@ let handler = async (m, { text, usedPrefix, command }) => {
 };
 
 handler.command = handler.help = ['aimusiclyrics', 'ailirik', 'lyricsgen'];
-handler.tags = ['ai'];
+handler.category = ['ai'];
 handler.owner = false;
 handler.limit = true;
 handler.group = false;

@@ -53,7 +53,7 @@ ${msToDate(expired - new Date() * 1)}
     }
 }
 handler.help = ['infogrup']
-handler.tags = ['group']
+handler.category = ['group']
 handler.command = /^(gro?upinfo|info(gro?up|gc))$/i
 
 handler.group = true

@@ -69,7 +69,7 @@ let handler = async (m, {
 }
 
 handler.help = ['mancing'];
-handler.tags = ['rpg'];
+handler.category = ['rpg'];
 handler.command = /^(mancing|memancing)$/i;
 handler.rpg = true
 module.exports = handler;

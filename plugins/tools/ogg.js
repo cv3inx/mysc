@@ -17,7 +17,7 @@ let handler = async (m, { conn, usedPrefix, command }) => {
  } else throw `Reply video with command ${usedPrefix + command}`
 }
 handler.help = handler.command = ['video2audio', 'tomp3', 'toaudio']
-handler.tags = ['tools']
+handler.category = ['tools']
 handler.limit = true;
 
 module.exports = handler

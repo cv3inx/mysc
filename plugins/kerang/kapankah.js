@@ -7,7 +7,7 @@ let handler = async (m, { conn, text }) => {
 } : {})
 }
 handler.help = ['', 'kah'].map(v => 'kapan' + v + ' <text>?')
-handler.tags = ['kerang']
+handler.category = ['kerang']
 handler.customPrefix = /(\?$)/
 handler.command = /^kapan(kah)?$/i
 handler.owner = false

@@ -9,7 +9,7 @@ throw `Internal server eror!`
   }
 }
 handler.help = ['motivasi']
-handler.tags = ['quotes']
+handler.category = ['quotes']
 handler.command = /^(motivasi)$/i
 
 module.exports = handler

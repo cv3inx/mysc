@@ -105,7 +105,7 @@
 // };
 
 // handler.help = ['sambungkata'];
-// handler.tags = ['game'];
+// handler.category = ['game'];
 // handler.command = /^s(ambung)?kata(debug)?$/i;
 // handler.limit = true;
 // handler.group = true;

@@ -24,7 +24,7 @@ let handler = async (m, { conn, usedPrefix }) => {
 }
 
 handler.help = ['terima @tag']
-handler.tags = ['fun']
+handler.category = ['fun']
 handler.command = /^(terima)$/i
 handler.group = true
 module.exports = handler

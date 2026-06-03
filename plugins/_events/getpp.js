@@ -13,7 +13,7 @@ let handler = async(m, { conn, command }) => {
   }
 }
 handler.help = ['getpp <@tag/reply>']
-handler.tags = ['group']
+handler.category = ['group']
 handler.command = /^(getpp|getpic?t?|pp)$/i
 
 module.exports = handler

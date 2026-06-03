@@ -30,7 +30,7 @@ let handler = async (m, { conn, command, usedPrefix }) => {
 }
 
 handler.help = ['nsfwdetector']
-handler.tags = ['tools']
+handler.category = ['tools']
 handler.command = /^(nsfwdetector|nsfwdetecd)$/i
 handler.limit = 1
 handler.group = true

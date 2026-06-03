@@ -61,7 +61,7 @@ let handler = async (m, { conn, text, command, usedPrefix }) => {
 };
 
 handler.help = ['listsewa', 'ceksewa <nomor urut>'];
-handler.tags = ['info'];
+handler.category = ['info'];
 handler.command = /^(listsewa|ceksewa|csewa)$/i;
 
 module.exports = handler;

@@ -33,7 +33,7 @@ ${json.bendera}
     ]
 }
 handler.help = ['tebakbendera']
-handler.tags = ['game']
+handler.category = ['game']
 handler.command = /^tebakbendera/i
 handler.register = false
 handler.group = true

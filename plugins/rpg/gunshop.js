@@ -145,7 +145,7 @@ return;
 };
 
 handler.help = ['gunshop'].map(v => v + '');
-handler.tags = ['rpg'];
+handler.category = ['rpg'];
 handler.command = /^(gunshop|buygun|sellgun)$/i;
 handler.cooldown = cooldown;
 handler.rpg = true;

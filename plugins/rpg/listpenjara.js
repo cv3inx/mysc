@@ -14,7 +14,7 @@ let handler = async (m, { conn, usedPrefix }) => {
 `, m)
 }
 handler.help = ['listpenjara']
-handler.tags = ['rpg']
+handler.category = ['rpg']
 handler.command = /^penjaralist|listpenjara$/i
 handler.rpg = true
 module.exports = handler

@@ -26,7 +26,7 @@ await conn.sendMessage(
 };
 
 handler.command = handler.help = ['dashboard','totalhits']
-handler.tags = ['info']
+handler.category = ['info']
 module.exports = handler;
 
 function formatTime(time) {

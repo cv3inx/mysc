@@ -18,7 +18,7 @@ let handler = async (m, { conn, args }) => {
 }
 
 handler.help = ['carbon']
-handler.tags = ['maker']
+handler.category = ['maker']
 handler.command = /^(carbon|carbonara)$/i
 handler.limit = true
 module.exports = handler

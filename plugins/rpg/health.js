@@ -17,7 +17,7 @@ Sukses menggunakan *${count}* ramuan
 }
 
 handler.help = ['heal *jumlah*']
-handler.tags = ['rpg']
+handler.category = ['rpg']
 handler.command = /^(heal|use)$/i
 handler.limit = true
 handler.rpg = true

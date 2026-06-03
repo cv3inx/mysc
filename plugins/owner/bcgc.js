@@ -23,7 +23,7 @@ let handler = async (m, { conn, isROwner, text }) => {
   m.reply(`Sukses Mengirim Broadcast Ke ${anu.length} Group`)
 }
 handler.help = ['bcgcbot <teks>']
-handler.tags = ['owner']
+handler.category = ['owner']
 handler.command = /^((broadcastgc|bcgc)bot)$/i
 
 handler.owner = true

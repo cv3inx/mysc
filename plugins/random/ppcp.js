@@ -9,7 +9,7 @@ conn.sendFile(m.chat, json.result.male,'pria.jpg',  'PP Cowonya', m)
 
 }
 handler.help = ['ppcp']
-handler.tags = ['internet']
+handler.category = ['internet']
 handler.command = /^ppcp$/i
 
 module.exports = handler

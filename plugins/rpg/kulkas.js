@@ -28,7 +28,7 @@ m.reply(list)
 
 }
 handler.help = handler.command = ['kulkas']
-handler.tags = ['rpg']
+handler.category = ['rpg']
 handler.register = true
 handler.rpg = true
 module.exports = handler

@@ -9,7 +9,7 @@ let handler = async (m, { conn, usedPrefix, command }) => {
   } else throw `kirim/balas gambar dengan caption *${usedPrefix + command}*`
 }
 handler.help = ['setppgc'].map(v => v + ' <caption / reply image>')
-handler.tags = ['adminry']
+handler.category = ['adminry']
 handler.command = /^(setppgc|setppgrup|setppgroup)$/i
 
 handler.group = true

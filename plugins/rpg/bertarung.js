@@ -68,7 +68,7 @@ let handler = async (m, { conn, text }) => {
 }
 
 handler.help = ['bertarung *@user*', 'fight *@user*']
-handler.tags = ['rpg']
+handler.category = ['rpg']
 handler.command = /^(fight|bertarung)$/i
 handler.group = true
 handler.rpg = true

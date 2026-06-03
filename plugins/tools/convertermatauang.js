@@ -39,7 +39,7 @@ let handler = async (m, { text, usedPrefix, command }) => {
 };
 
 handler.command = handler.help = ['matauang', 'convertuang', 'konversiuang'];
-handler.tags = ['tools'];
+handler.category = ['tools'];
 handler.limit = true;
 
 module.exports = handler;

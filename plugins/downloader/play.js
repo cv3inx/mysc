@@ -84,7 +84,7 @@ let handler = async (m, { conn, text, usedPrefix }) => {
 
 
 handler.help = handler.command = ["play"];
-handler.tags = ["internet", "downloader"];
+handler.category = ["internet", "downloader"];
 module.exports = handler;
 
 async function youtube(url) {
@@ -180,7 +180,7 @@ let handler = async (m, { conn, text }) => {
 };
 
 handler.command = handler.help = ['play', 'song', 'ds'];
-handler.tags = ['downloader'];
+handler.category = ['downloader'];
 handler.premium = false;
 handler.limit = false;
 

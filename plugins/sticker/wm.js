@@ -36,7 +36,7 @@ let handler = async (m, { conn, text, usedPrefix, command}) => {
 }
 
 handler.help = ['wm', 'watermark']
-handler.tags = ['sticker']
+handler.category = ['sticker']
 handler.command = /^wm|watermark?$/i
 
 module.exports = handler

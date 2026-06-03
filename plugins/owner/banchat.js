@@ -21,7 +21,7 @@ let handler = async (m, { conn, command, isAdmin, isOwner }) => {
 };
 
 handler.help = ['mute', 'unmute'];
-handler.tags = ['owner'];
+handler.category = ['owner'];
 handler.command = ['mute', 'unmute'];
 handler.owner = true;
 
@@ -34,7 +34,7 @@ module.exports = handler;
   // // } else m.reply('Ada nomor host disini...')
 // }
 // handler.help = ['mute']
-// handler.tags = ['owner']
+// handler.category = ['owner']
 // handler.command = ['mute']
 // handler.owner = true
 

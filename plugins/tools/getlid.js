@@ -34,7 +34,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
 }
 
 handler.help = ['getlid']
-handler.tags = ['tools']
+handler.category = ['tools']
 handler.command = /^(getlid)$/i
 
 module.exports = handler

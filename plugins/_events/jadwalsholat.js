@@ -49,7 +49,7 @@ ${jadwalSholat}
 };
 
 handler.help = ['salat <daerah>'];
-handler.tags = ['islam'];
+handler.category = ['islam'];
 handler.command = /^(jadwal)?s(a|o|ha|ho)lat$/i;
 handler.limit = true;
 

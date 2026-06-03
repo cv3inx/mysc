@@ -23,7 +23,7 @@ let handler = async (m, { args }) => {
 }
 
 handler.help = ['moneytopoin *<amount>*']
-handler.tags = ['rpg']
+handler.category = ['rpg']
 handler.command = /^moneytopoin$/i
 handler.register = true
 handler.limit = true

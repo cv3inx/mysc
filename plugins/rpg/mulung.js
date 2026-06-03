@@ -13,7 +13,7 @@ let handler = async (m, { conn, usedPrefix, text }) => {
   conn.reply(m.chat, `Selamat kamu mendapatkan : \n+${botolnye} Botol\n+${kardusnye} Kardus\n+${kalengnye} Kaleng`, m)
 }
 handler.help = ['mulung']
-handler.tags = ['rpg']
+handler.category = ['rpg']
 handler.command = /^(mulung)/i
 handler.group = true
 

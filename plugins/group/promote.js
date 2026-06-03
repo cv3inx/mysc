@@ -30,7 +30,7 @@ let handler = async (m, { teks, conn, isOwner, isAdmin, args, command }) => {
   };
   
   handler.help = ['promote @user'];
-  handler.tags = ['group', 'owner'];
+  handler.category = ['group', 'owner'];
   handler.command = /^(promo?te|admin|\^)$/i;
   
   handler.group = true;

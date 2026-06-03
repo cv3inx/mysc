@@ -80,6 +80,6 @@ let handler = async (m, { usedPrefix, command, text }) => {
 };
 
 handler.command = ['growgarden'];
-handler.tags = ['internet'];
+handler.category = ['internet'];
 handler.limit = true;
 module.exports = handler;

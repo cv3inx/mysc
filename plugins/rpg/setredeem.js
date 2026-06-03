@@ -109,7 +109,7 @@ CLAIM DENGAN CARA:
 };
 
 handler.help = ["sredeem <kode>|<waktu>|<limit>|<exp>|<money>"];
-handler.tags = ["owner"];
+handler.category = ["owner"];
 handler.command = ["sredeem"];
 handler.owner = true;
 

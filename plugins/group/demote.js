@@ -30,7 +30,7 @@ let handler = async (m, { teks, conn, isOwner, isAdmin, args, command }) => {
 };
 
 handler.help = ['demote @user'];
-handler.tags = ['group', 'owner'];
+handler.category = ['group', 'owner'];
 handler.command = /^(demo?te|\↓)$/i;
 
 handler.group = true;

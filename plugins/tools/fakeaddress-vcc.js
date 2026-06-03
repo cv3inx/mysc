@@ -65,7 +65,7 @@ let handler = async (m, {
 }
 
 handler.command = handler.help = ['vccgenerator', 'vccgen', 'fakeaddress', 'addressgenerator']
-handler.tags = ['tools']
+handler.category = ['tools']
 handler.limit = true
 
 module.exports = handler

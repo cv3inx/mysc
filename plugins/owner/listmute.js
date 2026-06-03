@@ -36,7 +36,7 @@ let handler = async (m, { conn, args }) => {
   };
   
   handler.help = ['listmute'];
-  handler.tags = ['owner'];
+  handler.category = ['owner'];
   handler.command = ['listmute'];
   handler.owner = true;
   

@@ -22,7 +22,7 @@ let handler = async (m, { conn, args }) => {
 };
 
 handler.help = ['guildinviteacc <@user>'];
-handler.tags = ['rpgG'];
+handler.category = ['rpgG'];
 handler.command = /^(guildinviteacc)$/i;
 handler.rpg = true
 module.exports = handler;

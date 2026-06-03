@@ -26,7 +26,7 @@
 // }
 
 // handler.help = ['totalchatgc'];
-// handler.tags = ['group'];
+// handler.category = ['group'];
 // handler.command = /^(totalchatgc)$/i;
 // handler.admin = true;
 // handler.group = true;

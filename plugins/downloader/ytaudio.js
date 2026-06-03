@@ -8,7 +8,7 @@ let handler = async (m, {conn, text, usedPrefix}) => {
   }
 }
 handler.command = handler.help = ['ytaudio'];
-handler.tags = ['downloader'];
+handler.category = ['downloader'];
 handler.exp = 0;
 handler.limit = true;
 handler.premium = false;

@@ -28,7 +28,7 @@ let handler = async (m, { conn, args }) => {
 };
 
 handler.help = ['guildinfo [@user]'];
-handler.tags = ['rpgG'];
+handler.category = ['rpgG'];
 handler.command = /^(guildinfo)$/i;
 handler.rpg = true
 module.exports = handler;

@@ -84,7 +84,7 @@ let handler = async (m, { conn }) => {
 }
 
 handler.help = ['ewe-paksa @tag']
-handler.tags = ['rpg']
+handler.category = ['rpg']
 handler.command = /^(ewe-paksa)$/i
 handler.register = true
 handler.group = true

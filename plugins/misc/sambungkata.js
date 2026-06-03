@@ -105,7 +105,7 @@ Dan hanya bisa dimainkan oleh player yang terdaftar`.trim();
 };
 
 handler.help = ['sambungkata'];
-handler.tags = ['game'];
+handler.category = ['game'];
 handler.command = /^s(ambung)?kata(debug)?$/i;
 handler.group = true;
 

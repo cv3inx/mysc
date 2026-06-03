@@ -33,7 +33,7 @@ await conn.sendMessage(m.chat, { image: { url: data.result.image }, caption: cap
 }
 
 handler.help = ['lirik'].map(v => v + ' <Title>')
-handler.tags = ['internet']
+handler.category = ['internet']
 handler.command = /^(lirik|lyrics|lyric)$/i
 
 module.exports = handler

@@ -19,7 +19,7 @@ let handler = async (m, { conn, isOwner }) => {
     conn.reply(m.chat, caption, m, { contextInfo: { mentionedJid: conn.parseMention(caption) } })
 }
 handler.help = ['bannedlist']
-handler.tags = ['info']
+handler.category = ['info']
 handler.command = /^listban(ned)?|ban(ned)?list|daftarban(ned)?$/i
 handler.owner = false
 module.exports = handler

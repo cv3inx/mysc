@@ -23,7 +23,7 @@ let handler = async(m, { conn }) => {
 }
 
 handler.help = ['asupan']
-handler.tags = ['downloader']
+handler.category = ['downloader']
 handler.command = /^asupan$/i
 handler.owner = false
 handler.premium = false

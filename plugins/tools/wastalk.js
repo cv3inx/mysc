@@ -34,7 +34,7 @@ let handler = async (m, {
 }
 
 handler.help = ['wastalk']
-handler.tags = ['tools']
+handler.category = ['tools']
 handler.command = /^(wa|whatsapp)stalk$/i
 
 module.exports = handler

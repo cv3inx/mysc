@@ -28,7 +28,7 @@ command
 };
 handler.help = ['jadizombie'];
 handler.command = ['jadizombie'];
-handler.tags = ['maker'];
+handler.category = ['maker'];
 handler.premium = false;
 handler.limit = 5;
 module.exports = handler;

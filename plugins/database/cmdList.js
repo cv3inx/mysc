@@ -11,7 +11,7 @@ ${Object.entries(global.db.data.sticker).map(([key, value], index) => `${index +
 
 
 handler.help = ['listcmd']
-handler.tags = ['database', 'premium']
+handler.category = ['database', 'premium']
 handler.command = ['listcmd', 'infocmd']
 
 module.exports = handler

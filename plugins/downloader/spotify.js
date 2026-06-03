@@ -31,7 +31,7 @@ let handler = async (m, { conn, args, usedPrefix, command }) => {
 };
 handler.help = ['spotify']
 handler.command = /^(spotify)$/i
-handler.tags = ['downloader'];
+handler.category = ['downloader'];
 handler.limit = true;
 handler.group = false;
 handler.premium = false;

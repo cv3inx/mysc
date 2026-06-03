@@ -44,7 +44,7 @@ let handler = async (m, { conn, text, command }) => {
 };
 
 handler.help = handler.command = ['unbannedmsg', 'bannmsg', 'listbannmsg'];
-handler.tags = ['group'];
+handler.category = ['group'];
 handler.group = true;
 handler.owner = true
 

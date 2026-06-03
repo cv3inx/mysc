@@ -53,7 +53,7 @@ let handler = async (m, { conn, text: txt, usedPrefix, participants }) => {
     delete conn.battlepet[id]
 }
 handler.help = ['battlepet']
-handler.tags = ['rpg']
+handler.category = ['rpg']
 handler.command = /^(battlepet)$/i
 
 handler.register = true

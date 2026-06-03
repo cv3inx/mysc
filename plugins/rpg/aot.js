@@ -157,7 +157,7 @@ let handler = async (m, { conn, usedPrefix, owner }) => {
 }
 
 handler.help = ['attacktitan']
-handler.tags = ['rpg']
+handler.category = ['rpg']
 handler.command = /^(attacktitan)$/i
 handler.limit = true
 handler.group = true

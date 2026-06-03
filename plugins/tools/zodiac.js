@@ -23,7 +23,7 @@ Zodiak : ${zodiac}
     m.reply(teks)
 }
 handler.help = ['zodiac *2002 02 25*']
-handler.tags = ['tools', 'internet', 'fun']
+handler.category = ['tools', 'internet', 'fun']
 
 handler.command = /^zodia[kc]$/i
 

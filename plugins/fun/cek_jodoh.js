@@ -16,7 +16,7 @@
 //  };
 
 //  handler.command = handler.help = ['cekjodoh','jodohsaya','jodoh'];
-//  handler.tags = ['fun'];
+//  handler.category = ['fun'];
 //  handler.limit = true;
 
 //  module.exports = handler;

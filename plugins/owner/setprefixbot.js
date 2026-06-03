@@ -5,7 +5,7 @@ let handler = async(m, { conn, text }) => {
     // conn.fakeReply(m.chat, 'Prefix telah ditukar ke *${text}*', '0@s.whatsapp.net', 'Set Prefix Bot')
 }
 handler.help = ['setprefix'].map(v => v + ' [prefix]')
-handler.tags = ['owner']
+handler.category = ['owner']
 handler.command = /^(setprefix)$/i
 
 handler.rowner = true

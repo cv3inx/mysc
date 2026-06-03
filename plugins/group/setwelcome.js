@@ -7,7 +7,7 @@ let handler = async (m, { conn, text, isROwner, isOwner }) => {
   } else throw 'Teksnya mana?'
 }
 handler.help = ['setwelcome <teks>']
-handler.tags = ['owner', 'group']
+handler.category = ['owner', 'group']
 
 handler.command = /^setwelcome$/i
 handler.botAdmin = true

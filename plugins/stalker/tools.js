@@ -216,7 +216,7 @@ let handler = async (m, {
 }
 
 handler.command = handler.help = ['ffstalk', 'mlstalk', 'mlstalk2', 'supersusstalk', 'npmstalk', 'repostalk', 'genshinstalk', 'gistalk', 'stalkgenshin', 'hokstalk'];
-handler.tags = ['stalk'];
+handler.category = ['stalk'];
 handler.limit = true;
 
 module.exports = handler;

@@ -56,7 +56,7 @@ let handler = async (m, {
 }
 
 handler.command = handler.help = ['bing', 'bingimg']
-handler.tags = ['tools']
+handler.category = ['tools']
 handler.limit = true
 
 module.exports = handler

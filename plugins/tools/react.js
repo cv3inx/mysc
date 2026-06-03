@@ -12,7 +12,7 @@ key: {
  text: `${text}`}}, { messageId: m.id })
  }
  handler.help = ['react <emoji>']
-handler.tags = ['tools']
+handler.category = ['tools']
 handler.command = /^(react)$/i
 
 module.exports = handler

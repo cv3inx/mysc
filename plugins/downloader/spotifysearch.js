@@ -33,7 +33,7 @@ let handler = async (m, { text, conn, usedPrefix, command }) => {
 };
 
 handler.command = handler.help = ['spotifysearch'];
-handler.tags = ['downloader'];
+handler.category = ['downloader'];
 handler.premium = false;
 handler.group = false;
 handler.limit = true

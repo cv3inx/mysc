@@ -25,7 +25,7 @@ throw `Internal server eror!`
 }
   
     handler.help = ['daily']
-    handler.tags = ['news']
+    handler.category = ['news']
     handler.command = /^(daily)$/i
     handler.group = true
     

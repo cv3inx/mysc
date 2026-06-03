@@ -64,7 +64,7 @@ let handler = async (m, { conn, text }) => {
 }
 
 handler.help = ['fitnah']
-handler.tags = ['fun']
+handler.category = ['fun']
 handler.command = /^fitnah$/i
 handler.group = true
 

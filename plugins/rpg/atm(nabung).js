@@ -10,7 +10,7 @@ let handler = async (m, { conn, command, args }) => {
   } else conn.reply(m.chat, `🚩 Money not enough to save ${count} ATM`, m)
 }
 handler.help = ['atm *<amount>*', 'atmall']
-handler.tags = ['rpg']
+handler.category = ['rpg']
 handler.command = /^(atm([0-9]+)|atm|atmall)$/i
 handler.owner = false
 handler.mods = false

@@ -21,7 +21,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
     }
 };
 handler.command = handler.help = ['likee'];
-handler.tags = ['downloader'];
+handler.category = ['downloader'];
 handler.limit = true;
 
 module.exports = handler;

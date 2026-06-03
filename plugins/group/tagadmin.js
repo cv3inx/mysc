@@ -33,7 +33,7 @@ ${listAdmin}
     }
 }
 handler.help = ['tagadmin']
-handler.tags = ['group']
+handler.category = ['group']
 handler.command = /^(tagadmin)$/i
 
 handler.group = true

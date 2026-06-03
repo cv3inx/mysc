@@ -28,7 +28,7 @@ command
 };
 handler.help = ['recolor'];
 handler.command = ['recolor'];
-handler.tags = ['maker'];
+handler.category = ['maker'];
 handler.premium = false;
 handler.limit = 5;
 module.exports = handler;

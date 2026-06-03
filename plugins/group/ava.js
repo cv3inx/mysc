@@ -13,7 +13,7 @@ let handler = async(m, { conn, command }) => {
   }
 }
 handler.help = ['ava <@tag/reply>']
-handler.tags = ['group']
+handler.category = ['group']
 handler.command = /^(avatar|ava)$/i
 handler.group = true
 module.exports = handler

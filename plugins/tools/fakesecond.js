@@ -28,7 +28,7 @@ async function handler(m, { conn, usedPrefix, command, args, text }) {
 }
 
 handler.help = ['fakesecond <angka>'];
-handler.tags = ['tools'];
+handler.category = ['tools'];
 handler.command = ['fakesecond'];
 handler.premium = false;
 handler.limit = false;

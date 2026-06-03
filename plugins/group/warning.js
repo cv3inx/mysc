@@ -23,7 +23,7 @@ let handler = async (m, { conn, text, args, groupMetadata, usedPrefix, command }
         }
 }
 handler.help = ['warn @user']
-handler.tags = ['group']
+handler.category = ['group']
 handler.command = ['warn'] 
 handler.group = true
 handler.admin = true

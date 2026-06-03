@@ -27,7 +27,7 @@ let handler = async (m, {
 }
 
 handler.help = ['buyspeed <jumlah>'];
-handler.tags = ['rpg'];
+handler.category = ['rpg'];
 handler.command = /^buyspeed$/i;
 handler.register = true;
 handler.rpg = true;

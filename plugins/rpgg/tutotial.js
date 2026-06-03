@@ -59,7 +59,7 @@ let handler = async (m, { conn, usedPrefix }) => {
 };
 
 handler.help = ['tutorguild'];
-handler.tags = ['rpgG'];
+handler.category = ['rpgG'];
 handler.command = /^tutorguild$/i;
 handler.rpg = true; 
 module.exports = handler;

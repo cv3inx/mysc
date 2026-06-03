@@ -40,7 +40,7 @@ let handler = async (m, { conn, usedPrefix, args }) => {
 };
 
 handler.help = ['clearsession'];
-handler.tags = ['owner'];
+handler.category = ['owner'];
 handler.command = /^(clearsession|clearsessions)$/i;
 handler.rowner = true;
 

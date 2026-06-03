@@ -19,7 +19,7 @@ throw `Internal server eror!\n\nulangi lagi perintah`
 }
   
     handler.help = ['nomerhoki nomor?']
-    handler.tags = ['fun']
+    handler.category = ['fun']
     handler.command = /^(nomerhoki)$/i
     handler.group = true
     

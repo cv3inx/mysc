@@ -7,7 +7,7 @@ m.reply(message)
 };
 
 handler.help = ['getip']
-handler.tags = ['inownerfo']
+handler.category = ['inownerfo']
 handler.command = /^(getip)$/i;
 
 module.exports = handler;

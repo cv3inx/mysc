@@ -7,7 +7,7 @@ let handler = async (m) => {
 };
 
 handler.help = ["device"];
-handler.tags = ["tools"];
+handler.category = ["tools"];
 handler.command = /^(device)$/i;
 
 module.exports = handler;

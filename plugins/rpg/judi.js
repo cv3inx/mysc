@@ -38,7 +38,7 @@ let handler = async (m, { conn, args, usedPrefix, isOwner }) => {
     }
  }
 handler.help = ['judi']
-handler.tags = ['rpg']
+handler.category = ['rpg']
 handler.command = /^(judi)$/i
 handler.group = true
 handler.rpg = true

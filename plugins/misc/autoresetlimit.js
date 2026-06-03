@@ -79,7 +79,7 @@ function cancelScheduledReset() {
 }
 
 handler.help = ['resetauto'].map(v => 'on/off' + v);
-handler.tags = ['owner'];
+handler.category = ['owner'];
 handler.command = /^(resetauto|rli)$/i;
 
 handler.owner = true;

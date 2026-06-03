@@ -11,7 +11,7 @@ ${listPlugins.map(v => v).join('\n').trim()}
     m.reply(fs.readFileSync(filename, 'utf8'))
 }
 handler.help = ['getplugin'].map(v => v + ' [filename]')
-handler.tags = ['owner']
+handler.category = ['owner']
 handler.command = /^(getplugin|get ?plugin|gp)$/i
 
 handler.rowner = true

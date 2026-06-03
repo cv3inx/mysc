@@ -32,7 +32,7 @@ let handler = async (m, { conn, usedPrefix, command }) => {
 }
 
 handler.command = handler.help = ['vocalremover', 'instrumenremover'];
-handler.tags = ['tools'];
+handler.category = ['tools'];
 handler.limit = true;
 
 module.exports = handler;

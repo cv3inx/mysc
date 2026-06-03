@@ -247,7 +247,7 @@ gunakan spasi
 }
 
 handler.help = ['eat', 'makan']
-handler.tags = ['rpg']
+handler.category = ['rpg']
 handler.register = true
 handler.command = /^(eat|makan)$/i
 handler.rpg = true

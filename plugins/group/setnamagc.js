@@ -13,7 +13,7 @@ let handler = async (m, { conn, args, usedPrefix, command }) => {
 };
 
 handler.help = ['setnamagc'];
-handler.tags = ['group'];
+handler.category = ['group'];
 handler.command = /^setnamagc$/i;
 handler.owner = false;
 handler.mods = false;

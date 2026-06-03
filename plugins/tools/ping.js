@@ -162,7 +162,7 @@ conn.sendMessage(
 
 }
 handler.help = ['ping', 'speed'];
-handler.tags = ['info'];
+handler.category = ['info'];
 handler.command = /^(ping|speed|pong|ingfo)$/i
 module.exports = handler;
 

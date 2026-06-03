@@ -13,7 +13,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
 
 }
 handler.help = ['stickermeme <teks>|<teks>']
-handler.tags = ['sticker']
+handler.category = ['sticker']
 handler.command = /^(s(tic?ker)?me(me)?)$/i
 
 handler.limit = false

@@ -17,7 +17,7 @@ conn.sendMessage(
 );
 }
 handler.help = ['mode']
-handler.tags = ['main']
+handler.category = ['main']
 handler.customPrefix = /^(mode)$/i 
 handler.command = new RegExp
 handler.limit = false

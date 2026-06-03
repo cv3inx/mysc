@@ -11,7 +11,7 @@ let handler = async (m, { text }) => {
 	m.reply(txt)
 }
 handler.help = ['npmsearch']
-handler.tags = ['tools']
+handler.category = ['tools']
 handler.command = /^npm(js|search)?$/i
 //maapin hyzer
 module.exports = handler

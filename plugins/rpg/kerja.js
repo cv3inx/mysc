@@ -91,7 +91,7 @@ ${usedPrefix}kerja polisi`)
 }
 
 handler.help = ['kerja']
-handler.tags = ['rpg']
+handler.category = ['rpg']
 handler.command = /^kerja$/i
 
 handler.register = true

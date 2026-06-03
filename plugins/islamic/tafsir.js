@@ -23,7 +23,7 @@ throw `Internal server eror!`
 }
   
     handler.help = ['tafsir']
-    handler.tags = ['islamic']
+    handler.category = ['islamic']
     handler.command = /^(tafsir)$/i
     handler.group = true
     

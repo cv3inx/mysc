@@ -31,7 +31,7 @@ var handler = async (m, { conn, command, args }) => {
   }
 }
 handler.help = ['ssweb','sspc'];
-handler.tags = ['tools'];
+handler.category = ['tools'];
 handler.command = ['ssweb', 'sspc', 'ss',]
 
 handler.limit = true;

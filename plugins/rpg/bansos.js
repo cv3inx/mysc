@@ -23,7 +23,7 @@ let handler = async (m, { conn, command }) => {
 }
 
 handler.help = ['korupsi']
-handler.tags = ['rpg']
+handler.category = ['rpg']
 handler.command = /^(bansos|korupsi)$/i
 handler.register = true
 handler.group = true

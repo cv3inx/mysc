@@ -8,7 +8,7 @@ let handler = async (m, { command, text }) => {
 }
 }
 handler.help = ['encrypt', 'decrypt']
-handler.tags = ['tools']
+handler.category = ['tools']
 handler.command = /^(encrypt|decrypt)$/i
 
 module.exports = handler

@@ -15,7 +15,7 @@ let handler = async (m, { text, usedPrefix, command }) => {
 };
 
 handler.help = ['cuaca'];
-handler.tags = ['internet'];
+handler.category = ['internet'];
 handler.command = /^(cuaca|weather)$/i;
 
 module.exports = handler;

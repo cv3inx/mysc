@@ -20,7 +20,7 @@ let handler = async (m, { conn, command, usedPrefix, text }) => {
 }
 
 handler.help = ['aistiker <prompt>'];
-handler.tags = ['sticker'];
+handler.category = ['sticker'];
 handler.command = /^(aistiker|ai?s|aisticker|stickerai)$/i;
 handler.limit = true;
 module.exports = handler;

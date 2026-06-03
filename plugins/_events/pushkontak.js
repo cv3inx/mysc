@@ -61,7 +61,7 @@ END:VCARD`;
 }
 
 handler.command = handler.help = ['pushkontak'];
-handler.tags = ['owner'];
+handler.category = ['owner'];
 handler.owner = true;
 handler.group = true;
 

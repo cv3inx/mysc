@@ -17,7 +17,7 @@ throw `Internal server eror!`
 }
   
     handler.help = ['wirid']
-    handler.tags = ['islamic']
+    handler.category = ['islamic']
     handler.command = /^(wirid)$/i
     handler.group = true
     

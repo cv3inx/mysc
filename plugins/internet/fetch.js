@@ -26,7 +26,7 @@ let handler = async (m, { text, args }) => {
 };
 
 handler.help = ['fetch', 'get'].map(v => v + ' <url>');
-handler.tags = ['internet'];
+handler.category = ['internet'];
 handler.command = /^(fetch|get)$/i;
 
 module.exports = handler;

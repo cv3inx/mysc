@@ -27,7 +27,7 @@ let handler = async (m, { text, usedPrefix, command }) => {
 
 handler.command = ['subdomainfinder', 'subfinder'];
 handler.help = ['subdomainfinder', 'subfinder'];
-handler.tags = ['tools'];
+handler.category = ['tools'];
 handler.premium = false;
 handler.limit = true;
 module.exports = handler;

@@ -38,7 +38,7 @@ let handler = async (m, { conn, args: [event], text }) => {
   return conn.onDelete(m);
 };
 handler.help = ["simulate <event> [@mention]"];
-handler.tags = ["owner"];
+handler.category = ["owner"];
 
 handler.command = /^(simulate|simulasi)$/i;
 handler.owner = false;

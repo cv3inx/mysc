@@ -24,7 +24,7 @@ let handler = async (m, { conn}) => {
     }
 }
 handler.help = ['speedtest']
-handler.tags = ['info']
+handler.category = ['info']
 handler.command = /^(speedtest|ookla)$/i
 handler.premium = false
 module.exports = handler

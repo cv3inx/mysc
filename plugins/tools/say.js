@@ -3,7 +3,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
     conn.reply(m.chat, text, null)
 }
 handler.help = ['say <teks>']
-handler.tags = ['tools']
+handler.category = ['tools']
 handler.command = /^(say)$/i
 
 module.exports = handler

@@ -60,6 +60,6 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
 };
 
 handler.command = handler.help = ['ai','openai','chatgpt'];
-handler.tags = ['tools'];
+handler.category = ['tools'];
 handler.premium = false
 module.exports = handler;

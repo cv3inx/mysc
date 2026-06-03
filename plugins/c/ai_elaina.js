@@ -130,7 +130,7 @@ Sihir itu keren, sih, tapi bukan berarti bisa sembarangan dipakai. Aku lebih suk
 
 handler.command = /^(elaina)$/i
 handler.help = ["elaina"];
-handler.tags = ["ai"];
+handler.category = ["ai"];
 handler.limit = true;
 handler.owner = false;
 handler.group = true

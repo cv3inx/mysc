@@ -169,7 +169,7 @@ if (user.armordurability <= 0) {
 }
 
 handler.help = ['adventure']
-handler.tags = ['rpg']
+handler.category = ['rpg']
 handler.command = /^(adventure)$/i
 handler.limit = true
 handler.group = true

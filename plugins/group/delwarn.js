@@ -18,7 +18,7 @@ let handler = async (m, { conn, args, groupMetadata}) => {
 
 }
 handler.help = ['delwarn @user']
-handler.tags = ['group']
+handler.category = ['group']
 handler.command = ['delwarn', 'unwarn'] 
 handler.group = true
 handler.admin = true

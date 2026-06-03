@@ -82,7 +82,7 @@ let handler = async (m, { text, usedPrefix, command }) => {
 
 handler.command = ['createsub', 'checksub', 'createdomain','createsubdomain'];
 handler.help = ['createsub', 'checksub', 'createdomain','createsubdomain'];
-handler.tags = ['tools'];
+handler.category = ['tools'];
 handler.premium = false;
 handler.limit = true;
 

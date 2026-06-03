@@ -37,7 +37,7 @@ let handler = async (m, { conn, args, usedPrefix, command }) => {
 
 handler.help = ['pindl'];
 handler.command = /^(pindl|pindownload)$/i;
-handler.tags = ['downloader'];
+handler.category = ['downloader'];
 handler.limit = true;
 handler.premium = false;
 

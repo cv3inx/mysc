@@ -158,7 +158,7 @@ const handler = async (m, { conn, usedPrefix, command, args }) => {
 };
 
 handler.help = ["dokter", "dokter cari", "dokter status", "dokter item <item>", "dokter leaderboard", "dokter stop"];
-handler.tags = ["rpg"];
+handler.category = ["rpg"];
 handler.group = true;
 handler.command = ["dokter"];
 handler.rpg = true

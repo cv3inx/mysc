@@ -7,7 +7,7 @@ let handler = async (m, { conn, participants, usedPrefix }) => {
     conn.sendMessage(m.chat, { text: '*GIVEAWAY* telah selesai', mentions: participants.map(a => a.id) })
 }
 handler.help = ['hapusgiveaway']
-handler.tags = ['adminry', 'group']
+handler.category = ['adminry', 'group']
 handler.command = /^(delete|hapus)giveaway$/i
 handler.group = true
 handler.admin = true

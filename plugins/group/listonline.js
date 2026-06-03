@@ -18,7 +18,7 @@ let handler = async (m, { conn }) => {
 };
 
 handler.help = ["listonline"].map((a) => a + " *[get list online member]*");
-handler.tags = ["group"];
+handler.category = ["group"];
 handler.command = ["listonline"];
 handler.group = true;
 handler.admin = true;

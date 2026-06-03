@@ -11,7 +11,7 @@ if (!text) throw `Masukan Username Di Website Api!`
   }
 }          
 handler.command = handler.help = ['checkexp','cekexp', 'expapi'];
-handler.tags = ['main'];
+handler.category = ['main'];
 handler.private = true;
 handler.owner = true;
 handler.rowner = true;

@@ -52,7 +52,7 @@ Nikmati fitur tanpa batas!`, m)
 }
 
 handler.help = ['addprem @tag|hari', 'addprem 628xxx|hari']
-handler.tags = ['owner']
+handler.category = ['owner']
 handler.command = /^(addprem|prem|tambahprem)$/i
 handler.owner = true
 

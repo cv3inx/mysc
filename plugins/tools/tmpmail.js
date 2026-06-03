@@ -64,7 +64,7 @@ let handler = async (m, { conn, command, usedPrefix }) => {
 };
 
 handler.command = ['tempmail', 'cekmail', 'checkmail'];
-handler.tags = ['tools'];
+handler.category = ['tools'];
 handler.help = ['tempmail', 'cekmail', 'checkmail'];
 handler.limit = true;
 

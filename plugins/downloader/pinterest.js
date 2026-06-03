@@ -120,7 +120,7 @@ let handler = async (m, { usedPrefix, command, conn, args }) => {
 };
 
 handler.help = ['pinterest <keyword>'];
-handler.tags = ['internet', 'downloader'];
+handler.category = ['internet', 'downloader'];
 handler.command = /^(pinterest|pin)$/i;
 
 module.exports = handler;

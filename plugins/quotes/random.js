@@ -50,7 +50,7 @@ let handler = async (m, { conn, command }) => {
 };
 
 handler.help = ['bucin', 'katailham', 'katadilan', 'fiersa', 'fakta', 'nyindir', 'ngawur', 'jawa', 'quotes','sunda','batak', 'aceh', 'cina', 'minangkabau'];
-handler.tags = ['quotes'];
+handler.category = ['quotes'];
 handler.command = /^(bucin|katailham|katadilan|fiersa|fakta|nyindir|ngawur|jawa|quotes|sunda|batak|aceh|cina|minangkabau)$/i;
 handler.owner = false;
 handler.mods = false;

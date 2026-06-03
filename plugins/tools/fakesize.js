@@ -33,7 +33,7 @@ async function handler(m, { conn, usedPrefix, command, args, text }) {
 }
 
 handler.help = ['fakesize <angka>'];
-handler.tags = ['tools'];
+handler.category = ['tools'];
 handler.command = ['fakesize'];
 handler.premium = false;
 handler.limit = false;

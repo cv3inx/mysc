@@ -166,7 +166,7 @@ const handler = async (m, { conn, usedPrefix, command, args }) => {
 };
 
 handler.help = ["polisi", "polisi cari", "polisi status", "polisi item <item>", "polisi leaderboard", "polisi stop"];
-handler.tags = ["rpg"];
+handler.category = ["rpg"];
 handler.group = true;
 handler.command = ["polisi"];
 handler.rpg = true

@@ -16,7 +16,7 @@ let handler = async (m, { usedPrefix, text, command, participants  }) => {
     ]
 }
 handler.help = ['mulaigiveaway'].map(v => v + ' <text>')
-handler.tags = ['adminry', 'group']
+handler.category = ['adminry', 'group']
 handler.command = /^(start|mulai)giveaway$/i
 handler.group = true
 handler.admin = true

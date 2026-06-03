@@ -15,7 +15,7 @@ throw `Internal server eror!\n\nulangi lagi perintah dengan kisah lain!`
 }
   
     handler.help = ['kisahnabi']
-    handler.tags = ['islamic']
+    handler.category = ['islamic']
     handler.command = /^(kisahnabi)$/i
     handler.group = true
     

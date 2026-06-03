@@ -21,7 +21,7 @@ const handler = async (message, { usedPrefix }) => {
 };
 
 handler.help = ['ceksetlist'];
-handler.tags = ['store'];
+handler.category = ['store'];
 handler.command = /^ceksetlist$/i;
 handler.owner = true;
 module.exports = handler;

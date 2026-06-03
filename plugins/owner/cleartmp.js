@@ -38,7 +38,7 @@ let handler = async (m, { conn, usedPrefix, args }) => {
 };
 
 handler.help = ['cleartmp'];
-handler.tags = ['owner'];
+handler.category = ['owner'];
 handler.command = /^(cleartmp)$/i;
 handler.rowner = true;
 

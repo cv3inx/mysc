@@ -16,7 +16,7 @@ const fkontak = {
      conn.sendMessage(m.chat, { text: text, mentions: participants.map(a => a.id) }, {quoted:m})
 }
 handler.help = ['hidetag <pesan>']
-handler.tags = ['group']
+handler.category = ['group']
 handler.command = /^(hidetag)$/i
 
 handler.group = true

@@ -27,7 +27,7 @@ _Ketik ${usedPrefix}cekabsen Untuk Cek Absen_`.trim()
     await conn.reply(m.chat, caption, m, { contextInfo: { mentionedJid: absen } })
 }
 handler.help = ['absen']
-handler.tags = ['group']
+handler.category = ['group']
 handler.command = /^(absen|hadir)$/i
 handler.group = true
 

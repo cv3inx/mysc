@@ -295,7 +295,7 @@ let handler = async (m, { conn, args, usedPrefix, DevMode }) => {
 }
     
 handler.help = ['transfer <Args>']
-handler.tags = ['rpg']
+handler.category = ['rpg']
 handler.command = /^(transfer|tf)$/i
 handler.owner = false
 handler.mods = false

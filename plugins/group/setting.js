@@ -56,7 +56,7 @@ m.reply(te)
 }
 
 handler.help = ['grup <open/close>']
-handler.tags = ['group']
+handler.category = ['group']
 handler.command = /^(g(ro?up|c?)?)$/i
 handler.group = true
 handler.botAdmin = false

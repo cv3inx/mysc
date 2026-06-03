@@ -5,7 +5,7 @@ let handler = async (m, { conn }) => {
 	conn.sendFile(m.chat, img, 'dare.png', `*DARE*\n\n“${dare.result}”`, m)
 }
 handler.help = ['dare']
-handler.tags = ['fun']
+handler.category = ['fun']
 handler.command = /^(dare|berani|tantangan)$/i
 handler.limit = true
 

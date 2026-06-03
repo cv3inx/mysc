@@ -7,7 +7,7 @@ let handler = async (m, { text }) => {
   else throw 'Link Invalid!\nPeriksa url anda'
 }
 handler.help = ['tinyurl'].map(v => v + ' <link>')
-handler.tags = ['shortlink']
+handler.category = ['shortlink']
 handler.command = /^tinyurl$/i
 
 module.exports = handler

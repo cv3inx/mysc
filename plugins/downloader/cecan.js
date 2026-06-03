@@ -14,6 +14,6 @@ let handler = async (m, { conn, command }) => {
 }
 
 handler.help = handler.command = ['china','vietnam','thailand','indonesia','korea','japan','malaysia','justinaxie','jeni','jiso','ryujin','rose','hijaber']
-handler.tags = ['downloader'];
+handler.category = ['downloader'];
 handler.limit = true;
 module.exports = handler;

@@ -96,7 +96,7 @@ let handler = async (m, { isPrems, args, conn, text, command, usedPrefix }) => {
 };
 
 handler.help = ['lamarkerja'];
-handler.tags = ['rpg'];
+handler.category = ['rpg'];
 handler.command = /^lamarkerja$/i;
 handler.rpg = true
 module.exports = handler;
