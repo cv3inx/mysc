@@ -1,16 +1,12 @@
 import * as simple from "./lib/simple.js";
 import util from "util";
 import { ensureUser, ensureChat, ensureMemgc } from "./lib/db.js";
-import __imp_print_0 from "./lib/print.js";
-import fs from "fs";
-import chalk from "chalk";
-import { fileURLToPath as __f2p } from "url";
-import { dirname as __dn } from "path";
-const __filename = __f2p(import.meta.url);
-const __dirname = __dn(__filename);
+import printMessage from "./lib/print.js";
+
 const isNumber = (x) => typeof x === "number" && !isNaN(x);
 const delay = (ms) => isNumber(ms) && new Promise((resolve) => setTimeout(resolve, ms));
-const __default_1 = {
+
+const handlerModule = {
   async handler(chatUpdate) {
     if (global.db.data == null) await loadDatabase();
     this.msgqueque = this.msgqueque || [];
@@ -381,7 +377,7 @@ const __default_1 = {
         }
       }
       try {
-        __imp_print_0(m, this);
+        printMessage(m, this);
       } catch (e) {
         console.log(m, m.quoted, e);
       }
@@ -457,9 +453,11 @@ Untuk mematikan fitur ini, ketik
     this.copyNForward(msg.key.remoteJid, msg).catch((e) => console.log(e, msg));
   },
 };
-export default __default_1;
-export const handler = __default_1.handler;
-export const participantsUpdate = __default_1.participantsUpdate;
+export default handlerModule;
+// `delete` is a reserved word and can't be a named export; consumers reach it
+// via the default export object (e.g. main.js: handlerModule.delete).
+export const handler = handlerModule.handler;
+export const participantsUpdate = handlerModule.participantsUpdate;
 global.dfail = (type, m, conn) => {
   let msg = {
     rowner: "Perintah ini hanya dapat digunakan oleh _*OWWNER!1!1!*_",
