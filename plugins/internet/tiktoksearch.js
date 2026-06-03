@@ -1,8 +1,10 @@
-const fetch = require('node-fetch');
+import fetch from "node-fetch";
 let handler = async (m, { conn, args, usedPrefix, command }) => {
- if (!args[0]) throw `🚩 *Example:* ${usedPrefix + command} anime`
+  if (!args[0]) throw `🚩 *Example:* ${usedPrefix + command} anime`;
   try {
-    const res = await fetch(`https://api.betabotz.eu.org/api/search/tiktoks?query=${args[0]}&apikey=${lann}`);
+    const res = await fetch(
+      `https://api.betabotz.eu.org/api/search/tiktoks?query=${args[0]}&apikey=${lann}`
+    );
     const api = await res.json();
     const randomIndex = Math.floor(Math.random() * api.result.data.length);
     let video = api.result.data[randomIndex];
@@ -34,12 +36,11 @@ let handler = async (m, { conn, args, usedPrefix, command }) => {
     capt += `\n`;
     conn.sendFile(m.chat, video.play, null, capt, m);
   } catch (error) {
-    throw `🚩 *Video Tidak Ditemukan!*`
+    throw `🚩 *Video Tidak Ditemukan!*`;
   }
-}
-handler.help = ['ttsearch'].map(v => v + ' <username>');
-handler.category = ['internet'];
+};
+handler.help = ["ttsearch"].map((v) => v + " <username>");
+handler.category = ["internet"];
 handler.command = /^(tiktoksearch|ttsearch)$/i;
 handler.limit = true;
-
-module.exports = handler;
+export default handler;

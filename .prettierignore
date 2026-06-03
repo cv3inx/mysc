@@ -1,0 +1,11 @@
+node_modules
+yarn.lock
+package-lock.json
+media
+views
+tmp
+src
+*.cjs
+lib/jadibot.js
+lib/webp.cjs
+lib/webp2mp4.cjs

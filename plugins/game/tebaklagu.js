@@ -1,17 +1,18 @@
-let fetch = require('node-fetch')
-let timeout = 100000
-let poin = 10000
+import fetch from "node-fetch";
+let timeout = 100000;
+let poin = 10000;
 let handler = async (m, { conn, command, usedPrefix }) => {
-
-    conn.tebaklagu = conn.tebaklagu ? conn.tebaklagu : {}
-    let id = m.chat
-    if (id in conn.tebaklagu) {
-        conn.reply(m.chat, 'Masih ada soal belum terjawab di chat ini', conn.tebaklagu[id][0])
-        throw false
-    }
-    let data = await (await fetch(`https://api.betabotz.eu.org/api/game/tebaklagu?apikey=${lann}`)).json()
-    let json = data
-    let caption = `*${command.toUpperCase()}*
+  conn.tebaklagu = conn.tebaklagu ? conn.tebaklagu : {};
+  let id = m.chat;
+  if (id in conn.tebaklagu) {
+    conn.reply(m.chat, "Masih ada soal belum terjawab di chat ini", conn.tebaklagu[id][0]);
+    throw false;
+  }
+  let data = await (
+    await fetch(`https://api.betabotz.eu.org/api/game/tebaklagu?apikey=${lann}`)
+  ).json();
+  let json = data;
+  let caption = `*${command.toUpperCase()}*
 Penyanyi: ${json.artis}
 
 ┌─⊷ *SOAL*
@@ -20,21 +21,25 @@ Penyanyi: ${json.artis}
 ▢Bonus: ${poin} money
 ▢*Balas/ replay soal ini untuk menjawab*
 └──────────────
-`.trim()
-    conn.tebaklagu[id] = [
-        await conn.reply(m.chat, caption, m),
-        json, poin,
-        setTimeout(() => {
-            if (conn.tebaklagu[id]) conn.reply(m.chat, `Waktu habis!\nJawabannya adalah *${json.judul}*`, conn.tebaklagu[id][0])
-            delete conn.tebaklagu[id]
-        }, timeout)
-    ]
-    await conn.sendFile(m.chat, json.lagu, 'tebaklagu.mp3', '', conn.tebaklagu[id][0])
-   
-}
-handler.help = ['tebaklagu']
-handler.category = ['game']
-handler.command = /^tebaklagu/i
-handler.limit = true
-
-module.exports = handler;
+`.trim();
+  conn.tebaklagu[id] = [
+    await conn.reply(m.chat, caption, m),
+    json,
+    poin,
+    setTimeout(() => {
+      if (conn.tebaklagu[id])
+        conn.reply(
+          m.chat,
+          `Waktu habis!\nJawabannya adalah *${json.judul}*`,
+          conn.tebaklagu[id][0]
+        );
+      delete conn.tebaklagu[id];
+    }, timeout),
+  ];
+  await conn.sendFile(m.chat, json.lagu, "tebaklagu.mp3", "", conn.tebaklagu[id][0]);
+};
+handler.help = ["tebaklagu"];
+handler.category = ["game"];
+handler.command = /^tebaklagu/i;
+handler.limit = true;
+export default handler;

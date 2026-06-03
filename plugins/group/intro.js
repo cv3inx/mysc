@@ -1,6 +1,5 @@
-let handler = async m => {
-
-let intro = `╭─── *「 Kartu Intro 」*
+let handler = async (m) => {
+  let intro = `╭─── *「 Kartu Intro 」*
 │       
 │ *Nama     :* 
 │ *Gender   :* 
@@ -10,9 +9,8 @@ let intro = `╭─── *「 Kartu Intro 」*
 │ *Asal         :* 
 │ *Agama    :* 
 │ *Status     :* 
-╰──────────────`
-m.reply(intro)
-}
-handler.command = /^(intro)$/i
-
-module.exports = handler
+╰──────────────`;
+  m.reply(intro);
+};
+handler.command = /^(intro)$/i;
+export default handler;

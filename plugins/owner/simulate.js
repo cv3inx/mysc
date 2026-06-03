@@ -39,7 +39,6 @@ let handler = async (m, { conn, args: [event], text }) => {
 };
 handler.help = ["simulate <event> [@mention]"];
 handler.category = ["owner"];
-
 handler.command = /^(simulate|simulasi)$/i;
 handler.owner = false;
-module.exports = handler;
+export default handler;

@@ -17,7 +17,7 @@
 //       clearTimeout(room.waktu)
 //       //delete room[room.id].waktu
 //       m.reply(`Suit telah dikirimkan ke chat
-// @${room.p.split`@`[0]} dan 
+// @${room.p.split`@`[0]} dan
 // @${room.p2.split`@`[0]}
 
 // Silahkan pilih suit di chat masing"

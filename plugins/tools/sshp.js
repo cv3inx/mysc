@@ -1,34 +1,41 @@
-var fs = require('fs');
-var path = require('path');
-var fetch = require('node-fetch');
-
+import fs from "fs";
+import path from "path";
+import fetch from "node-fetch";
+import { fileURLToPath as __f2p } from "url";
+import { dirname as __dn } from "path";
+const __filename = __f2p(import.meta.url);
+const __dirname = __dn(__filename);
 var handler = async (m, { conn, command, args }) => {
-  if (!args[0]) return conn.reply(m.chat, 'Input URL!', m);
+  if (!args[0]) return conn.reply(m.chat, "Input URL!", m);
   if (args[0].match(/xnxx\.com|hamster\.com|nekopoi\.care/i)) {
-    return conn.reply(m.chat, 'Link tersebut dilarang!', m);
+    return conn.reply(m.chat, "Link tersebut dilarang!", m);
   }
-
-  await m.reply('_Ｌｏａｄｉｎｇ．．._');
+  await m.reply("_Ｌｏａｄｉｎｇ．．._");
 
   // Check if the URL starts with 'http' or 'https'
-  var url = args[0].startsWith('http') ? args[0] : 'https://' + args[0]
-
+  var url = args[0].startsWith("http") ? args[0] : "https://" + args[0];
   try {
-    var img = await fetch(`https://api.betabotz.eu.org/api/tools/ssweb?url=${url}&device=phone&apikey=${lann}`);
+    var img = await fetch(
+      `https://api.betabotz.eu.org/api/tools/ssweb?url=${url}&device=phone&apikey=${lann}`
+    );
     if (!img) {
-      await m.reply('Gagal saat percobaan pertama. Memulai percobaan kedua...');
-      img = await fetch(`https://api.betabotz.eu.org/api/tools/ssweb?url=${url}&device=phone&apikey=${lann}`);
-      if (!img) return conn.reply(m.chat, 'Gambar tidak tersedia', m);
+      await m.reply("Gagal saat percobaan pertama. Memulai percobaan kedua...");
+      img = await fetch(
+        `https://api.betabotz.eu.org/api/tools/ssweb?url=${url}&device=phone&apikey=${lann}`
+      );
+      if (!img) return conn.reply(m.chat, "Gambar tidak tersedia", m);
     }
-    var filepath = path.join(__dirname, '../tmp/') + (+new Date) + '.jpeg';
-    if (!fs.existsSync(path.join(__dirname, '../tmp/'))) fs.mkdirSync(path.join(__dirname, '../tmp/'));
+    var filepath = path.join(__dirname, "../tmp/") + +new Date() + ".jpeg";
+    if (!fs.existsSync(path.join(__dirname, "../tmp/")))
+      fs.mkdirSync(path.join(__dirname, "../tmp/"));
     const dest = fs.createWriteStream(filepath);
-    dest.on('finish', () => {
-      conn.sendFile(m.chat, filepath, 'screenshot.jpeg', 'Nih gambarnya.', m)
+    dest.on("finish", () => {
+      conn
+        .sendFile(m.chat, filepath, "screenshot.jpeg", "Nih gambarnya.", m)
         .then(() => {
           // Do nothing on success
         })
-        .catch(() => { });
+        .catch(() => {});
     });
     img.body.pipe(dest);
 
@@ -38,12 +45,10 @@ var handler = async (m, { conn, command, args }) => {
     console.log(e);
     conn.reply(m.chat, `Terjadi error!`, m);
   }
-}
-handler.help = ['sshp', 'sshandphone', 'sstablet'];
-handler.category = ['tools'];
-handler.command = ['sshp', 'sshandphone', 'sstablet',]
-
+};
+handler.help = ["sshp", "sshandphone", "sstablet"];
+handler.category = ["tools"];
+handler.command = ["sshp", "sshandphone", "sstablet"];
 handler.limit = true;
 handler.fail = null;
-
-module.exports = handler;
+export default handler;

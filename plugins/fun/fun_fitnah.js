@@ -1,11 +1,9 @@
-let PhoneNumber = require('awesome-phonenumber')
-const { createHash } = require('crypto')
-
+import PhoneNumber from "awesome-phonenumber";
+import { createHash } from "crypto";
 let handler = async (m, { conn, text }) => {
   function getRandomElement(arr) {
-    return arr[Math.floor(Math.random() * arr.length)]
+    return arr[Math.floor(Math.random() * arr.length)];
   }
-
   const fitnahMessages = [
     "ati ati bro @user suka coli",
     "eh, tau nggak? @user sering ngutang nggak bayar",
@@ -37,35 +35,31 @@ let handler = async (m, { conn, text }) => {
     "anjay, @user ternyata suka karaoke lagu anak-anak di kamar mandi",
     "waduh, katanya @user pernah nulis surat cinta terus malu sendiri",
     "tau nggak? @user kemarin ke warung malah lupa bawa duit",
-    "@user sering banget upload story makanan padahal itu makanan orang lain"
-  ]
-
-  if (!m.isGroup) return conn.reply(m.chat, 'Fitur ini hanya bisa digunakan di dalam grup!', m)
-
-  const participants = (await conn.groupMetadata(m.chat)).participants
-
+    "@user sering banget upload story makanan padahal itu makanan orang lain",
+  ];
+  if (!m.isGroup) return conn.reply(m.chat, "Fitur ini hanya bisa digunakan di dalam grup!", m);
+  const participants = (await conn.groupMetadata(m.chat)).participants;
   let randomUser = null;
-
   if (!text) {
-    randomUser = getRandomElement(participants).id
+    randomUser = getRandomElement(participants).id;
   } else {
-    const mentionedUser = text.match(/@([0-9]{7,16})/);  // Regex untuk menangkap mention ID
+    const mentionedUser = text.match(/@([0-9]{7,16})/); // Regex untuk menangkap mention ID
     if (mentionedUser) {
-      const mentionedUserId = mentionedUser[1]
-      randomUser = participants.find(user => user.id.includes(mentionedUserId))?.id
+      const mentionedUserId = mentionedUser[1];
+      randomUser = participants.find((user) => user.id.includes(mentionedUserId))?.id;
     }
   }
-
-  if (!randomUser) return conn.reply(m.chat, 'Pengguna yang disebutkan tidak ditemukan!', m)
-
-  const selectedMessage = getRandomElement(fitnahMessages).replace(/@user/g, `@${randomUser.split('@')[0]}`)
-
-  conn.reply(m.chat, selectedMessage, m, { mentions: [randomUser] })
-}
-
-handler.help = ['fitnah']
-handler.category = ['fun']
-handler.command = /^fitnah$/i
-handler.group = true
-
-module.exports = handler
+  if (!randomUser) return conn.reply(m.chat, "Pengguna yang disebutkan tidak ditemukan!", m);
+  const selectedMessage = getRandomElement(fitnahMessages).replace(
+    /@user/g,
+    `@${randomUser.split("@")[0]}`
+  );
+  conn.reply(m.chat, selectedMessage, m, {
+    mentions: [randomUser],
+  });
+};
+handler.help = ["fitnah"];
+handler.category = ["fun"];
+handler.command = /^fitnah$/i;
+handler.group = true;
+export default handler;

@@ -1,16 +1,18 @@
-let timeout = 100000
-let poin = 10000
-let fetch = require('node-fetch')
+import fetch from "node-fetch";
+let timeout = 100000;
+let poin = 10000;
 let handler = async (m, { conn, usedPrefix }) => {
-  conn.tebaklogo = conn.tebaklogo ? conn.tebaklogo : {}
-  let id = m.chat
+  conn.tebaklogo = conn.tebaklogo ? conn.tebaklogo : {};
+  let id = m.chat;
   if (id in conn.tebaklogo) {
-    conn.reply(m.chat, 'Masih ada soal belum terjawab di chat ini', conn.tebaklogo[id][0])
-    throw false
+    conn.reply(m.chat, "Masih ada soal belum terjawab di chat ini", conn.tebaklogo[id][0]);
+    throw false;
   }
-  let src = await (await fetch(`https://api.betabotz.eu.org/api/game/tebaklogo?apikey=${lann}`)).json()
-  let json = src
-  if (!json) throw "Terjadi kesalahan, ulangi lagi perintah!"
+  let src = await (
+    await fetch(`https://api.betabotz.eu.org/api/game/tebaklogo?apikey=${lann}`)
+  ).json();
+  let json = src;
+  if (!json) throw "Terjadi kesalahan, ulangi lagi perintah!";
   let caption = `
 ≡ _GAME TEBAK LOGO_
 
@@ -24,19 +26,34 @@ let handler = async (m, { conn, usedPrefix }) => {
 
     `.trim();
   conn.tebaklogo[id] = [
-    await conn.sendMessage(m.chat, { image: { url: json.img }, caption: caption}, { quoted: m }),
-    json, poin,
+    await conn.sendMessage(
+      m.chat,
+      {
+        image: {
+          url: json.img,
+        },
+        caption: caption,
+      },
+      {
+        quoted: m,
+      }
+    ),
+    json,
+    poin,
     setTimeout(() => {
-      if (conn.tebaklogo[id]) conn.reply(m.chat, `Waktu habis!\nJawabannya adalah *${json.jawaban}*`, conn.tebaklogo[id][0])
-      delete conn.tebaklogo[id]
-    }, timeout)
-  ]
-}
-
-handler.help = ['tebaklogo']
-handler.category = ['game']
+      if (conn.tebaklogo[id])
+        conn.reply(
+          m.chat,
+          `Waktu habis!\nJawabannya adalah *${json.jawaban}*`,
+          conn.tebaklogo[id][0]
+        );
+      delete conn.tebaklogo[id];
+    }, timeout),
+  ];
+};
+handler.help = ["tebaklogo"];
+handler.category = ["game"];
 handler.command = /^tebaklogo/i;
-handler.limit = false
-handler.group = true
-
-module.exports = handler
+handler.limit = false;
+handler.group = true;
+export default handler;

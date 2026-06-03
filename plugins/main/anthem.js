@@ -1,10 +1,10 @@
-
-let fetch = require('node-fetch')
-
+import fetch from "node-fetch";
 let handler = async (m, { conn, command }) => {
-let audio = 'src/lagu.mp3'
-const img = await fetch(`https://telegra.ph/file/3947ccd86c9e9426eec8b.jpg`).then(res => res.buffer())
-let text = `🎵 Lagu Betabotz 🎵
+  let audio = "src/lagu.mp3";
+  const img = await fetch(`https://telegra.ph/file/3947ccd86c9e9426eec8b.jpg`).then((res) =>
+    res.buffer()
+  );
+  let text = `🎵 Lagu Betabotz 🎵
 
 (Verse 1)
 Di GitHub, Betabotz beraksi,
@@ -44,13 +44,22 @@ Fiturnya mengagumkan, tak terbantahkan.
 
 (Outro)
 Terima kasih, Tio Erlan Nayla,
-Bo`
-await conn.sendFile(m.chat, img, null, text, m);
-conn.sendMessage(m.chat, { audio: { url: audio }, mimetype: 'audio/mpeg' }, { quoted: m });
-
-}
-
-handler.customPrefix = /^(betabotz)$/i 
-handler.command = new RegExp
-handler.category = ['main']
-module.exports = handler
+Bo`;
+  await conn.sendFile(m.chat, img, null, text, m);
+  conn.sendMessage(
+    m.chat,
+    {
+      audio: {
+        url: audio,
+      },
+      mimetype: "audio/mpeg",
+    },
+    {
+      quoted: m,
+    }
+  );
+};
+handler.customPrefix = /^(betabotz)$/i;
+handler.command = new RegExp();
+handler.category = ["main"];
+export default handler;

@@ -1,4 +1,4 @@
-// const { loadBaileys } = require('../baileys-loader.mjs')
+// const { loadBaileys } = require('../../baileys-loader.mjs')
 // let baileys
 // const fetch = require('node-fetch')
 
@@ -17,7 +17,7 @@
 //                 await conn.onWhatsApp(v + '@s.whatsapp.net')
 //             ])
 //     )).filter(v => v[1][0]?.exists).map(v => v[0] + '@c.us')
-    
+
 //     const response = await conn.query({
 //         tag: 'iq',
 //         attrs: {
@@ -61,6 +61,5 @@
 // handler.fail = null
 
 // module.exports = handler
-
 
 // rawan banned matiin aja deh

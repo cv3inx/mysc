@@ -1,14 +1,10 @@
-let handler = m => m
-
+let handler = (m) => m;
 handler.before = async function (m) {
-  this.ev.on('call', async (call) => {
-      if (call[0].status == 'offer') {
-        await this.rejectCall(call[0].id, call[0].from);
-        await this.updateBlockStatus(call[0].from, "block");
-      }
+  this.ev.on("call", async (call) => {
+    if (call[0].status == "offer") {
+      await this.rejectCall(call[0].id, call[0].from);
+      await this.updateBlockStatus(call[0].from, "block");
+    }
   });
-}
-
-module.exports = handler
-
-//admin mohon maaf atas kesalahan kode sebelum nya
+};
+export default handler;

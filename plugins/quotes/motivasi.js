@@ -1,15 +1,14 @@
-let fetch = require('node-fetch')
+import fetch from "node-fetch";
 let handler = async (m, { conn }) => {
-try {
-  let res = await fetch(`https://api.betabotz.eu.org/api/random/motivasi?&apikey=${lann}`);
-  let json = await res.json()
-  conn.reply(m.chat, `―MOTIVASI―\n\n"${json.result}"`,);
-} catch (e) {
-throw `Internal server eror!`
+  try {
+    let res = await fetch(`https://api.betabotz.eu.org/api/random/motivasi?&apikey=${lann}`);
+    let json = await res.json();
+    conn.reply(m.chat, `―MOTIVASI―\n\n"${json.result}"`);
+  } catch (e) {
+    throw `Internal server eror!`;
   }
-}
-handler.help = ['motivasi']
-handler.category = ['quotes']
-handler.command = /^(motivasi)$/i
-
-module.exports = handler
+};
+handler.help = ["motivasi"];
+handler.category = ["quotes"];
+handler.command = /^(motivasi)$/i;
+export default handler;

@@ -1,28 +1,32 @@
-const fs = require('fs');
-const path = require('path');
-
-const storeDatabaseFilePath = path.join(__dirname, 'store-database.json');
-
+import fs from "fs";
+import path from "path";
+import { fileURLToPath as __f2p } from "url";
+import { dirname as __dn } from "path";
+const __filename = __f2p(import.meta.url);
+const __dirname = __dn(__filename);
+const storeDatabaseFilePath = path.join(__dirname, "store-database.json");
 const loadStoreDatabase = () => {
-    if (fs.existsSync(storeDatabaseFilePath)) {
-        const data = fs.readFileSync(storeDatabaseFilePath);
-        return JSON.parse(data);
-    }
-    return { store: {}, transactions: {}, setlist: {}, addlist: {} };
+  if (fs.existsSync(storeDatabaseFilePath)) {
+    const data = fs.readFileSync(storeDatabaseFilePath);
+    return JSON.parse(data);
+  }
+  return {
+    store: {},
+    transactions: {},
+    setlist: {},
+    addlist: {},
+  };
 };
-
 const saveStoreDatabase = (data) => {
-    fs.writeFileSync(storeDatabaseFilePath, JSON.stringify(data, null, 2));
+  fs.writeFileSync(storeDatabaseFilePath, JSON.stringify(data, null, 2));
 };
-
 const handler = async (message, { text, isOwner, usedPrefix }) => {
-    const storeDatabase = loadStoreDatabase();
-    storeDatabase.setlist = storeDatabase.setlist || {};
-
-    const chatId = message.chat;
-
-    if (!isOwner) throw `Hanya owner yang dapat mengatur setlist.`;
-    if (!text) throw `Harap tentukan setlist yang akan diatur. Contoh: ${usedPrefix}setlist teksSetlist\n\nPetunjuk: Gunakan teks custom Anda untuk mengatur layout setlist. Contoh Template:\n🔥 BetaBotz Hosting 🔥  
+  const storeDatabase = loadStoreDatabase();
+  storeDatabase.setlist = storeDatabase.setlist || {};
+  const chatId = message.chat;
+  if (!isOwner) throw `Hanya owner yang dapat mengatur setlist.`;
+  if (!text)
+    throw `Harap tentukan setlist yang akan diatur. Contoh: ${usedPrefix}setlist teksSetlist\n\nPetunjuk: Gunakan teks custom Anda untuk mengatur layout setlist. Contoh Template:\n🔥 BetaBotz Hosting 🔥  
 
 ––––––––––––––––––––––––––  
 📌 Daftar Paket Panel:  
@@ -58,20 +62,12 @@ const handler = async (message, { text, isOwner, usedPrefix }) => {
 📱 WhatsApp: 
 
 Ketik nama kata kunci untuk melihat isi nya!`;
-
-    storeDatabase.setlist[chatId] = text.trim();
-    saveStoreDatabase(storeDatabase);
-    return message.reply(`Berhasil mengatur setlist untuk grup ini!`);
+  storeDatabase.setlist[chatId] = text.trim();
+  saveStoreDatabase(storeDatabase);
+  return message.reply(`Berhasil mengatur setlist untuk grup ini!`);
 };
-
-handler.help = ['setlist'];
-handler.category = ['store'];
+handler.help = ["setlist"];
+handler.category = ["store"];
 handler.command = /^setlist$/i;
 handler.owner = true;
-module.exports = handler;
-
-
-// no copas code dari luar, logic pakai kepala
-// bebas ubah karena open source
-// danaputra133
-// tutorial pakai ada di: https://youtu.be/P7K5ycatYJA
+export default handler;

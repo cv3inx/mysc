@@ -1,22 +1,25 @@
-const fetch = require('node-fetch');
-const uploadImage = require('../lib/uploadImage')
-
+import fetch from "node-fetch";
+import uploadImage from "../../lib/uploadImage.js";
 let handler = async (m, { conn, usedPrefix, command }) => {
   try {
     const q = m.quoted ? m.quoted : m;
-    const mime = (q.msg || q).mimetype || q.mediaType || '';
+    const mime = (q.msg || q).mimetype || q.mediaType || "";
     if (/^image/.test(mime) && !/webp/.test(mime)) {
       const img = await q.download();
       const out = await uploadImage(img);
       m.reply(wait);
-      if (command === 'hd') {
-        const api = await fetch(`https://api.betabotz.eu.org/api/tools/remini?url=${out}&apikey=${lann}`);
+      if (command === "hd") {
+        const api = await fetch(
+          `https://api.betabotz.eu.org/api/tools/remini?url=${out}&apikey=${lann}`
+        );
         const image = await api.json();
         const { url } = image;
         conn.sendFile(m.chat, url, null, wm, m);
-      } else if (command === 'hd2') {       
+      } else if (command === "hd2") {
         try {
-          const api = await fetch(`https://api.betabotz.eu.org/api/tools/remini-v2?url=${out}&apikey=${lann}`);
+          const api = await fetch(
+            `https://api.betabotz.eu.org/api/tools/remini-v2?url=${out}&apikey=${lann}`
+          );
           const response = await api.text();
           let image;
           try {
@@ -30,29 +33,33 @@ let handler = async (m, { conn, usedPrefix, command }) => {
         } catch (error) {
           throw error;
         }
-      } else if (command === 'hd3') {
-        const api = await fetch(`https://api.betabotz.eu.org/api/tools/remini-v3?url=${out}&resolusi=4&apikey=${lann}`);
+      } else if (command === "hd3") {
+        const api = await fetch(
+          `https://api.betabotz.eu.org/api/tools/remini-v3?url=${out}&resolusi=4&apikey=${lann}`
+        );
         const image = await api.json();
         const url = image.url;
         conn.sendFile(m.chat, url, null, wm, m);
-       } else if (command === 'removebg' || command === 'nobg') {
-        const api = await fetch(`https://api.betabotz.eu.org/api/tools/removebg?url=${out}&apikey=${lann}`);
+      } else if (command === "removebg" || command === "nobg") {
+        const api = await fetch(
+          `https://api.betabotz.eu.org/api/tools/removebg?url=${out}&apikey=${lann}`
+        );
         const image = await api.json();
         const url = image.url;
         conn.sendFile(m.chat, url, null, wm, m);
       }
     } else {
-      m.reply(`Kirim gambar dengan caption *${usedPrefix + command}* atau tag gambar yang sudah dikirim.`);
+      m.reply(
+        `Kirim gambar dengan caption *${usedPrefix + command}* atau tag gambar yang sudah dikirim.`
+      );
     }
   } catch (e) {
     console.error(e);
-    throw `🚩 *Server Error*`
+    throw `🚩 *Server Error*`;
   }
-}
-
-handler.command = handler.help = ['hd', 'hd2', 'hd3','removebg','nobg'];
-handler.category = ['tools'];
+};
+handler.command = handler.help = ["hd", "hd2", "hd3", "removebg", "nobg"];
+handler.category = ["tools"];
 handler.premium = false;
 handler.limit = false;
-
-module.exports = handler;
+export default handler;

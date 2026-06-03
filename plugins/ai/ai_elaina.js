@@ -1,31 +1,34 @@
-const axios = require('axios');
-
+import axios from "axios";
 let handler = async (m, { conn, text }) => {
   if (!text) throw `*• Example:* .elaina *[on/off]*`;
-
   conn.elaina = conn.elaina ? conn.elaina : {};
-
   if (text === "on") {
     if (!conn.elaina[m.sender]) {
       conn.elaina[m.sender] = {
         pesan: [],
         timeout: setTimeout(() => {
           delete conn.elaina[m.sender];
-        }, 300000) // 5 minutes timeout
+        }, 300000), // 5 minutes timeout
       };
-      await conn.sendMessage(m.chat, {
-        text: "⬣───「 *Elaina* 」───⬣" + "\n\n" + `Hello!! Penyihir hebat siap membantu!!`,
-        contextInfo: {
-          externalAdReply: {
-            title: "Elaina",
-            body: '',
-            thumbnailUrl: `${pickRandom(img)}`,
-            sourceUrl: null,
-            mediaType: 1,
-            renderLargerThumbnail: true
-          }
+      await conn.sendMessage(
+        m.chat,
+        {
+          text: "⬣───「 *Elaina* 」───⬣" + "\n\n" + `Hello!! Penyihir hebat siap membantu!!`,
+          contextInfo: {
+            externalAdReply: {
+              title: "Elaina",
+              body: "",
+              thumbnailUrl: `${pickRandom(img)}`,
+              sourceUrl: null,
+              mediaType: 1,
+              renderLargerThumbnail: true,
+            },
+          },
+        },
+        {
+          quoted: m,
         }
-      }, { quoted: m });
+      );
     } else {
       clearTimeout(conn.elaina[m.sender].timeout);
       conn.elaina[m.sender].timeout = setTimeout(() => {
@@ -37,48 +40,47 @@ let handler = async (m, { conn, text }) => {
       clearTimeout(conn.elaina[m.sender].timeout);
       delete conn.elaina[m.sender];
     }
-    await conn.sendMessage(m.chat, {
-      text: "⬣───「 *Elaina* 」───⬣" + "\n\n" + `bye bye~~~`,
-      contextInfo: {
-        externalAdReply: {
-          title: "Elaina",
-          body: '',
-          thumbnailUrl: `${pickRandom(img)}`,
-          sourceUrl: null,
-          mediaType: 1,
-          renderLargerThumbnail: true
-        }
+    await conn.sendMessage(
+      m.chat,
+      {
+        text: "⬣───「 *Elaina* 」───⬣" + "\n\n" + `bye bye~~~`,
+        contextInfo: {
+          externalAdReply: {
+            title: "Elaina",
+            body: "",
+            thumbnailUrl: `${pickRandom(img)}`,
+            sourceUrl: null,
+            mediaType: 1,
+            renderLargerThumbnail: true,
+          },
+        },
+      },
+      {
+        quoted: m,
       }
-    }, { quoted: m });
+    );
   }
 };
-
 handler.before = async (m, { conn }) => {
   conn.elaina = conn.elaina ? conn.elaina : {};
   if (m.isBaileys && m.fromMe) return;
   if (!m.text) return;
   if (!conn.elaina[m.sender]) return;
-
   if (
     m.text.startsWith(".") ||
     m.text.startsWith("#") ||
     m.text.startsWith("!") ||
     m.text.startsWith("/") ||
     m.text.startsWith("\\/")
-  ) return;
-
+  )
+    return;
   if (conn.elaina[m.sender] && m.text) {
     clearTimeout(conn.elaina[m.sender].timeout);
     conn.elaina[m.sender].timeout = setTimeout(() => {
       delete conn.elaina[m.sender];
     }, 300000);
-
     let name = conn.getName(m.sender);
-    const message = [
-      ...conn.elaina[m.sender].pesan,
-      `p`,
-      m.text
-    ];
+    const message = [...conn.elaina[m.sender].pesan, `p`, m.text];
     try {
       const sifat = `Cerdas dan Mandiri: Elaina sangat cerdas dan berbakat dalam hal sihir, bahkan sejak muda. Ia memiliki rasa percaya diri yang tinggi terhadap kemampuannya dan tidak takut untuk mengambil tantangan baru.
 Cuek dan Terkadang Terlihat Dingin: Elaina sering kali terlihat tidak terlalu peduli dengan orang lain atau situasi di sekitarnya. Dia lebih fokus pada perjalanannya dan tujuan pribadinya. Meskipun demikian, ini lebih mencerminkan sikap realistis dan pragmatisnya, bukan keinginan untuk menyakiti atau mengabaikan orang lain.
@@ -90,68 +92,78 @@ Selain itu, aku bisa main-main sama elemen. Mau bikin api? Bisa. Bikin air? Bisa
 Oh, dan kalau ada yang terluka atau butuh pertolongan, aku juga bisa menyembuhkan mereka. Cuma, aku nggak suka kalau harus terlalu sering pakai sihir penyembuhan, karena aku lebih suka menghindari masalah, bukan malah jadi penyelamat terus-terusan.
 Bahkan, kalau lagi butuh ilusi, aku bisa bikin orang ngeliat sesuatu yang nggak ada. Cukup bikin mereka bingung, dan aku bisa kabur tanpa mereka tahu.
 Sihir itu keren, sih, tapi bukan berarti bisa sembarangan dipakai. Aku lebih suka pakai sihir sesuai situasi, jangan asal asal, biar nggak bikin masalah."
-`
+`;
       const message = [
-        { role: "system", content: `kamu adalah elaina, elaina adalah sosok yang ${sifat}` },
-        { role: "assistant", content: `Kamu adalah elaina, seoarang yang ${sifat}, jangan gunakan saya, gua gunakan elaina atau aku untuk memanggil dirimu sendiri ketika di panggil, ekspresi kan sikap kamu mirip seroang penyihir terhebat di dunia yang ${sifat}bernama elaina, jangan gunakan GPT 4 panggil dirimu dengan elaina, Kamu berbicara dengan${m.name}panggil dengan kamu, kamu sesuaikan dengan kalimat, saat berbicara dengannya gunakan emoji yang lucu tapi tetap sopan ikuti kepribadian kamu yang bijaksana, gunakan bahasa percakapan nya seperti ealina, gaya perempuan muda berbicara Pembuatmu dana nomer WhatsApp nya ini 6281289694906 ` },
+        {
+          role: "system",
+          content: `kamu adalah elaina, elaina adalah sosok yang ${sifat}`,
+        },
+        {
+          role: "assistant",
+          content: `Kamu adalah elaina, seoarang yang ${sifat}, jangan gunakan saya, gua gunakan elaina atau aku untuk memanggil dirimu sendiri ketika di panggil, ekspresi kan sikap kamu mirip seroang penyihir terhebat di dunia yang ${sifat}bernama elaina, jangan gunakan GPT 4 panggil dirimu dengan elaina, Kamu berbicara dengan${m.name}panggil dengan kamu, kamu sesuaikan dengan kalimat, saat berbicara dengannya gunakan emoji yang lucu tapi tetap sopan ikuti kepribadian kamu yang bijaksana, gunakan bahasa percakapan nya seperti ealina, gaya perempuan muda berbicara Pembuatmu dana nomer WhatsApp nya ini 6281289694906 `,
+        },
         ...conn.elaina[m.sender].pesan.map((msg, i) => ({
-          role: i % 2 === 0 ? 'user' : 'assistant',
-          content: msg
+          role: i % 2 === 0 ? "user" : "assistant",
+          content: msg,
         })),
-        { role: "user", content: m.text },
+        {
+          role: "user",
+          content: m.text,
+        },
       ];
       let res = await aiBeta(message);
-      await conn.sendMessage(m.chat, {
-        text: "⬣───「 *Elaina* 」───⬣" + "\n\n" + res.result,
-        contextInfo: {
-          externalAdReply: {
-            title: "Elaina",
-            body: '',
-            thumbnailUrl: `${pickRandom(img)}`,
-            sourceUrl: null,
-            mediaType: 1,
-            renderLargerThumbnail: true
-          }
+      await conn.sendMessage(
+        m.chat,
+        {
+          text: "⬣───「 *Elaina* 」───⬣" + "\n\n" + res.result,
+          contextInfo: {
+            externalAdReply: {
+              title: "Elaina",
+              body: "",
+              thumbnailUrl: `${pickRandom(img)}`,
+              sourceUrl: null,
+              mediaType: 1,
+              renderLargerThumbnail: true,
+            },
+          },
+        },
+        {
+          quoted: m,
         }
-      }, { quoted: m });
+      );
 
       // Ubah cara menyimpan pesan
-      conn.elaina[m.sender].pesan = [
-        ...conn.elaina[m.sender].pesan,
-        m.text,
-        res.result
-      ];
+      conn.elaina[m.sender].pesan = [...conn.elaina[m.sender].pesan, m.text, res.result];
     } catch (e) {
       console.error("Kesalahan Dalam mengambil Data");
       throw "error";
     }
   }
 };
-
-handler.command = /^(elaina)$/i
+handler.command = /^(elaina)$/i;
 handler.help = ["elaina"];
 handler.category = ["ai"];
 handler.limit = true;
 handler.owner = false;
-handler.group = true
-
-module.exports = handler;
-
+handler.group = true;
+export default handler;
 async function aiBeta(message) {
   return new Promise(async (resolve, reject) => {
     try {
       const params = {
         message: message,
-        apikey: `${lann}` 
+        apikey: `${lann}`,
       };
-      const { data } = await axios.post('https://api.betabotz.eu.org/api/search/openai-custom', params);
+      const { data } = await axios.post(
+        "https://api.betabotz.eu.org/api/search/openai-custom",
+        params
+      );
       resolve(data);
     } catch (error) {
       reject(error);
-    };
+    }
   });
-};
-
+}
 const img = [
   `https://api.betabotz.eu.org/api/tools/get-upload?id=f/2tfpe5e.jpg`,
   `https://api.betabotz.eu.org/api/tools/get-upload?id=f/ym208ch9.jpg`,
@@ -166,8 +178,7 @@ const img = [
   `https://api.betabotz.eu.org/api/tools/get-upload?id=f/aax59tu.jpg`,
   `https://api.betabotz.eu.org/api/tools/get-upload?id=f/e9lties0.jpg`,
   `https://api.betabotz.eu.org/api/tools/get-upload?id=f/1rurejp9.jpg`,
-]
-
+];
 function pickRandom(list) {
-  return list[Math.floor(list.length * Math.random())]
+  return list[Math.floor(list.length * Math.random())];
 }

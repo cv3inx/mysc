@@ -1,25 +1,25 @@
-let timeout = 100000
-let poin = 10000
-
+let timeout = 100000;
+let poin = 10000;
 let handler = async (m, { conn, usedPrefix }) => {
-  conn.tebakhewan = conn.tebakhewan ? conn.tebakhewan : {}
-  let id = m.chat
+  conn.tebakhewan = conn.tebakhewan ? conn.tebakhewan : {};
+  let id = m.chat;
   if (id in conn.tebakhewan) {
-    conn.reply(m.chat, 'Masih ada soal belum terjawab di chat ini', conn.tebakhewan[id][0])
-    throw false
+    conn.reply(m.chat, "Masih ada soal belum terjawab di chat ini", conn.tebakhewan[id][0]);
+    throw false;
   }
-
-  let json
+  let json;
   try {
-    json = await (await fetch(`https://api.betabotz.eu.org/api/game/tebakhewan?apikey=${lann}`)).json()
+    json = await (
+      await fetch(`https://api.betabotz.eu.org/api/game/tebakhewan?apikey=${lann}`)
+    ).json();
   } catch (e) {
-    console.error(e)
-    throw "Gagal mengambil data dari API, coba lagi nanti."
+    console.error(e);
+    throw "Gagal mengambil data dari API, coba lagi nanti.";
   }
 
   // Pastikan API memberikan hasil yang valid
-  if (!json || !json.img || !json.jawaban) throw "Terjadi kesalahan, API tidak memberikan data yang valid!"
-
+  if (!json || !json.img || !json.jawaban)
+    throw "Terjadi kesalahan, API tidak memberikan data yang valid!";
   let caption = `
 ≡ _GAME TEBAK HEWAN
 
@@ -34,19 +34,34 @@ let handler = async (m, { conn, usedPrefix }) => {
 
     `.trim();
   conn.tebakhewan[id] = [
-    await conn.sendMessage(m.chat, { image: { url: json.img }, caption: caption}, { quoted: m }),
-    json, poin,
+    await conn.sendMessage(
+      m.chat,
+      {
+        image: {
+          url: json.img,
+        },
+        caption: caption,
+      },
+      {
+        quoted: m,
+      }
+    ),
+    json,
+    poin,
     setTimeout(() => {
-      if (conn.tebakhewan[id]) conn.reply(m.chat, `Waktu habis!\nJawabannya adalah *${json.jawaban}*`, conn.tebakhewan[id][0])
-      delete conn.tebakhewan[id]
-    }, timeout)
-  ]
-}
-
-handler.help = ['tebakhewan']
-handler.category = ['game']
-handler.command = /^tebakhewan/i
-handler.limit = false
-handler.group = true
-
-module.exports = handler
+      if (conn.tebakhewan[id])
+        conn.reply(
+          m.chat,
+          `Waktu habis!\nJawabannya adalah *${json.jawaban}*`,
+          conn.tebakhewan[id][0]
+        );
+      delete conn.tebakhewan[id];
+    }, timeout),
+  ];
+};
+handler.help = ["tebakhewan"];
+handler.category = ["game"];
+handler.command = /^tebakhewan/i;
+handler.limit = false;
+handler.group = true;
+export default handler;

@@ -6,7 +6,11 @@ async function handler(m, { conn, usedPrefix, command, text }) {
   let prefix = usedPrefix;
   if (SWORD || ARMOR || HEALT) {
     const danzz = [];
-    console.log({ SWORD, ARMOR, HEALT });
+    console.log({
+      SWORD,
+      ARMOR,
+      HEALT,
+    });
     let thumb = "https://telegra.ph/file/e7e06f759a0549bff9a64.jpg";
     let kemii = `${prefix}shop buy armor\n\nUntuk membeli armor kamu!`;
     let anjy = `${prefix}shop buy sword\n\nUntuk membeli pedang kamu!`;
@@ -15,43 +19,58 @@ async function handler(m, { conn, usedPrefix, command, text }) {
       return conn.sendMessage(
         m.chat,
         {
-          image: { url: "https://telegra.ph/file/750e79e2764d529aea52e.jpg" },
+          image: {
+            url: "https://telegra.ph/file/750e79e2764d529aea52e.jpg",
+          },
           caption: anjy,
           mentions: [m.sender],
         },
-        { quoted: m },
+        {
+          quoted: m,
+        }
       );
     if (ARMOR)
       return conn.sendMessage(
         m.chat,
         {
-          image: { url: "https://telegra.ph/file/750e79e2764d529aea52e.jpg" },
+          image: {
+            url: "https://telegra.ph/file/750e79e2764d529aea52e.jpg",
+          },
           caption: kemii,
           mentions: [m.sender],
         },
-        { quoted: m },
+        {
+          quoted: m,
+        }
       );
     if (HEALT)
       return conn.sendMessage(
         m.chat,
         {
-          image: { url: "https://telegra.ph/file/750e79e2764d529aea52e.jpg" },
+          image: {
+            url: "https://telegra.ph/file/750e79e2764d529aea52e.jpg",
+          },
           caption: kemii1,
           mentions: [m.sender],
         },
-        { quoted: m },
+        {
+          quoted: m,
+        }
       );
-
     let lmao = item(user.sword * 1, user.armor * 1, user.healt * 1, usedPrefix);
     if (danzz.length == 0)
       return conn.sendMessage(
         m.chat,
         {
-          image: { url: "https://telegra.ph/file/750e79e2764d529aea52e.jpg" },
+          image: {
+            url: "https://telegra.ph/file/750e79e2764d529aea52e.jpg",
+          },
           caption: lmao,
           mentions: [m.sender],
         },
-        { quoted: m },
+        {
+          quoted: m,
+        }
       );
   }
   global.dungeon = global.dungeon ? global.dungeon : {};
@@ -59,12 +78,9 @@ async function handler(m, { conn, usedPrefix, command, text }) {
     Object.values(global.dungeon).find(
       (room) =>
         room.id.startsWith("dungeon") &&
-        [
-          room.game.player1,
-          room.game.player2,
-          room.game.player3,
-          room.game.player4,
-        ].includes(m.sender),
+        [room.game.player1, room.game.player2, room.game.player3, room.game.player4].includes(
+          m.sender
+        )
     )
   )
     return conn.reply(m.chat, "Kamu masih di dalam Dungeon", m); // nek iseh neng njero dungeon
@@ -73,10 +89,10 @@ async function handler(m, { conn, usedPrefix, command, text }) {
     return conn.reply(
       m.chat,
       `Silahkan tunggu ${clockString(100 - timing)} untuk bisa ke Dungeon`,
-      m,
+      m
     ); // Cooldown
   let room = Object.values(global.dungeon).find(
-    (room) => room.state === "WAITING" && (text ? room.name === text : true),
+    (room) => room.state === "WAITING" && (text ? room.name === text : true)
   );
   if (room) {
     // Biar simple :v
@@ -88,7 +104,6 @@ async function handler(m, { conn, usedPrefix, command, text }) {
     let c2 = room.player2 || "";
     let c3 = room.player3 || "";
     let c4 = room.player4 || "";
-
     if (!p2) {
       room.player2 = m.chat;
       room.game.player2 = m.sender;
@@ -100,44 +115,42 @@ async function handler(m, { conn, usedPrefix, command, text }) {
       room.game.player4 = m.sender;
       room.state = "PLAYING";
     }
-
     const buttons = [
-      { buttonId: "gass..", buttonText: { displayText: "gass.." }, type: 1 },
+      {
+        buttonId: "gass..",
+        buttonText: {
+          displayText: "gass..",
+        },
+        type: 1,
+      },
     ];
-
     let lmao = `${!room.game.player4 ? `Menunggu ${!room.game.player3 && !room.game.player4 ? "2" : "1"} Partner lagi... ${room.name ? `mengetik command dibawah ini *${usedPrefix}${command} ${room.name}*` : ""}` : "Semua partner telah lengkap..."}`;
     conn.sendMessage(
       m.chat,
       {
-        image: { url: "https://telegra.ph/file/750e79e2764d529aea52e.jpg" },
+        image: {
+          url: "https://telegra.ph/file/750e79e2764d529aea52e.jpg",
+        },
         caption: lmao,
         mentions: [m.sender],
       },
-      { quoted: m },
+      {
+        quoted: m,
+      }
     );
-
-    if (
-      room.game.player1 &&
-      room.game.player2 &&
-      room.game.player3 &&
-      room.game.player4
-    ) {
+    if (room.game.player1 && room.game.player2 && room.game.player3 && room.game.player4) {
       // Hadiah ben do seneng :v
       room.price.money += Math.floor(Math.random() * 1000001) * 1;
       room.price.exp += Math.floor(Math.random() * 500001) * 1;
       room.price.iron += pickRandom([0, 0, 0, 0, 1, 0, 0, 0]) * 1;
-      room.game.diamond +=
-        pickRandom([0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0]) * 1;
+      room.game.diamond += pickRandom([0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0]) * 1;
       room.game.sampah += Math.floor(Math.random() * 101) * 1;
       room.price.string += Math.floor(Math.random() * 2) * 1;
       room.price.kayu += Math.floor(Math.random() * 2) * 1;
       room.price.batu += Math.floor(Math.random() * 2) * 1;
-      room.game.makananPet +=
-        pickRandom([0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0]) * 1;
+      room.game.makananPet += pickRandom([0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0]) * 1;
       room.game.common += pickRandom([0, 0, 0, 1, 0, 0, 0, 0, 0, 0]) * 1;
-      room.game.uncommon +=
-        pickRandom([0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0]) * 1;
-
+      room.game.uncommon += pickRandom([0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0]) * 1;
       let str = `
 Room ID: ${room.id}
 
@@ -145,7 +158,6 @@ ${M(p1)}, ${M(p2)}, ${M(p3)} dan ${M(p4)}
 
 Sedang berperang di dungeon...
 `.trim();
-
       await m.reply(str, c1, {
         contextInfo: {
           mentionedJid: conn.parseMention(str),
@@ -169,7 +181,6 @@ Sedang berperang di dungeon...
             mentionedJid: conn.parseMention(str),
           },
         });
-
       setTimeout(
         async () => {
           let users = global.db.data.users[m.sender];
@@ -220,17 +231,15 @@ Nyawa *${M(p1)}*, *${M(p2)}*, *${M(p3)}* dan *${M(p4)}* masing masing berkurang 
                 users[p].pet += pet * 1;
                 users[p].makananpet += makananPet * 1;
                 users[p].lastdungeon = new Date() * 1;
-
                 if (users[p].healt * 1 < 1) users[p].healt = 0;
                 if (users[p].sworddurability * 1 < 1) {
                   users[p].sword -= 1;
                   users[p].sworddurability = users[p].sword * 1 * 50;
                 }
               },
-              i * 1 * 1500,
+              i * 1 * 1500
             );
           }
-
           await m.reply(str2, c1, {
             contextInfo: {
               mentionedJid: conn.parseMention(str2),
@@ -254,7 +263,6 @@ Nyawa *${M(p1)}*, *${M(p2)}*, *${M(p3)}* dan *${M(p4)}* masing masing berkurang 
                 mentionedJid: conn.parseMention(st2),
               },
             });
-
           if (mythic > 0) {
             let str3 =
               "Selamat " +
@@ -292,20 +300,11 @@ Nyawa *${M(p1)}*, *${M(p2)}*, *${M(p3)}* dan *${M(p4)}* masing masing berkurang 
                 },
               });
           }
-
           if (legendary > 0 || pet > 0) {
             let str3 =
               (mythic > 0
                 ? "Dan juga"
-                : "Selamat " +
-                  M(p1) +
-                  ", " +
-                  M(p2) +
-                  ", " +
-                  M(p3) +
-                  " dan " +
-                  M(p4) +
-                  " kalian") +
+                : "Selamat " + M(p1) + ", " + M(p2) + ", " + M(p3) + " dan " + M(p4) + " kalian") +
               " mendapatkan item Epic Total " +
               (pet > 0 && legendary > 0
                 ? `*${legendary * 4}* 🎁Legendary Crate dan *${pet * 4}* 📦Pet Crate`
@@ -369,22 +368,14 @@ Nyawa *${M(p1)}*, *${M(p2)}*, *${M(p3)}* dan *${M(p4)}* masing masing berkurang 
               SDM1L = [];
             for (let siapa in player) {
               if (users[siapa].healt * 1 < 1) HEALT.push(siapa);
-              if (
-                users[siapa].sworddurability * 1 < 1 &&
-                users[siapa].sword * 1 == 1
-              )
+              if (users[siapa].sworddurability * 1 < 1 && users[siapa].sword * 1 == 1)
                 SDH.push(siapa);
-              if (
-                users[siapa].sworddurability * 1 < 1 &&
-                users[siapa].sword * 1 !== 1
-              )
+              if (users[siapa].sworddurability * 1 < 1 && users[siapa].sword * 1 !== 1)
                 SDM1L.push(siapa);
             }
-
             let sI = data(SDH);
             let sH = data(SDM1L);
             let H = data(HEALT);
-
             let str3 = `${SDH || SDH.length > 0 || SDM1L || SDM1L.length > 0 ? `⚔️Sword ${(SDH || SDH.length > 0 ? sI + " Hancur, silahkan crafting ⚔️Sword kembali dengan mengetik *" + usedPrefix + "craft sword*" : "") + (SDM1L || SDM1L.length > 0 ? (SDH || SDH.length > 0 ? ", Sedangkan ⚔️Sword " : "") + sH + " Hancur, dan Menurun *1* Level" : "")}` : ""}${HEALT || HEALT.length > 0 ? `❤️Nyawa ${H} habis, silahkan isi ❤️Nyawa dengan mengetik ${usedPrefix}heal` : ""}`;
             await m.reply(str3, c1, {
               contextInfo: {
@@ -414,12 +405,9 @@ Nyawa *${M(p1)}*, *${M(p2)}*, *${M(p3)}* dan *${M(p4)}* masing masing berkurang 
           //Hapus annunya biar bisa main dungeon lagi :V
           delete global.dungeon[room.id];
         },
-        pickRandom([
-          1000, 2000, 3000, 4000, 5000, 6000, 7000, 8000, 9000, 10000, 11000,
-        ]),
+        pickRandom([1000, 2000, 3000, 4000, 5000, 6000, 7000, 8000, 9000, 10000, 11000])
       );
-      if (global.dungeon && room.state == "PLAYING")
-        delete global.dungeon[room.id]; //Pastiin lagi kalau masih ada bakal ilang :v
+      if (global.dungeon && room.state == "PLAYING") delete global.dungeon[room.id]; //Pastiin lagi kalau masih ada bakal ilang :v
     }
   } else {
     room = {
@@ -458,7 +446,6 @@ Nyawa *${M(p1)}*, *${M(p2)}*, *${M(p3)}* dan *${M(p4)}* masing masing berkurang 
       },
     };
     if (text) room.name = text;
-
     let lmao =
       "Menunggu partner " +
       (text
@@ -469,28 +456,28 @@ ${usedPrefix}${command} ${text}`
     conn.sendMessage(
       m.chat,
       {
-        image: { url: "https://telegra.ph/file/750e79e2764d529aea52e.jpg" },
+        image: {
+          url: "https://telegra.ph/file/750e79e2764d529aea52e.jpg",
+        },
         caption: lmao,
         mentions: [m.sender],
       },
-      { quoted: m },
+      {
+        quoted: m,
+      }
     );
     global.dungeon[room.id] = room;
   }
 }
-
 handler.before = function (m) {
   global.dungeon = global.dungeon ? global.dungeon : {};
   let room = Object.values(global.dungeon).find(
     (room) =>
       room.id.startsWith("dungeon-") &&
-      [
-        room.game.player1,
-        room.game.player2,
-        room.game.player3,
-        room.game.player4,
-      ].includes(m.sender) &&
-      room.state == "WAITING",
+      [room.game.player1, room.game.player2, room.game.player3, room.game.player4].includes(
+        m.sender
+      ) &&
+      room.state == "WAITING"
   );
   if (room) {
     let p1 = room.game.player1 || "";
@@ -501,7 +488,6 @@ handler.before = function (m) {
     let c2 = room.player2 || "";
     let c3 = room.player3 || "";
     let c4 = room.player4 || "";
-
     let PLAYER = [room.game.player1];
     if (room.game.player2) PLAYER.push(room.game.player2);
     if (room.game.player3) PLAYER.push(room.game.player3);
@@ -513,14 +499,20 @@ handler.before = function (m) {
       conn.sendMessage(
         m.chat,
         {
-          image: { url: "https://telegra.ph/file/750e79e2764d529aea52e.jpg" },
+          image: {
+            url: "https://telegra.ph/file/750e79e2764d529aea52e.jpg",
+          },
           caption: lmao,
           mentions: [m.sender],
         },
-        { quoted: m },
+        {
+          quoted: m,
+        }
       );
       if (room.player2 || room.player3 || room.player4)
-        return this.sendMessage(m.chat, lmao, { quoted: m });
+        return this.sendMessage(m.chat, lmao, {
+          quoted: m,
+        });
       room.state = "PLAYING";
       let str = `
 Room ID: ${room.id}
@@ -534,7 +526,6 @@ Sedang berperang di dungeon...
           mentionedJid: this.parseMention(str),
         },
       });
-
       setTimeout(
         async () => {
           let users = global.db.data.users[p1];
@@ -582,10 +573,7 @@ Nyawa Kamu berkurang -${healt * 1}, dan durability Sword Kamu -${sword * 1} kare
           users.lastdungeon = new Date() * 1;
           await m.reply(str2, room.player1);
           if (mythic > 0) {
-            let str3 =
-              "Selamat Kamu Mendapatkan item Rare yaitu *" +
-              mythic +
-              "* Mythic Crate";
+            let str3 = "Selamat Kamu Mendapatkan item Rare yaitu *" + mythic + "* Mythic Crate";
             m.reply(str3, room.player1);
           }
           if (legendary > 0 || pet > 0) {
@@ -619,15 +607,10 @@ Nyawa Kamu berkurang -${healt * 1}, dan durability Sword Kamu -${sword * 1} kare
           }
           delete global.dungeon[room.id];
         },
-        pickRandom([
-          1000, 2000, 3000, 4000, 5000, 6000, 7000, 8000, 9000, 10000, 11000,
-        ]),
+        pickRandom([1000, 2000, 3000, 4000, 5000, 6000, 7000, 8000, 9000, 10000, 11000])
       );
-      if (global.dungeon && room.state == "PLAYING")
-        delete global.dungeon[room.id];
-    } else if (
-      /^(gass?s?s?s?.?.?.?|mulai|los?s?s?.?.?.?)$/i.test(m.text.toLowerCase())
-    ) {
+      if (global.dungeon && room.state == "PLAYING") delete global.dungeon[room.id];
+    } else if (/^(gass?s?s?s?.?.?.?|mulai|los?s?s?.?.?.?)$/i.test(m.text.toLowerCase())) {
       let str = `
 Room ID: ${room.id}
 
@@ -658,7 +641,6 @@ Sedang berperang di dungeon...
             mentionedJid: this.parseMention(str),
           },
         });
-
       for (let _p of PLAYER) {
         room.price.money += Math.floor(Math.random() * 41) * 1;
         room.price.exp += Math.floor(Math.random() * 76) * 1;
@@ -666,10 +648,8 @@ Sedang berperang di dungeon...
         room.price.string += pickRandom([0, 0, 0, 1, 0, 0, 0, 0, 0, 0]) * 1;
         room.price.kayu += pickRandom([0, 0, 0, 1, 0, 0, 0, 0, 0, 0]) * 1;
         room.price.batu += pickRandom([0, 0, 0, 1, 0, 0, 0, 0, 0, 0]) * 1;
-        room.game.common +=
-          pickRandom([0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0]) * 1;
+        room.game.common += pickRandom([0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0]) * 1;
       }
-
       let users = global.db.data.users[m.sender];
       let orang = PLAYER.length;
       let { healt, sword } = room.less;
@@ -690,7 +670,6 @@ Sedang berperang di dungeon...
         pet,
         makananPet,
       } = room.price;
-
       setTimeout(
         async () => {
           let str2 = `
@@ -723,9 +702,7 @@ Nyawa ${P} masing masing berkurang *-${healt * 1}*, dan durability Sword kalian 
               },
             });
         },
-        pickRandom([
-          1000, 2000, 3000, 4000, 5000, 6000, 7000, 8000, 9000, 10000, 11000,
-        ]),
+        pickRandom([1000, 2000, 3000, 4000, 5000, 6000, 7000, 8000, 9000, 10000, 11000])
       );
       for (let i = 0; i < PLAYER.length; i++) {
         let p = PLAYER[i];
@@ -748,7 +725,6 @@ Nyawa ${P} masing masing berkurang *-${healt * 1}*, dan durability Sword kalian 
           users[p].pet += pet * 1;
           users[p].makananpet += makananPet * 1;
           users[p].lastdungeon = new Date() * 1;
-
           if (users[p].healt * 1 < 1) users[p].healt = 0;
           if (users[p].sworddurability * 1 < 1) {
             users[p].sword -= 1;
@@ -857,15 +833,8 @@ Nyawa ${P} masing masing berkurang *-${healt * 1}*, dan durability Sword kalian 
           SDM1L = [];
         for (let siapa in PLAYER) {
           if (users[siapa].healt * 1 < 1) HEALT.push(siapa);
-          if (
-            users[siapa].sworddurability * 1 < 1 &&
-            users[siapa].sword * 1 == 1
-          )
-            SDH.push(siapa);
-          if (
-            users[siapa].sworddurability * 1 < 1 &&
-            users[siapa].sword * 1 !== 1
-          )
+          if (users[siapa].sworddurability * 1 < 1 && users[siapa].sword * 1 == 1) SDH.push(siapa);
+          if (users[siapa].sworddurability * 1 < 1 && users[siapa].sword * 1 !== 1)
             SDM1L.push(siapa);
         }
 
@@ -873,7 +842,6 @@ Nyawa ${P} masing masing berkurang *-${healt * 1}*, dan durability Sword kalian 
         let sI = data(SDH);
         let sH = data(SDM1L);
         let H = data(HEALT);
-
         let str3 = `${SDH || SDH.length > 0 || SDM1L || SDM1L.length > 0 ? `⚔️Sword ${(SDH || SDH.length > 0 ? sI + " Hancur, silahkan crafting ⚔️Sword kembali dengan mengetik *" + usedPrefix + "craft sword*" : "") + (SDM1L || SDM1L.length > 0 ? (SDH || SDH.length > 0 ? ", Sedangkan ⚔️Sword " : "") + sH + " Hancur, dan Menurun *1* Level" : "")}` : ""}${HEALT || HEALT.length > 0 ? `❤️Nyawa ${H} habis, silahkan isi ❤️Nyawa dengan mengetik ${usedPrefix}heal` : ""}`;
         m.reply(str3, c1, {
           contextInfo: {
@@ -901,21 +869,16 @@ Nyawa ${P} masing masing berkurang *-${healt * 1}*, dan durability Sword kalian 
       }
       delete global.dungeon[room.id];
     }
-    if (global.dungeon && room.state == "PLAYING")
-      delete global.dungeon[room.id]; // Hapuss nek iseh ono neng dungeon
+    if (global.dungeon && room.state == "PLAYING") delete global.dungeon[room.id]; // Hapuss nek iseh ono neng dungeon
   }
-
   return;
 };
-
 handler.help = ["dungeon"].map((v) => v + " *[nama room]*");
 handler.category = ["rpg"];
 handler.command = /^(dungeon)$/i;
 handler.rpg = true;
 handler.mods = false;
-
-module.exports = handler;
-
+export default handler;
 /**
  * pickRandom from array
  * @param {Array} list
@@ -961,7 +924,12 @@ function clockString(ms) {
   let h = Math.floor(ms / 3600000);
   let m = Math.floor(ms / 60000) % 60;
   let s = Math.floor(ms / 1000) % 60;
-  console.log({ ms, h, m, s });
+  console.log({
+    ms,
+    h,
+    m,
+    s,
+  });
   return [h, m, s].map((v) => v.toString().padStart(2, 0)).join(":");
 }
 

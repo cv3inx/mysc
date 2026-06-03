@@ -1,11 +1,9 @@
-var name = global.nameowner
-var numberowner = global.numberowner
-var gmail = global.mail
-const { loadBaileys } = require('../baileys-loader.mjs')
-let baileys
-var handler = async (m, {
-conn
-}) => {
+import { loadBaileys } from "../../baileys-loader.mjs";
+var name = global.nameowner;
+var numberowner = global.numberowner;
+var gmail = global.mail;
+let baileys;
+var handler = async (m, { conn }) => {
   if (!baileys) baileys = await loadBaileys();
   const {
     default: makeWASocket,
@@ -17,10 +15,9 @@ conn
     proto,
     getMessage,
     generateWAMessageContent,
-    prepareWAMessageMedia
+    prepareWAMessageMedia,
   } = baileys;
-
-const vcard = `BEGIN:VCARD
+  const vcard = `BEGIN:VCARD
 VERSION:3.0
 N:Sy;Bot;;;
 FN: ${name}
@@ -37,18 +34,20 @@ item3.ADR:;;🇮🇩 Indonesia;;;;
 item3.X-ABADR:ac 
 item5.URL:${instagram}
 item5.X-ABLabel:Website
-END:VCARD`
-const sentMsg  = await conn.sendMessage(
-    m.chat,
-    { 
-        contacts: { 
-            displayName: 'CN', 
-            contacts: [{ vcard }] 
-        }
-    }
-)
-await conn.reply(m.chat, "Itu Adalah nomor owner Bot", sentMsg)}
-handler.command = handler.help = ['owner', 'creator'];
-handler.category = ['info'];
+END:VCARD`;
+  const sentMsg = await conn.sendMessage(m.chat, {
+    contacts: {
+      displayName: "CN",
+      contacts: [
+        {
+          vcard,
+        },
+      ],
+    },
+  });
+  await conn.reply(m.chat, "Itu Adalah nomor owner Bot", sentMsg);
+};
+handler.command = handler.help = ["owner", "creator"];
+handler.category = ["info"];
 handler.limit = true;
-module.exports = handler;
+export default handler;

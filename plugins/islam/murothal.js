@@ -1,5 +1,7 @@
-let handler  = async (m, { conn, usedPrefix: _p }) => {
-  conn.reply(m.chat, `
+let handler = async (m, { conn, usedPrefix: _p }) => {
+  conn.reply(
+    m.chat,
+    `
 QUR'AN BOT:
 Via Copas {SEBARKAN}
 *YouTube:*
@@ -34,20 +36,19 @@ Juz 27 ⇨ http://j.mp/2bFRXno
 Juz 28 ⇨ http://j.mp/2brI3ai
 Juz 29 ⇨ http://j.mp/2bFRyBF
 Juz 30 ⇨ http://j.mp/2bFREcc
-`.trim(), m)
-}
-handler.help = ['murothal']
-handler.category = ['islam']
-handler.command = /^(murothal)$/i
-handler.owner = false
-handler.mods = false
-handler.premium = false
-handler.group = false
-handler.private = false
-
-handler.admin = false
-handler.botAdmin = false
-
-handler.fail = null
-
-module.exports = handler
+`.trim(),
+    m
+  );
+};
+handler.help = ["murothal"];
+handler.category = ["islam"];
+handler.command = /^(murothal)$/i;
+handler.owner = false;
+handler.mods = false;
+handler.premium = false;
+handler.group = false;
+handler.private = false;
+handler.admin = false;
+handler.botAdmin = false;
+handler.fail = null;
+export default handler;

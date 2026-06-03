@@ -1,11 +1,15 @@
-const simple = require("./lib/simple");
-const util = require("util");
-
+import * as simple from "./lib/simple.js";
+import util from "util";
+import __imp_print_0 from "./lib/print.js";
+import fs from "fs";
+import chalk from "chalk";
+import { fileURLToPath as __f2p } from "url";
+import { dirname as __dn } from "path";
+const __filename = __f2p(import.meta.url);
+const __dirname = __dn(__filename);
 const isNumber = (x) => typeof x === "number" && !isNaN(x);
-const delay = (ms) =>
-  isNumber(ms) && new Promise((resolve) => setTimeout(resolve, ms));
-
-module.exports = {
+const delay = (ms) => isNumber(ms) && new Promise((resolve) => setTimeout(resolve, ms));
+const __default_1 = {
   async handler(chatUpdate) {
     if (global.db.data == null) await loadDatabase();
     this.msgqueque = this.msgqueque || [];
@@ -97,7 +101,6 @@ module.exports = {
           if (!isNumber(user.lastbossbattle)) user.lastbossbattle = 0;
           if (!isNumber(user.bank)) user.bank = 0;
           if (!isNumber(user.balance)) user.balance = 0;
-
           if (!isNumber(user.botol)) user.botol = 0;
           if (!isNumber(user.kardus)) user.kardus = 0;
           if (!isNumber(user.kaleng)) user.kaleng = 0;
@@ -110,7 +113,6 @@ module.exports = {
           if (!isNumber(user.iron)) user.iron = 0;
           if (!isNumber(user.emas)) user.emas = 0;
           if (!isNumber(user.arlok)) user.arlok = 0;
-
           if (!isNumber(user.common)) user.common = 0;
           if (!isNumber(user.as)) user.as = 0;
           if (!isNumber(user.uncommon)) user.uncommon = 0;
@@ -137,7 +139,6 @@ module.exports = {
           if (!isNumber(user.lastironclaim)) user.lastironclaim = 0;
           if (!isNumber(user.lastmancingclaim)) user.lastmancingclaim = 0;
           if (!isNumber(user.anakpancingan)) user.anakpancingan = 0;
-
           if (!isNumber(user.potion)) user.potion = 0;
           if (!isNumber(user.sampah)) user.sampah = 0;
           if (!isNumber(user.pancing)) user.pancing = 0;
@@ -152,7 +153,6 @@ module.exports = {
           if (!isNumber(user.esteh)) user.esteh = 0;
           if (!isNumber(user.leleg)) user.leleg = 0;
           if (!isNumber(user.leleb)) user.leleb = 0;
-
           if (!isNumber(user.ayambakar)) user.ayambakar = 0;
           if (!isNumber(user.gulai)) user.gulai = 0;
           if (!isNumber(user.rendang)) user.rendang = 0;
@@ -178,7 +178,6 @@ module.exports = {
           if (!isNumber(user.korekapi)) user.korekapi = 0;
           //tools
           if (!isNumber(user.umpan)) user.umpan = 0;
-
           if (!isNumber(user.armor)) user.armor = 0;
           if (!isNumber(user.armordurability)) user.armordurability = 0;
           if (!isNumber(user.weapon)) user.weapon = 0;
@@ -188,8 +187,7 @@ module.exports = {
           if (!isNumber(user.pickaxe)) user.pickaxe = 0;
           if (!isNumber(user.pickaxedurability)) user.pickaxedurability = 0;
           if (!isNumber(user.fishingrod)) user.fishingrod = 0;
-          if (!isNumber(user.fishingroddurability))
-            user.fishingroddurability = 0;
+          if (!isNumber(user.fishingroddurability)) user.fishingroddurability = 0;
           if (!isNumber(user.katana)) user.katana = 0;
           if (!isNumber(user.katanadurability)) user.katanadurability = 0;
           if (!isNumber(user.bow)) user.bow = 0;
@@ -200,7 +198,6 @@ module.exports = {
           if (!isNumber(user.axedurability)) user.axedurability = 0;
           if (!isNumber(user.pisau)) user.pisau = 0;
           if (!isNumber(user.pisaudurability)) user.pisaudurability = 0;
-
           if (!isNumber(user.kerjasatu)) user.kerjasatu = 0;
           if (!isNumber(user.kerjadua)) user.kerjadua = 0;
           if (!isNumber(user.kerjatiga)) user.kerjatiga = 0;
@@ -216,7 +213,6 @@ module.exports = {
           if (!isNumber(user.kerjatigabelas)) user.kerjatigabelas = 0;
           if (!isNumber(user.kerjaempatbelas)) user.kerjaempatbelas = 0;
           if (!isNumber(user.kerjalimabelas)) user.kerjalimabelas = 0;
-
           if (!isNumber(user.pekerjaansatu)) user.pekerjaansatu = 0;
           if (!isNumber(user.pekerjaandua)) user.pekerjaandua = 0;
           if (!isNumber(user.pekerjaantiga)) user.pekerjaantiga = 0;
@@ -232,7 +228,6 @@ module.exports = {
           if (!isNumber(user.pekerjaantigabelas)) user.pekerjaantigabelas = 0;
           if (!isNumber(user.pekerjaanempatbelas)) user.pekerjaanempatbelas = 0;
           if (!isNumber(user.pekerjaanlimabelas)) user.pekerjaanlimabelas = 0;
-
           if (!isNumber(user.kucing)) user.kucing = 0;
           if (!isNumber(user.kucinglastclaim)) user.kucinglastclaim = 0;
           if (!isNumber(user.kucingexp)) user.kucingexp = 0;
@@ -250,21 +245,18 @@ module.exports = {
           if (!isNumber(user.phonixexp)) user.phonixexp = 0;
           if (!isNumber(user.griffinlastclaim)) user.griffinlastclaim = 0;
           if (!isNumber(user.centaurlastclaim)) user.centaurlastclaim = 0;
-
           if (!isNumber(user.makananpet)) user.makananpet = 0;
           if (!isNumber(user.makanannaga)) user.makanannaga = 0;
           if (!isNumber(user.makananphonix)) user.makananphonix = 0;
           if (!isNumber(user.makanangriffin)) user.makanangriffin = 0;
           if (!isNumber(user.makananserigala)) user.makananserigala = 0;
           if (!isNumber(user.makanancentaur)) user.makanancentaur = 0;
-
           if ((!"Banneduser") in user) user.Banneduser = false;
           if ((!"BannedReason") in user) user.BannedReason = "";
           if (!isNumber(user.warn)) user.warn = 0;
           if (!isNumber(user.warnLink)) user.warnLink = 0;
           if (!("banned" in user)) user.banned = false;
           if (!isNumber(user.bannedTime)) user.bannedTime = 0;
-
           if (!isNumber(user.afk)) user.afk = -1;
           if ((!"afkReason") in user) user.afkReason = "";
 
@@ -289,10 +281,8 @@ module.exports = {
           if (!isNumber(user.fightnaga)) user.fightnaga = 0;
           if (!isNumber(user.anakcentaur)) user.anakcentaur = 0;
           if (!isNumber(user.makananPet)) user.makananPet = 0;
-
           if (!isNumber(user.antispam)) user.antispam = 0;
           if (!isNumber(user.antispamlastclaim)) user.antispamlastclaim = 0;
-
           if (!isNumber(user.kayu)) user.kayu = 0;
           if (!("kingdom" in user)) user.kingdom = false;
           if (!isNumber(user.batu)) user.batu = 0;
@@ -315,7 +305,6 @@ module.exports = {
           if (!isNumber(user.bawal)) user.bawal = 0;
           if (!isNumber(user.lele)) user.lele = 0;
           if (!isNumber(user.orca)) user.orca = 0;
-
           if (!isNumber(user.banteng)) user.banteng = 0;
           if (!isNumber(user.harimau)) user.harimau = 0;
           if (!isNumber(user.gajah)) user.gajah = 0;
@@ -328,7 +317,6 @@ module.exports = {
           if (!isNumber(user.babihutan)) user.babihutan = 0;
           if (!isNumber(user.babi)) user.babi = 0;
           if (!isNumber(user.ayam)) user.ayam = 0;
-
           if (!isNumber(user.lastadventure)) user.lastadventure = 0;
           if (!isNumber(user.lastberburu)) user.lastberburu = 0;
           if (!isNumber(user.lastkill)) user.lastkill = 0;
@@ -369,7 +357,6 @@ module.exports = {
           if (!("registered" in user)) user.registered = false;
           if (!user.registered) {
             if (!("name" in user)) user.name = await this.getName(m.sender);
-
             if (!isNumber(user.apel)) user.apel = 0;
             if (!isNumber(user.anggur)) user.anggur = 0;
             if (!isNumber(user.jeruk)) user.jeruk = 0;
@@ -387,7 +374,6 @@ module.exports = {
 
             //sambung kata
             if (!isNumber(user.skata)) user.skata = 0;
-
             if (!isNumber(user.age)) user.age = -1;
             if (!isNumber(user.premiumDate)) user.premiumDate = -1;
             if (!isNumber(user.regTime)) user.regTime = -1;
@@ -657,7 +643,6 @@ module.exports = {
             makananphonix: 0,
             makanancentaur: 0,
             makananserigala: 0,
-
             Banneduser: false,
             BannedReason: "",
             banned: false,
@@ -784,7 +769,6 @@ module.exports = {
             regTime: -1,
             autolevelup: true,
             lastIstigfar: 0,
-
             skill: "",
             korps: "",
             korpsgrade: "",
@@ -925,8 +909,7 @@ module.exports = {
         let memgc = global.db.data.chats[m.chat]?.memgc?.[m.sender];
         if (typeof memgc !== "object" || memgc === null) {
           global.db.data.chats[m.chat] = global.db.data.chats[m.chat] || {};
-          global.db.data.chats[m.chat].memgc =
-            global.db.data.chats[m.chat].memgc || {};
+          global.db.data.chats[m.chat].memgc = global.db.data.chats[m.chat].memgc || {};
           global.db.data.chats[m.chat].memgc[m.sender] = {};
           memgc = global.db.data.chats[m.chat].memgc[m.sender];
         }
@@ -957,8 +940,11 @@ module.exports = {
       if (opts["nyimak"]) return;
       if (!m.fromMe && (opts["self"] || global.opts?.self)) {
         // When bot is in self mode, only allow owner's messages through
-        const ownersList = (global.owner || []).map(v => String(v).replace(/[^0-9]/g, "") + "@s.whatsapp.net");
-        if (global.conn && global.conn.user && global.conn.user.jid) ownersList.push(global.conn.user.jid);
+        const ownersList = (global.owner || []).map(
+          (v) => String(v).replace(/[^0-9]/g, "") + "@s.whatsapp.net"
+        );
+        if (global.conn && global.conn.user && global.conn.user.jid)
+          ownersList.push(global.conn.user.jid);
         if (!ownersList.includes(m.sender)) return;
       }
       if (opts["pconly"] && m.chat.endsWith("g.us")) return;
@@ -990,12 +976,8 @@ module.exports = {
       )
         return;
       m.exp += Math.ceil(Math.random() * 10);
-
       let usedPrefix;
-      let _user =
-        global.db.data &&
-        global.db.data.users &&
-        global.db.data.users[m.sender];
+      let _user = global.db.data && global.db.data.users && global.db.data.users[m.sender];
 
       //let isROwner = [global.conn.user.jid, ...global.owner].map(v => v.replace(/[^0-9]/g, '') + '@s.whatsapp.net').includes(m.sender)
       /**let isROwner = [global.conn.user.jid, ...global.owner]
@@ -1010,39 +992,27 @@ module.exports = {
         .map((v) => String(v).replace(/[^0-9]/g, "") + "@s.whatsapp.net")
         .includes(
           m.sender.endsWith("@lid")
-            ? (conn.getJid(m.sender) || m.sender).replace(/[^0-9]/g, "") +
-                "@s.whatsapp.net"
-            : m.sender.replace(/[^0-9]/g, "") + "@s.whatsapp.net",
+            ? (conn.getJid(m.sender) || m.sender).replace(/[^0-9]/g, "") + "@s.whatsapp.net"
+            : m.sender.replace(/[^0-9]/g, "") + "@s.whatsapp.net"
         );
       let isOwner = isROwner || m.fromMe;
       let isMods =
         isOwner ||
-        global.mods
-          .map((v) => v.replace(/[^0-9]/g, "") + "@s.whatsapp.net")
-          .includes(m.sender);
+        global.mods.map((v) => v.replace(/[^0-9]/g, "") + "@s.whatsapp.net").includes(m.sender);
       let isPrems =
-        isROwner ||
-        db.data.users[m.sender].premiumTime > 0 ||
-        db.data.users[m.sender].premium;
-
+        isROwner || db.data.users[m.sender].premiumTime > 0 || db.data.users[m.sender].premium;
       const groupMetadata =
         (m.isGroup
           ? (conn.chats[m.chat] || {}).metadata ||
             (await this.groupMetadata(m.chat).catch((_) => null))
           : {}) || {};
       const participants = (m.isGroup ? groupMetadata.participants : []) || [];
-      const user =
-        participants.find(
-          (u) => (u.jid || u.phoneNumber || u.id) === m.sender,
-        ) || {};
+      const user = participants.find((u) => (u.jid || u.phoneNumber || u.id) === m.sender) || {};
       const bot =
-        participants.find(
-          (u) => (u.jid || u.phoneNumber || u.id) === this.user.jid,
-        ) || {};
+        participants.find((u) => (u.jid || u.phoneNumber || u.id) === this.user.jid) || {};
       const isRAdmin = user?.admin === "superadmin" || false;
       const isAdmin = isRAdmin || user?.admin === "admin" || false;
-      const isBotAdmin =
-        bot?.admin === "admin" || bot?.admin === "superadmin" || false;
+      const isBotAdmin = bot?.admin === "admin" || bot?.admin === "superadmin" || false;
       for (let name in global.plugins) {
         let plugin = global.plugins[name];
         if (!plugin) continue;
@@ -1070,12 +1040,7 @@ module.exports = {
                   return [re.exec(m.text), re];
                 })
               : typeof _prefix === "string" // String?
-                ? [
-                    [
-                      new RegExp(str2Regex(_prefix)).exec(m.text),
-                      new RegExp(str2Regex(_prefix)),
-                    ],
-                  ]
+                ? [[new RegExp(str2Regex(_prefix)).exec(m.text), new RegExp(str2Regex(_prefix))]]
                 : [[[], new RegExp()]]
         ).find((p) => p[1]);
         if (typeof plugin.before === "function")
@@ -1112,18 +1077,14 @@ module.exports = {
                 ? plugin.command.some((cmd) =>
                     cmd instanceof RegExp // RegExp in Array?
                       ? cmd.test(command)
-                      : cmd === command,
+                      : cmd === command
                   )
                 : typeof plugin.command === "string" // String?
                   ? plugin.command === command
                   : false;
-
           if (!isAccept) continue;
           m.plugin = name;
-          if (
-            m.chat in global.db.data.chats ||
-            m.sender in global.db.data.users
-          ) {
+          if (m.chat in global.db.data.chats || m.sender in global.db.data.users) {
             let chat = global.db.data.chats[m.chat];
             let user = global.db.data.users[m.sender];
             if (
@@ -1146,7 +1107,6 @@ module.exports = {
             user.commandTotal++;
             user.lastCmd = Date.now();
           }
-
           if (plugin.rowner && plugin.owner && !(isROwner || isOwner)) {
             // Both Owner
             fail("owner", m, this);
@@ -1210,15 +1170,11 @@ module.exports = {
           if (xp > 200)
             m.reply("Ngecit -_-"); // Hehehe
           else m.exp += xp;
-          if (
-            !isPrems &&
-            plugin.limit &&
-            global.db.data.users[m.sender].limit < plugin.limit * 1
-          ) {
+          if (!isPrems && plugin.limit && global.db.data.users[m.sender].limit < plugin.limit * 1) {
             this.reply(
               m.chat,
               `Limit anda habis, silahkan beli melalui *${usedPrefix}buy* atau beli di *${usedPrefix}shop*`,
-              m,
+              m
             );
             continue; // Limit habis
           }
@@ -1226,7 +1182,7 @@ module.exports = {
             this.reply(
               m.chat,
               `diperlukan level ${plugin.level} untuk menggunakan perintah ini. Level kamu ${_user.level}\m gunakan .levelup untuk menaikan level!`,
-              m,
+              m
             );
             continue; // If the level has not been reached
           }
@@ -1269,7 +1225,7 @@ module.exports = {
                   if (data.exists)
                     //m.reply(`*Plugin:* ${m.plugin}\n*Sender:* @${m.sender.split`@`[0]}\n*Chat:* ${m.chat}\n*Chat Name:* ${await this.getName(m.chat)}\n*Command:* ${usedPrefix}${command} ${args.join(' ')}\n\n\`\`\`${text}\`\`\``.trim(), data.jid, { mentions: [m.sender] })
                     console.error(
-                      `Plugin:${m.plugin} | Sender:@${m.sender.split("@")[0]} | Chat:${m.chat} | ChatName:${await this.getName(m.chat)} | Command:${usedPrefix}${command} ${args.join(" ")} | Error:${text}`,
+                      `Plugin:${m.plugin} | Sender:@${m.sender.split("@")[0]} | Chat:${m.chat} | ChatName:${await this.getName(m.chat)} | Command:${usedPrefix}${command} ${args.join(" ")} | Error:${text}`
                     );
                 }
               m.reply(text);
@@ -1300,7 +1256,6 @@ module.exports = {
           user.exp += m.exp;
           user.limit -= m.limit * 1;
         }
-
         let stat;
         if (m.plugin) {
           let now = +new Date();
@@ -1309,8 +1264,7 @@ module.exports = {
             if (!isNumber(stat.total)) stat.total = 1;
             if (!isNumber(stat.success)) stat.success = m.error != null ? 0 : 1;
             if (!isNumber(stat.last)) stat.last = now;
-            if (!isNumber(stat.lastSuccess))
-              stat.lastSuccess = m.error != null ? 0 : now;
+            if (!isNumber(stat.lastSuccess)) stat.lastSuccess = m.error != null ? 0 : now;
           } else
             stat = stats[m.plugin] = {
               total: 1,
@@ -1326,23 +1280,19 @@ module.exports = {
           }
         }
       }
-
       try {
-        require("./lib/print")(m, this);
+        __imp_print_0(m, this);
       } catch (e) {
         console.log(m, m.quoted, e);
       }
       if (opts["autoread"]) await this.readMessages([m.key]);
     }
   },
-
   async participantsUpdate({ id, participants, action }) {
     if (opts["self"]) return;
     if (global.isInit) return;
-
     let chat = db.data.chats[id] || {};
     let text = "";
-
     switch (action) {
       case "add":
       case "remove":
@@ -1352,27 +1302,21 @@ module.exports = {
         if (chat.welcome) {
           let groupMetadata = await this.groupMetadata(id).catch(() => null);
           if (!groupMetadata) break;
-
           for (let user of participants) {
             let jid = user;
             if (typeof user === "object") {
               jid = user.phoneNumber || user.id || user.jid || user;
             }
-            if (
-              !jid ||
-              (!jid.includes("@s.whatsapp.net") && !jid.includes("@lid"))
-            )
-              continue;
-
+            if (!jid || (!jid.includes("@s.whatsapp.net") && !jid.includes("@lid"))) continue;
             const isAdd = ["add", "invite", "invite_v4"].includes(action);
-
-            text = (isAdd
-                        ? (chat.sWelcome || this.welcome || 'Selamat datang @user 👋')
-                        : (chat.sBye || this.bye || 'Selamat tinggal @user 👋'))
-                        .replace('@subject', groupMetadata.subject || 'Group')
-                        .replace('@desc', groupMetadata.desc?.toString() || '')
-                        .replace('@user', '@' + jid.split('@')[0])
-
+            text = (
+              isAdd
+                ? chat.sWelcome || this.welcome || "Selamat datang @user 👋"
+                : chat.sBye || this.bye || "Selamat tinggal @user 👋"
+            )
+              .replace("@subject", groupMetadata.subject || "Group")
+              .replace("@desc", groupMetadata.desc?.toString() || "")
+              .replace("@user", "@" + jid.split("@")[0]);
             await this.sendMessage(id, {
               text,
               mentions: [jid],
@@ -1392,7 +1336,7 @@ module.exports = {
   async delete({ remoteJid, fromMe, id, participant }) {
     if (fromMe) return;
     let chats = Object.entries(conn.chats).find(
-      ([user, data]) => data.messages && data.messages[id],
+      ([user, data]) => data.messages && data.messages[id]
     );
     if (!chats) return;
     let msg = JSON.parse(chats[1].messages[id]);
@@ -1408,12 +1352,14 @@ Untuk mematikan fitur ini, ketik
       msg,
       {
         mentions: [participant],
-      },
+      }
     );
     this.copyNForward(msg.key.remoteJid, msg).catch((e) => console.log(e, msg));
   },
 };
-
+export default __default_1;
+export const handler = __default_1.handler;
+export const participantsUpdate = __default_1.participantsUpdate;
 global.dfail = (type, m, conn) => {
   let msg = {
     rowner: "Perintah ini hanya dapat digunakan oleh _*OWWNER!1!1!*_",
@@ -1432,13 +1378,5 @@ global.dfail = (type, m, conn) => {
   }[type];
   if (msg) return m.reply(msg);
 };
-
-let fs = require("fs");
-let chalk = require("chalk");
-let file = require.resolve(__filename);
-fs.watchFile(file, () => {
-  fs.unwatchFile(file);
-  console.log(chalk.redBright("Update 'handler.js'"));
-  delete require.cache[file];
-  if (global.reloadHandler) console.log(global.reloadHandler());
-});
+// NOTE: the previous self-watch/hot-reload of handler.js (require.cache based)
+// was removed during the ESM migration — ES modules cannot be re-required.

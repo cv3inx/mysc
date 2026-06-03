@@ -1,4 +1,4 @@
-// const { sKata, cKata } = require('../lib/sambung-kata')
+// const { sKata, cKata } = require('../../lib/sambung-kata.js')
 
 // let handler = m => m
 
@@ -11,7 +11,7 @@
 //     let _kata = await genKata()
 //     let member = room.player
 //     let bonus = rwd(500, 600)
-    
+
 //     function mmr(type, jid) {
 //         let user = db.data.users[jid]
 //         if (type === 'win') {
@@ -46,14 +46,14 @@
 //             room.new = true
 //             return this.reply(m.chat, `@${m.sender.split('@')[0]} menyerah!`, m, { contextInfo: { mentionedJid: [m.sender] } })
 //         }
-        
+
 //         let answerF = m.text.toLowerCase().trim().replace(/[^a-z]/gi, '')
 //         let checkF = await cKata(m.text.toLowerCase().split` `[0])
 //         if (!answerF.startsWith(room.filter(room.kata)) || !checkF.status || room.basi.includes(answerF)) {
 //             return m.reply(`👎 *Salah!*
 // Jawaban tidak valid atau sudah digunakan!`)
 //         }
-        
+
 //         clearTimeout(room.waktu)
 //         users[m.sender].exp += bonus
 //         room.basi.push(answerF)

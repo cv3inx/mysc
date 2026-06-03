@@ -2,9 +2,7 @@ let buatall = 1;
 let handler = async (m, { conn, args, usedPrefix, DevMode }) => {
   conn.casino = conn.casino ? conn.casino : {};
   if (m.chat in conn.casino)
-    return m.reply(
-      "Masih ada yang melakukan casino disini, tunggu sampai selesai!!"
-    );
+    return m.reply("Masih ada yang melakukan casino disini, tunggu sampai selesai!!");
   else conn.casino[m.chat] = true;
   try {
     let randomaku = `${Math.floor(Math.random() * 150)}`.trim();
@@ -17,15 +15,11 @@ let handler = async (m, { conn, args, usedPrefix, DevMode }) => {
         ? Math.floor(global.db.data.users[m.sender].money / buatall)
         : parseInt(count)
       : args[0]
-      ? parseInt(args[0])
-      : 1;
+        ? parseInt(args[0])
+        : 1;
     count = Math.max(1, count);
     if (args.length < 1)
-      return conn.reply(
-        m.chat,
-        usedPrefix + "casino <jumlah>\n " + usedPrefix + "casino 1000",
-        m
-      );
+      return conn.reply(m.chat, usedPrefix + "casino <jumlah>\n " + usedPrefix + "casino 1000", m);
     if (global.db.data.users[m.sender].money >= count * 1) {
       global.db.data.users[m.sender].money -= count * 1;
       //await m.reply('') //Kwkwwkkwlwlw
@@ -39,18 +33,14 @@ let handler = async (m, { conn, args, usedPrefix, DevMode }) => {
         global.db.data.users[m.sender].money += count * 2;
         conn.reply(
           m.chat,
-          `💰 Casino 💰\n*Kamu:* ${Kamu} Point\n*Computer:* ${Aku} Point\n\n*You Win*\nKamu mendapatkan ${
-            count * 2
-          } Money`.trim(),
+          `💰 Casino 💰\n*Kamu:* ${Kamu} Point\n*Computer:* ${Aku} Point\n\n*You Win*\nKamu mendapatkan ${count * 2} Money`.trim(),
           m
         );
       } else {
         global.db.data.users[m.sender].money += count * 1;
         conn.reply(
           m.chat,
-          `💰 Casino 💰\n*Kamu:* ${Kamu} Point\n*Computer:* ${Aku} Point\n\n*SERI*\nKamu mendapatkan ${
-            count * 1
-          } Uang`.trim(),
+          `💰 Casino 💰\n*Kamu:* ${Kamu} Point\n*Computer:* ${Aku} Point\n\n*SERI*\nKamu mendapatkan ${count * 1} Uang`.trim(),
           m
         );
       }
@@ -84,16 +74,14 @@ let handler = async (m, { conn, args, usedPrefix, DevMode }) => {
     delete conn.casino[m.chat];
   }
 };
-
 handler.help = ["casino <jumlah>"];
 handler.category = ["rpg"];
 handler.command = /^(casino)$/i;
 handler.register = true;
 handler.group = true;
-handler.rpg = true
+handler.rpg = true;
 handler.limit = 10;
-module.exports = handler;
-
+export default handler;
 function pickRandom(list) {
   return list[Math.floor(Math.random() * list.length)];
 }

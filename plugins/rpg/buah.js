@@ -1,6 +1,6 @@
 let handler = async (m, { conn, usedPrefix }) => {
-let user = global.db.data.users[m.sender]
-let buah = `GUDANG BUAH
+  let user = global.db.data.users[m.sender];
+  let buah = `GUDANG BUAH
 
 🍌 ${user.pisang} Pisang
 🍇 ${user.anggur} Anggur 
@@ -8,12 +8,11 @@ let buah = `GUDANG BUAH
 🍊 ${user.jeruk} Jeruk
 🍎 ${user.apel} Apel
 
-Gunakan Command ${usedPrefix}sell Untuk Menjual Buah !`
-conn.reply(m.chat, buah, m)
-}
-handler.help = ['buah']
-handler.category = ['rpg']
-handler.command = /^(buah|listbuah)$/i
-handler.rpg = true
-
-module.exports = handler
+Gunakan Command ${usedPrefix}sell Untuk Menjual Buah !`;
+  conn.reply(m.chat, buah, m);
+};
+handler.help = ["buah"];
+handler.category = ["rpg"];
+handler.command = /^(buah|listbuah)$/i;
+handler.rpg = true;
+export default handler;

@@ -1,19 +1,17 @@
-const os = require('os');
-const fetch = require('node-fetch');
-
+import os from "os";
+import fetch from "node-fetch";
 let handler = async (m, { conn }) => {
   try {
-    let response = await fetch('https://freeipapi.com/api/json');
+    let response = await fetch("https://freeipapi.com/api/json");
     let json = await response.json();
     let caption = `乂  *S E R V E R*\n\n`;
     caption += `┌  ◦  OS: ${os.type()} (${os.arch()} / ${os.release()})\n`;
     caption += `│  ◦  RAM: ${formatSize(os.totalmem() - os.freemem())} / ${formatSize(os.totalmem())}\n`;
     json.timeZones = [json.timeZones[0]];
-    let currencies = json.currencies || ['N/A'];
-    let currency = currencies[0] || 'N/A';
-
+    let currencies = json.currencies || ["N/A"];
+    let currency = currencies[0] || "N/A";
     for (let key in json) {
-      if (key === 'currencies') {
+      if (key === "currencies") {
         caption += `│  ◦  Currency: ${currency}\n`;
       } else {
         caption += `│  ◦  ${ucword(key)}: ${json[key]}\n`;
@@ -24,11 +22,15 @@ let handler = async (m, { conn }) => {
     conn.sendMessage(
       m.chat,
       {
-        image: { url: "https://telegra.ph/file/cf4f28ed3b9ebdfb30adc.png" },
+        image: {
+          url: "https://telegra.ph/file/cf4f28ed3b9ebdfb30adc.png",
+        },
         caption: caption,
         mentions: [m.sender],
       },
-      { quoted: m },
+      {
+        quoted: m,
+      }
     );
   } catch (error) {
     console.log(error);
@@ -36,30 +38,24 @@ let handler = async (m, { conn }) => {
     deleteMessage();
   }
 };
-
-handler.command = handler.help = ['server'];
-handler.category = ['info'];
+handler.command = handler.help = ["server"];
+handler.category = ["info"];
 handler.owner = true;
-
-module.exports = handler;
-
+export default handler;
 function deleteMessage() {
   //chaunima😁
 }
-
 function formatSize(bytes) {
-  const sizes = ['Bytes', 'KB', 'MB', 'GB', 'TB'];
-  if (bytes === 0) return '0 Bytes';
+  const sizes = ["Bytes", "KB", "MB", "GB", "TB"];
+  if (bytes === 0) return "0 Bytes";
   const i = parseInt(Math.floor(Math.log(bytes) / Math.log(1024)), 10);
-  return (Math.round(bytes / Math.pow(1024, i) * 100) / 100) + ' ' + sizes[i];
+  return Math.round((bytes / Math.pow(1024, i)) * 100) / 100 + " " + sizes[i];
 }
-
 function ucword(str) {
-  return str.replace(/\b\w/g, function(l) {
+  return str.replace(/\b\w/g, function (l) {
     return l.toUpperCase();
   });
 }
-
 function toTime(milliseconds) {
   const seconds = Math.floor(milliseconds / 1000);
   const minutes = Math.floor(seconds / 60);

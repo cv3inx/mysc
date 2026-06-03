@@ -1,5 +1,5 @@
-require("dotenv").config();
-
+import dotenv from "dotenv";
+dotenv.config();
 global.owner = ["6281289694906"]; // wajib di isi tidak boleh kosong
 global.mods = ["6281289694906"]; // wajib di isi tidak boleh kosong
 global.prems = ["6281289694906"]; // wajib di isi tidak boleh kosong
@@ -24,9 +24,8 @@ global.antiporn = false; // Set true/false untuk Auto delete pesan porno (bot ha
 global.spam = false; // Set true/false untuk anti spam (default: false)
 global.gcspam = false; // Set true/false untuk menutup grup ketika spam (default: false)
 
-
 // Prefix dari bot
-global.prefix = './#'
+global.prefix = "./#";
 
 // APIKEY INI WAJIB DI ISI! //
 global.lann = "";
@@ -49,13 +48,5 @@ global.APIs = {
 global.APIKeys = {
   "https://api.betabotz.eu.org": global.lann,
 };
-
-let fs = require("fs");
-let chalk = require("chalk");
-let file = require.resolve(__filename);
-fs.watchFile(file, () => {
-  fs.unwatchFile(file);
-  console.log(chalk.redBright("Update 'config.js'"));
-  delete require.cache[file];
-  require(file);
-});
+// NOTE: the previous self-watch/hot-reload of config.js (require.cache based)
+// was removed during the ESM migration — ESM modules cannot be re-required.

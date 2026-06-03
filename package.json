@@ -3,6 +3,7 @@
     "version": "2.434.124",
     "description": "Lightweight WhatsApp Bot",
     "depecrated": false,
+    "type": "module",
     "main": "index.js",
     "directories": {
         "lib": "lib",
@@ -95,5 +96,8 @@
     },
     "overrides": {
         "jimp": "0.16.13"
+    },
+    "devDependencies": {
+        "prettier": "^3.8.3"
     }
 }

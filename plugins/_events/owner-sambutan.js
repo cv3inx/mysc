@@ -1,13 +1,12 @@
 // const owner1 = '6281289694906@s.whatsapp.net';
 // const owner2 = '@s.whatsapp.net';
-const owner3 = '62895628117900@s.whatsapp.net';
+const owner3 = "62895628117900@s.whatsapp.net";
 // const owner4 = '@s.whatsapp.net';
 
 // variabel di atas di isi nomor yang ingin di buat sambutan, ganti sama nomor kalian!
 
-
-let handler = m => m
-handler.before = async function(m, { conn, participants, isPrems, isAdmin }) {
+let handler = (m) => m;
+handler.before = async function (m, { conn, participants, isPrems, isAdmin }) {
   if (!conn.danil_join) {
     conn.danil_join = {
       join: false,
@@ -15,7 +14,6 @@ handler.before = async function(m, { conn, participants, isPrems, isAdmin }) {
     };
   }
   const currentTime = Math.floor(Date.now() / 1000);
-
   if (!m.isGroup || conn.danil_join.time > currentTime) {
     // console.log("cooldown"); //cek di console server kalau muncul ini berarti masih cooldown
     return;
@@ -34,7 +32,7 @@ handler.before = async function(m, { conn, participants, isPrems, isAdmin }) {
       break;
     // case "6289660386999@s.whatsapp.net":
     //   messageText = "📣 *Perhatian semua*, Owner hytam datang";
-    //   break;  
+    //   break;
   }
   //yang di kasih tanda // bisa di hilangkan jika ingin di pakai
   if (messageText) {
@@ -52,10 +50,6 @@ handler.before = async function(m, { conn, participants, isPrems, isAdmin }) {
       join: true,
       time: currentTime + 1000, //
     };
-  } 
-}
-
-module.exports = handler
-
-//base code by adrian
-//edit by dana
+  }
+};
+export default handler;

@@ -1,5 +1,5 @@
 let handler = async (m, { conn, usedPrefix }) => {
-    let tutorial = `
+  let tutorial = `
 🏰 *Tutorial Guild*
 
 1. *Membuat Guild*
@@ -54,12 +54,10 @@ let handler = async (m, { conn, usedPrefix }) => {
 
 🔗 Selamat menjelajahi fitur guild!
     `;
-
-    conn.reply(m.chat, tutorial, m);
+  conn.reply(m.chat, tutorial, m);
 };
-
-handler.help = ['tutorguild'];
-handler.category = ['rpgG'];
+handler.help = ["tutorguild"];
+handler.category = ["rpgG"];
 handler.command = /^tutorguild$/i;
-handler.rpg = true; 
-module.exports = handler;
+handler.rpg = true;
+export default handler;

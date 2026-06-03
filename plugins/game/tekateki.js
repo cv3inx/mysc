@@ -1,21 +1,22 @@
-let fs = require('fs')
-let fetch = require('node-fetch')
-
-let timeout = 100000
-let poin = 10000
+import fs from "fs";
+import fetch from "node-fetch";
+let timeout = 100000;
+let poin = 10000;
 let handler = async (m, { conn, usedPrefix }) => {
-    conn.tekateki = conn.tekateki ? conn.tekateki : {}
-    let id = m.chat
-    if (id in conn.tekateki) {
-        if (conn.tekateki[id].length !== 0) return conn.reply(m.chat, 'Masih ada soal belum terjawab di chat ini', conn.tekateki[id][0])
-        delete conn.tekateki[id]
-        throw false
-    }
-    conn.tekateki[id] = []
-    let src = await (await fetch(`https://api.betabotz.eu.org/api/game/tekateki?apikey=${lann}`)).json()
-    let json = src
-
-    let caption = `
+  conn.tekateki = conn.tekateki ? conn.tekateki : {};
+  let id = m.chat;
+  if (id in conn.tekateki) {
+    if (conn.tekateki[id].length !== 0)
+      return conn.reply(m.chat, "Masih ada soal belum terjawab di chat ini", conn.tekateki[id][0]);
+    delete conn.tekateki[id];
+    throw false;
+  }
+  conn.tekateki[id] = [];
+  let src = await (
+    await fetch(`https://api.betabotz.eu.org/api/game/tekateki?apikey=${lann}`)
+  ).json();
+  let json = src;
+  let caption = `
 *TEKA TEKI*
 
 ${json.data.pertanyaan}
@@ -25,19 +26,24 @@ ${json.data.pertanyaan}
 ▢ Bantuan ${usedPrefix}tete
 ▢ *Balas/ replay soal ini untuk menjawab*
 └──────────────
-`.trim()
-conn.tekateki[id] = [
+`.trim();
+  conn.tekateki[id] = [
     await conn.reply(m.chat, caption, m),
-    json, poin,
+    json,
+    poin,
     setTimeout(() => {
-        if (conn.tekateki[id]) conn.reply(m.chat, `Waktu habis!\nJawabannya adalah *${json.data.jawaban}*`, conn.tekateki[id][0])
-        delete conn.tekateki[id]
-    }, timeout)
-]
-}
-handler.help = ['tekateki']
-handler.category = ['game']
-handler.command = /^tekateki/i
-handler.group = true
-
-module.exports = handler
+      if (conn.tekateki[id])
+        conn.reply(
+          m.chat,
+          `Waktu habis!\nJawabannya adalah *${json.data.jawaban}*`,
+          conn.tekateki[id][0]
+        );
+      delete conn.tekateki[id];
+    }, timeout),
+  ];
+};
+handler.help = ["tekateki"];
+handler.category = ["game"];
+handler.command = /^tekateki/i;
+handler.group = true;
+export default handler;

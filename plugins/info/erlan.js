@@ -1,2017 +1,2012 @@
-
-
 let handler = async (m, { conn, command }) => {
-    global.anu = [
-        `─────〔 *${command}* 〕─────
+  global.anu = [
+    `─────〔 *${command}* 〕─────
      "Admin selalu benar, karena kebenaran adalah milik yang berkuasa."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Ketika admin bicara, aturan tunduk padanya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin berkuasa, maka kebenaran ada di tangannya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Apa pun kata admin, itulah yang berlaku."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin adalah hukum, aturan hanya mengikuti."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Kebenaran dan kuasa admin tak bisa dipertanyakan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Jika admin berkata, dunia harus patuh."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin tak pernah salah, hanya kita yang kurang paham."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Kekuatan admin adalah pedoman semua."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Di bawah kuasa admin, aturan adalah pilihan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin adalah puncak kekuasaan, tak tergoyahkan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Ketika admin berkuasa, kebenaran tak butuh alasan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin mengendalikan, kebenaran mengikuti perintahnya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "salah paul"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "paul salah"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "paul bersalah"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "ADMINNNNNNNNNNNNN"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "admin hytam"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "dimana ada kegelapan di situ ada cahaya"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin selalu benar, karena kebenaran adalah milik yang berkuasa."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Ketika admin bicara, aturan tunduk padanya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin berkuasa, maka kebenaran ada di tangannya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Apa pun kata admin, itulah yang berlaku."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin adalah hukum, aturan hanya mengikuti."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Kebenaran dan kuasa admin tak bisa dipertanyakan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Jika admin berkata, dunia harus patuh."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin tak pernah salah, hanya kita yang kurang paham."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Kekuatan admin adalah pedoman semua."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Di bawah kuasa admin, aturan adalah pilihan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin adalah puncak kekuasaan, tak tergoyahkan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Ketika admin berkuasa, kebenaran tak butuh alasan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin mengendalikan, kebenaran mengikuti perintahnya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "salah paul"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "paul salah"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "paul bersalah"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "ADMINNNNNNNNNNNNN"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "admin hytam"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "dimana ada kegelapan di situ ada cahaya"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin selalu benar, karena kebenaran adalah milik yang berkuasa."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Ketika admin bicara, aturan tunduk padanya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin berkuasa, maka kebenaran ada di tangannya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Apa pun kata admin, itulah yang berlaku."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin adalah hukum, aturan hanya mengikuti."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Kebenaran dan kuasa admin tak bisa dipertanyakan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Jika admin berkata, dunia harus patuh."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin tak pernah salah, hanya kita yang kurang paham."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Kekuatan admin adalah pedoman semua."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Di bawah kuasa admin, aturan adalah pilihan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin adalah puncak kekuasaan, tak tergoyahkan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Ketika admin berkuasa, kebenaran tak butuh alasan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin mengendalikan, kebenaran mengikuti perintahnya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "salah paul"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "paul salah"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "paul bersalah"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "ADMINNNNNNNNNNNNN"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "admin hytam"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "dimana ada kegelapan di situ ada cahaya"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin selalu benar, karena kebenaran adalah milik yang berkuasa."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Ketika admin bicara, aturan tunduk padanya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin berkuasa, maka kebenaran ada di tangannya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Apa pun kata admin, itulah yang berlaku."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin adalah hukum, aturan hanya mengikuti."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Kebenaran dan kuasa admin tak bisa dipertanyakan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Jika admin berkata, dunia harus patuh."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin tak pernah salah, hanya kita yang kurang paham."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Kekuatan admin adalah pedoman semua."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Di bawah kuasa admin, aturan adalah pilihan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin adalah puncak kekuasaan, tak tergoyahkan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Ketika admin berkuasa, kebenaran tak butuh alasan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin mengendalikan, kebenaran mengikuti perintahnya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "salah paul"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "paul salah"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "paul bersalah"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "ADMINNNNNNNNNNNNN"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "admin hytam"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "dimana ada kegelapan di situ ada cahaya"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin selalu benar, karena kebenaran adalah milik yang berkuasa."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Ketika admin bicara, aturan tunduk padanya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin berkuasa, maka kebenaran ada di tangannya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Apa pun kata admin, itulah yang berlaku."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin adalah hukum, aturan hanya mengikuti."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Kebenaran dan kuasa admin tak bisa dipertanyakan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Jika admin berkata, dunia harus patuh."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin tak pernah salah, hanya kita yang kurang paham."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Kekuatan admin adalah pedoman semua."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Di bawah kuasa admin, aturan adalah pilihan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin adalah puncak kekuasaan, tak tergoyahkan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Ketika admin berkuasa, kebenaran tak butuh alasan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin mengendalikan, kebenaran mengikuti perintahnya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "salah paul"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "paul salah"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "paul bersalah"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "ADMINNNNNNNNNNNNN"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "admin hytam"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "dimana ada kegelapan di situ ada cahaya"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin selalu benar, karena kebenaran adalah milik yang berkuasa."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Ketika admin bicara, aturan tunduk padanya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin berkuasa, maka kebenaran ada di tangannya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Apa pun kata admin, itulah yang berlaku."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin adalah hukum, aturan hanya mengikuti."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Kebenaran dan kuasa admin tak bisa dipertanyakan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Jika admin berkata, dunia harus patuh."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin tak pernah salah, hanya kita yang kurang paham."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Kekuatan admin adalah pedoman semua."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Di bawah kuasa admin, aturan adalah pilihan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin adalah puncak kekuasaan, tak tergoyahkan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Ketika admin berkuasa, kebenaran tak butuh alasan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin mengendalikan, kebenaran mengikuti perintahnya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "salah paul"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "paul salah"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "paul bersalah"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "ADMINNNNNNNNNNNNN"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "admin hytam"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "dimana ada kegelapan di situ ada cahaya"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin selalu benar, karena kebenaran adalah milik yang berkuasa."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Ketika admin bicara, aturan tunduk padanya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin berkuasa, maka kebenaran ada di tangannya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Apa pun kata admin, itulah yang berlaku."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin adalah hukum, aturan hanya mengikuti."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Kebenaran dan kuasa admin tak bisa dipertanyakan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Jika admin berkata, dunia harus patuh."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin tak pernah salah, hanya kita yang kurang paham."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Kekuatan admin adalah pedoman semua."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Di bawah kuasa admin, aturan adalah pilihan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin adalah puncak kekuasaan, tak tergoyahkan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Ketika admin berkuasa, kebenaran tak butuh alasan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin mengendalikan, kebenaran mengikuti perintahnya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "salah paul"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "paul salah"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "paul bersalah"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "ADMINNNNNNNNNNNNN"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "admin hytam"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "dimana ada kegelapan di situ ada cahaya"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin selalu benar, karena kebenaran adalah milik yang berkuasa."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Ketika admin bicara, aturan tunduk padanya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin berkuasa, maka kebenaran ada di tangannya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Apa pun kata admin, itulah yang berlaku."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin adalah hukum, aturan hanya mengikuti."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Kebenaran dan kuasa admin tak bisa dipertanyakan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Jika admin berkata, dunia harus patuh."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin tak pernah salah, hanya kita yang kurang paham."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Kekuatan admin adalah pedoman semua."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Di bawah kuasa admin, aturan adalah pilihan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin adalah puncak kekuasaan, tak tergoyahkan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Ketika admin berkuasa, kebenaran tak butuh alasan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin mengendalikan, kebenaran mengikuti perintahnya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "salah paul"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "paul salah"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "paul bersalah"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "ADMINNNNNNNNNNNNN"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "admin hytam"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "dimana ada kegelapan di situ ada cahaya"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin selalu benar, karena kebenaran adalah milik yang berkuasa."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Ketika admin bicara, aturan tunduk padanya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin berkuasa, maka kebenaran ada di tangannya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Apa pun kata admin, itulah yang berlaku."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin adalah hukum, aturan hanya mengikuti."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Kebenaran dan kuasa admin tak bisa dipertanyakan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Jika admin berkata, dunia harus patuh."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin tak pernah salah, hanya kita yang kurang paham."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Kekuatan admin adalah pedoman semua."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Di bawah kuasa admin, aturan adalah pilihan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin adalah puncak kekuasaan, tak tergoyahkan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Ketika admin berkuasa, kebenaran tak butuh alasan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin mengendalikan, kebenaran mengikuti perintahnya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "salah paul"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "paul salah"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "paul bersalah"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "ADMINNNNNNNNNNNNN"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "admin hytam"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "dimana ada kegelapan di situ ada cahaya"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin selalu benar, karena kebenaran adalah milik yang berkuasa."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Ketika admin bicara, aturan tunduk padanya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin berkuasa, maka kebenaran ada di tangannya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Apa pun kata admin, itulah yang berlaku."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin adalah hukum, aturan hanya mengikuti."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Kebenaran dan kuasa admin tak bisa dipertanyakan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Jika admin berkata, dunia harus patuh."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin tak pernah salah, hanya kita yang kurang paham."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Kekuatan admin adalah pedoman semua."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Di bawah kuasa admin, aturan adalah pilihan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin adalah puncak kekuasaan, tak tergoyahkan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Ketika admin berkuasa, kebenaran tak butuh alasan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin mengendalikan, kebenaran mengikuti perintahnya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "salah paul"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "paul salah"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "paul bersalah"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "ADMINNNNNNNNNNNNN"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "admin hytam"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "dimana ada kegelapan di situ ada cahaya"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin selalu benar, karena kebenaran adalah milik yang berkuasa."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Ketika admin bicara, aturan tunduk padanya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin berkuasa, maka kebenaran ada di tangannya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Apa pun kata admin, itulah yang berlaku."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin adalah hukum, aturan hanya mengikuti."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Kebenaran dan kuasa admin tak bisa dipertanyakan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Jika admin berkata, dunia harus patuh."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin tak pernah salah, hanya kita yang kurang paham."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Kekuatan admin adalah pedoman semua."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Di bawah kuasa admin, aturan adalah pilihan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin adalah puncak kekuasaan, tak tergoyahkan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Ketika admin berkuasa, kebenaran tak butuh alasan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin mengendalikan, kebenaran mengikuti perintahnya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "salah paul"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "paul salah"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "paul bersalah"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "ADMINNNNNNNNNNNNN"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "admin hytam"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "dimana ada kegelapan di situ ada cahaya"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin selalu benar, karena kebenaran adalah milik yang berkuasa."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Ketika admin bicara, aturan tunduk padanya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin berkuasa, maka kebenaran ada di tangannya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Apa pun kata admin, itulah yang berlaku."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin adalah hukum, aturan hanya mengikuti."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Kebenaran dan kuasa admin tak bisa dipertanyakan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Jika admin berkata, dunia harus patuh."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin tak pernah salah, hanya kita yang kurang paham."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Kekuatan admin adalah pedoman semua."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Di bawah kuasa admin, aturan adalah pilihan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin adalah puncak kekuasaan, tak tergoyahkan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Ketika admin berkuasa, kebenaran tak butuh alasan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin mengendalikan, kebenaran mengikuti perintahnya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "salah paul"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "paul salah"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "paul bersalah"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "ADMINNNNNNNNNNNNN"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "admin hytam"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "dimana ada kegelapan di situ ada cahaya"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin selalu benar, karena kebenaran adalah milik yang berkuasa."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Ketika admin bicara, aturan tunduk padanya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin berkuasa, maka kebenaran ada di tangannya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Apa pun kata admin, itulah yang berlaku."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin adalah hukum, aturan hanya mengikuti."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Kebenaran dan kuasa admin tak bisa dipertanyakan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Jika admin berkata, dunia harus patuh."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin tak pernah salah, hanya kita yang kurang paham."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Kekuatan admin adalah pedoman semua."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Di bawah kuasa admin, aturan adalah pilihan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin adalah puncak kekuasaan, tak tergoyahkan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Ketika admin berkuasa, kebenaran tak butuh alasan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin mengendalikan, kebenaran mengikuti perintahnya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "salah paul"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "paul salah"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "paul bersalah"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "ADMINNNNNNNNNNNNN"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "admin hytam"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "dimana ada kegelapan di situ ada cahaya"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin selalu benar, karena kebenaran adalah milik yang berkuasa."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Ketika admin bicara, aturan tunduk padanya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin berkuasa, maka kebenaran ada di tangannya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Apa pun kata admin, itulah yang berlaku."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin adalah hukum, aturan hanya mengikuti."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Kebenaran dan kuasa admin tak bisa dipertanyakan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Jika admin berkata, dunia harus patuh."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin tak pernah salah, hanya kita yang kurang paham."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Kekuatan admin adalah pedoman semua."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Di bawah kuasa admin, aturan adalah pilihan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin adalah puncak kekuasaan, tak tergoyahkan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Ketika admin berkuasa, kebenaran tak butuh alasan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin mengendalikan, kebenaran mengikuti perintahnya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "salah paul"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "paul salah"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "paul bersalah"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "ADMINNNNNNNNNNNNN"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "admin hytam"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "dimana ada kegelapan di situ ada cahaya"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin selalu benar, karena kebenaran adalah milik yang berkuasa."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Ketika admin bicara, aturan tunduk padanya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin berkuasa, maka kebenaran ada di tangannya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Apa pun kata admin, itulah yang berlaku."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin adalah hukum, aturan hanya mengikuti."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Kebenaran dan kuasa admin tak bisa dipertanyakan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Jika admin berkata, dunia harus patuh."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin tak pernah salah, hanya kita yang kurang paham."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Kekuatan admin adalah pedoman semua."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Di bawah kuasa admin, aturan adalah pilihan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin adalah puncak kekuasaan, tak tergoyahkan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Ketika admin berkuasa, kebenaran tak butuh alasan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin mengendalikan, kebenaran mengikuti perintahnya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "salah paul"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "paul salah"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "paul bersalah"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "ADMINNNNNNNNNNNNN"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "admin hytam"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "dimana ada kegelapan di situ ada cahaya"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin selalu benar, karena kebenaran adalah milik yang berkuasa."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Ketika admin bicara, aturan tunduk padanya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin berkuasa, maka kebenaran ada di tangannya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Apa pun kata admin, itulah yang berlaku."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin adalah hukum, aturan hanya mengikuti."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Kebenaran dan kuasa admin tak bisa dipertanyakan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Jika admin berkata, dunia harus patuh."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin tak pernah salah, hanya kita yang kurang paham."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Kekuatan admin adalah pedoman semua."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Di bawah kuasa admin, aturan adalah pilihan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin adalah puncak kekuasaan, tak tergoyahkan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Ketika admin berkuasa, kebenaran tak butuh alasan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin mengendalikan, kebenaran mengikuti perintahnya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "salah paul"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "paul salah"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "paul bersalah"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "ADMINNNNNNNNNNNNN"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "admin hytam"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "dimana ada kegelapan di situ ada cahaya"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin selalu benar, karena kebenaran adalah milik yang berkuasa."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Ketika admin bicara, aturan tunduk padanya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin berkuasa, maka kebenaran ada di tangannya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Apa pun kata admin, itulah yang berlaku."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin adalah hukum, aturan hanya mengikuti."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Kebenaran dan kuasa admin tak bisa dipertanyakan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Jika admin berkata, dunia harus patuh."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin tak pernah salah, hanya kita yang kurang paham."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Kekuatan admin adalah pedoman semua."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Di bawah kuasa admin, aturan adalah pilihan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin adalah puncak kekuasaan, tak tergoyahkan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Ketika admin berkuasa, kebenaran tak butuh alasan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin mengendalikan, kebenaran mengikuti perintahnya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "salah paul"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "paul salah"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "paul bersalah"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "ADMINNNNNNNNNNNNN"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "admin hytam"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "dimana ada kegelapan di situ ada cahaya"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin selalu benar, karena kebenaran adalah milik yang berkuasa."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Ketika admin bicara, aturan tunduk padanya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin berkuasa, maka kebenaran ada di tangannya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Apa pun kata admin, itulah yang berlaku."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin adalah hukum, aturan hanya mengikuti."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Kebenaran dan kuasa admin tak bisa dipertanyakan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Jika admin berkata, dunia harus patuh."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin tak pernah salah, hanya kita yang kurang paham."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Kekuatan admin adalah pedoman semua."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Di bawah kuasa admin, aturan adalah pilihan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin adalah puncak kekuasaan, tak tergoyahkan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Ketika admin berkuasa, kebenaran tak butuh alasan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin mengendalikan, kebenaran mengikuti perintahnya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "salah paul"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "paul salah"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "paul bersalah"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "ADMINNNNNNNNNNNNN"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "admin hytam"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "dimana ada kegelapan di situ ada cahaya"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin selalu benar, karena kebenaran adalah milik yang berkuasa."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Ketika admin bicara, aturan tunduk padanya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin berkuasa, maka kebenaran ada di tangannya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Apa pun kata admin, itulah yang berlaku."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin adalah hukum, aturan hanya mengikuti."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Kebenaran dan kuasa admin tak bisa dipertanyakan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Jika admin berkata, dunia harus patuh."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin tak pernah salah, hanya kita yang kurang paham."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Kekuatan admin adalah pedoman semua."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Di bawah kuasa admin, aturan adalah pilihan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin adalah puncak kekuasaan, tak tergoyahkan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Ketika admin berkuasa, kebenaran tak butuh alasan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin mengendalikan, kebenaran mengikuti perintahnya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "salah paul"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "paul salah"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "paul bersalah"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "ADMINNNNNNNNNNNNN"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "admin hytam"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "dimana ada kegelapan di situ ada cahaya"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin selalu benar, karena kebenaran adalah milik yang berkuasa."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Ketika admin bicara, aturan tunduk padanya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin berkuasa, maka kebenaran ada di tangannya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Apa pun kata admin, itulah yang berlaku."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin adalah hukum, aturan hanya mengikuti."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Kebenaran dan kuasa admin tak bisa dipertanyakan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Jika admin berkata, dunia harus patuh."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin tak pernah salah, hanya kita yang kurang paham."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Kekuatan admin adalah pedoman semua."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Di bawah kuasa admin, aturan adalah pilihan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin adalah puncak kekuasaan, tak tergoyahkan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Ketika admin berkuasa, kebenaran tak butuh alasan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin mengendalikan, kebenaran mengikuti perintahnya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "salah paul"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "paul salah"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "paul bersalah"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "ADMINNNNNNNNNNNNN"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "admin hytam"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "dimana ada kegelapan di situ ada cahaya"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin selalu benar, karena kebenaran adalah milik yang berkuasa."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Ketika admin bicara, aturan tunduk padanya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin berkuasa, maka kebenaran ada di tangannya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Apa pun kata admin, itulah yang berlaku."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin adalah hukum, aturan hanya mengikuti."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Kebenaran dan kuasa admin tak bisa dipertanyakan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Jika admin berkata, dunia harus patuh."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin tak pernah salah, hanya kita yang kurang paham."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Kekuatan admin adalah pedoman semua."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Di bawah kuasa admin, aturan adalah pilihan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin adalah puncak kekuasaan, tak tergoyahkan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Ketika admin berkuasa, kebenaran tak butuh alasan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin mengendalikan, kebenaran mengikuti perintahnya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "salah paul"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "paul salah"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "paul bersalah"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "ADMINNNNNNNNNNNNN"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "admin hytam"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "dimana ada kegelapan di situ ada cahaya"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin selalu benar, karena kebenaran adalah milik yang berkuasa."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Ketika admin bicara, aturan tunduk padanya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin berkuasa, maka kebenaran ada di tangannya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Apa pun kata admin, itulah yang berlaku."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin adalah hukum, aturan hanya mengikuti."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Kebenaran dan kuasa admin tak bisa dipertanyakan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Jika admin berkata, dunia harus patuh."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin tak pernah salah, hanya kita yang kurang paham."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Kekuatan admin adalah pedoman semua."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Di bawah kuasa admin, aturan adalah pilihan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin adalah puncak kekuasaan, tak tergoyahkan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Ketika admin berkuasa, kebenaran tak butuh alasan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin mengendalikan, kebenaran mengikuti perintahnya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "salah paul"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "paul salah"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "paul bersalah"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "ADMINNNNNNNNNNNNN"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "admin hytam"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "dimana ada kegelapan di situ ada cahaya"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin selalu benar, karena kebenaran adalah milik yang berkuasa."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Ketika admin bicara, aturan tunduk padanya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin berkuasa, maka kebenaran ada di tangannya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Apa pun kata admin, itulah yang berlaku."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin adalah hukum, aturan hanya mengikuti."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Kebenaran dan kuasa admin tak bisa dipertanyakan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Jika admin berkata, dunia harus patuh."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin tak pernah salah, hanya kita yang kurang paham."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Kekuatan admin adalah pedoman semua."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Di bawah kuasa admin, aturan adalah pilihan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin adalah puncak kekuasaan, tak tergoyahkan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Ketika admin berkuasa, kebenaran tak butuh alasan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin mengendalikan, kebenaran mengikuti perintahnya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "salah paul"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "paul salah"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "paul bersalah"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "ADMINNNNNNNNNNNNN"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "admin hytam"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "dimana ada kegelapan di situ ada cahaya"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin selalu benar, karena kebenaran adalah milik yang berkuasa."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Ketika admin bicara, aturan tunduk padanya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin berkuasa, maka kebenaran ada di tangannya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Apa pun kata admin, itulah yang berlaku."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin adalah hukum, aturan hanya mengikuti."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Kebenaran dan kuasa admin tak bisa dipertanyakan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Jika admin berkata, dunia harus patuh."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin tak pernah salah, hanya kita yang kurang paham."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Kekuatan admin adalah pedoman semua."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Di bawah kuasa admin, aturan adalah pilihan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin adalah puncak kekuasaan, tak tergoyahkan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Ketika admin berkuasa, kebenaran tak butuh alasan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin mengendalikan, kebenaran mengikuti perintahnya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "salah paul"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "paul salah"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "paul bersalah"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "ADMINNNNNNNNNNNNN"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "admin hytam"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "dimana ada kegelapan di situ ada cahaya"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin selalu benar, karena kebenaran adalah milik yang berkuasa."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Ketika admin bicara, aturan tunduk padanya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin berkuasa, maka kebenaran ada di tangannya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Apa pun kata admin, itulah yang berlaku."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin adalah hukum, aturan hanya mengikuti."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Kebenaran dan kuasa admin tak bisa dipertanyakan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Jika admin berkata, dunia harus patuh."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin tak pernah salah, hanya kita yang kurang paham."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Kekuatan admin adalah pedoman semua."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Di bawah kuasa admin, aturan adalah pilihan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin adalah puncak kekuasaan, tak tergoyahkan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Ketika admin berkuasa, kebenaran tak butuh alasan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin mengendalikan, kebenaran mengikuti perintahnya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "salah paul"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "paul salah"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "paul bersalah"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "ADMINNNNNNNNNNNNN"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "admin hytam"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "dimana ada kegelapan di situ ada cahaya"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin selalu benar, karena kebenaran adalah milik yang berkuasa."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Ketika admin bicara, aturan tunduk padanya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin berkuasa, maka kebenaran ada di tangannya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Apa pun kata admin, itulah yang berlaku."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin adalah hukum, aturan hanya mengikuti."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Kebenaran dan kuasa admin tak bisa dipertanyakan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Jika admin berkata, dunia harus patuh."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin tak pernah salah, hanya kita yang kurang paham."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Kekuatan admin adalah pedoman semua."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Di bawah kuasa admin, aturan adalah pilihan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin adalah puncak kekuasaan, tak tergoyahkan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Ketika admin berkuasa, kebenaran tak butuh alasan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin mengendalikan, kebenaran mengikuti perintahnya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "salah paul"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "paul salah"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "paul bersalah"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "ADMINNNNNNNNNNNNN"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "admin hytam"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "dimana ada kegelapan di situ ada cahaya"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin selalu benar, karena kebenaran adalah milik yang berkuasa."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Ketika admin bicara, aturan tunduk padanya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin berkuasa, maka kebenaran ada di tangannya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Apa pun kata admin, itulah yang berlaku."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin adalah hukum, aturan hanya mengikuti."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Kebenaran dan kuasa admin tak bisa dipertanyakan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Jika admin berkata, dunia harus patuh."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin tak pernah salah, hanya kita yang kurang paham."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Kekuatan admin adalah pedoman semua."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Di bawah kuasa admin, aturan adalah pilihan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin adalah puncak kekuasaan, tak tergoyahkan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Ketika admin berkuasa, kebenaran tak butuh alasan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin mengendalikan, kebenaran mengikuti perintahnya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "salah paul"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "paul salah"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "paul bersalah"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "ADMINNNNNNNNNNNNN"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "admin hytam"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "dimana ada kegelapan di situ ada cahaya"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin selalu benar, karena kebenaran adalah milik yang berkuasa."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Ketika admin bicara, aturan tunduk padanya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin berkuasa, maka kebenaran ada di tangannya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Apa pun kata admin, itulah yang berlaku."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin adalah hukum, aturan hanya mengikuti."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Kebenaran dan kuasa admin tak bisa dipertanyakan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Jika admin berkata, dunia harus patuh."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin tak pernah salah, hanya kita yang kurang paham."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Kekuatan admin adalah pedoman semua."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Di bawah kuasa admin, aturan adalah pilihan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin adalah puncak kekuasaan, tak tergoyahkan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Ketika admin berkuasa, kebenaran tak butuh alasan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin mengendalikan, kebenaran mengikuti perintahnya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "salah paul"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "paul salah"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "paul bersalah"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "ADMINNNNNNNNNNNNN"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "admin hytam"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "dimana ada kegelapan di situ ada cahaya"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin selalu benar, karena kebenaran adalah milik yang berkuasa."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Ketika admin bicara, aturan tunduk padanya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin berkuasa, maka kebenaran ada di tangannya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Apa pun kata admin, itulah yang berlaku."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin adalah hukum, aturan hanya mengikuti."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Kebenaran dan kuasa admin tak bisa dipertanyakan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Jika admin berkata, dunia harus patuh."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin tak pernah salah, hanya kita yang kurang paham."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Kekuatan admin adalah pedoman semua."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Di bawah kuasa admin, aturan adalah pilihan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin adalah puncak kekuasaan, tak tergoyahkan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Ketika admin berkuasa, kebenaran tak butuh alasan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin mengendalikan, kebenaran mengikuti perintahnya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "salah paul"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "paul salah"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "paul bersalah"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "ADMINNNNNNNNNNNNN"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "admin hytam"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "dimana ada kegelapan di situ ada cahaya"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin selalu benar, karena kebenaran adalah milik yang berkuasa."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Ketika admin bicara, aturan tunduk padanya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin berkuasa, maka kebenaran ada di tangannya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Apa pun kata admin, itulah yang berlaku."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin adalah hukum, aturan hanya mengikuti."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Kebenaran dan kuasa admin tak bisa dipertanyakan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Jika admin berkata, dunia harus patuh."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin tak pernah salah, hanya kita yang kurang paham."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Kekuatan admin adalah pedoman semua."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Di bawah kuasa admin, aturan adalah pilihan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin adalah puncak kekuasaan, tak tergoyahkan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Ketika admin berkuasa, kebenaran tak butuh alasan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin mengendalikan, kebenaran mengikuti perintahnya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "salah paul"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "paul salah"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "paul bersalah"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "ADMINNNNNNNNNNNNN"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "admin hytam"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "dimana ada kegelapan di situ ada cahaya"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin selalu benar, karena kebenaran adalah milik yang berkuasa."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Ketika admin bicara, aturan tunduk padanya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin berkuasa, maka kebenaran ada di tangannya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Apa pun kata admin, itulah yang berlaku."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin adalah hukum, aturan hanya mengikuti."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Kebenaran dan kuasa admin tak bisa dipertanyakan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Jika admin berkata, dunia harus patuh."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin tak pernah salah, hanya kita yang kurang paham."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Kekuatan admin adalah pedoman semua."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Di bawah kuasa admin, aturan adalah pilihan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin adalah puncak kekuasaan, tak tergoyahkan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Ketika admin berkuasa, kebenaran tak butuh alasan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin mengendalikan, kebenaran mengikuti perintahnya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "salah paul"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "paul salah"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "paul bersalah"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "ADMINNNNNNNNNNNNN"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "admin hytam"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "dimana ada kegelapan di situ ada cahaya"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin selalu benar, karena kebenaran adalah milik yang berkuasa."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Ketika admin bicara, aturan tunduk padanya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin berkuasa, maka kebenaran ada di tangannya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Apa pun kata admin, itulah yang berlaku."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin adalah hukum, aturan hanya mengikuti."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Kebenaran dan kuasa admin tak bisa dipertanyakan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Jika admin berkata, dunia harus patuh."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin tak pernah salah, hanya kita yang kurang paham."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Kekuatan admin adalah pedoman semua."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Di bawah kuasa admin, aturan adalah pilihan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin adalah puncak kekuasaan, tak tergoyahkan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Ketika admin berkuasa, kebenaran tak butuh alasan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin mengendalikan, kebenaran mengikuti perintahnya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "salah paul"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "paul salah"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "paul bersalah"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "ADMINNNNNNNNNNNNN"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "admin hytam"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "dimana ada kegelapan di situ ada cahaya"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin selalu benar, karena kebenaran adalah milik yang berkuasa."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Ketika admin bicara, aturan tunduk padanya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin berkuasa, maka kebenaran ada di tangannya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Apa pun kata admin, itulah yang berlaku."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin adalah hukum, aturan hanya mengikuti."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Kebenaran dan kuasa admin tak bisa dipertanyakan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Jika admin berkata, dunia harus patuh."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin tak pernah salah, hanya kita yang kurang paham."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Kekuatan admin adalah pedoman semua."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Di bawah kuasa admin, aturan adalah pilihan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin adalah puncak kekuasaan, tak tergoyahkan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Ketika admin berkuasa, kebenaran tak butuh alasan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin mengendalikan, kebenaran mengikuti perintahnya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "salah paul"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "paul salah"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "paul bersalah"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "ADMINNNNNNNNNNNNN"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "admin hytam"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "dimana ada kegelapan di situ ada cahaya"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin selalu benar, karena kebenaran adalah milik yang berkuasa."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Ketika admin bicara, aturan tunduk padanya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin berkuasa, maka kebenaran ada di tangannya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Apa pun kata admin, itulah yang berlaku."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin adalah hukum, aturan hanya mengikuti."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Kebenaran dan kuasa admin tak bisa dipertanyakan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Jika admin berkata, dunia harus patuh."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin tak pernah salah, hanya kita yang kurang paham."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Kekuatan admin adalah pedoman semua."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Di bawah kuasa admin, aturan adalah pilihan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin adalah puncak kekuasaan, tak tergoyahkan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Ketika admin berkuasa, kebenaran tak butuh alasan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin mengendalikan, kebenaran mengikuti perintahnya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "salah paul"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "paul salah"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "paul bersalah"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "ADMINNNNNNNNNNNNN"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "admin hytam"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "dimana ada kegelapan di situ ada cahaya"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin selalu benar, karena kebenaran adalah milik yang berkuasa."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Ketika admin bicara, aturan tunduk padanya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin berkuasa, maka kebenaran ada di tangannya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Apa pun kata admin, itulah yang berlaku."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin adalah hukum, aturan hanya mengikuti."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Kebenaran dan kuasa admin tak bisa dipertanyakan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Jika admin berkata, dunia harus patuh."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin tak pernah salah, hanya kita yang kurang paham."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Kekuatan admin adalah pedoman semua."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Di bawah kuasa admin, aturan adalah pilihan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin adalah puncak kekuasaan, tak tergoyahkan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Ketika admin berkuasa, kebenaran tak butuh alasan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin mengendalikan, kebenaran mengikuti perintahnya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "salah paul"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "paul salah"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "paul bersalah"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "ADMINNNNNNNNNNNNN"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "admin hytam"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "dimana ada kegelapan di situ ada cahaya"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin selalu benar, karena kebenaran adalah milik yang berkuasa."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Ketika admin bicara, aturan tunduk padanya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin berkuasa, maka kebenaran ada di tangannya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Apa pun kata admin, itulah yang berlaku."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin adalah hukum, aturan hanya mengikuti."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Kebenaran dan kuasa admin tak bisa dipertanyakan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Jika admin berkata, dunia harus patuh."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin tak pernah salah, hanya kita yang kurang paham."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Kekuatan admin adalah pedoman semua."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Di bawah kuasa admin, aturan adalah pilihan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin adalah puncak kekuasaan, tak tergoyahkan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Ketika admin berkuasa, kebenaran tak butuh alasan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin mengendalikan, kebenaran mengikuti perintahnya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "salah paul"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "paul salah"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "paul bersalah"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "ADMINNNNNNNNNNNNN"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "admin hytam"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "dimana ada kegelapan di situ ada cahaya"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin selalu benar, karena kebenaran adalah milik yang berkuasa."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Ketika admin bicara, aturan tunduk padanya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin berkuasa, maka kebenaran ada di tangannya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Apa pun kata admin, itulah yang berlaku."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin adalah hukum, aturan hanya mengikuti."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Kebenaran dan kuasa admin tak bisa dipertanyakan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Jika admin berkata, dunia harus patuh."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin tak pernah salah, hanya kita yang kurang paham."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Kekuatan admin adalah pedoman semua."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Di bawah kuasa admin, aturan adalah pilihan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin adalah puncak kekuasaan, tak tergoyahkan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Ketika admin berkuasa, kebenaran tak butuh alasan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin mengendalikan, kebenaran mengikuti perintahnya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "salah paul"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "paul salah"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "paul bersalah"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "ADMINNNNNNNNNNNNN"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "admin hytam"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "dimana ada kegelapan di situ ada cahaya"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin selalu benar, karena kebenaran adalah milik yang berkuasa."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Ketika admin bicara, aturan tunduk padanya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin berkuasa, maka kebenaran ada di tangannya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Apa pun kata admin, itulah yang berlaku."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin adalah hukum, aturan hanya mengikuti."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Kebenaran dan kuasa admin tak bisa dipertanyakan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Jika admin berkata, dunia harus patuh."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin tak pernah salah, hanya kita yang kurang paham."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Kekuatan admin adalah pedoman semua."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Di bawah kuasa admin, aturan adalah pilihan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin adalah puncak kekuasaan, tak tergoyahkan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Ketika admin berkuasa, kebenaran tak butuh alasan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin mengendalikan, kebenaran mengikuti perintahnya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "salah paul"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "paul salah"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "paul bersalah"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "ADMINNNNNNNNNNNNN"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "admin hytam"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "dimana ada kegelapan di situ ada cahaya"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin selalu benar, karena kebenaran adalah milik yang berkuasa."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Ketika admin bicara, aturan tunduk padanya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin berkuasa, maka kebenaran ada di tangannya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Apa pun kata admin, itulah yang berlaku."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin adalah hukum, aturan hanya mengikuti."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Kebenaran dan kuasa admin tak bisa dipertanyakan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Jika admin berkata, dunia harus patuh."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin tak pernah salah, hanya kita yang kurang paham."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Kekuatan admin adalah pedoman semua."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Di bawah kuasa admin, aturan adalah pilihan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin adalah puncak kekuasaan, tak tergoyahkan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Ketika admin berkuasa, kebenaran tak butuh alasan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin mengendalikan, kebenaran mengikuti perintahnya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "salah paul"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "paul salah"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "paul bersalah"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "ADMINNNNNNNNNNNNN"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "admin hytam"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "dimana ada kegelapan di situ ada cahaya"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin selalu benar, karena kebenaran adalah milik yang berkuasa."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Ketika admin bicara, aturan tunduk padanya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin berkuasa, maka kebenaran ada di tangannya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Apa pun kata admin, itulah yang berlaku."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin adalah hukum, aturan hanya mengikuti."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Kebenaran dan kuasa admin tak bisa dipertanyakan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Jika admin berkata, dunia harus patuh."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin tak pernah salah, hanya kita yang kurang paham."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Kekuatan admin adalah pedoman semua."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Di bawah kuasa admin, aturan adalah pilihan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin adalah puncak kekuasaan, tak tergoyahkan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Ketika admin berkuasa, kebenaran tak butuh alasan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin mengendalikan, kebenaran mengikuti perintahnya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "salah paul"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "paul salah"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "paul bersalah"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "ADMINNNNNNNNNNNNN"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "admin hytam"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "dimana ada kegelapan di situ ada cahaya"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin selalu benar, karena kebenaran adalah milik yang berkuasa."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Ketika admin bicara, aturan tunduk padanya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin berkuasa, maka kebenaran ada di tangannya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Apa pun kata admin, itulah yang berlaku."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin adalah hukum, aturan hanya mengikuti."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Kebenaran dan kuasa admin tak bisa dipertanyakan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Jika admin berkata, dunia harus patuh."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin tak pernah salah, hanya kita yang kurang paham."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Kekuatan admin adalah pedoman semua."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Di bawah kuasa admin, aturan adalah pilihan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin adalah puncak kekuasaan, tak tergoyahkan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Ketika admin berkuasa, kebenaran tak butuh alasan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin mengendalikan, kebenaran mengikuti perintahnya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "salah paul"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "paul salah"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "paul bersalah"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "ADMINNNNNNNNNNNNN"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "admin hytam"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "dimana ada kegelapan di situ ada cahaya"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin selalu benar, karena kebenaran adalah milik yang berkuasa."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Ketika admin bicara, aturan tunduk padanya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin berkuasa, maka kebenaran ada di tangannya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Apa pun kata admin, itulah yang berlaku."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin adalah hukum, aturan hanya mengikuti."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Kebenaran dan kuasa admin tak bisa dipertanyakan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Jika admin berkata, dunia harus patuh."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin tak pernah salah, hanya kita yang kurang paham."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Kekuatan admin adalah pedoman semua."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Di bawah kuasa admin, aturan adalah pilihan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin adalah puncak kekuasaan, tak tergoyahkan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Ketika admin berkuasa, kebenaran tak butuh alasan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin mengendalikan, kebenaran mengikuti perintahnya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "salah paul"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "paul salah"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "paul bersalah"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "ADMINNNNNNNNNNNNN"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "admin hytam"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "dimana ada kegelapan di situ ada cahaya"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin selalu benar, karena kebenaran adalah milik yang berkuasa."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Ketika admin bicara, aturan tunduk padanya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin berkuasa, maka kebenaran ada di tangannya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Apa pun kata admin, itulah yang berlaku."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin adalah hukum, aturan hanya mengikuti."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Kebenaran dan kuasa admin tak bisa dipertanyakan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Jika admin berkata, dunia harus patuh."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin tak pernah salah, hanya kita yang kurang paham."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Kekuatan admin adalah pedoman semua."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Di bawah kuasa admin, aturan adalah pilihan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin adalah puncak kekuasaan, tak tergoyahkan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Ketika admin berkuasa, kebenaran tak butuh alasan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin mengendalikan, kebenaran mengikuti perintahnya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "salah paul"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "paul salah"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "paul bersalah"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "ADMINNNNNNNNNNNNN"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "admin hytam"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "dimana ada kegelapan di situ ada cahaya"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin selalu benar, karena kebenaran adalah milik yang berkuasa."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Ketika admin bicara, aturan tunduk padanya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin berkuasa, maka kebenaran ada di tangannya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Apa pun kata admin, itulah yang berlaku."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin adalah hukum, aturan hanya mengikuti."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Kebenaran dan kuasa admin tak bisa dipertanyakan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Jika admin berkata, dunia harus patuh."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin tak pernah salah, hanya kita yang kurang paham."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Kekuatan admin adalah pedoman semua."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Di bawah kuasa admin, aturan adalah pilihan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin adalah puncak kekuasaan, tak tergoyahkan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Ketika admin berkuasa, kebenaran tak butuh alasan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin mengendalikan, kebenaran mengikuti perintahnya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "salah paul"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "paul salah"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "paul bersalah"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "ADMINNNNNNNNNNNNN"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "admin hytam"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "dimana ada kegelapan di situ ada cahaya"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin selalu benar, karena kebenaran adalah milik yang berkuasa."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Ketika admin bicara, aturan tunduk padanya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin berkuasa, maka kebenaran ada di tangannya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Apa pun kata admin, itulah yang berlaku."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin adalah hukum, aturan hanya mengikuti."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Kebenaran dan kuasa admin tak bisa dipertanyakan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Jika admin berkata, dunia harus patuh."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin tak pernah salah, hanya kita yang kurang paham."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Kekuatan admin adalah pedoman semua."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Di bawah kuasa admin, aturan adalah pilihan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin adalah puncak kekuasaan, tak tergoyahkan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Ketika admin berkuasa, kebenaran tak butuh alasan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin mengendalikan, kebenaran mengikuti perintahnya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "salah paul"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "paul salah"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "paul bersalah"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "ADMINNNNNNNNNNNNN"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "admin hytam"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "dimana ada kegelapan di situ ada cahaya"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin selalu benar, karena kebenaran adalah milik yang berkuasa."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Ketika admin bicara, aturan tunduk padanya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin berkuasa, maka kebenaran ada di tangannya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Apa pun kata admin, itulah yang berlaku."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin adalah hukum, aturan hanya mengikuti."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Kebenaran dan kuasa admin tak bisa dipertanyakan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Jika admin berkata, dunia harus patuh."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin tak pernah salah, hanya kita yang kurang paham."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Kekuatan admin adalah pedoman semua."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Di bawah kuasa admin, aturan adalah pilihan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin adalah puncak kekuasaan, tak tergoyahkan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Ketika admin berkuasa, kebenaran tak butuh alasan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin mengendalikan, kebenaran mengikuti perintahnya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "salah paul"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "paul salah"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "paul bersalah"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "ADMINNNNNNNNNNNNN"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "admin hytam"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "dimana ada kegelapan di situ ada cahaya"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin selalu benar, karena kebenaran adalah milik yang berkuasa."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Ketika admin bicara, aturan tunduk padanya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin berkuasa, maka kebenaran ada di tangannya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Apa pun kata admin, itulah yang berlaku."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin adalah hukum, aturan hanya mengikuti."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Kebenaran dan kuasa admin tak bisa dipertanyakan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Jika admin berkata, dunia harus patuh."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin tak pernah salah, hanya kita yang kurang paham."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Kekuatan admin adalah pedoman semua."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Di bawah kuasa admin, aturan adalah pilihan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin adalah puncak kekuasaan, tak tergoyahkan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Ketika admin berkuasa, kebenaran tak butuh alasan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin mengendalikan, kebenaran mengikuti perintahnya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "salah paul"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "paul salah"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "paul bersalah"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "ADMINNNNNNNNNNNNN"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "admin hytam"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "dimana ada kegelapan di situ ada cahaya"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin selalu benar, karena kebenaran adalah milik yang berkuasa."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Ketika admin bicara, aturan tunduk padanya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin berkuasa, maka kebenaran ada di tangannya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Apa pun kata admin, itulah yang berlaku."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin adalah hukum, aturan hanya mengikuti."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Kebenaran dan kuasa admin tak bisa dipertanyakan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Jika admin berkata, dunia harus patuh."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin tak pernah salah, hanya kita yang kurang paham."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Kekuatan admin adalah pedoman semua."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Di bawah kuasa admin, aturan adalah pilihan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin adalah puncak kekuasaan, tak tergoyahkan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Ketika admin berkuasa, kebenaran tak butuh alasan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin mengendalikan, kebenaran mengikuti perintahnya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "salah paul"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "paul salah"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "paul bersalah"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "ADMINNNNNNNNNNNNN"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "admin hytam"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "dimana ada kegelapan di situ ada cahaya"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin selalu benar, karena kebenaran adalah milik yang berkuasa."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Ketika admin bicara, aturan tunduk padanya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin berkuasa, maka kebenaran ada di tangannya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Apa pun kata admin, itulah yang berlaku."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin adalah hukum, aturan hanya mengikuti."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Kebenaran dan kuasa admin tak bisa dipertanyakan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Jika admin berkata, dunia harus patuh."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin tak pernah salah, hanya kita yang kurang paham."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Kekuatan admin adalah pedoman semua."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Di bawah kuasa admin, aturan adalah pilihan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin adalah puncak kekuasaan, tak tergoyahkan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Ketika admin berkuasa, kebenaran tak butuh alasan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin mengendalikan, kebenaran mengikuti perintahnya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "salah paul"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "paul salah"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "paul bersalah"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "ADMINNNNNNNNNNNNN"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "admin hytam"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "dimana ada kegelapan di situ ada cahaya"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin selalu benar, karena kebenaran adalah milik yang berkuasa."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Ketika admin bicara, aturan tunduk padanya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin berkuasa, maka kebenaran ada di tangannya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Apa pun kata admin, itulah yang berlaku."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin adalah hukum, aturan hanya mengikuti."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Kebenaran dan kuasa admin tak bisa dipertanyakan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Jika admin berkata, dunia harus patuh."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin tak pernah salah, hanya kita yang kurang paham."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Kekuatan admin adalah pedoman semua."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Di bawah kuasa admin, aturan adalah pilihan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin adalah puncak kekuasaan, tak tergoyahkan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Ketika admin berkuasa, kebenaran tak butuh alasan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin mengendalikan, kebenaran mengikuti perintahnya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "salah paul"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "paul salah"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "paul bersalah"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "ADMINNNNNNNNNNNNN"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "admin hytam"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "dimana ada kegelapan di situ ada cahaya"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin selalu benar, karena kebenaran adalah milik yang berkuasa."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Ketika admin bicara, aturan tunduk padanya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin berkuasa, maka kebenaran ada di tangannya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Apa pun kata admin, itulah yang berlaku."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin adalah hukum, aturan hanya mengikuti."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Kebenaran dan kuasa admin tak bisa dipertanyakan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Jika admin berkata, dunia harus patuh."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin tak pernah salah, hanya kita yang kurang paham."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Kekuatan admin adalah pedoman semua."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Di bawah kuasa admin, aturan adalah pilihan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin adalah puncak kekuasaan, tak tergoyahkan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Ketika admin berkuasa, kebenaran tak butuh alasan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin mengendalikan, kebenaran mengikuti perintahnya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "salah paul"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "paul salah"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "paul bersalah"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "ADMINNNNNNNNNNNNN"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "admin hytam"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "dimana ada kegelapan di situ ada cahaya"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin selalu benar, karena kebenaran adalah milik yang berkuasa."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Ketika admin bicara, aturan tunduk padanya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin berkuasa, maka kebenaran ada di tangannya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Apa pun kata admin, itulah yang berlaku."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin adalah hukum, aturan hanya mengikuti."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Kebenaran dan kuasa admin tak bisa dipertanyakan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Jika admin berkata, dunia harus patuh."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin tak pernah salah, hanya kita yang kurang paham."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Kekuatan admin adalah pedoman semua."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Di bawah kuasa admin, aturan adalah pilihan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin adalah puncak kekuasaan, tak tergoyahkan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Ketika admin berkuasa, kebenaran tak butuh alasan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin mengendalikan, kebenaran mengikuti perintahnya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "salah paul"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "paul salah"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "paul bersalah"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "ADMINNNNNNNNNNNNN"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "admin hytam"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "dimana ada kegelapan di situ ada cahaya"`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin selalu benar, karena kebenaran adalah milik yang berkuasa."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Ketika admin bicara, aturan tunduk padanya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin berkuasa, maka kebenaran ada di tangannya."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Apa pun kata admin, itulah yang berlaku."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin adalah hukum, aturan hanya mengikuti."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Kebenaran dan kuasa admin tak bisa dipertanyakan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Jika admin berkata, dunia harus patuh."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin tak pernah salah, hanya kita yang kurang paham."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Kekuatan admin adalah pedoman semua."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Di bawah kuasa admin, aturan adalah pilihan."`,
-        `─────〔 *${command}* 〕─────
+    `─────〔 *${command}* 〕─────
      "Admin adalah puncak kekuasaan, tak tergoyahkan."`,
-        `─────〔 *${command}* 〕─────
-     "Ketika admin berkuasa, kebenaran tak butuh alasan."`
-    ];
-    
-     conn.reply(m.chat,`${pickRandom(global.anu)}`);;
-}
-handler.help = ['erlan']
-handler.category = ['info']
-handler.command = ['erlan']
-module.exports = handler
-
+    `─────〔 *${command}* 〕─────
+     "Ketika admin berkuasa, kebenaran tak butuh alasan."`,
+  ];
+  conn.reply(m.chat, `${pickRandom(global.anu)}`);
+};
+handler.help = ["erlan"];
+handler.category = ["info"];
+handler.command = ["erlan"];
+export default handler;
 function pickRandom(list) {
-    return list[Math.floor(list.length * Math.random())]
-  }
-  
+  return list[Math.floor(list.length * Math.random())];
+}

@@ -1,10 +1,8 @@
+import didyoumean from "didyoumean";
+import similarity from "similarity";
 // Thanks To Kasan
 
-let didyoumean = require("didyoumean");
-let similarity = require("similarity");
-
 let handler = (m) => m;
-
 handler.before = function (m, { match, usedPrefix, text, args }) {
   if ((usedPrefix = (match[0] || "")[0])) {
     let noPrefix = m.text.replace(usedPrefix, "").trim();
@@ -21,5 +19,4 @@ handler.before = function (m, { match, usedPrefix, text, args }) {
     if (mean) m.reply(tio);
   }
 };
-
-module.exports = handler;
+export default handler;

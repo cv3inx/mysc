@@ -1,5 +1,5 @@
-// /* 
-//     Made by https://github.com/syahrularranger 
+// /*
+//     Made by https://github.com/syahrularranger
 //     Jangan di hapus credit nya :)
 // */
 // let timeout = 60000
@@ -16,7 +16,7 @@
 
 // @${m.sender.split`@`[0]} menantang @${m.mentionedJid[0].split`@`[0]} untuk bermain suit
 
-// Silahkan @${m.mentionedJid[0].split`@`[0]} 
+// Silahkan @${m.mentionedJid[0].split`@`[0]}
 // `.trim()
 //   let footer = `Ketik "terima/ok/gas" untuk memulai suit\nKetik "tolak/gabisa/nanti" untuk menolak`
 //   conn.suit[id] = {

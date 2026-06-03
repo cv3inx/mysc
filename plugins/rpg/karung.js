@@ -1,6 +1,6 @@
 let handler = async (m, { conn, usedPrefix }) => {
-	let user = global.db.data.users[m.sender]
-	let cap = `*━ ❨ Karung Hasil Mulung ❩ ━*
+  let user = global.db.data.users[m.sender];
+  let cap = `*━ ❨ Karung Hasil Mulung ❩ ━*
 
 => *Berikut Karung :*  @${m.sender.split`@`[0]}
 
@@ -9,14 +9,13 @@ let handler = async (m, { conn, usedPrefix }) => {
 *Kardus = [ ${user.kardus} ]*
 *Sampah = [ ${user.sampah} ]*
 
-Gunakan *${usedPrefix}sell* untuk dijual`
-
-	conn.reply(m.chat, cap, m, { mentions: await conn.parseMention(cap) } )
-}
-
-handler.help = ['karung']
-handler.category = ['rpg']
-handler.command = /^(karung)$/i
-handler.rpg = true
-
-module.exports = handler
+Gunakan *${usedPrefix}sell* untuk dijual`;
+  conn.reply(m.chat, cap, m, {
+    mentions: await conn.parseMention(cap),
+  });
+};
+handler.help = ["karung"];
+handler.category = ["rpg"];
+handler.command = /^(karung)$/i;
+handler.rpg = true;
+export default handler;

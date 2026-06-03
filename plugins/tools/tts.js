@@ -1,42 +1,43 @@
-let gtts = require('node-gtts');
-let fs = require('fs');
-let path = require('path');
-let { spawn } = require('child_process');
-
-const defaultLang = 'id';
+import gtts from "node-gtts";
+import fs from "fs";
+import path from "path";
+import { spawn } from "child_process";
+import { fileURLToPath as __f2p } from "url";
+import { dirname as __dn } from "path";
+const __filename = __f2p(import.meta.url);
+const __dirname = __dn(__filename);
+const defaultLang = "id";
 let handler = async (m, { conn, args }) => {
   try {
     let lang = args[0];
-    let text = args.slice(1).join(' ');
-    if ((args[0] || '').length !== 2) {
+    let text = args.slice(1).join(" ");
+    if ((args[0] || "").length !== 2) {
       lang = defaultLang;
-      text = args.join(' ');
+      text = args.join(" ");
     }
     if (!text && m.quoted && m.quoted.text) text = m.quoted.text;
-
     let res = await tts(text, lang);
-    conn.sendFile(m.chat, res, 'tts.opus', null, m, true);
+    conn.sendFile(m.chat, res, "tts.opus", null, m, true);
   } catch (e) {
-    m.reply('*Contoh:* .tts hello world');
+    m.reply("*Contoh:* .tts hello world");
   }
 };
-handler.help = ['tts <teks>'];
-handler.category = ['tools'];
+handler.help = ["tts <teks>"];
+handler.category = ["tools"];
 handler.command = /^tts$/i;
-module.exports = handler;
-
-function tts(text, lang = 'id') {
+export default handler;
+function tts(text, lang = "id") {
   console.log(lang, text);
   return new Promise((resolve, reject) => {
     let tts = gtts(lang);
-    let filePath = path.join(__dirname, '../tmp', (1 * new Date) + '.wav');
+    let filePath = path.join(__dirname, "../tmp", 1 * new Date() + ".wav");
     tts.save(filePath, text, (err, result) => {
       if (err) reject(err);
       else {
         fs.readFile(filePath, (err, data) => {
           if (err) reject(err);
           else {
-            fs.unlink(filePath, err => {
+            fs.unlink(filePath, (err) => {
               if (err) console.log(err);
             });
             resolve(data);

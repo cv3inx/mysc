@@ -1,7 +1,6 @@
 let handler = async (m, { conn, args }) => {
   let target = m.mentionedJid[0] || m.sender;
   let user = global.db.data.users[target];
-
   let armor = user.armor;
   let sword = user.sword;
   let fishingrod = user.fishingrod;
@@ -9,7 +8,6 @@ let handler = async (m, { conn, args }) => {
   let katana = user.katana;
   let bow = user.bow;
   let axe = user.axe;
-
   let capt = `
 *INVENTORY - USER*
 
@@ -80,18 +78,10 @@ let handler = async (m, { conn, args }) => {
 *Serigala* : Lv. ${user.serigala}
 *Phonix* : Lv. ${user.phonix}
 `;
-
-  conn.fakeReply(
-    m.chat,
-    capt,
-    "0@s.whatsapp.net",
-    "Inventory",
-    "status@broadcast",
-  );
+  conn.fakeReply(m.chat, capt, "0@s.whatsapp.net", "Inventory", "status@broadcast");
 };
-
 handler.help = ["inventory *@user*"];
 handler.category = ["rpg"];
 handler.command = /^inv|inventory$/i;
 handler.rpg = true;
-module.exports = handler;
+export default handler;

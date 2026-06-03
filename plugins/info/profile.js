@@ -1,10 +1,8 @@
-let PhoneNumber = require("awesome-phonenumber");
-let levelling = require("../lib/levelling");
-const { createHash } = require("crypto");
-
+import PhoneNumber from "awesome-phonenumber";
+import levelling from "../../lib/levelling.js";
+import { createHash } from "crypto";
 let handler = async (m, { conn, usedPrefix, command, text }) => {
   let who = m.sender;
-
   if (m.quoted) {
     who = m.quoted.sender;
   } else if (m.mentionedJid && m.mentionedJid[0]) {
@@ -15,11 +13,9 @@ let handler = async (m, { conn, usedPrefix, command, text }) => {
       who = input + "@s.whatsapp.net";
     }
   }
-
   if (!who.includes("@s.whatsapp.net")) {
     who = who.replace("@", "") + "@s.whatsapp.net";
   }
-
   if (!global.db.data.users[who]) {
     global.db.data.users[who] = {
       exp: 0,
@@ -38,7 +34,6 @@ let handler = async (m, { conn, usedPrefix, command, text }) => {
       banned: false,
     };
   }
-
   let user = global.db.data.users[who];
   let {
     name,
@@ -54,16 +49,13 @@ let handler = async (m, { conn, usedPrefix, command, text }) => {
     level,
     pasangan,
   } = user;
-
   let about = "";
   try {
     let status = await conn.fetchStatus(who);
     about = status.status || "";
   } catch {}
-
   let username = (await conn.getName(who)) || "User";
   let number = who.split("@")[0];
-
   let role =
     level <= 2
       ? "Newbie"
@@ -129,35 +121,25 @@ let handler = async (m, { conn, usedPrefix, command, text }) => {
                                                                   ? "2nd Lt. Grade 1"
                                                                   : level <= 280
                                                                     ? "2nd Lt. Grade 2"
-                                                                    : level <=
-                                                                        290
+                                                                    : level <= 290
                                                                       ? "2nd Lt. Grade 3"
-                                                                      : level <=
-                                                                          300
+                                                                      : level <= 300
                                                                         ? "2nd Lt. Grade 4"
-                                                                        : level <=
-                                                                            310
+                                                                        : level <= 310
                                                                           ? "2nd Lt. Grade 5"
-                                                                          : level <=
-                                                                              320
+                                                                          : level <= 320
                                                                             ? "1st Lt. Grade 1"
-                                                                            : level <=
-                                                                                330
+                                                                            : level <= 330
                                                                               ? "1st Lt. Grade 2"
-                                                                              : level <=
-                                                                                  340
+                                                                              : level <= 340
                                                                                 ? "1st Lt. Grade 3"
-                                                                                : level <=
-                                                                                    350
+                                                                                : level <= 350
                                                                                   ? "1st Lt. Grade 4"
-                                                                                  : level <=
-                                                                                      360
+                                                                                  : level <= 360
                                                                                     ? "1st Lt. Grade 5"
-                                                                                    : level <=
-                                                                                        370
+                                                                                    : level <= 370
                                                                                       ? "Major Grade 1"
-                                                                                      : level <=
-                                                                                          380
+                                                                                      : level <= 380
                                                                                         ? "Major Grade 2"
                                                                                         : level <=
                                                                                             390
@@ -211,11 +193,9 @@ let handler = async (m, { conn, usedPrefix, command, text }) => {
                                                                                                                             1000
                                                                                                                           ? "Legendary"
                                                                                                                           : "Master Legendary";
-
   let { min, xp, max } = levelling.xpRange(level, global.multiplier);
   let math = max - xp;
   let sn = createHash("md5").update(who).digest("hex");
-
   let str = `
 ┌─⊷ *PROFILE*
 ┃👤 • *Name:* ${username} ${registered ? `(${name})` : ""}
@@ -244,26 +224,23 @@ let handler = async (m, { conn, usedPrefix, command, text }) => {
 ┃🕐 • *Last Claim:* ${lastclaim > 0 ? new Date(lastclaim).toLocaleString("id-ID") : "-"}
 └──────────────
 `.trim();
-
   let mentionedJid = [who];
   if (pasangan) mentionedJid.push(pasangan);
-
   await conn.sendMessage(
     m.chat,
     {
       text: str,
       mentions: mentionedJid,
     },
-    { quoted: m },
+    {
+      quoted: m,
+    }
   );
 };
-
 handler.help = ["profile", "profil [@user]"];
 handler.category = ["info"];
 handler.command = /^profile?|profil$/i;
-
-module.exports = handler;
-
+export default handler;
 function msToDate(ms) {
   if (!ms || ms < 0) return "Permanent";
   let days = Math.floor(ms / 86400000);

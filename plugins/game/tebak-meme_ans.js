@@ -1,9 +1,7 @@
+import similarity from "similarity";
 let poin = 10000;
-const similarity = require("similarity");
 const threshold = 0.72;
-
 let handler = (m) => m;
-
 handler.before = async function (m) {
   let id = m.chat;
   if (!m.quoted) return !0;
@@ -17,7 +15,18 @@ handler.before = async function (m) {
   if (teksUser === Jawaban) {
     global.db.data.users[m.sender].money += this.tebakmeme[id][2];
     let caption3 = `*Benar!*\n+${this.tebakmeme[id][2]} money`;
-    conn.sendMessage(m.chat,  { image: { url: json.Img }, caption: caption3},{ quoted: m })
+    conn.sendMessage(
+      m.chat,
+      {
+        image: {
+          url: json.Img,
+        },
+        caption: caption3,
+      },
+      {
+        quoted: m,
+      }
+    );
     clearTimeout(this.tebakmeme[id][3]);
     delete this.tebakmeme[id];
   } else if (similarity(teksUser, Jawaban) >= threshold) {
@@ -27,6 +36,5 @@ handler.before = async function (m) {
   }
   return !0;
 };
-
 handler.exp = 0;
-module.exports = handler;
+export default handler;

@@ -1,42 +1,30 @@
-const uploadImage = require('../lib/uploadImage');
-const fetch = require('node-fetch');
-
+import uploadImage from "../../lib/uploadImage.js";
+import fetch from "node-fetch";
 let handler = async (m, { conn, usedPrefix, command }) => {
-    let q = m.quoted ? m.quoted : m;
-    let mime = (q.msg || q).mimetype || '';
-
-    if (!/image\/(jpe?g|png)/.test(mime)) {
-        throw `Balas gambar atau kirim gambar dengan caption *${usedPrefix + command}*`;
+  let q = m.quoted ? m.quoted : m;
+  let mime = (q.msg || q).mimetype || "";
+  if (!/image\/(jpe?g|png)/.test(mime)) {
+    throw `Balas gambar atau kirim gambar dengan caption *${usedPrefix + command}*`;
+  }
+  await m.reply("Sedang memproses gambar Anda...");
+  try {
+    let img = await q.download();
+    let mediaUrl = await uploadImage(img, "true");
+    if (!mediaUrl) throw "Gagal mengunggah gambar.";
+    const apiUrl = `https://api.betabotz.eu.org/api/maker/tofigurev2?url=${encodeURIComponent(mediaUrl)}&apikey=${lann}`;
+    let res = await fetch(apiUrl);
+    if (!res.ok) {
+      let errorText = await res.text();
+      throw `Gagal memproses gambar di API. Status: ${res.status}. Pesan: ${errorText}`;
     }
-
-    await m.reply('Sedang memproses gambar Anda...');
-
-    try {
-        let img = await q.download();
-        let mediaUrl = await uploadImage(img, "true");
-        if (!mediaUrl) throw 'Gagal mengunggah gambar.';
-
-        const apiUrl = `https://api.betabotz.eu.org/api/maker/tofigurev2?url=${encodeURIComponent(mediaUrl)}&apikey=${lann}`;
-        
-        let res = await fetch(apiUrl);
-
-        if (!res.ok) {
-            let errorText = await res.text();
-            throw `Gagal memproses gambar di API. Status: ${res.status}. Pesan: ${errorText}`;
-        }
-
-        let imageBuffer = await res.buffer();
-
-        await conn.sendFile(m.chat, imageBuffer, 'figure.jpg', 'Ini hasilnya!', m);
-
-    } catch (e) {
-        console.error(e);
-        m.reply(`Terjadi kesalahan: ${e.message}`);
-    }
+    let imageBuffer = await res.buffer();
+    await conn.sendFile(m.chat, imageBuffer, "figure.jpg", "Ini hasilnya!", m);
+  } catch (e) {
+    console.error(e);
+    m.reply(`Terjadi kesalahan: ${e.message}`);
+  }
 };
-
-handler.help = ['tofigure2'];
-handler.category = ['maker', 'tools'];
+handler.help = ["tofigure2"];
+handler.category = ["maker", "tools"];
 handler.command = /^(tofigure2)$/i;
-
-module.exports = handler;
+export default handler;

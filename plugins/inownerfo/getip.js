@@ -1,13 +1,10 @@
-const fetch = require('node-fetch');
-
+import fetch from "node-fetch";
 let handler = async (m, { conn }) => {
-  let ip = await fetch(`https://api.betabotz.eu.org/ip`).then(response => response.text());
-  let message = `your ip: ${ip}`
-m.reply(message)
+  let ip = await fetch(`https://api.betabotz.eu.org/ip`).then((response) => response.text());
+  let message = `your ip: ${ip}`;
+  m.reply(message);
 };
-
-handler.help = ['getip']
-handler.category = ['inownerfo']
+handler.help = ["getip"];
+handler.category = ["inownerfo"];
 handler.command = /^(getip)$/i;
-
-module.exports = handler;
+export default handler;

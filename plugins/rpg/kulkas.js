@@ -1,8 +1,6 @@
-let handler = async (m, {command, usedPrefix, args}) => {
-
-	let user = global.db.data.users[m.sender]
-	
-    const list = `╭───────────────
+let handler = async (m, { command, usedPrefix, args }) => {
+  let user = global.db.data.users[m.sender];
+  const list = `╭───────────────
 │⬡ 🍖 *Ayambakar* : ${user.ayambakar}
 │⬡ 🍖 *ikan bakar* : ${user.ikanbakar}
 │⬡ 🍖 *lele bakar* : ${user.lelebakar}
@@ -23,12 +21,11 @@ let handler = async (m, {command, usedPrefix, args}) => {
 │⬡ 💉 *Bandage* : ${user.bandage}
 │⬡ ☘️ *Ganja* : ${user.ganja}
 │⬡ 🍺 *Soda* : ${user.soda}
-╰───────────────`
-m.reply(list) 
-
-}
-handler.help = handler.command = ['kulkas']
-handler.category = ['rpg']
-handler.register = true
-handler.rpg = true
-module.exports = handler
+╰───────────────`;
+  m.reply(list);
+};
+handler.help = handler.command = ["kulkas"];
+handler.category = ["rpg"];
+handler.register = true;
+handler.rpg = true;
+export default handler;
