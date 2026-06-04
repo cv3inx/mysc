@@ -10,7 +10,7 @@ let handler = async (m, { conn, command, usedPrefix, text }) => {
   let buffer = await res.buffer();
   let filePath = "./tmp/tmp-sticker.png";
   fs.writeFileSync(filePath, buffer);
-  m.reply(stiker_wait);
+  m.reply(Config.stiker_wait);
   let encmedia = await conn.sendImageAsSticker(m.chat, buffer, m, {
     packname: Config.packname,
     author: Config.author,

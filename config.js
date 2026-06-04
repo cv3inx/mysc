@@ -20,6 +20,7 @@ global.Config = {
   wm: "// @cv3inx",
   wait: "*Please Wait...*",
   eror: "_*An unknown error on server side*_",
+  stiker_wait: "*⫹⫺ Stiker sedang dibuat...*",
 
   // Media
   qris: "https://cdn.filn.pp.ua/uploads/betabotzapi/41616.jpg",
