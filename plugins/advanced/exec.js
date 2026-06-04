@@ -1,9 +1,10 @@
 import syntaxerror from "syntax-error";
 import util from "util";
-import { createRequire } from "module";
 
-// ESM has no global `require`; recreate one so eval'd code can still require().
-const require = createRequire(import.meta.url);
+// Pure ESM: no synchronous `require`. The eval'd code runs inside an async
+// function, so module loading is exposed as `__import` (dynamic import).
+// Usage in eval: `=> (await __import("node-fetch")).default`
+const __import = (name) => import(name);
 const handler = async function (m, _2) {
   let { conn, usedPrefix, noPrefix, args, groupMetadata } = _2;
   let _return;
@@ -19,7 +20,7 @@ const handler = async function (m, _2) {
       "print",
       "m",
       "handler",
-      "require",
+      "__import",
       "conn",
       "Array",
       "process",
@@ -39,7 +40,7 @@ const handler = async function (m, _2) {
       },
       m,
       handler,
-      require,
+      __import,
       conn,
       CustomArray,
       process,

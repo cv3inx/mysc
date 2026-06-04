@@ -3,10 +3,8 @@ import path from "path";
 import fs from "fs";
 import os from "os";
 import express from "express";
-import { createRequire } from "module";
 import { fileURLToPath as __f2p } from "url";
 import { dirname as __dn } from "path";
-const require = createRequire(import.meta.url);
 const __filename = __f2p(import.meta.url);
 const __dirname = __dn(__filename);
 const app = express();
@@ -103,11 +101,9 @@ function start(file) {
     }
     console.log("\x1b[33m%s\x1b[0m", `🟡 Found ${files.length} plugins in folder ${pluginsFolder}`);
     try {
-      require.resolve("baileys");
-      console.log(
-        "\x1b[33m%s\x1b[0m",
-        `🟡 Baileys library version ${require("baileys/package.json").version} is installed`
-      );
+      const pkgPath = path.join(__dirname, "node_modules", "baileys", "package.json");
+      const { version } = JSON.parse(fs.readFileSync(pkgPath, "utf8"));
+      console.log("\x1b[33m%s\x1b[0m", `🟡 Baileys library version ${version} is installed`);
     } catch (e) {
       console.error("\x1b[31m%s\x1b[0m", `❌ Baileys library is not installed`);
     }
