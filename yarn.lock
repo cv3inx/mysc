@@ -2,24 +2,6 @@
 # yarn lockfile v1
 
 
-"@adiwajshing/baileys@github:cv3inx/Baileys":
-  version "0.3.15"
-  resolved "https://codeload.github.com/cv3inx/Baileys/tar.gz/2e9b6ba7b48ca2f84de6645b09e21405faad091d"
-  dependencies:
-    "@adiwajshing/keyed-db" "^0.2.4"
-    "@cacheable/node-cache" "^1.4.0"
-    "@hapi/boom" "^9.1.3"
-    async-mutex "^0.5.0"
-    fflate "^0.8.2"
-    libsignal "^6.0.0"
-    lru-cache "^11.2.6"
-    music-metadata "^11.12.3"
-    p-queue "^9.1.0"
-    pino "^9.6.0"
-    protobufjs "^7.5.6"
-    whatsapp-rust-bridge "0.5.5"
-    ws "^8.19.0"
-
 "@adiwajshing/keyed-db@^0.2.4":
   version "0.2.4"
   resolved "https://registry.yarnpkg.com/@adiwajshing/keyed-db/-/keyed-db-0.2.4.tgz#2a09e88fce20b2672deb60a7750c5fe3ab0dfd99"
@@ -304,7 +286,7 @@
   resolved "https://registry.yarnpkg.com/@exodus/bytes/-/bytes-1.15.1.tgz#b13bc464ca162c17abf0837fb3a11aeab79e45d1"
   integrity sha512-S6mL0yNB/Abt9Ei4tq8gDhcczc4S3+vQ4ra7vxnAf+YHC02srtqxKKZghx2Dq6p0e66THKwR6r8N6P95wEty7Q==
 
-"@hapi/boom@^9.1.3":
+"@hapi/boom@^9.1.3", "@hapi/boom@^9.1.4":
   version "9.1.4"
   resolved "https://registry.yarnpkg.com/@hapi/boom/-/boom-9.1.4.tgz#1f9dad367c6a7da9f8def24b4a986fc5a7bd9db6"
   integrity sha512-Ls1oH8jaN1vNsqcaHVYJrKmgMcKsC1wcp8bujvXrHaAqD2iDYq3HoOwsxwo09Cuda5R5nC0o0IxlrlTuvPuzSw==
@@ -1335,6 +1317,24 @@ axios@^1.13.6, axios@^1.17.0, axios@^1.4.0:
     form-data "^4.0.5"
     https-proxy-agent "^5.0.1"
     proxy-from-env "^2.1.0"
+
+"baileys@github:cv3inx/Baileys":
+  version "0.3.15"
+  resolved "https://codeload.github.com/cv3inx/Baileys/tar.gz/2e9b6ba7b48ca2f84de6645b09e21405faad091d"
+  dependencies:
+    "@adiwajshing/keyed-db" "^0.2.4"
+    "@cacheable/node-cache" "^1.4.0"
+    "@hapi/boom" "^9.1.3"
+    async-mutex "^0.5.0"
+    fflate "^0.8.2"
+    libsignal "^6.0.0"
+    lru-cache "^11.2.6"
+    music-metadata "^11.12.3"
+    p-queue "^9.1.0"
+    pino "^9.6.0"
+    protobufjs "^7.5.6"
+    whatsapp-rust-bridge "0.5.5"
+    ws "^8.19.0"
 
 balanced-match@^1.0.0:
   version "1.0.2"
