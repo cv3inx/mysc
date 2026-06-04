@@ -14,16 +14,6 @@ const handler = async function (m, { conn, text }) {
         m.chat,
         {
           text: "⬣───「 *Elaina* 」───⬣" + "\n\n" + `Hello!! Penyihir hebat siap membantu!!`,
-          contextInfo: {
-            externalAdReply: {
-              title: "Elaina",
-              body: "",
-              thumbnailUrl: `${pickRandom(img)}`,
-              sourceUrl: null,
-              mediaType: 1,
-              renderLargerThumbnail: true,
-            },
-          },
         },
         {
           quoted: m,
@@ -44,16 +34,6 @@ const handler = async function (m, { conn, text }) {
       m.chat,
       {
         text: "⬣───「 *Elaina* 」───⬣" + "\n\n" + `bye bye~~~`,
-        contextInfo: {
-          externalAdReply: {
-            title: "Elaina",
-            body: "",
-            thumbnailUrl: `${pickRandom(img)}`,
-            sourceUrl: null,
-            mediaType: 1,
-            renderLargerThumbnail: true,
-          },
-        },
       },
       {
         quoted: m,
@@ -122,16 +102,6 @@ Sihir itu keren, sih, tapi bukan berarti bisa sembarangan dipakai. Aku lebih suk
           m.chat,
           {
             text: "⬣───「 *Elaina* 」───⬣" + "\n\n" + res.result,
-            contextInfo: {
-              externalAdReply: {
-                title: "Elaina",
-                body: "",
-                thumbnailUrl: `${pickRandom(img)}`,
-                sourceUrl: null,
-                mediaType: 1,
-                renderLargerThumbnail: true,
-              },
-            },
           },
           {
             quoted: m,

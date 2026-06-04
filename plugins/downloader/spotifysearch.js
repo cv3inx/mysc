@@ -21,16 +21,6 @@ const handler = async function (m, { text, conn, usedPrefix, command }) {
       {
         extendedTextMessage: {
           text: teks,
-          contextInfo: {
-            externalAdReply: {
-              title: "",
-              mediaType: 1,
-              previewType: 0,
-              renderLargerThumbnail: true,
-              thumbnailUrl: "https://www.scdn.co/i/_global/open-graph-default.png",
-              sourceUrl: "",
-            },
-          },
           mentions: [m.sender],
         },
       },

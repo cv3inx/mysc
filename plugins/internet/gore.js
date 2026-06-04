@@ -16,16 +16,6 @@ ${res.result.title}\n
     m.chat,
     {
       text: anu,
-      contextInfo: {
-        externalAdReply: {
-          title: "RANDOM GORE",
-          body: "",
-          renderLargerThumbnail: true,
-          thumbnailUrl: "https://telegra.ph/file/13912a80a67472cad91c3.jpg",
-          sourceUrl: null,
-          mediaType: 1,
-        },
-      },
       mentions: [m.sender],
     },
     {}

@@ -14,16 +14,6 @@ const handler = async function (m, { conn, text }) {
         m.chat,
         {
           text: "⬣───「 *MAHIRU* 」───⬣" + "\n\n" + `uhhmm.. ada apa? aku bisa bantu kok...`,
-          contextInfo: {
-            externalAdReply: {
-              title: "mahiru",
-              body: "",
-              thumbnailUrl: `${pickRandom(img)}`,
-              sourceUrl: null,
-              mediaType: 1,
-              renderLargerThumbnail: true,
-            },
-          },
         },
         {
           quoted: m,
@@ -44,16 +34,6 @@ const handler = async function (m, { conn, text }) {
       m.chat,
       {
         text: "⬣───「 *MAHIRU* 」───⬣" + "\n\n" + `bye bye~~~`,
-        contextInfo: {
-          externalAdReply: {
-            title: "mahiru",
-            body: "",
-            thumbnailUrl: `${pickRandom(img)}`,
-            sourceUrl: null,
-            mediaType: 1,
-            renderLargerThumbnail: true,
-          },
-        },
       },
       {
         quoted: m,
@@ -122,16 +102,6 @@ Dia mandiri dan sangat terampil dalam pekerjaan rumah tangga, seperti memasak da
           m.chat,
           {
             text: "⬣───「 *MAHIRU* 」───⬣" + "\n\n" + res.result,
-            contextInfo: {
-              externalAdReply: {
-                title: "mahiru",
-                body: "",
-                thumbnailUrl: `${pickRandom(img)}`,
-                sourceUrl: null,
-                mediaType: 1,
-                renderLargerThumbnail: true,
-              },
-            },
           },
           {
             quoted: m,

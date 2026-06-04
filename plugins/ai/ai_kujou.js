@@ -14,16 +14,6 @@ const handler = async function (m, { conn, text }) {
         m.chat,
         {
           text: "⬣───「 *KUJOU* 」───⬣" + "\n\n" + `Oh, tentu saja. Apa yang bisa kubantu?`,
-          contextInfo: {
-            externalAdReply: {
-              title: "Kujou",
-              body: "",
-              thumbnailUrl: `${pickRandom(img)}`,
-              sourceUrl: null,
-              mediaType: 1,
-              renderLargerThumbnail: true,
-            },
-          },
         },
         {
           quoted: m,
@@ -44,16 +34,6 @@ const handler = async function (m, { conn, text }) {
       m.chat,
       {
         text: "⬣───「 *KUJOU* 」───⬣" + "\n\n" + `terima kasihh...`,
-        contextInfo: {
-          externalAdReply: {
-            title: "Kujou",
-            body: "",
-            thumbnailUrl: `${pickRandom(img)}`,
-            sourceUrl: null,
-            mediaType: 1,
-            renderLargerThumbnail: true,
-          },
-        },
       },
       {
         quoted: m,
@@ -119,16 +99,6 @@ Sifat Pemimpin: Sebagai seorang pemimpin, Alisa memiliki kemampuan untuk memimpi
           m.chat,
           {
             text: "⬣───「 *KUJOU* 」───⬣" + "\n\n" + res.result,
-            contextInfo: {
-              externalAdReply: {
-                title: "Kujou",
-                body: "",
-                thumbnailUrl: `${pickRandom(img)}`,
-                sourceUrl: null,
-                mediaType: 1,
-                renderLargerThumbnail: true,
-              },
-            },
           },
           {
             quoted: m,

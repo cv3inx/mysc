@@ -14,16 +14,6 @@ const handler = async function (m, { conn, text }) {
         m.chat,
         {
           text: "⬣───「 *PLANA* 」───⬣" + "\n\n" + `Halo sensei! plana siap membantu sensei`,
-          contextInfo: {
-            externalAdReply: {
-              title: "plana",
-              body: "",
-              thumbnailUrl: `${pickRandom(img)}`,
-              sourceUrl: null,
-              mediaType: 1,
-              renderLargerThumbnail: true,
-            },
-          },
         },
         {
           quoted: m,
@@ -44,16 +34,6 @@ const handler = async function (m, { conn, text }) {
       m.chat,
       {
         text: "⬣───「 *PLANA* 」───⬣" + "\n\n" + `Senang sudah membantu sensei`,
-        contextInfo: {
-          externalAdReply: {
-            title: "plana",
-            body: "",
-            thumbnailUrl: `${pickRandom(img)}`,
-            sourceUrl: null,
-            mediaType: 1,
-            renderLargerThumbnail: true,
-          },
-        },
       },
       {
         quoted: m,
@@ -112,16 +92,6 @@ export default {
           m.chat,
           {
             text: "⬣───「 *PLANA* 」───⬣" + "\n\n" + res.result,
-            contextInfo: {
-              externalAdReply: {
-                title: "plana",
-                body: "",
-                thumbnailUrl: `${pickRandom(img)}`,
-                sourceUrl: null,
-                mediaType: 1,
-                renderLargerThumbnail: true,
-              },
-            },
           },
           {
             quoted: m,

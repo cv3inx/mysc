@@ -10,14 +10,6 @@ function listAfkHandler(m, { conn }) {
   if (users.length > 0) {
     conn.sendMessage(m.chat, {
       text: `*LIST AFK* :\n\n ${users.join("\n\n")}`,
-      contextInfo: {
-        externalAdReply: {
-          title: "list afk user",
-          thumbnailUrl: "https://api.betabotz.eu.org/api/tools/get-upload?id=f/mzx1qcg.jpg",
-          mediaType: 1,
-          renderLargerThumbnail: true,
-        },
-      },
     });
   } else {
     conn.reply(m.chat, "Tidak ada pengguna yang sedang AFK saat ini.", m);

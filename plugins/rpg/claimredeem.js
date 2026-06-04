@@ -14,22 +14,7 @@ const handler = async function (m, { conn, text, usedPrefix, command }) {
       m.chat,
       `Kamu sudah melakukan redeem baru-baru ini. Tunggu ${remainingTimeString} lagi sebelum bisa redeem kembali.`,
       m,
-      {
-        contextInfo: {
-          externalAdReply: {
-            title: "Betabotz-MD2",
-            body: "Redeem Code Bot Whatsapp",
-            thumbnail: await axios
-              .get("https://www.pic.surf/3wrz", {
-                responseType: "arraybuffer",
-              })
-              .then((res) => res.data),
-            sourceUrl: Config.gc,
-            mediaType: 1,
-            renderLargerThumbnail: true,
-          },
-        },
-      }
+      {}
     );
   }
   if (!db.data.redeem || !db.data.redeem.code) {
@@ -64,22 +49,7 @@ const handler = async function (m, { conn, text, usedPrefix, command }) {
 ➕ Money: ${reward.money}
 
 *By Bot Whatsapp*`;
-  conn.reply(m.chat, successMessage, m, {
-    contextInfo: {
-      externalAdReply: {
-        title: "Betabotz-MD2",
-        body: "Redeem Code By Bot Whatsapp",
-        thumbnail: await axios
-          .get("https://www.pic.surf/3wrz", {
-            responseType: "arraybuffer",
-          })
-          .then((res) => res.data),
-        sourceUrl: Config.gc,
-        mediaType: 1,
-        renderLargerThumbnail: true,
-      },
-    },
-  });
+  conn.reply(m.chat, successMessage, m, {});
 };
 export default {
   command: ["claimredeem"],

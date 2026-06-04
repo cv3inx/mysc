@@ -17,16 +17,6 @@ async function handler(m, { conn, usedPrefix, command }) {
         m.chat,
         {
           text: res.result,
-          contextInfo: {
-            externalAdReply: {
-              title: "Img2Prompt",
-              body: "",
-              thumbnailUrl: "https://telegra.ph/file/dbb8cc0a157e3aa856877.jpg",
-              sourceUrl: "https://api.betabotz.eu.org",
-              mediaType: 1,
-              renderLargerThumbnail: true,
-            },
-          },
         },
         {
           quoted: m,

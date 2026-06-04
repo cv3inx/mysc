@@ -312,17 +312,7 @@ const handler = async function (m, { conn, usedPrefix, owner }) {
 🗑️ *Sampah:* ${sampah}${potion == 0 ? "" : "\n🧪 *Potion:* " + potion + ""}${diamond == 0 ? "" : "\n💎 *Diamond:* " + diamond + ""}${common == 0 ? "" : "\n📦 *Common crate:* " + common + ""}${uncommon == 0 ? "" : "\n🎁 *Uncommon crate:* " + uncommon + ""}
 `.trim();
         setTimeout(() => {
-          conn.reply(m.chat, str, m, {
-            contextInfo: {
-              externalAdReply: {
-                mediaType: 1,
-                title: "BETABOTZ RPG",
-                thumbnailUrl: "https://telegra.ph/file/221ec27b2997f203569eb.jpg",
-                renderLargerThumbnail: true,
-                sourceUrl: "",
-              },
-            },
-          });
+          conn.reply(m.chat, str, m, {});
         }, 0);
         setTimeout(() => {
           conn.reply(m.chat, rendem, m);

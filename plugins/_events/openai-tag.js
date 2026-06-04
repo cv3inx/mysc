@@ -88,17 +88,6 @@ export default {
                     url: audioUrl.result.mp3,
                   },
                   mimetype: "audio/mpeg",
-                  contextInfo: {
-                    externalAdReply: {
-                      title: convert.title,
-                      body: "",
-                      thumbnailUrl: convert.image,
-                      sourceUrl: audioUrl.mp3,
-                      mediaType: 1,
-                      showAdAttribution: false,
-                      renderLargerThumbnail: true,
-                    },
-                  },
                 },
                 {
                   quoted: m,
@@ -159,17 +148,6 @@ export default {
                         url: videoUrl.result.mp4,
                       },
                       mimetype: "video/mp4",
-                      contextInfo: {
-                        externalAdReply: {
-                          title: convert.title,
-                          body: "",
-                          thumbnailUrl: convert.image,
-                          sourceUrl: videoUrl.mp4,
-                          mediaType: 1,
-                          showAdAttribution: false,
-                          renderLargerThumbnail: true,
-                        },
-                      },
                     },
                     {
                       quoted: m,

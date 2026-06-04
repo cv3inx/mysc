@@ -489,17 +489,6 @@ async function _spotify(link, m) {
             url: url,
           },
           mimetype: "audio/mpeg",
-          contextInfo: {
-            externalAdReply: {
-              title: title,
-              body: "",
-              thumbnailUrl: thumbnail,
-              sourceUrl: url,
-              mediaType: 1,
-              showAdAttribution: false,
-              renderLargerThumbnail: true,
-            },
-          },
         },
         {
           quoted: m,
