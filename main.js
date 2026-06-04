@@ -197,20 +197,6 @@ if (!opts.test && global.db) {
   }, 30 * 1000);
 }
 
-// wipe the dead session folder and re-init a fresh in-memory auth state, then
-// point connectionOptions.auth at it. Without the re-init, an in-process
-// reconnect would reuse the stale (logged-out) creds and loop on 401.
-async function resetSession() {
-  try {
-    fs.rmSync(authFolder, { recursive: true, force: true });
-  } catch {}
-  ({ state: authState, saveCreds } = await useMultiFileAuthState(authFolder));
-  connectionOptions.auth = {
-    creds: authState.creds,
-    keys: makeCacheableSignalKeyStore(authState.keys, logger),
-  };
-}
-
 // re-entrancy guard: a single close event must trigger exactly ONE reconnect.
 // Without this, every "close" stacks another reloadHandler(true) → sockets
 // pile up → each closes again → the cascading 401 reconnect loop.
@@ -279,17 +265,19 @@ async function connectionUpdate(update) {
         isRestarting = false;
         return void global.reloadHandler(true).catch(console.error);
 
-      // fatal — the session is dead. Wipe it, re-init fresh auth, then
-      // reconnect in-process so the pairing flow runs again on a clean state.
+      // fatal — the session is dead. Do NOT auto-delete the session folder;
+      // stop and let the user clear it manually then restart.
       case DisconnectReason.loggedOut:
       case DisconnectReason.badSession:
       case DisconnectReason.forbidden:
       case DisconnectReason.multideviceMismatch:
-        console.log(chalk.red(`-- ❌ Sesi tidak valid (${reason}), reset & pairing ulang... --`));
-        await resetSession();
-        await delay(2000);
+        console.log(
+          chalk.red(
+            `-- ❌ Sesi tidak valid (${reason}). Hapus folder '${authFolder}' secara manual lalu restart untuk pairing ulang. --`
+          )
+        );
         isRestarting = false;
-        return void global.reloadHandler(true).catch(console.error);
+        return;
 
       default:
         console.log(

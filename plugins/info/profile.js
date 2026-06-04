@@ -202,7 +202,7 @@ const handler = async function (m, { conn, usedPrefix, command, text }) {
 ┃@${number}
 ┃📝 • *About:* ${about || "Tidak ada bio"}
 ┃❤️ • *Pasangan:* ${pasangan ? `@${pasangan.split("@")[0]}` : "Jomblo"}
-┃📞 • *Number:* ${parsePhoneNumber("+" + number).number.international}
+┃📞 • *Number:* ${parsePhoneNumber("+" + number)?.number?.international || "+" + number}
 ┃🔗 • *Link:* https://wa.me/${number}
 ┃🔢 • *Serial:* ${sn}
 ┃🎂 • *Umur:* ${registered ? age + " tahun" : "-"}
