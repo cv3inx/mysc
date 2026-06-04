@@ -6,7 +6,7 @@ global.Config = {
   mods: ["6281289694906"],
   prems: ["6281289694906"],
   botNumber: "6281289694906",
-  
+
   // Info Owner
   nameowner: "LANN",
   numberowner: "6281289694906",
