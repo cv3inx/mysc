@@ -469,416 +469,419 @@ ${usedPrefix}${command} ${text}`
     global.dungeon[room.id] = room;
   }
 }
-handler.before = function (m) {
-  global.dungeon = global.dungeon ? global.dungeon : {};
-  let room = Object.values(global.dungeon).find(
-    (room) =>
-      room.id.startsWith("dungeon-") &&
-      [room.game.player1, room.game.player2, room.game.player3, room.game.player4].includes(
-        m.sender
-      ) &&
-      room.state == "WAITING"
-  );
-  if (room) {
-    let p1 = room.game.player1 || "";
-    let p2 = room.game.player2 || "";
-    let p3 = room.game.player3 || "";
-    let p4 = room.game.player4 || "";
-    let c1 = room.player1 || "";
-    let c2 = room.player2 || "";
-    let c3 = room.player3 || "";
-    let c4 = room.player4 || "";
-    let PLAYER = [room.game.player1];
-    if (room.game.player2) PLAYER.push(room.game.player2);
-    if (room.game.player3) PLAYER.push(room.game.player3);
-    if (room.game.player4) PLAYER.push(room.game.player4);
-    let P = data(PLAYER);
-    if (/^(sendiri|dewean|solo)$/i.test(m.text.toLowerCase())) {
-      let lmao =
-        "Kamu tidak bisa bermain sendiri karena memiliki partner. Silakan ketik *gass* untuk bermain dengan partner lainnya...";
-      conn.sendMessage(
-        m.chat,
-        {
-          image: {
-            url: "https://telegra.ph/file/750e79e2764d529aea52e.jpg",
+export default {
+  command: /^(dungeon)$/i,
+  category: ["rpg"],
+  isMods: false,
+  rpg: true,
+  before: function (m) {
+    global.dungeon = global.dungeon ? global.dungeon : {};
+    let room = Object.values(global.dungeon).find(
+      (room) =>
+        room.id.startsWith("dungeon-") &&
+        [room.game.player1, room.game.player2, room.game.player3, room.game.player4].includes(
+          m.sender
+        ) &&
+        room.state == "WAITING"
+    );
+    if (room) {
+      let p1 = room.game.player1 || "";
+      let p2 = room.game.player2 || "";
+      let p3 = room.game.player3 || "";
+      let p4 = room.game.player4 || "";
+      let c1 = room.player1 || "";
+      let c2 = room.player2 || "";
+      let c3 = room.player3 || "";
+      let c4 = room.player4 || "";
+      let PLAYER = [room.game.player1];
+      if (room.game.player2) PLAYER.push(room.game.player2);
+      if (room.game.player3) PLAYER.push(room.game.player3);
+      if (room.game.player4) PLAYER.push(room.game.player4);
+      let P = data(PLAYER);
+      if (/^(sendiri|dewean|solo)$/i.test(m.text.toLowerCase())) {
+        let lmao =
+          "Kamu tidak bisa bermain sendiri karena memiliki partner. Silakan ketik *gass* untuk bermain dengan partner lainnya...";
+        conn.sendMessage(
+          m.chat,
+          {
+            image: {
+              url: "https://telegra.ph/file/750e79e2764d529aea52e.jpg",
+            },
+            caption: lmao,
+            mentions: [m.sender],
           },
-          caption: lmao,
-          mentions: [m.sender],
-        },
-        {
-          quoted: m,
-        }
-      );
-      if (room.player2 || room.player3 || room.player4)
-        return this.sendMessage(m.chat, lmao, {
-          quoted: m,
-        });
-      room.state = "PLAYING";
-      let str = `
+          {
+            quoted: m,
+          }
+        );
+        if (room.player2 || room.player3 || room.player4)
+          return this.sendMessage(m.chat, lmao, {
+            quoted: m,
+          });
+        room.state = "PLAYING";
+        let str = `
 Room ID: ${room.id}
 
 ${P}
 
 Sedang berperang di dungeon...
 `.trim();
-      m.reply(str, room.player1, {
-        contextInfo: {
-          mentionedJid: this.parseMention(str),
-        },
-      });
-      setTimeout(
-        async () => {
-          let users = global.db.data.users[p1];
-          let { healt, sword } = room.less;
-          let {
-            exp,
-            money,
-            sampah,
-            potion,
-            diamond,
-            iron,
-            kayu,
-            batu,
-            string,
-            common,
-            uncommon,
-            mythic,
-            legendary,
-            pet,
-            makananPet,
-          } = room.price;
-          let str2 = `
+        m.reply(str, room.player1, {
+          contextInfo: {
+            mentionedJid: this.parseMention(str),
+          },
+        });
+        setTimeout(
+          async () => {
+            let users = global.db.data.users[p1];
+            let { healt, sword } = room.less;
+            let {
+              exp,
+              money,
+              sampah,
+              potion,
+              diamond,
+              iron,
+              kayu,
+              batu,
+              string,
+              common,
+              uncommon,
+              mythic,
+              legendary,
+              pet,
+              makananPet,
+            } = room.price;
+            let str2 = `
 Nyawa Kamu berkurang -${healt * 1}, dan durability Sword Kamu -${sword * 1} karena kamu telah Membunuh ${pickRandom(["Ender Dragon", "Baby Dragon", "Titan", "Cacing dan Semut", "PP Mikey", "Orang", "Kecoa", "Semut", "Siput", "....", "Wither", "Sekeleton", "Ayam Emas", "Temenmu", "Sapi", "Tidak Ada", "Creeper", "Zombie", "Hewan Pelihraanmu", "Diri Sendiri"])} dan mendapatkan
 *Exp:* ${exp}
 *Uang:* ${money}
 *Sampah:* ${sampah}${potion == 0 ? "" : "\n*Potion:* " + potion}${makananPet == 0 ? "" : "\n*Makanan Pet* " + makananPet * 1}${kayu == 0 ? "" : "\n*Kayu:* " + kayu}${batu == 0 ? "" : "\n*Batu:* " + batu}${string == 0 ? "" : "\n*String:* " + string}${iron == 0 ? "" : "\n*Iron:* " + iron}${diamond == 0 ? "" : "\n*Diamond:* " + diamond}${common == 0 ? "" : "\n*Common Crate:* " + common}${uncommon == 0 ? "" : "\n*Uncommon Crate:* " + uncommon}
 `.trim();
-          users.healt -= healt * 1;
-          users.sworddurability -= sword * 1;
-          users.money += money * 1;
-          users.exp += exp * 1;
-          users.sampah += sampah * 1;
-          users.potion += potion * 1;
-          users.diamond += diamond * 1;
-          users.iron += iron * 1;
-          users.kayu += kayu * 1;
-          users.batu += batu * 1;
-          users.string += string * 1;
-          users.common += common * 1;
-          users.uncommon += uncommon * 1;
-          users.mythic += mythic * 1;
-          users.legendary += legendary * 1;
-          users.pet += pet * 1;
-          users.makananpet += makananPet * 1;
-          users.lastdungeon = new Date() * 1;
-          await m.reply(str2, room.player1);
-          if (mythic > 0) {
-            let str3 = "Selamat Kamu Mendapatkan item Rare yaitu *" + mythic + "* Mythic Crate";
-            m.reply(str3, room.player1);
-          }
-          if (legendary > 0 || pet > 0) {
-            let str3 =
-              (mythic > 0 ? "Dan juga" : "Selamat Kamu") +
-              " mendapatkan item Epic yaitu " +
-              (pet > 0 && legendary > 0
-                ? `*${legendary}* Legendary Crate dan *${pet}* Pet Crate`
-                : pet > 0 && legendary < 1
-                  ? `*${pet}* Pet Crate`
-                  : legendary > 0 && pet < 1
-                    ? `*${legendary}* Legendary Crate`
-                    : "");
-            m.reply(str3, room.player1);
-          }
-          if (users.healt * 1 < 1 || users.sworddurability * 1 < 1) {
-            let sword1 = users.sworddurability * 1 < 1 && users.sword * 1 == 1;
-            let _sword1 = users.sworddurability * 1 < 1 && users.sword * 1 > 1;
-            let __sword1 = users.sworddurability * 1 < 1 && users.sword * 1 > 0;
-            let healt1 = users.healt * 1 < 1;
-            if (__sword1) {
-              users[p1].sword -= 1;
-              users[p1].sworddurability = 0;
+            users.healt -= healt * 1;
+            users.sworddurability -= sword * 1;
+            users.money += money * 1;
+            users.exp += exp * 1;
+            users.sampah += sampah * 1;
+            users.potion += potion * 1;
+            users.diamond += diamond * 1;
+            users.iron += iron * 1;
+            users.kayu += kayu * 1;
+            users.batu += batu * 1;
+            users.string += string * 1;
+            users.common += common * 1;
+            users.uncommon += uncommon * 1;
+            users.mythic += mythic * 1;
+            users.legendary += legendary * 1;
+            users.pet += pet * 1;
+            users.makananpet += makananPet * 1;
+            users.lastdungeon = new Date() * 1;
+            await m.reply(str2, room.player1);
+            if (mythic > 0) {
+              let str3 = "Selamat Kamu Mendapatkan item Rare yaitu *" + mythic + "* Mythic Crate";
+              m.reply(str3, room.player1);
             }
-            let str3 = `${__sword1 ? ` Sword Kamu ${_sword1 ? ` Level nya berkurang 1 karena hancur` : ` Hancur, dan silakan crafting Sword kembali dengan mengetik ${usedPrefix}`}craft sword` : ""} ${healt1 ? `${__sword1 ? "Dan " : ""}Nyawa Kamu habis, silakan isi kembali dengan ketik ${usedPrefix}heal` : ""}`;
-            m.reply(str3, room.player1, {
-              contextInfo: {
-                mentionedJid: this.parseMention(str3),
-              },
-            });
-          }
-          delete global.dungeon[room.id];
-        },
-        pickRandom([1000, 2000, 3000, 4000, 5000, 6000, 7000, 8000, 9000, 10000, 11000])
-      );
-      if (global.dungeon && room.state == "PLAYING") delete global.dungeon[room.id];
-    } else if (/^(gass?s?s?s?.?.?.?|mulai|los?s?s?.?.?.?)$/i.test(m.text.toLowerCase())) {
-      let str = `
+            if (legendary > 0 || pet > 0) {
+              let str3 =
+                (mythic > 0 ? "Dan juga" : "Selamat Kamu") +
+                " mendapatkan item Epic yaitu " +
+                (pet > 0 && legendary > 0
+                  ? `*${legendary}* Legendary Crate dan *${pet}* Pet Crate`
+                  : pet > 0 && legendary < 1
+                    ? `*${pet}* Pet Crate`
+                    : legendary > 0 && pet < 1
+                      ? `*${legendary}* Legendary Crate`
+                      : "");
+              m.reply(str3, room.player1);
+            }
+            if (users.healt * 1 < 1 || users.sworddurability * 1 < 1) {
+              let sword1 = users.sworddurability * 1 < 1 && users.sword * 1 == 1;
+              let _sword1 = users.sworddurability * 1 < 1 && users.sword * 1 > 1;
+              let __sword1 = users.sworddurability * 1 < 1 && users.sword * 1 > 0;
+              let healt1 = users.healt * 1 < 1;
+              if (__sword1) {
+                users[p1].sword -= 1;
+                users[p1].sworddurability = 0;
+              }
+              let str3 = `${__sword1 ? ` Sword Kamu ${_sword1 ? ` Level nya berkurang 1 karena hancur` : ` Hancur, dan silakan crafting Sword kembali dengan mengetik ${usedPrefix}`}craft sword` : ""} ${healt1 ? `${__sword1 ? "Dan " : ""}Nyawa Kamu habis, silakan isi kembali dengan ketik ${usedPrefix}heal` : ""}`;
+              m.reply(str3, room.player1, {
+                contextInfo: {
+                  mentionedJid: this.parseMention(str3),
+                },
+              });
+            }
+            delete global.dungeon[room.id];
+          },
+          pickRandom([1000, 2000, 3000, 4000, 5000, 6000, 7000, 8000, 9000, 10000, 11000])
+        );
+        if (global.dungeon && room.state == "PLAYING") delete global.dungeon[room.id];
+      } else if (/^(gass?s?s?s?.?.?.?|mulai|los?s?s?.?.?.?)$/i.test(m.text.toLowerCase())) {
+        let str = `
 Room ID: ${room.id}
 
 ${P}
 
 Sedang berperang di dungeon...
 `.trim();
-      m.reply(str, c1, {
-        contextInfo: {
-          mentionedJid: this.parseMention(str),
-        },
-      });
-      if (c2 && ![c1, c3, c4].includes(c2))
-        m.reply(str, c2, {
+        m.reply(str, c1, {
           contextInfo: {
             mentionedJid: this.parseMention(str),
           },
         });
-      if (c3 && ![c1, c2, c4].includes(c3))
-        m.reply(str, c3, {
-          contextInfo: {
-            mentionedJid: this.parseMention(str),
-          },
-        });
-      if (c4 && ![c1, c2, c3].includes(c4))
-        m.reply(str, c4, {
-          contextInfo: {
-            mentionedJid: this.parseMention(str),
-          },
-        });
-      for (let _p of PLAYER) {
-        room.price.money += Math.floor(Math.random() * 41) * 1;
-        room.price.exp += Math.floor(Math.random() * 76) * 1;
-        room.game.sampah += Math.floor(Math.random() * 16) * 1;
-        room.price.string += pickRandom([0, 0, 0, 1, 0, 0, 0, 0, 0, 0]) * 1;
-        room.price.kayu += pickRandom([0, 0, 0, 1, 0, 0, 0, 0, 0, 0]) * 1;
-        room.price.batu += pickRandom([0, 0, 0, 1, 0, 0, 0, 0, 0, 0]) * 1;
-        room.game.common += pickRandom([0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0]) * 1;
-      }
-      let users = global.db.data.users[m.sender];
-      let orang = PLAYER.length;
-      let { healt, sword } = room.less;
-      let {
-        exp,
-        money,
-        sampah,
-        potion,
-        diamond,
-        iron,
-        kayu,
-        batu,
-        string,
-        common,
-        uncommon,
-        mythic,
-        legendary,
-        pet,
-        makananPet,
-      } = room.price;
-      setTimeout(
-        async () => {
-          let str2 = `
+        if (c2 && ![c1, c3, c4].includes(c2))
+          m.reply(str, c2, {
+            contextInfo: {
+              mentionedJid: this.parseMention(str),
+            },
+          });
+        if (c3 && ![c1, c2, c4].includes(c3))
+          m.reply(str, c3, {
+            contextInfo: {
+              mentionedJid: this.parseMention(str),
+            },
+          });
+        if (c4 && ![c1, c2, c3].includes(c4))
+          m.reply(str, c4, {
+            contextInfo: {
+              mentionedJid: this.parseMention(str),
+            },
+          });
+        for (let _p of PLAYER) {
+          room.price.money += Math.floor(Math.random() * 41) * 1;
+          room.price.exp += Math.floor(Math.random() * 76) * 1;
+          room.game.sampah += Math.floor(Math.random() * 16) * 1;
+          room.price.string += pickRandom([0, 0, 0, 1, 0, 0, 0, 0, 0, 0]) * 1;
+          room.price.kayu += pickRandom([0, 0, 0, 1, 0, 0, 0, 0, 0, 0]) * 1;
+          room.price.batu += pickRandom([0, 0, 0, 1, 0, 0, 0, 0, 0, 0]) * 1;
+          room.game.common += pickRandom([0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0]) * 1;
+        }
+        let users = global.db.data.users[m.sender];
+        let orang = PLAYER.length;
+        let { healt, sword } = room.less;
+        let {
+          exp,
+          money,
+          sampah,
+          potion,
+          diamond,
+          iron,
+          kayu,
+          batu,
+          string,
+          common,
+          uncommon,
+          mythic,
+          legendary,
+          pet,
+          makananPet,
+        } = room.price;
+        setTimeout(
+          async () => {
+            let str2 = `
 Nyawa ${P} masing masing berkurang *-${healt * 1}*, dan durability Sword kalian masing masing berkurang *-${sword * 1}* karena kalian telah membunuh *${pickRandom(["Ender Dragon", "Baby Dragon", "Titan", "Cacing dan Semut", "PP Mikey", "Orang", "Kecoa", "Semut", "Siput", "....", "Wither", "Sekeleton", "Ayam Emas", "Temenmu", "Sapi", "Tidak Ada", "Creeper", "Zombie", "Hewan Pelihraanmu", "Diri Sendiri"])}* dan mendapatkan total
 *Exp:* ${exp * orang}
 *Uang:* ${money * orang}
 *Sampah:* ${sampah * orang}${potion == 0 ? "" : "\n*Potion:* " + potion * orang}${makananPet == 0 ? "" : "\n*Makanan Pet* " + makananPet * orang}${kayu == 0 ? "" : "\n*Kayu:* " + kayu * orang}${batu == 0 ? "" : "\n*Batu:* " + batu * orang}${string == 0 ? "" : "\n*String:* " + string * orang}${iron == 0 ? "" : "\n*Iron:* " + iron * orang}${diamond == 0 ? "" : "\n*Diamond:* " + diamond * orang}${common == 0 ? "" : "\n*Common Crate:* " + common * orang}${uncommon == 0 ? "" : "\n*Uncommon Crate:* " + uncommon * orang}
 `.trim();
-          await m.reply(str2, c1, {
+            await m.reply(str2, c1, {
+              contextInfo: {
+                mentionedJid: this.parseMention(str2),
+              },
+            });
+            if (c2 && ![c1, c3, c4].includes(c2))
+              m.reply(str2, c2, {
+                contextInfo: {
+                  mentionedJid: this.parseMention(str2),
+                },
+              });
+            if (c3 && ![c1, c2, c4].includes(c3))
+              m.reply(str2, c3, {
+                contextInfo: {
+                  mentionedJid: this.parseMention(str2),
+                },
+              });
+            if (c4 && ![c1, c2, c3].includes(c4))
+              m.reply(str2, c4, {
+                contextInfo: {
+                  mentionedJid: this.parseMention(str2),
+                },
+              });
+          },
+          pickRandom([1000, 2000, 3000, 4000, 5000, 6000, 7000, 8000, 9000, 10000, 11000])
+        );
+        for (let i = 0; i < PLAYER.length; i++) {
+          let p = PLAYER[i];
+          setTimeout(() => {
+            users[p].healt -= healt * 1;
+            users[p].sworddurability -= sword * 1;
+            users[p].money += money * 1;
+            users[p].exp += exp * 1;
+            users[p].sampah += sampah * 1;
+            users[p].potion += potion * 1;
+            users[p].diamond += diamond * 1;
+            users[p].iron += iron * 1;
+            users[p].kayu += kayu * 1;
+            users[p].batu += batu * 1;
+            users[p].string += string * 1;
+            users[p].common += common * 1;
+            users[p].uncommon += uncommon * 1;
+            users[p].mythic += mythic * 1;
+            users[p].legendary += legendary * 1;
+            users[p].pet += pet * 1;
+            users[p].makananpet += makananPet * 1;
+            users[p].lastdungeon = new Date() * 1;
+            if (users[p].healt * 1 < 1) users[p].healt = 0;
+            if (users[p].sworddurability * 1 < 1) {
+              users[p].sword -= 1;
+              users[p].sworddurability = users[p].sword * 1 * 50;
+            }
+          }, i * 1500);
+        }
+
+        // Nak entok item Rare
+        if (mythic > 0) {
+          let str3 =
+            "Selamat " +
+            P +
+            " kalian mendapatkan item Rare Total *" +
+            mythic * orang +
+            "* Mythic Crate";
+          m.reply(str3, c1, {
             contextInfo: {
-              mentionedJid: this.parseMention(str2),
+              mentionedJid: this.parseMention(str3),
             },
           });
           if (c2 && ![c1, c3, c4].includes(c2))
-            m.reply(str2, c2, {
+            m.reply(str3, c2, {
               contextInfo: {
-                mentionedJid: this.parseMention(str2),
+                mentionedJid: this.parseMention(str3),
               },
             });
           if (c3 && ![c1, c2, c4].includes(c3))
-            m.reply(str2, c3, {
+            m.reply(str3, c3, {
               contextInfo: {
-                mentionedJid: this.parseMention(str2),
+                mentionedJid: this.parseMention(str3),
               },
             });
           if (c4 && ![c1, c2, c3].includes(c4))
-            m.reply(str2, c4, {
+            m.reply(str3, c4, {
               contextInfo: {
-                mentionedJid: this.parseMention(str2),
+                mentionedJid: this.parseMention(str3),
               },
             });
-        },
-        pickRandom([1000, 2000, 3000, 4000, 5000, 6000, 7000, 8000, 9000, 10000, 11000])
-      );
-      for (let i = 0; i < PLAYER.length; i++) {
-        let p = PLAYER[i];
-        setTimeout(() => {
-          users[p].healt -= healt * 1;
-          users[p].sworddurability -= sword * 1;
-          users[p].money += money * 1;
-          users[p].exp += exp * 1;
-          users[p].sampah += sampah * 1;
-          users[p].potion += potion * 1;
-          users[p].diamond += diamond * 1;
-          users[p].iron += iron * 1;
-          users[p].kayu += kayu * 1;
-          users[p].batu += batu * 1;
-          users[p].string += string * 1;
-          users[p].common += common * 1;
-          users[p].uncommon += uncommon * 1;
-          users[p].mythic += mythic * 1;
-          users[p].legendary += legendary * 1;
-          users[p].pet += pet * 1;
-          users[p].makananpet += makananPet * 1;
-          users[p].lastdungeon = new Date() * 1;
-          if (users[p].healt * 1 < 1) users[p].healt = 0;
-          if (users[p].sworddurability * 1 < 1) {
-            users[p].sword -= 1;
-            users[p].sworddurability = users[p].sword * 1 * 50;
-          }
-        }, i * 1500);
-      }
-
-      // Nak entok item Rare
-      if (mythic > 0) {
-        let str3 =
-          "Selamat " +
-          P +
-          " kalian mendapatkan item Rare Total *" +
-          mythic * orang +
-          "* Mythic Crate";
-        m.reply(str3, c1, {
-          contextInfo: {
-            mentionedJid: this.parseMention(str3),
-          },
-        });
-        if (c2 && ![c1, c3, c4].includes(c2))
-          m.reply(str3, c2, {
-            contextInfo: {
-              mentionedJid: this.parseMention(str3),
-            },
-          });
-        if (c3 && ![c1, c2, c4].includes(c3))
-          m.reply(str3, c3, {
-            contextInfo: {
-              mentionedJid: this.parseMention(str3),
-            },
-          });
-        if (c4 && ![c1, c2, c3].includes(c4))
-          m.reply(str3, c4, {
-            contextInfo: {
-              mentionedJid: this.parseMention(str3),
-            },
-          });
-      }
-
-      // Nak entok item Epic
-      if (legendary > 0 || pet > 0) {
-        let str3 =
-          (mythic > 0 ? "Dan juga" : "Selamat " + P + " kalian") +
-          " mendapatkan item Epic Total " +
-          (pet > 0 && legendary > 0
-            ? `*${legendary * orang}* 🎁Legendary Crate dan *${pet * orang}* 📦Pet Crate`
-            : pet > 0 && legendary < 1
-              ? `*${pet * orang}* 📦Pet Crate`
-              : legendary > 0 && pet < 1
-                ? `*${legendary * orang}* 🎁Legendary Crate`
-                : "");
-        m.reply(str3, c1, {
-          contextInfo: {
-            mentionedJid: this.parseMention(str3),
-          },
-        });
-        if (c2 && ![c1, c3, c4].includes(c2))
-          m.reply(str3, c2, {
-            contextInfo: {
-              mentionedJid: this.parseMention(str3),
-            },
-          });
-        if (c3 && ![c1, c2, c4].includes(c3))
-          m.reply(str3, c3, {
-            contextInfo: {
-              mentionedJid: this.parseMention(str3),
-            },
-          });
-        if (c4 && ![c1, c2, c3].includes(c4))
-          m.reply(str3, c4, {
-            contextInfo: {
-              mentionedJid: this.parseMention(str3),
-            },
-          });
-      }
-
-      // Biar lebih simple
-      let _1 = users && p1 && users[p1] ? users[p1] : {};
-      let _2 = users && p2 && users[p2] ? users[p2] : {};
-      let _3 = users && p3 && users[p3] ? users[p3] : {};
-      let _4 = users && p4 && users[p4] ? users[p4] : {};
-      let _H1 = _1 && _1.healt ? _1.healt * 1 : 100;
-      let _H2 = _2 && _2.healt ? _2.healt * 1 : 100;
-      let _H3 = _3 && _3.healt ? _3.healt * 1 : 100;
-      let _H4 = _4 && _4.healt ? _4.healt * 1 : 100;
-
-      // sd = SwordDurability :v
-      let _sd1 = _1 && _1.sworddurability ? _1.sworddurability * 1 : 100;
-      let _sd2 = _2 && _2.sworddurability ? _2.sworddurability * 1 : 100;
-      let _sd3 = _3 && _3.sworddurability ? _3.sworddurability * 1 : 100;
-      let _sd4 = _4 && _4.sworddurability ? _4.sworddurability * 1 : 100;
-
-      //Peringatan kalau health nya 0 ataupun sword durabilitynya 0
-      if ((_H1 || _H2 || _H3 || _H4 || _sd1 || _sd2 || _sd3 || _sd4) < 1) {
-        //Sama kek atas biar simple aja :v
-        let s1 = _sd1 ? _sd1 * 1 < 1 : false;
-        let s2 = _sd2 ? _sd2 * 1 < 1 : false;
-        let s3 = _sd3 ? _sd3 * 1 < 1 : false;
-        let s4 = _sd4 ? _sd4 * 1 < 1 : false;
-
-        //Buat nyimpen data sementara :v
-        let HEALT = [],
-          SDH = [],
-          SDM1L = [];
-        for (let siapa in PLAYER) {
-          if (users[siapa].healt * 1 < 1) HEALT.push(siapa);
-          if (users[siapa].sworddurability * 1 < 1 && users[siapa].sword * 1 == 1) SDH.push(siapa);
-          if (users[siapa].sworddurability * 1 < 1 && users[siapa].sword * 1 !== 1)
-            SDM1L.push(siapa);
         }
 
-        // Convert Array to String
-        let sI = data(SDH);
-        let sH = data(SDM1L);
-        let H = data(HEALT);
-        let str3 = `${SDH || SDH.length > 0 || SDM1L || SDM1L.length > 0 ? `⚔️Sword ${(SDH || SDH.length > 0 ? sI + " Hancur, silakan crafting ⚔️Sword kembali dengan mengetik *" + usedPrefix + "craft sword*" : "") + (SDM1L || SDM1L.length > 0 ? (SDH || SDH.length > 0 ? ", Sedangkan ⚔️Sword " : "") + sH + " Hancur, dan Menurun *1* Level" : "")}` : ""}${HEALT || HEALT.length > 0 ? `❤️Nyawa ${H} habis, silakan isi ❤️Nyawa dengan mengetik ${usedPrefix}heal` : ""}`;
-        m.reply(str3, c1, {
-          contextInfo: {
-            mentionedJid: this.parseMention(str3),
-          },
-        });
-        if (c2 && ![c1, c3, c4].includes(c2))
-          m.reply(str3, c2, {
+        // Nak entok item Epic
+        if (legendary > 0 || pet > 0) {
+          let str3 =
+            (mythic > 0 ? "Dan juga" : "Selamat " + P + " kalian") +
+            " mendapatkan item Epic Total " +
+            (pet > 0 && legendary > 0
+              ? `*${legendary * orang}* 🎁Legendary Crate dan *${pet * orang}* 📦Pet Crate`
+              : pet > 0 && legendary < 1
+                ? `*${pet * orang}* 📦Pet Crate`
+                : legendary > 0 && pet < 1
+                  ? `*${legendary * orang}* 🎁Legendary Crate`
+                  : "");
+          m.reply(str3, c1, {
             contextInfo: {
               mentionedJid: this.parseMention(str3),
             },
           });
-        if (c3 && ![c1, c2, c4].includes(c3))
-          m.reply(str3, c3, {
+          if (c2 && ![c1, c3, c4].includes(c2))
+            m.reply(str3, c2, {
+              contextInfo: {
+                mentionedJid: this.parseMention(str3),
+              },
+            });
+          if (c3 && ![c1, c2, c4].includes(c3))
+            m.reply(str3, c3, {
+              contextInfo: {
+                mentionedJid: this.parseMention(str3),
+              },
+            });
+          if (c4 && ![c1, c2, c3].includes(c4))
+            m.reply(str3, c4, {
+              contextInfo: {
+                mentionedJid: this.parseMention(str3),
+              },
+            });
+        }
+
+        // Biar lebih simple
+        let _1 = users && p1 && users[p1] ? users[p1] : {};
+        let _2 = users && p2 && users[p2] ? users[p2] : {};
+        let _3 = users && p3 && users[p3] ? users[p3] : {};
+        let _4 = users && p4 && users[p4] ? users[p4] : {};
+        let _H1 = _1 && _1.healt ? _1.healt * 1 : 100;
+        let _H2 = _2 && _2.healt ? _2.healt * 1 : 100;
+        let _H3 = _3 && _3.healt ? _3.healt * 1 : 100;
+        let _H4 = _4 && _4.healt ? _4.healt * 1 : 100;
+
+        // sd = SwordDurability :v
+        let _sd1 = _1 && _1.sworddurability ? _1.sworddurability * 1 : 100;
+        let _sd2 = _2 && _2.sworddurability ? _2.sworddurability * 1 : 100;
+        let _sd3 = _3 && _3.sworddurability ? _3.sworddurability * 1 : 100;
+        let _sd4 = _4 && _4.sworddurability ? _4.sworddurability * 1 : 100;
+
+        //Peringatan kalau health nya 0 ataupun sword durabilitynya 0
+        if ((_H1 || _H2 || _H3 || _H4 || _sd1 || _sd2 || _sd3 || _sd4) < 1) {
+          //Sama kek atas biar simple aja :v
+          let s1 = _sd1 ? _sd1 * 1 < 1 : false;
+          let s2 = _sd2 ? _sd2 * 1 < 1 : false;
+          let s3 = _sd3 ? _sd3 * 1 < 1 : false;
+          let s4 = _sd4 ? _sd4 * 1 < 1 : false;
+
+          //Buat nyimpen data sementara :v
+          let HEALT = [],
+            SDH = [],
+            SDM1L = [];
+          for (let siapa in PLAYER) {
+            if (users[siapa].healt * 1 < 1) HEALT.push(siapa);
+            if (users[siapa].sworddurability * 1 < 1 && users[siapa].sword * 1 == 1)
+              SDH.push(siapa);
+            if (users[siapa].sworddurability * 1 < 1 && users[siapa].sword * 1 !== 1)
+              SDM1L.push(siapa);
+          }
+
+          // Convert Array to String
+          let sI = data(SDH);
+          let sH = data(SDM1L);
+          let H = data(HEALT);
+          let str3 = `${SDH || SDH.length > 0 || SDM1L || SDM1L.length > 0 ? `⚔️Sword ${(SDH || SDH.length > 0 ? sI + " Hancur, silakan crafting ⚔️Sword kembali dengan mengetik *" + usedPrefix + "craft sword*" : "") + (SDM1L || SDM1L.length > 0 ? (SDH || SDH.length > 0 ? ", Sedangkan ⚔️Sword " : "") + sH + " Hancur, dan Menurun *1* Level" : "")}` : ""}${HEALT || HEALT.length > 0 ? `❤️Nyawa ${H} habis, silakan isi ❤️Nyawa dengan mengetik ${usedPrefix}heal` : ""}`;
+          m.reply(str3, c1, {
             contextInfo: {
               mentionedJid: this.parseMention(str3),
             },
           });
-        if (c4 && ![c1, c2, c3].includes(c4))
-          m.reply(str3, c4, {
-            contextInfo: {
-              mentionedJid: this.parseMention(str3),
-            },
-          });
+          if (c2 && ![c1, c3, c4].includes(c2))
+            m.reply(str3, c2, {
+              contextInfo: {
+                mentionedJid: this.parseMention(str3),
+              },
+            });
+          if (c3 && ![c1, c2, c4].includes(c3))
+            m.reply(str3, c3, {
+              contextInfo: {
+                mentionedJid: this.parseMention(str3),
+              },
+            });
+          if (c4 && ![c1, c2, c3].includes(c4))
+            m.reply(str3, c4, {
+              contextInfo: {
+                mentionedJid: this.parseMention(str3),
+              },
+            });
+        }
+        delete global.dungeon[room.id];
       }
-      delete global.dungeon[room.id];
+      if (global.dungeon && room.state == "PLAYING") delete global.dungeon[room.id]; // Hapuss nek iseh ono neng dungeon
     }
-    if (global.dungeon && room.state == "PLAYING") delete global.dungeon[room.id]; // Hapuss nek iseh ono neng dungeon
-  }
-  return;
+    return;
+  },
+  help: ["dungeon"].map((v) => v + " *[nama room]*"),
+  handler,
 };
-handler.help = ["dungeon"].map((v) => v + " *[nama room]*");
-handler.category = ["rpg"];
-handler.command = /^(dungeon)$/i;
-handler.rpg = true;
-handler.mods = false;
-export default handler;
 /**
  * pickRandom from array
  * @param {Array} list

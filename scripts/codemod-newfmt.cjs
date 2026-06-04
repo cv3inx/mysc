@@ -107,36 +107,47 @@ function transform(code) {
     return keys.length ? { keys, value: cur } : null;
   };
 
+  const hookKeys = new Set(["before", "all", "after"]);
   for (const n of body) {
     if (!t.isExpressionStatement(n)) continue;
     const chain = unwrapChain(n.expression);
     if (!chain) continue;
-    if (chain.keys.some((k) => k === "before" || k === "all" || k === "after")) {
-      hasHook = true; // hybrid hook plugin -> leave as old format
-      break;
-    }
+    if (chain.keys.some((k) => hookKeys.has(k))) hasHook = true;
     for (const key of chain.keys) props[key] = chain.value; // chained -> all keys share value
     propStmts.push(n);
   }
-  if (hasHook) return null;
-  if (!Object.keys(props).length) return null; // nothing to convert (e.g. event-only)
+  if (!Object.keys(props).length) return null; // nothing to convert
 
-  // 4) for the `let handler = <arrow>` shape, make it a function expression so
-  //    `this` binds to conn (arrows have no this). Arrow with expression body ->
-  //    block. The `function handler(){}` declaration shape already has `this`.
+  // Is the default-exported `handler` a real command handler, or just the
+  // `m => m` event stub? It's a real handler if it has a `command` prop.
+  const isRealHandler = "command" in props;
+
+  // 4) for a REAL command handler in `let handler = <arrow>` shape, make it a
+  //    function expression so `this` binds to conn (arrows have no this).
+  //    For an event-only stub (`let handler = m => m`) we drop the stub decl
+  //    entirely and emit only the hook fields, so no `handler` wrapper is added.
+  let dropStubDecl = null;
   if (declNode) {
-    const fn = declNode.declarator.init;
-    let funcExpr;
-    if (t.isArrowFunctionExpression(fn)) {
-      const bodyNode = t.isBlockStatement(fn.body)
-        ? fn.body
-        : t.blockStatement([t.returnStatement(fn.body)]);
-      funcExpr = t.functionExpression(null, fn.params, bodyNode, false, fn.async);
+    if (isRealHandler) {
+      const fn = declNode.declarator.init;
+      let funcExpr;
+      if (t.isArrowFunctionExpression(fn)) {
+        const bodyNode = t.isBlockStatement(fn.body)
+          ? fn.body
+          : t.blockStatement([t.returnStatement(fn.body)]);
+        funcExpr = t.functionExpression(null, fn.params, bodyNode, false, fn.async);
+      } else {
+        funcExpr = fn;
+      }
+      declNode.declarator.init = funcExpr;
+      declNode.varDecl.kind = "const";
     } else {
-      funcExpr = fn; // already a function expression
+      // event-only stub: remove the `let handler = m => m;` declaration
+      dropStubDecl = declNode.varDecl;
     }
-    declNode.declarator.init = funcExpr;
-    declNode.varDecl.kind = "const";
+  } else if (funcDecl && !isRealHandler) {
+    // event-only with `function handler(){}` stub: drop it
+    dropStubDecl = funcDecl;
   }
 
   // 5) build the object expression with renamed + ordered fields + handler ref
@@ -151,18 +162,23 @@ function transform(code) {
   const mapped = {};
   for (const [k, v] of Object.entries(props)) mapped[RENAME[k] || k] = v;
   for (const k of ORDER) if (k in mapped) pushProp(k, mapped[k]);
-  // any leftover props not in ORDER
+  // any leftover props not in ORDER (includes before/all/after hooks)
   for (const k of Object.keys(mapped)) if (!seen.has(k)) pushProp(k, mapped[k]);
-  // finally the handler reference
-  objProps.push(t.objectProperty(t.identifier("handler"), t.identifier(handlerName), false, true));
+  // add the handler reference only for real command handlers (event-only
+  // plugins expose just their before/all hooks, no handler)
+  if (isRealHandler) {
+    objProps.push(t.objectProperty(t.identifier("handler"), t.identifier(handlerName), false, true));
+  }
 
   const objExport = t.exportDefaultDeclaration(t.objectExpression(objProps));
 
-  // 6) rewrite body: drop the prop-assignment statements + replace export
+  // 6) rewrite body: drop the prop-assignment statements, the event-only stub
+  //    decl (if any), and replace the export
   const propSet = new Set(propStmts);
   const newBody = [];
   for (let i = 0; i < body.length; i++) {
     if (propSet.has(body[i])) continue;
+    if (dropStubDecl && body[i] === dropStubDecl) continue;
     if (i === expIdx) {
       newBody.push(objExport);
       continue;

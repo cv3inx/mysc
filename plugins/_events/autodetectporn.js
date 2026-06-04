@@ -1,33 +1,33 @@
 import fetch from "node-fetch";
 import uploader from "../../lib/media/uploadImage.js";
-let handler = (m) => m;
-handler.before = async function (m, { conn }) {
-  let q = m.quoted ? m.quoted : m;
-  let mime = (q.msg || q).mimetype || "";
-  if (!Config.antiporn) return;
-  if (!/image/.test(mime)) return;
-  try {
-    let media = await q.download();
-    let url = await uploader(media);
-    const response = await fetch(
-      api.url("/tools/nsfw-detect", {
-        url: url,
-      })
-    );
-    const res = await response.json();
-    if (res.result.labelName === "Porn") {
-      await conn.sendMessage(m.chat, {
-        delete: {
-          remoteJid: m.chat,
-          fromMe: false,
-          id: m.key.id,
-          participant: m.key.participant,
-        },
-      });
-      m.reply("⚠️antiporn detected⚠️");
+export default {
+  before: async function (m, { conn }) {
+    let q = m.quoted ? m.quoted : m;
+    let mime = (q.msg || q).mimetype || "";
+    if (!Config.antiporn) return;
+    if (!/image/.test(mime)) return;
+    try {
+      let media = await q.download();
+      let url = await uploader(media);
+      const response = await fetch(
+        api.url("/tools/nsfw-detect", {
+          url: url,
+        })
+      );
+      const res = await response.json();
+      if (res.result.labelName === "Porn") {
+        await conn.sendMessage(m.chat, {
+          delete: {
+            remoteJid: m.chat,
+            fromMe: false,
+            id: m.key.id,
+            participant: m.key.participant,
+          },
+        });
+        m.reply("⚠️antiporn detected⚠️");
+      }
+    } catch (e) {
+      console.log(e);
     }
-  } catch (e) {
-    console.log(e);
-  }
+  },
 };
-export default handler;

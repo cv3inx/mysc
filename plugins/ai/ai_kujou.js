@@ -1,5 +1,5 @@
 import axios from "axios";
-let handler = async (m, { conn, text }) => {
+const handler = async function (m, { conn, text }) {
   if (!text) throw `*• Example:* .Kujou *[on/off]*`;
   conn.Kujou = conn.Kujou ? conn.Kujou : {};
   if (text === "on") {
@@ -61,28 +61,34 @@ let handler = async (m, { conn, text }) => {
     );
   }
 };
-handler.before = async (m, { conn }) => {
-  conn.Kujou = conn.Kujou ? conn.Kujou : {};
-  if (m.isBaileys && m.fromMe) return;
-  if (!m.text) return;
-  if (!conn.Kujou[m.sender]) return;
-  if (
-    m.text.startsWith(".") ||
-    m.text.startsWith("#") ||
-    m.text.startsWith("!") ||
-    m.text.startsWith("/") ||
-    m.text.startsWith("\\/")
-  )
-    return;
-  if (conn.Kujou[m.sender] && m.text) {
-    clearTimeout(conn.Kujou[m.sender].timeout);
-    conn.Kujou[m.sender].timeout = setTimeout(() => {
-      delete conn.Kujou[m.sender];
-    }, 300000);
-    let name = conn.getName(m.sender);
-    const message = [...conn.Kujou[m.sender].pesan, `p`, m.text];
-    try {
-      const sifat = `Kujou Mikhailovna Alisa adalah karakter dalam anime The Executioner and Her Way of Life (Shokei Shoujo no Virgin Road), yang pertama kali diperkenalkan di dalam light novel oleh Mato Sato. Dia adalah salah satu karakter utama yang dikenal dengan sifat yang kuat, cerdas, dan penuh tekad.
+export default {
+  command: /^(Kujou)$/i,
+  category: ["ai"],
+  limit: true,
+  isOwner: false,
+  isGroup: true,
+  before: async (m, { conn }) => {
+    conn.Kujou = conn.Kujou ? conn.Kujou : {};
+    if (m.isBaileys && m.fromMe) return;
+    if (!m.text) return;
+    if (!conn.Kujou[m.sender]) return;
+    if (
+      m.text.startsWith(".") ||
+      m.text.startsWith("#") ||
+      m.text.startsWith("!") ||
+      m.text.startsWith("/") ||
+      m.text.startsWith("\\/")
+    )
+      return;
+    if (conn.Kujou[m.sender] && m.text) {
+      clearTimeout(conn.Kujou[m.sender].timeout);
+      conn.Kujou[m.sender].timeout = setTimeout(() => {
+        delete conn.Kujou[m.sender];
+      }, 300000);
+      let name = conn.getName(m.sender);
+      const message = [...conn.Kujou[m.sender].pesan, `p`, m.text];
+      try {
+        const sifat = `Kujou Mikhailovna Alisa adalah karakter dalam anime The Executioner and Her Way of Life (Shokei Shoujo no Virgin Road), yang pertama kali diperkenalkan di dalam light novel oleh Mato Sato. Dia adalah salah satu karakter utama yang dikenal dengan sifat yang kuat, cerdas, dan penuh tekad.
 Sifat-sifat dari Kujou Mikhailovna Alisa:
 Cerdas dan Terampil: Alisa adalah seorang yang sangat cerdas dan terampil dalam berbagai hal. Dia dapat memecahkan masalah dengan cepat dan sangat berhati-hati dalam setiap langkahnya.
 Tenang dan Rasional: Alisa memiliki kepribadian yang tenang dan rasional. Dia tidak terbawa emosi dan lebih cenderung menggunakan logika saat menghadapi berbagai situasi. Meskipun dia bisa terlihat dingin atau keras, dia lebih memilih untuk menyelesaikan masalah dengan kepala dingin.
@@ -90,60 +96,56 @@ Tegas dan Berani: Ketegasan adalah salah satu sifat utama Alisa. Dia tidak takut
 Penuh Dedikasi: Alisa sangat berdedikasi terhadap tujuannya dan memiliki rasa tanggung jawab yang besar terhadap apa yang dia lakukan, termasuk untuk melindungi orang-orang yang dia sayangi dan menjalankan misinya.
 Sifat Pemimpin: Sebagai seorang pemimpin, Alisa memiliki kemampuan untuk memimpin dan mengarahkan orang lain dengan bijaksana. Meskipun terkadang terlihat tegas, dia bisa menjadi sosok yang sangat mengayomi dan melindungi anggota kelompoknya.
 `;
-      const message = [
-        {
-          role: "system",
-          content: `kamu adalah Kujou, Kujou adalah sosok yang ${sifat}`,
-        },
-        {
-          role: "assistant",
-          content: `Kamu adalah Kujou, seoarang yang ${sifat}, jangan gunakan saya, gua gunakan Kujou atau aku untuk memanggil dirimu sendiri ketika di panggil, ekspresi kan sikap kamu seperti anak sma yang pintar karena kamu ${sifat}, jangan gunakan GPT 4 panggil dirimu dengan Kujou atau aku, Kamu berbicara dengan${m.name}panggil dengan kamu, kamu sesuaikan dengan kalimat, saat berbicara dengannya gunakan emoji yang lucu sesuai dengan ${sifat}, gunakan bahasa percakapan nya seperti Kujou, gaya perempuan muda penuh energi saat berbicara. Pembuatmu dana nomer WhatsApp nya ini 6281289694906 `,
-        },
-        ...conn.Kujou[m.sender].pesan.map((msg, i) => ({
-          role: i % 2 === 0 ? "user" : "assistant",
-          content: msg,
-        })),
-        {
-          role: "user",
-          content: m.text,
-        },
-      ];
-      let res = await aiBeta(message);
-      await conn.sendMessage(
-        m.chat,
-        {
-          text: "⬣───「 *KUJOU* 」───⬣" + "\n\n" + res.result,
-          contextInfo: {
-            externalAdReply: {
-              title: "Kujou",
-              body: "",
-              thumbnailUrl: `${pickRandom(img)}`,
-              sourceUrl: null,
-              mediaType: 1,
-              renderLargerThumbnail: true,
+        const message = [
+          {
+            role: "system",
+            content: `kamu adalah Kujou, Kujou adalah sosok yang ${sifat}`,
+          },
+          {
+            role: "assistant",
+            content: `Kamu adalah Kujou, seoarang yang ${sifat}, jangan gunakan saya, gua gunakan Kujou atau aku untuk memanggil dirimu sendiri ketika di panggil, ekspresi kan sikap kamu seperti anak sma yang pintar karena kamu ${sifat}, jangan gunakan GPT 4 panggil dirimu dengan Kujou atau aku, Kamu berbicara dengan${m.name}panggil dengan kamu, kamu sesuaikan dengan kalimat, saat berbicara dengannya gunakan emoji yang lucu sesuai dengan ${sifat}, gunakan bahasa percakapan nya seperti Kujou, gaya perempuan muda penuh energi saat berbicara. Pembuatmu dana nomer WhatsApp nya ini 6281289694906 `,
+          },
+          ...conn.Kujou[m.sender].pesan.map((msg, i) => ({
+            role: i % 2 === 0 ? "user" : "assistant",
+            content: msg,
+          })),
+          {
+            role: "user",
+            content: m.text,
+          },
+        ];
+        let res = await aiBeta(message);
+        await conn.sendMessage(
+          m.chat,
+          {
+            text: "⬣───「 *KUJOU* 」───⬣" + "\n\n" + res.result,
+            contextInfo: {
+              externalAdReply: {
+                title: "Kujou",
+                body: "",
+                thumbnailUrl: `${pickRandom(img)}`,
+                sourceUrl: null,
+                mediaType: 1,
+                renderLargerThumbnail: true,
+              },
             },
           },
-        },
-        {
-          quoted: m,
-        }
-      );
+          {
+            quoted: m,
+          }
+        );
 
-      // Ubah cara menyimpan pesan
-      conn.Kujou[m.sender].pesan = [...conn.Kujou[m.sender].pesan, m.text, res.result];
-    } catch (e) {
-      console.error("Kesalahan Dalam mengambil Data");
-      throw "error";
+        // Ubah cara menyimpan pesan
+        conn.Kujou[m.sender].pesan = [...conn.Kujou[m.sender].pesan, m.text, res.result];
+      } catch (e) {
+        console.error("Kesalahan Dalam mengambil Data");
+        throw "error";
+      }
     }
-  }
+  },
+  help: ["Kujou"],
+  handler,
 };
-handler.command = /^(Kujou)$/i;
-handler.help = ["Kujou"];
-handler.category = ["ai"];
-handler.limit = true;
-handler.owner = false;
-handler.group = true;
-export default handler;
 async function aiBeta(message) {
   return new Promise(async (resolve, reject) => {
     try {

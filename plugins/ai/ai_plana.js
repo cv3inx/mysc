@@ -1,5 +1,5 @@
 import axios from "axios";
-let handler = async (m, { conn, text }) => {
+const handler = async function (m, { conn, text }) {
   if (!text) throw `*• Example:* .plana *[on/off]*`;
   conn.plana = conn.plana ? conn.plana : {};
   if (text === "on") {
@@ -61,82 +61,84 @@ let handler = async (m, { conn, text }) => {
     );
   }
 };
-handler.before = async (m, { conn }) => {
-  conn.plana = conn.plana ? conn.plana : {};
-  if (m.isBaileys && m.fromMe) return;
-  if (!m.text) return;
-  if (!conn.plana[m.sender]) return;
-  if (
-    m.text.startsWith(".") ||
-    m.text.startsWith("#") ||
-    m.text.startsWith("!") ||
-    m.text.startsWith("/") ||
-    m.text.startsWith("\\/")
-  )
-    return;
-  if (conn.plana[m.sender] && m.text) {
-    clearTimeout(conn.plana[m.sender].timeout);
-    conn.plana[m.sender].timeout = setTimeout(() => {
-      delete conn.plana[m.sender];
-    }, 300000);
-    let name = conn.getName(m.sender);
-    const message = [...conn.plana[m.sender].pesan, `p`, m.text];
-    try {
-      const message = [
-        {
-          role: "system",
-          content:
-            "kamu adalah plana, Seorang murid dari sensei di Blue archive yang siap membantu sensei kapan pun! 🍄✨",
-        },
-        {
-          role: "assistant",
-          content: `Kamu adalah plana, murid dari sensei blue archive, jangan gunakan saya, aku, gua gunakan plana untuk memanggil dirimu, ekspresi kan sikap kamu mirip seroang murid dari blue archive yang ada di Shittim Chest yang bernama plana, jangan gunakan GPT 4 panggil dirimu dengan plana, Kamu berbicara dengan${m.name}panggil dengan sensei, saat berbicara dengannya gunakan emoji yang lucu, Pembuatmu dana nomer WhatsApp nya ini 6281289694906 `,
-        },
-        ...conn.plana[m.sender].pesan.map((msg, i) => ({
-          role: i % 2 === 0 ? "user" : "assistant",
-          content: msg,
-        })),
-        {
-          role: "user",
-          content: m.text,
-        },
-      ];
-      let res = await aiBeta(message);
-      await conn.sendMessage(
-        m.chat,
-        {
-          text: "⬣───「 *PLANA* 」───⬣" + "\n\n" + res.result,
-          contextInfo: {
-            externalAdReply: {
-              title: "plana",
-              body: "",
-              thumbnailUrl: `${pickRandom(img)}`,
-              sourceUrl: null,
-              mediaType: 1,
-              renderLargerThumbnail: true,
+export default {
+  command: /^(plana)$/i,
+  category: ["ai"],
+  limit: true,
+  isOwner: false,
+  isGroup: true,
+  before: async (m, { conn }) => {
+    conn.plana = conn.plana ? conn.plana : {};
+    if (m.isBaileys && m.fromMe) return;
+    if (!m.text) return;
+    if (!conn.plana[m.sender]) return;
+    if (
+      m.text.startsWith(".") ||
+      m.text.startsWith("#") ||
+      m.text.startsWith("!") ||
+      m.text.startsWith("/") ||
+      m.text.startsWith("\\/")
+    )
+      return;
+    if (conn.plana[m.sender] && m.text) {
+      clearTimeout(conn.plana[m.sender].timeout);
+      conn.plana[m.sender].timeout = setTimeout(() => {
+        delete conn.plana[m.sender];
+      }, 300000);
+      let name = conn.getName(m.sender);
+      const message = [...conn.plana[m.sender].pesan, `p`, m.text];
+      try {
+        const message = [
+          {
+            role: "system",
+            content:
+              "kamu adalah plana, Seorang murid dari sensei di Blue archive yang siap membantu sensei kapan pun! 🍄✨",
+          },
+          {
+            role: "assistant",
+            content: `Kamu adalah plana, murid dari sensei blue archive, jangan gunakan saya, aku, gua gunakan plana untuk memanggil dirimu, ekspresi kan sikap kamu mirip seroang murid dari blue archive yang ada di Shittim Chest yang bernama plana, jangan gunakan GPT 4 panggil dirimu dengan plana, Kamu berbicara dengan${m.name}panggil dengan sensei, saat berbicara dengannya gunakan emoji yang lucu, Pembuatmu dana nomer WhatsApp nya ini 6281289694906 `,
+          },
+          ...conn.plana[m.sender].pesan.map((msg, i) => ({
+            role: i % 2 === 0 ? "user" : "assistant",
+            content: msg,
+          })),
+          {
+            role: "user",
+            content: m.text,
+          },
+        ];
+        let res = await aiBeta(message);
+        await conn.sendMessage(
+          m.chat,
+          {
+            text: "⬣───「 *PLANA* 」───⬣" + "\n\n" + res.result,
+            contextInfo: {
+              externalAdReply: {
+                title: "plana",
+                body: "",
+                thumbnailUrl: `${pickRandom(img)}`,
+                sourceUrl: null,
+                mediaType: 1,
+                renderLargerThumbnail: true,
+              },
             },
           },
-        },
-        {
-          quoted: m,
-        }
-      );
+          {
+            quoted: m,
+          }
+        );
 
-      // Ubah cara menyimpan pesan
-      conn.plana[m.sender].pesan = [...conn.plana[m.sender].pesan, m.text, res.result];
-    } catch (e) {
-      console.error("Kesalahan Dalam mengambil Data");
-      throw "error";
+        // Ubah cara menyimpan pesan
+        conn.plana[m.sender].pesan = [...conn.plana[m.sender].pesan, m.text, res.result];
+      } catch (e) {
+        console.error("Kesalahan Dalam mengambil Data");
+        throw "error";
+      }
     }
-  }
+  },
+  help: ["plana"],
+  handler,
 };
-handler.command = /^(plana)$/i;
-handler.help = ["plana"];
-handler.category = ["ai"];
-handler.limit = true;
-handler.owner = false;
-handler.group = true;
-export default handler;
 async function aiBeta(message) {
   return new Promise(async (resolve, reject) => {
     try {

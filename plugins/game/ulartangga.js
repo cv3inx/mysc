@@ -68,7 +68,7 @@ let data = [
     stabil_y: 20,
   },
 ];
-let handler = async (m, { conn, text, command }) => {
+const handler = async function (m, { conn, text, command }) {
   conn.ulartangga = conn.ulartangga ? conn.ulartangga : {};
   const ut = conn.ulartangga;
   const nazz_cmd = {
@@ -221,37 +221,39 @@ ${Object.keys(ut[m.chat].players)
     );
   await nazz_cmd[text]();
 };
-handler.command = /^(ulartangga|ut)$/i;
-handler.help = "ulartangga";
-handler.category = "game";
-handler.owner = false;
-handler.before = async function (m, { conn, text, command }) {
-  var body =
-    m.mtype === "conversation"
-      ? m.message.conversation
-      : m.mtype == "imageMessage"
-        ? m.message.imageMessage.caption
-        : m.mtype == "videoMessage"
-          ? m.message.videoMessage.caption
-          : m.mtype == "extendedTextMessage"
-            ? m.message.extendedTextMessage.text
-            : m.mtype == "buttonsResponseMessage"
-              ? m.message.buttonsResponseMessage.selectedButtonId
-              : m.mtype == "listResponseMessage"
-                ? m.message.listResponseMessage.singleSelectReply.selectedRowId
-                : m.mtype == "templateButtonReplyMessage"
-                  ? m.message.templateButtonReplyMessage.selectedId
-                  : m.mtype === "messageContextInfo"
-                    ? m.message.buttonsResponseMessage?.selectedButtonId ||
-                      m.message.listResponseMessage?.singleSelectReply.selectedRowId ||
-                      m.text
-                    : "";
-  conn.ulartangga = conn.ulartangga ? conn.ulartangga : {};
-  const ut = conn.ulartangga;
-  if (body.toLowerCase().split(" ")[0] !== "kocok" || !ut.hasOwnProperty(m.chat)) return;
-  await kocok(m, ut, conn);
+export default {
+  command: /^(ulartangga|ut)$/i,
+  category: "game",
+  isOwner: false,
+  help: "ulartangga",
+  before: async function (m, { conn, text, command }) {
+    var body =
+      m.mtype === "conversation"
+        ? m.message.conversation
+        : m.mtype == "imageMessage"
+          ? m.message.imageMessage.caption
+          : m.mtype == "videoMessage"
+            ? m.message.videoMessage.caption
+            : m.mtype == "extendedTextMessage"
+              ? m.message.extendedTextMessage.text
+              : m.mtype == "buttonsResponseMessage"
+                ? m.message.buttonsResponseMessage.selectedButtonId
+                : m.mtype == "listResponseMessage"
+                  ? m.message.listResponseMessage.singleSelectReply.selectedRowId
+                  : m.mtype == "templateButtonReplyMessage"
+                    ? m.message.templateButtonReplyMessage.selectedId
+                    : m.mtype === "messageContextInfo"
+                      ? m.message.buttonsResponseMessage?.selectedButtonId ||
+                        m.message.listResponseMessage?.singleSelectReply.selectedRowId ||
+                        m.text
+                      : "";
+    conn.ulartangga = conn.ulartangga ? conn.ulartangga : {};
+    const ut = conn.ulartangga;
+    if (body.toLowerCase().split(" ")[0] !== "kocok" || !ut.hasOwnProperty(m.chat)) return;
+    await kocok(m, ut, conn);
+  },
+  handler,
 };
-export default handler;
 async function kocok(m, ut, conn) {
   if (!ut[m.chat]) return;
   const players = Object.keys(ut[m.chat].players);

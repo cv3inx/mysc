@@ -2,7 +2,6 @@ import { loadBaileys } from "../../lib/core/baileys.js";
 import fetch from "node-fetch";
 import axios from "axios";
 let baileys;
-let handler = (m) => m;
 let old = new Date();
 const _sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 async function _tiktok(link, m) {
@@ -612,158 +611,158 @@ async function _snackvideo(url, m) {
 }
 
 /**=========================================**/
+export default {
+  before: async function (m, { conn, isPrems }) {
+    let chat = global.db.data.chats[m.chat];
+    if (!chat.autodl) return;
+    if (!m.text) {
+      return;
+    }
+    if (
+      m.text.startsWith("=>") ||
+      m.text.startsWith(">") ||
+      m.text.startsWith(".") ||
+      m.text.startsWith("#") ||
+      m.text.startsWith("!") ||
+      m.text.startsWith("/") ||
+      m.text.startsWith("\/")
+    ) {
+      return;
+    }
+    if (chat.isBanned) {
+      return;
+    }
+    if (!m.text.includes("http")) {
+      return;
+    }
+    let text = m.text.replace(/\n+/g, " ");
+    const tiktokRegex = /^(?:https?:\/\/)?(?:www\.|vt\.|vm\.|t\.)?(?:tiktok\.com\/)(?:\S+)?$/i;
+    const douyinRegex = /^(?:https?:\/\/)?(?:www\.|vt\.|vm\.|t\.|v\.)?(?:douyin\.com\/)(?:\S+)?$/i;
+    const instagramRegex =
+      /^(?:https?:\/\/)?(?:www\.)?(?:instagram\.com\/)(?:tv\/|p\/|reel\/)(?:\S+)?$/i;
+    const facebookRegex = /^(?:https?:\/\/(web\.|www\.|m\.)?(facebook|fb)\.(com|watch)\S+)?$/i;
+    const youtubeRegex =
+      /^(?:https?:\/\/)?(?:www\.)?(?:youtube\.com\/(?:watch\?v=|embed\/|v\/|shorts\/)|youtu\.be\/)([\w\-]{11})(?:\?[\S]*)?$/i;
+    // const pinterestRegex = /^(?:https?:\/\/)?(?:[a-z]{2}\.)?pinterest\.com\/pin\/(\d+)\/?$/i;
+    const pinterestRegex = /^(?:https?:\/\/)?(?:pin\.it)\/([a-zA-Z0-9]+)$/i;
+    const spotifyRegex = /^(?:https?:\/\/)?(?:open\.spotify\.com\/track\/)([a-zA-Z0-9]+)(?:\S+)?$/i;
+    const twitterRegex =
+      /^(?:https?:\/\/)?(?:www\.)?(?:twitter\.com|x\.com)\/([A-Za-z0-9_]+)\/status\/(\d+)(?:\?[^#]*)?(?:#.*)?$/i;
+    const threadsRegex = /^(https?:\/\/)?(www\.)?threads\.net(\/[^\s]*)?(\?[^\s]*)?$/;
+    const capcutRegex =
+      /^https:\/\/www\.capcut\.com\/(t\/[A-Za-z0-9_-]+\/?|template-detail\/\d+\?(?:[^=]+=[^&]+&?)+)$/;
+    const snackvideoRegex = /^(https?:\/\/)?s\.snackvideo\.com\/p\/[a-zA-Z0-9]+$/i;
+    const xiaohongshuRegex =
+      /^(https?:\/\/)?(www\.)?(xiaohongshu\.com\/discovery\/item\/[a-zA-Z0-9]+|xhslink\.com\/[a-zA-Z0-9/]+)(\?.*)?$/i;
+    // const teraboxRegex = /^(?:https?:\/\/)?(?:www\.)?terabox\.com\/s\/([\w\-]+)(?:\?[\S]*)?$/i;
 
-handler.before = async function (m, { conn, isPrems }) {
-  let chat = global.db.data.chats[m.chat];
-  if (!chat.autodl) return;
-  if (!m.text) {
-    return;
-  }
-  if (
-    m.text.startsWith("=>") ||
-    m.text.startsWith(">") ||
-    m.text.startsWith(".") ||
-    m.text.startsWith("#") ||
-    m.text.startsWith("!") ||
-    m.text.startsWith("/") ||
-    m.text.startsWith("\/")
-  ) {
-    return;
-  }
-  if (chat.isBanned) {
-    return;
-  }
-  if (!m.text.includes("http")) {
-    return;
-  }
-  let text = m.text.replace(/\n+/g, " ");
-  const tiktokRegex = /^(?:https?:\/\/)?(?:www\.|vt\.|vm\.|t\.)?(?:tiktok\.com\/)(?:\S+)?$/i;
-  const douyinRegex = /^(?:https?:\/\/)?(?:www\.|vt\.|vm\.|t\.|v\.)?(?:douyin\.com\/)(?:\S+)?$/i;
-  const instagramRegex =
-    /^(?:https?:\/\/)?(?:www\.)?(?:instagram\.com\/)(?:tv\/|p\/|reel\/)(?:\S+)?$/i;
-  const facebookRegex = /^(?:https?:\/\/(web\.|www\.|m\.)?(facebook|fb)\.(com|watch)\S+)?$/i;
-  const youtubeRegex =
-    /^(?:https?:\/\/)?(?:www\.)?(?:youtube\.com\/(?:watch\?v=|embed\/|v\/|shorts\/)|youtu\.be\/)([\w\-]{11})(?:\?[\S]*)?$/i;
-  // const pinterestRegex = /^(?:https?:\/\/)?(?:[a-z]{2}\.)?pinterest\.com\/pin\/(\d+)\/?$/i;
-  const pinterestRegex = /^(?:https?:\/\/)?(?:pin\.it)\/([a-zA-Z0-9]+)$/i;
-  const spotifyRegex = /^(?:https?:\/\/)?(?:open\.spotify\.com\/track\/)([a-zA-Z0-9]+)(?:\S+)?$/i;
-  const twitterRegex =
-    /^(?:https?:\/\/)?(?:www\.)?(?:twitter\.com|x\.com)\/([A-Za-z0-9_]+)\/status\/(\d+)(?:\?[^#]*)?(?:#.*)?$/i;
-  const threadsRegex = /^(https?:\/\/)?(www\.)?threads\.net(\/[^\s]*)?(\?[^\s]*)?$/;
-  const capcutRegex =
-    /^https:\/\/www\.capcut\.com\/(t\/[A-Za-z0-9_-]+\/?|template-detail\/\d+\?(?:[^=]+=[^&]+&?)+)$/;
-  const snackvideoRegex = /^(https?:\/\/)?s\.snackvideo\.com\/p\/[a-zA-Z0-9]+$/i;
-  const xiaohongshuRegex =
-    /^(https?:\/\/)?(www\.)?(xiaohongshu\.com\/discovery\/item\/[a-zA-Z0-9]+|xhslink\.com\/[a-zA-Z0-9/]+)(\?.*)?$/i;
-  // const teraboxRegex = /^(?:https?:\/\/)?(?:www\.)?terabox\.com\/s\/([\w\-]+)(?:\?[\S]*)?$/i;
-
-  if (text.match(tiktokRegex)) {
-    conn.sendMessage(m.chat, {
-      react: {
-        text: "✅",
-        key: m.key,
-      },
-    });
-    await downloadTikTok(text.match(tiktokRegex)[0], m);
-  } else if (text.match(douyinRegex)) {
-    conn.sendMessage(m.chat, {
-      react: {
-        text: "✅",
-        key: m.key,
-      },
-    });
-    await downloadDouyin(text.match(douyinRegex)[0], m);
-  } else if (text.match(instagramRegex)) {
-    conn.sendMessage(m.chat, {
-      react: {
-        text: "✅",
-        key: m.key,
-      },
-    });
-    await downloadInstagram(text.match(instagramRegex)[0], m);
-  } else if (text.match(facebookRegex)) {
-    conn.sendMessage(m.chat, {
-      react: {
-        text: "✅",
-        key: m.key,
-      },
-    });
-    await downloadFacebook(text.match(facebookRegex)[0], m);
-  } else if (text.match(youtubeRegex)) {
-    conn.sendMessage(m.chat, {
-      react: {
-        text: "✅",
-        key: m.key,
-      },
-    });
-    await downloadyt(text.match(youtubeRegex)[0], m);
-  } else if (text.match(pinterestRegex)) {
-    conn.sendMessage(m.chat, {
-      react: {
-        text: "✅",
-        key: m.key,
-      },
-    });
-    await downloadpin(text.match(pinterestRegex)[0], m);
-  }
-  // else if (text.match(teraboxRegex)) {
-  // 	conn.sendMessage(m.chat, {
-  // 		react: {
-  // 			text: '✅',
-  // 			key: m.key,
-  // 		}
-  // 	})
-  // 	await downloadtera(text.match(teraboxRegex)[0], m);
-  // }
-  else if (text.match(spotifyRegex)) {
-    conn.sendMessage(m.chat, {
-      react: {
-        text: "✅",
-        key: m.key,
-      },
-    });
-    await _spotify(text.match(spotifyRegex)[0], m);
-  } else if (text.match(twitterRegex)) {
-    conn.sendMessage(m.chat, {
-      react: {
-        text: "✅",
-        key: m.key,
-      },
-    });
-    await _twitter(text.match(twitterRegex)[0], m);
-  } else if (text.match(threadsRegex)) {
-    conn.sendMessage(m.chat, {
-      react: {
-        text: "✅",
-        key: m.key,
-      },
-    });
-    await _threads(text.match(threadsRegex)[0], m);
-  } else if (text.match(capcutRegex)) {
-    conn.sendMessage(m.chat, {
-      react: {
-        text: "✅",
-        key: m.key,
-      },
-    });
-    await _capcut(text.match(capcutRegex)[0], m);
-  } else if (text.match(xiaohongshuRegex)) {
-    conn.sendMessage(m.chat, {
-      react: {
-        text: "✅",
-        key: m.key,
-      },
-    });
-    await _xiaohongshu(text.match(xiaohongshuRegex)[0], m);
-  } else if (text.match(snackvideoRegex)) {
-    conn.sendMessage(m.chat, {
-      react: {
-        text: "✅",
-        key: m.key,
-      },
-    });
-    await _snackvideo(text.match(snackvideoRegex)[0], m);
-  }
-  return !0;
+    if (text.match(tiktokRegex)) {
+      conn.sendMessage(m.chat, {
+        react: {
+          text: "✅",
+          key: m.key,
+        },
+      });
+      await downloadTikTok(text.match(tiktokRegex)[0], m);
+    } else if (text.match(douyinRegex)) {
+      conn.sendMessage(m.chat, {
+        react: {
+          text: "✅",
+          key: m.key,
+        },
+      });
+      await downloadDouyin(text.match(douyinRegex)[0], m);
+    } else if (text.match(instagramRegex)) {
+      conn.sendMessage(m.chat, {
+        react: {
+          text: "✅",
+          key: m.key,
+        },
+      });
+      await downloadInstagram(text.match(instagramRegex)[0], m);
+    } else if (text.match(facebookRegex)) {
+      conn.sendMessage(m.chat, {
+        react: {
+          text: "✅",
+          key: m.key,
+        },
+      });
+      await downloadFacebook(text.match(facebookRegex)[0], m);
+    } else if (text.match(youtubeRegex)) {
+      conn.sendMessage(m.chat, {
+        react: {
+          text: "✅",
+          key: m.key,
+        },
+      });
+      await downloadyt(text.match(youtubeRegex)[0], m);
+    } else if (text.match(pinterestRegex)) {
+      conn.sendMessage(m.chat, {
+        react: {
+          text: "✅",
+          key: m.key,
+        },
+      });
+      await downloadpin(text.match(pinterestRegex)[0], m);
+    }
+    // else if (text.match(teraboxRegex)) {
+    // 	conn.sendMessage(m.chat, {
+    // 		react: {
+    // 			text: '✅',
+    // 			key: m.key,
+    // 		}
+    // 	})
+    // 	await downloadtera(text.match(teraboxRegex)[0], m);
+    // }
+    else if (text.match(spotifyRegex)) {
+      conn.sendMessage(m.chat, {
+        react: {
+          text: "✅",
+          key: m.key,
+        },
+      });
+      await _spotify(text.match(spotifyRegex)[0], m);
+    } else if (text.match(twitterRegex)) {
+      conn.sendMessage(m.chat, {
+        react: {
+          text: "✅",
+          key: m.key,
+        },
+      });
+      await _twitter(text.match(twitterRegex)[0], m);
+    } else if (text.match(threadsRegex)) {
+      conn.sendMessage(m.chat, {
+        react: {
+          text: "✅",
+          key: m.key,
+        },
+      });
+      await _threads(text.match(threadsRegex)[0], m);
+    } else if (text.match(capcutRegex)) {
+      conn.sendMessage(m.chat, {
+        react: {
+          text: "✅",
+          key: m.key,
+        },
+      });
+      await _capcut(text.match(capcutRegex)[0], m);
+    } else if (text.match(xiaohongshuRegex)) {
+      conn.sendMessage(m.chat, {
+        react: {
+          text: "✅",
+          key: m.key,
+        },
+      });
+      await _xiaohongshu(text.match(xiaohongshuRegex)[0], m);
+    } else if (text.match(snackvideoRegex)) {
+      conn.sendMessage(m.chat, {
+        react: {
+          text: "✅",
+          key: m.key,
+        },
+      });
+      await _snackvideo(text.match(snackvideoRegex)[0], m);
+    }
+    return !0;
+  },
 };
-export default handler;

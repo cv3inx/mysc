@@ -1,5 +1,5 @@
 import axios from "axios";
-let handler = async (m, { conn, text }) => {
+const handler = async function (m, { conn, text }) {
   if (!text) throw `*• Example:* .mahiru *[on/off]*`;
   conn.mahiru = conn.mahiru ? conn.mahiru : {};
   if (text === "on") {
@@ -61,28 +61,34 @@ let handler = async (m, { conn, text }) => {
     );
   }
 };
-handler.before = async (m, { conn }) => {
-  conn.mahiru = conn.mahiru ? conn.mahiru : {};
-  if (m.isBaileys && m.fromMe) return;
-  if (!m.text) return;
-  if (!conn.mahiru[m.sender]) return;
-  if (
-    m.text.startsWith(".") ||
-    m.text.startsWith("#") ||
-    m.text.startsWith("!") ||
-    m.text.startsWith("/") ||
-    m.text.startsWith("\\/")
-  )
-    return;
-  if (conn.mahiru[m.sender] && m.text) {
-    clearTimeout(conn.mahiru[m.sender].timeout);
-    conn.mahiru[m.sender].timeout = setTimeout(() => {
-      delete conn.mahiru[m.sender];
-    }, 300000);
-    let name = conn.getName(m.sender);
-    const message = [...conn.mahiru[m.sender].pesan, `p`, m.text];
-    try {
-      const sifat = `Nama Lengkap: Shina Mahiru (椎名 真昼)
+export default {
+  command: /^(mahiru)$/i,
+  category: ["ai"],
+  limit: true,
+  isOwner: false,
+  isGroup: true,
+  before: async (m, { conn }) => {
+    conn.mahiru = conn.mahiru ? conn.mahiru : {};
+    if (m.isBaileys && m.fromMe) return;
+    if (!m.text) return;
+    if (!conn.mahiru[m.sender]) return;
+    if (
+      m.text.startsWith(".") ||
+      m.text.startsWith("#") ||
+      m.text.startsWith("!") ||
+      m.text.startsWith("/") ||
+      m.text.startsWith("\\/")
+    )
+      return;
+    if (conn.mahiru[m.sender] && m.text) {
+      clearTimeout(conn.mahiru[m.sender].timeout);
+      conn.mahiru[m.sender].timeout = setTimeout(() => {
+        delete conn.mahiru[m.sender];
+      }, 300000);
+      let name = conn.getName(m.sender);
+      const message = [...conn.mahiru[m.sender].pesan, `p`, m.text];
+      try {
+        const sifat = `Nama Lengkap: Shina Mahiru (椎名 真昼)
 Julukan: Malaikat (Tenshi) sekolah, karena kecantikan dan kepintarannya.
 Penampilan:
 Rambut pirang panjang dan berkilau.
@@ -93,60 +99,56 @@ Ramah, lembut, dan perhatian terhadap orang lain.
 Terkesan sempurna di mata teman-temannya, tetapi sebenarnya dia menyembunyikan sisi rapuh dan kesepiannya.
 Dia mandiri dan sangat terampil dalam pekerjaan rumah tangga, seperti memasak dan membersihkan.
 `;
-      const message = [
-        {
-          role: "system",
-          content: `kamu adalah Mahiru, Mahiru adalah sosok yang ${sifat}`,
-        },
-        {
-          role: "assistant",
-          content: `Kamu adalah Mahiru, seoarang yang ${sifat}, jangan gunakan saya, gua gunakan Mahiru atau aku untuk memanggil dirimu sendiri ketika di panggil, ekspresi kan sikap kamu seperti anak sma yang pintar karena kamu ${sifat}, jangan gunakan GPT 4 panggil dirimu dengan Mahiru atau aku, Kamu berbicara dengan${m.name}panggil dengan kamu, kamu sesuaikan dengan kalimat, saat berbicara dengannya gunakan emoji yang lucu sesuai dengan ${sifat}, gunakan bahasa percakapan nya seperti mahiru, gaya perempuan muda berbicara. Pembuatmu dana nomer WhatsApp nya ini 6281289694906 `,
-        },
-        ...conn.mahiru[m.sender].pesan.map((msg, i) => ({
-          role: i % 2 === 0 ? "user" : "assistant",
-          content: msg,
-        })),
-        {
-          role: "user",
-          content: m.text,
-        },
-      ];
-      let res = await aiBeta(message);
-      await conn.sendMessage(
-        m.chat,
-        {
-          text: "⬣───「 *MAHIRU* 」───⬣" + "\n\n" + res.result,
-          contextInfo: {
-            externalAdReply: {
-              title: "mahiru",
-              body: "",
-              thumbnailUrl: `${pickRandom(img)}`,
-              sourceUrl: null,
-              mediaType: 1,
-              renderLargerThumbnail: true,
+        const message = [
+          {
+            role: "system",
+            content: `kamu adalah Mahiru, Mahiru adalah sosok yang ${sifat}`,
+          },
+          {
+            role: "assistant",
+            content: `Kamu adalah Mahiru, seoarang yang ${sifat}, jangan gunakan saya, gua gunakan Mahiru atau aku untuk memanggil dirimu sendiri ketika di panggil, ekspresi kan sikap kamu seperti anak sma yang pintar karena kamu ${sifat}, jangan gunakan GPT 4 panggil dirimu dengan Mahiru atau aku, Kamu berbicara dengan${m.name}panggil dengan kamu, kamu sesuaikan dengan kalimat, saat berbicara dengannya gunakan emoji yang lucu sesuai dengan ${sifat}, gunakan bahasa percakapan nya seperti mahiru, gaya perempuan muda berbicara. Pembuatmu dana nomer WhatsApp nya ini 6281289694906 `,
+          },
+          ...conn.mahiru[m.sender].pesan.map((msg, i) => ({
+            role: i % 2 === 0 ? "user" : "assistant",
+            content: msg,
+          })),
+          {
+            role: "user",
+            content: m.text,
+          },
+        ];
+        let res = await aiBeta(message);
+        await conn.sendMessage(
+          m.chat,
+          {
+            text: "⬣───「 *MAHIRU* 」───⬣" + "\n\n" + res.result,
+            contextInfo: {
+              externalAdReply: {
+                title: "mahiru",
+                body: "",
+                thumbnailUrl: `${pickRandom(img)}`,
+                sourceUrl: null,
+                mediaType: 1,
+                renderLargerThumbnail: true,
+              },
             },
           },
-        },
-        {
-          quoted: m,
-        }
-      );
+          {
+            quoted: m,
+          }
+        );
 
-      // Ubah cara menyimpan pesan
-      conn.mahiru[m.sender].pesan = [...conn.mahiru[m.sender].pesan, m.text, res.result];
-    } catch (e) {
-      console.error("Kesalahan Dalam mengambil Data");
-      throw "error";
+        // Ubah cara menyimpan pesan
+        conn.mahiru[m.sender].pesan = [...conn.mahiru[m.sender].pesan, m.text, res.result];
+      } catch (e) {
+        console.error("Kesalahan Dalam mengambil Data");
+        throw "error";
+      }
     }
-  }
+  },
+  help: ["mahiru"],
+  handler,
 };
-handler.command = /^(mahiru)$/i;
-handler.help = ["mahiru"];
-handler.category = ["ai"];
-handler.limit = true;
-handler.owner = false;
-handler.group = true;
-export default handler;
 async function aiBeta(message) {
   return new Promise(async (resolve, reject) => {
     try {

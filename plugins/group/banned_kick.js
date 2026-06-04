@@ -1,6 +1,6 @@
 // WM:KYOTARO/wa.me/6282111874504
 
-const handler = async (m, { conn, text, command }) => {
+const handler = async function (m, { conn, text, command }) {
   let who = m.mentionedJid[0]
     ? m.mentionedJid[0]
     : m.quoted
@@ -116,20 +116,23 @@ const handler = async (m, { conn, text, command }) => {
 };
 
 // Mengeluarkan otomatis pengguna yang di-blacklist jika mengirim pesan di grup mana pun
-handler.before = function (m, { conn, isAdmin }) {
-  if (!m.isGroup || m.fromMe) return;
-  let globalBlacklist = db.data.globalBlacklist || [];
-  if (globalBlacklist.includes(m.sender) && !isAdmin) {
-    conn.sendMessage(m.chat, {
-      text: `Pengguna @${m.sender.split("@")[0]} ada dalam daftar blacklist global dan akan dikeluarkan dari grup.`,
-      mentions: [m.sender],
-    });
-    conn.groupParticipantsUpdate(m.chat, [m.sender], "remove");
-  }
+export default {
+  command: ["blacklist", "unblacklist", "listbl", "listblacklist"],
+  category: ["group"],
+  isOwner: true,
+  isAdmin: true,
+  isGroup: true,
+  before: function (m, { conn, isAdmin }) {
+    if (!m.isGroup || m.fromMe) return;
+    let globalBlacklist = db.data.globalBlacklist || [];
+    if (globalBlacklist.includes(m.sender) && !isAdmin) {
+      conn.sendMessage(m.chat, {
+        text: `Pengguna @${m.sender.split("@")[0]} ada dalam daftar blacklist global dan akan dikeluarkan dari grup.`,
+        mentions: [m.sender],
+      });
+      conn.groupParticipantsUpdate(m.chat, [m.sender], "remove");
+    }
+  },
+  help: ["blacklist", "unblacklist", "listblacklist"],
+  handler,
 };
-handler.help = ["blacklist", "unblacklist", "listblacklist"];
-handler.category = ["group"];
-handler.command = ["blacklist", "unblacklist", "listbl", "listblacklist"];
-handler.admin = handler.group = true;
-handler.owner = true;
-export default handler;

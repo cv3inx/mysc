@@ -136,58 +136,60 @@ async function handler(m, { conn, text }) {
     }
   }
 }
-handler.before = async (m) => {
-  conn.tambang = conn.tambang || {};
-  if (!(m.sender in conn.tambang)) return;
-  if (m.isBaileys) return;
-  let { areas, currentArea, hasilTambang, lastTambangTime, totalReward } = conn.tambang[m.sender];
-  const cooldown = 5 * 60 * 1000; // 5 menit cooldown
-  let user = global.db.data.users[m.sender];
-  let msg = m.text.toLowerCase();
-  if (msg === "stop") {
-    m.reply(
-      "❌ Pertambangan telah dihentikan. Ketik *'tambang start'* untuk memulai pertambangan kembali."
-    );
-    delete conn.tambang[m.sender];
-    return false;
-  } else if (currentArea < areas.length) {
-    if (areas[currentArea].txt === msg) {
-      let { area, reward } = areas[currentArea];
-      user.exp += reward.exp;
+export default {
+  command: /^(tambang)$/i,
+  category: ["rpg"],
+  isGroup: true,
+  register: true,
+  rpg: true,
+  before: async (m) => {
+    conn.tambang = conn.tambang || {};
+    if (!(m.sender in conn.tambang)) return;
+    if (m.isBaileys) return;
+    let { areas, currentArea, hasilTambang, lastTambangTime, totalReward } = conn.tambang[m.sender];
+    const cooldown = 5 * 60 * 1000; // 5 menit cooldown
+    let user = global.db.data.users[m.sender];
+    let msg = m.text.toLowerCase();
+    if (msg === "stop") {
+      m.reply(
+        "❌ Pertambangan telah dihentikan. Ketik *'tambang start'* untuk memulai pertambangan kembali."
+      );
+      delete conn.tambang[m.sender];
+      return false;
+    } else if (currentArea < areas.length) {
+      if (areas[currentArea].txt === msg) {
+        let { area, reward } = areas[currentArea];
+        user.exp += reward.exp;
 
-      // Update resources
-      for (let resource in reward.resources) {
-        user.resources[resource] += reward.resources[resource];
-        totalReward[resource] += reward.resources[resource];
+        // Update resources
+        for (let resource in reward.resources) {
+          user.resources[resource] += reward.resources[resource];
+          totalReward[resource] += reward.resources[resource];
 
-        // Ensure the updated resources are saved to the database
-        global.db.data.users[m.sender][resource] += reward.resources[resource];
-      }
-      hasilTambang++;
-      currentArea++;
-      conn.tambang[m.sender].currentArea = currentArea;
-      conn.tambang[m.sender].hasilTambang = hasilTambang;
-      conn.tambang[m.sender].totalReward = totalReward;
-      conn.tambang[m.sender].lastTambangTime = Date.now();
-      if (currentArea >= areas.length) {
-        m.reply(
-          `🎉 Selamat! Anda telah menyelesaikan semua area pertambangan.\nTotal hasil tambang: ${hasilTambang}\nExp yang didapatkan: ${reward.exp}\nTotal resources yang didapatkan: Diamond: ${totalReward.diamond}, Emerald: ${totalReward.emerald}, Coal: ${totalReward.coal}, Iron: ${totalReward.iron}`
-        );
-        delete conn.tambang[m.sender];
-        return false;
-      } else {
-        let nextArea = areas[currentArea].area;
-        let caption = `🏞️ *AREA PERTAMBANGAN:* ${nextArea}\n\n🪨 Ketik *'${areas[currentArea].txt}'* untuk memulai pertambangan di area ini.\n🔍 Jumlah hasil tambang yang didapatkan: ${hasilTambang}\n💰 Exp yang didapatkan: ${reward.exp}\n💎 Resources yang didapatkan: Diamond: ${reward.resources.diamond}, Emerald: ${reward.resources.emerald}, Coal: ${reward.resources.coal}, Iron: ${reward.resources.iron}\n\n> ketik *stop* untuk berhenti`;
-        m.reply(caption);
-        return false;
+          // Ensure the updated resources are saved to the database
+          global.db.data.users[m.sender][resource] += reward.resources[resource];
+        }
+        hasilTambang++;
+        currentArea++;
+        conn.tambang[m.sender].currentArea = currentArea;
+        conn.tambang[m.sender].hasilTambang = hasilTambang;
+        conn.tambang[m.sender].totalReward = totalReward;
+        conn.tambang[m.sender].lastTambangTime = Date.now();
+        if (currentArea >= areas.length) {
+          m.reply(
+            `🎉 Selamat! Anda telah menyelesaikan semua area pertambangan.\nTotal hasil tambang: ${hasilTambang}\nExp yang didapatkan: ${reward.exp}\nTotal resources yang didapatkan: Diamond: ${totalReward.diamond}, Emerald: ${totalReward.emerald}, Coal: ${totalReward.coal}, Iron: ${totalReward.iron}`
+          );
+          delete conn.tambang[m.sender];
+          return false;
+        } else {
+          let nextArea = areas[currentArea].area;
+          let caption = `🏞️ *AREA PERTAMBANGAN:* ${nextArea}\n\n🪨 Ketik *'${areas[currentArea].txt}'* untuk memulai pertambangan di area ini.\n🔍 Jumlah hasil tambang yang didapatkan: ${hasilTambang}\n💰 Exp yang didapatkan: ${reward.exp}\n💎 Resources yang didapatkan: Diamond: ${reward.resources.diamond}, Emerald: ${reward.resources.emerald}, Coal: ${reward.resources.coal}, Iron: ${reward.resources.iron}\n\n> ketik *stop* untuk berhenti`;
+          m.reply(caption);
+          return false;
+        }
       }
     }
-  }
+  },
+  help: ["tambang"],
+  handler,
 };
-handler.help = ["tambang"];
-handler.category = ["rpg"];
-handler.command = /^(tambang)$/i;
-handler.group = true;
-handler.register = true;
-handler.rpg = true;
-export default handler;

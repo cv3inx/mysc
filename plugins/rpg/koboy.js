@@ -1,4 +1,4 @@
-const handler = async (m, { conn }) => {
+const handler = async function (m, { conn }) {
   conn.koboy = conn.koboy || {};
   const user = global.db.data.users[m.sender];
   const cooldownPeriod = 5 * 60 * 60 * 1000; // 5 jam dalam milidetik
@@ -50,76 +50,81 @@ Ketik *'kiri'* untuk bergerak ke kiri.`;
   };
   user.lastKoboy = now; // Simpan waktu terakhir kali permainan dimulai
 };
-handler.before = async (m, { conn }) => {
-  conn.koboy = conn.koboy || {};
-  let user = global.db.data.users[m.sender];
-  if (
-    !conn.koboy[m.chat] ||
-    conn.koboy[m.chat].roomId !== m.chat ||
-    !["kiri", "kanan"].includes(m.text.toLowerCase())
-  )
-    return;
-  let gameData = conn.koboy[m.chat];
-  let {
-    playerPosition,
-    criminalPosition,
-    key,
-    oldkey,
-    moveCount,
-    maxMoves,
-    timeout,
-    earnedExp,
-    earnedMoney,
-    sender,
-  } = gameData;
-  if (m.quoted || m.quoted.id == key) {
-    if (m.text.toLowerCase() === "kiri") {
-      if (playerPosition > 0) {
-        playerPosition--;
-        moveCount++;
-      } else {
-        return m.reply("Anda sudah berada di batas kiri!");
-      }
-    } else if (m.text.toLowerCase() === "kanan") {
-      if (playerPosition < 5) {
-        playerPosition++;
-        moveCount++;
-      } else {
-        return m.reply("Anda sudah berada di batas kanan!");
-      }
-    }
-    if (playerPosition === criminalPosition) {
-      conn.sendMessage(m.chat, {
-        delete: oldkey,
-      });
-      let earnedMoneys = randomMoney(earnedMoney, 1);
-      let earnedExps = randomMoney(earnedExp, 1);
-      user.money = (user.money || 0) + earnedMoneys;
-      user.exp = (user.exp || 0) + earnedExps;
-      delete conn.koboy[m.chat];
-      return conn.reply(
-        m.chat,
-        `🎉 Selamat! @${sender.split("@")[0]} berhasil mengejar penjahat! 🎉\n\n💰 Mendapatkan uang senilai *${formatRupiah(earnedMoneys)}*\n🔧 Dapatkan *${earnedExps}* EXP\n`,
-        m,
-        {
-          mentions: [sender],
+export default {
+  command: /^(koboy)$/i,
+  category: ["rpg"],
+  isGroup: true,
+  rpg: true,
+  before: async (m, { conn }) => {
+    conn.koboy = conn.koboy || {};
+    let user = global.db.data.users[m.sender];
+    if (
+      !conn.koboy[m.chat] ||
+      conn.koboy[m.chat].roomId !== m.chat ||
+      !["kiri", "kanan"].includes(m.text.toLowerCase())
+    )
+      return;
+    let gameData = conn.koboy[m.chat];
+    let {
+      playerPosition,
+      criminalPosition,
+      key,
+      oldkey,
+      moveCount,
+      maxMoves,
+      timeout,
+      earnedExp,
+      earnedMoney,
+      sender,
+    } = gameData;
+    if (m.quoted || m.quoted.id == key) {
+      if (m.text.toLowerCase() === "kiri") {
+        if (playerPosition > 0) {
+          playerPosition--;
+          moveCount++;
+        } else {
+          return m.reply("Anda sudah berada di batas kiri!");
         }
-      );
-    } else if (moveCount === maxMoves) {
-      conn.sendMessage(m.chat, {
-        delete: oldkey,
-      });
-      delete conn.koboy[m.chat];
-      return conn.reply(
-        m.chat,
-        `😞 Kamu kalah! @${sender.split("@")[0]} sudah mencapai batas maksimum gerakan.`,
-        m,
-        {
-          mentions: [sender],
+      } else if (m.text.toLowerCase() === "kanan") {
+        if (playerPosition < 5) {
+          playerPosition++;
+          moveCount++;
+        } else {
+          return m.reply("Anda sudah berada di batas kanan!");
         }
-      );
-    }
-    let gameState = `🤠 Koboy Mengejar Penjahat 🏃‍♂️
+      }
+      if (playerPosition === criminalPosition) {
+        conn.sendMessage(m.chat, {
+          delete: oldkey,
+        });
+        let earnedMoneys = randomMoney(earnedMoney, 1);
+        let earnedExps = randomMoney(earnedExp, 1);
+        user.money = (user.money || 0) + earnedMoneys;
+        user.exp = (user.exp || 0) + earnedExps;
+        delete conn.koboy[m.chat];
+        return conn.reply(
+          m.chat,
+          `🎉 Selamat! @${sender.split("@")[0]} berhasil mengejar penjahat! 🎉\n\n💰 Mendapatkan uang senilai *${formatRupiah(earnedMoneys)}*\n🔧 Dapatkan *${earnedExps}* EXP\n`,
+          m,
+          {
+            mentions: [sender],
+          }
+        );
+      } else if (moveCount === maxMoves) {
+        conn.sendMessage(m.chat, {
+          delete: oldkey,
+        });
+        delete conn.koboy[m.chat];
+        return conn.reply(
+          m.chat,
+          `😞 Kamu kalah! @${sender.split("@")[0]} sudah mencapai batas maksimum gerakan.`,
+          m,
+          {
+            mentions: [sender],
+          }
+        );
+      }
+      let gameState = `🤠 Koboy Mengejar Penjahat 🏃‍♂️
 
 Wilayah saya:
 ${"・".repeat(playerPosition)}🤠${"・".repeat(5 - playerPosition)}
@@ -127,36 +132,33 @@ Wilayah penjahat:
 ${"・".repeat(criminalPosition)}🏃‍♂️${"・".repeat(5 - criminalPosition)}
 Ketik *'kanan'* untuk bergerak ke kanan.
 Ketik *'kiri'* untuk bergerak ke kiri.`;
-    let msg = await conn.relayMessage(
-      m.chat,
-      {
-        protocolMessage: {
-          key: key,
-          type: 14,
-          editedMessage: {
-            conversation: gameState,
+      let msg = await conn.relayMessage(
+        m.chat,
+        {
+          protocolMessage: {
+            key: key,
+            type: 14,
+            editedMessage: {
+              conversation: gameState,
+            },
           },
         },
-      },
-      {}
-    );
-    let additionalData = {
-      ...gameData,
-      playerPosition,
-      moveCount,
-      key: {
-        id: msg,
-      },
-    };
-    conn.koboy[m.chat] = Object.assign({}, conn.koboy[m.chat], additionalData);
-  }
+        {}
+      );
+      let additionalData = {
+        ...gameData,
+        playerPosition,
+        moveCount,
+        key: {
+          id: msg,
+        },
+      };
+      conn.koboy[m.chat] = Object.assign({}, conn.koboy[m.chat], additionalData);
+    }
+  },
+  help: ["koboy"],
+  handler,
 };
-handler.help = ["koboy"];
-handler.category = ["rpg"];
-handler.command = /^(koboy)$/i;
-handler.group = true;
-handler.rpg = true;
-export default handler;
 function randomMoney(max, min) {
   return Math.floor(Math.random() * (max - min + 1)) + min;
 }

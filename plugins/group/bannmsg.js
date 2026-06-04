@@ -1,4 +1,4 @@
-let handler = async (m, { conn, text, command }) => {
+const handler = async function (m, { conn, text, command }) {
   let who = m.mentionedJid[0]
     ? m.mentionedJid[0]
     : m.quoted
@@ -73,21 +73,24 @@ let handler = async (m, { conn, text, command }) => {
       break;
   }
 };
-handler.help = handler.command = ["unbannedmsg", "bannmsg", "listbannmsg"];
-handler.category = ["group"];
-handler.group = true;
-handler.owner = true;
-handler.before = function (m, { conn, isAdmin }) {
-  if (!m.isGroup) return;
-  if (m.fromMe) return;
-  let bl = db.data.chats[m.chat].blacklist || [];
-  if (Object.values(bl).find((users) => users.id == m.sender) && !isAdmin) {
-    // Menghapus pengguna dari grup jika ada di dalam daftar hitam
-    conn.sendMessage(m.chat, {
-      delete: {
-        ...m.key,
-      },
-    });
-  }
+export default {
+  command: ["unbannedmsg", "bannmsg", "listbannmsg"],
+  category: ["group"],
+  isOwner: true,
+  isGroup: true,
+  help: ["unbannedmsg", "bannmsg", "listbannmsg"],
+  before: function (m, { conn, isAdmin }) {
+    if (!m.isGroup) return;
+    if (m.fromMe) return;
+    let bl = db.data.chats[m.chat].blacklist || [];
+    if (Object.values(bl).find((users) => users.id == m.sender) && !isAdmin) {
+      // Menghapus pengguna dari grup jika ada di dalam daftar hitam
+      conn.sendMessage(m.chat, {
+        delete: {
+          ...m.key,
+        },
+      });
+    }
+  },
+  handler,
 };
-export default handler;
