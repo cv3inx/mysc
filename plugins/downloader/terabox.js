@@ -33,7 +33,7 @@ const handler = async function (m, { conn, text, usedPrefix, command }) {
       let fdata = file.files[0];
       try {
         let response = await fetch(fdata.url);
-        let buffer = await response.buffer();
+        let buffer = await response.arrayBuffer().then(Buffer.from);
         let queue = `*Antrian:* ${i + 1}-${total}\n`;
         await conn.sendFile(m.sender, buffer, file.name, queue, m);
         if (i === data.result.length - 1) {

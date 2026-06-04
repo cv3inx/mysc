@@ -1,4 +1,4 @@
-import jimp from "jimp";
+import { Jimp } from "jimp";
 import {
   emoji_role,
   sesi,
@@ -39,8 +39,8 @@ import {
   run_pagi,
 } from "../../lib/games/werewolf.js";
 const resize = async (image, width, height) => {
-  const read = await jimp.read(image);
-  const data = await read.resize(width, height).getBufferAsync(jimp.MIME_JPEG);
+  const read = await Jimp.read(image);
+  const data = await read.resize({ w: width, h: height }).getBuffer("image/jpeg");
   return data;
 };
 let thumb =

@@ -15,7 +15,9 @@ const handler = async function (m, { conn, usedPrefix, command }) {
             url: out,
           })
         )
-      ).buffer();
+      )
+        .arrayBuffer()
+        .then(Buffer.from);
       await conn.sendMessage(
         m.chat,
         {

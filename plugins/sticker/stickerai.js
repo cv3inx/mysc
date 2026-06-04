@@ -7,7 +7,7 @@ const handler = async function (m, { conn, command, usedPrefix, text }) {
   });
   let res = await fetch(apiUrl);
   if (!res.ok) throw "Gagal mengambil gambar dari API";
-  let buffer = await res.buffer();
+  let buffer = await res.arrayBuffer().then(Buffer.from);
   let filePath = "./tmp/tmp-sticker.png";
   fs.writeFileSync(filePath, buffer);
   m.reply(Config.stiker_wait);

@@ -19,10 +19,11 @@ import { fileURLToPath } from "url";
 import { dirname } from "path";
 
 import { useMultiFileAuthState, DisconnectReason, fetchLatestBaileysVersion } from "baileys";
+import { Low } from "lowdb";
+import { JSONFile } from "lowdb/node";
 
 import * as simple from "./lib/core/simple.js";
 import mongoDB from "./lib/database/mongoDB.js";
-import * as localLowdb from "./lib/database/lowdb/index.js";
 import api from "./lib/api/api.js";
 import { loadPlugins } from "./lib/core/plugin-loader.js";
 import { quickTest } from "./lib/core/quick-test.js";
@@ -52,15 +53,6 @@ global.API = (name, path = "/", query = {}, apikeyqueryname) =>
       )
     : "");
 
-// ── lowdb (prefer installed package, fall back to bundled copy) ──────────────
-let lowdbModule;
-try {
-  lowdbModule = await import("lowdb");
-} catch (_e) {
-  lowdbModule = localLowdb;
-}
-const { Low, JSONFile } = lowdbModule;
-
 // ── database ─────────────────────────────────────────────────────────────────
 // CloudDBAdapter (and its `got` dep) is imported lazily, only for http(s) DBs.
 let dbAdapter;
@@ -72,7 +64,10 @@ if (/https?:\/\//.test(opts.db || "")) {
 } else {
   dbAdapter = new JSONFile((opts._[0] ? opts._[0] + "_" : "") + "database.json");
 }
-global.db = new Low(dbAdapter);
+// lowdb v7: defaultData is required. Passing `null` keeps `db.data === null`
+// until the first read() — preserving the v2 lazy-load semantics the rest of
+// the code (loadDatabase / `db.data == null` guards) relies on.
+global.db = new Low(dbAdapter, null);
 global.DATABASE = global.db;
 
 global.loadDatabase = async function loadDatabase() {

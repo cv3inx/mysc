@@ -1,4 +1,4 @@
-import PhoneNumber from "awesome-phonenumber";
+import { parsePhoneNumber } from "awesome-phonenumber";
 import levelling from "../../lib/utils/levelling.js";
 import { createHash } from "crypto";
 const handler = async function (m, { conn, usedPrefix, command, text }) {
@@ -202,7 +202,7 @@ const handler = async function (m, { conn, usedPrefix, command, text }) {
 ┃@${number}
 ┃📝 • *About:* ${about || "Tidak ada bio"}
 ┃❤️ • *Pasangan:* ${pasangan ? `@${pasangan.split("@")[0]}` : "Jomblo"}
-┃📞 • *Number:* ${PhoneNumber("+" + number).getNumber("international")}
+┃📞 • *Number:* ${parsePhoneNumber("+" + number).number.international}
 ┃🔗 • *Link:* https://wa.me/${number}
 ┃🔢 • *Serial:* ${sn}
 ┃🎂 • *Umur:* ${registered ? age + " tahun" : "-"}

@@ -1,6 +1,6 @@
 import express from "express";
 import path from "path";
-import SocketIO from "socket.io";
+import { Server as SocketIO } from "socket.io";
 import qrcode from "qrcode";
 import fetch from "node-fetch";
 function connect(conn, PORT) {
@@ -19,7 +19,7 @@ function connect(conn, PORT) {
     console.log("App listened on port 8080");
     if (opts["keepalive"]) keepAlive();
   });
-  let io = SocketIO(server);
+  let io = new SocketIO(server);
   io.on("connection", (socket) => {
     let { unpipeEmit } = pipeEmit(conn, socket, "conn-");
     socket.on("disconnect", unpipeEmit);

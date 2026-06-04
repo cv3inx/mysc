@@ -15,7 +15,7 @@ const handler = async function (m, { conn, args, usedPrefix, command }) {
     const capt = `*Username: ${res.result.user_name} ${res.result.user_screen_name}*\n*Title: ${res.result.text}*\n*Replies: ${res.result.replies}*\n*Retweet: ${res.result.retweets}*`;
     for (const url of mediaURLs) {
       const response = await fetch(url);
-      const buffer = await response.buffer();
+      const buffer = await response.arrayBuffer().then(Buffer.from);
       await delay(3000); //3 detik jeda agar tidak spam
       conn.sendFile(m.chat, buffer, null, capt, m);
     }

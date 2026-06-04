@@ -8,7 +8,7 @@ const handler = async function (m, { conn, command }) {
       .profilePictureUrl(who, "image")
       .catch((_) => "https://telegra.ph/file/24fa902ead26340f3df2c.png");
     conn.sendFile(m.chat, pp, "nih bang.png", "Selesai....", m, {
-      jpegThumbnail: await (await fetch(pp)).buffer(),
+      jpegThumbnail: await (await fetch(pp)).arrayBuffer().then(Buffer.from),
     });
   } catch {
     let sender = m.sender;
@@ -16,7 +16,7 @@ const handler = async function (m, { conn, command }) {
       .profilePictureUrl(sender, "image")
       .catch((_) => "https://telegra.ph/file/24fa902ead26340f3df2c.png");
     conn.sendFile(m.chat, pp, "ppsad.png", "Selesai....", m, {
-      jpegThumbnail: await (await fetch(pp)).buffer(),
+      jpegThumbnail: await (await fetch(pp)).arrayBuffer().then(Buffer.from),
     });
   }
 };

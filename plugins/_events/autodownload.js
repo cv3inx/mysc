@@ -226,7 +226,7 @@ async function downloadDouyin(link, m) {
 
 //             let fdata = file.files[0]
 //                 let response = await fetch(fdata.url)
-//                 let buffer = await response.buffer()
+//                 let buffer = await response.arrayBuffer().then(Buffer.from)
 
 //                 let queue = `*Antrian:* ${i + 1}-${total}\n`
 //                 await conn.sendFile(m.sender, buffer, file.name, queue, m)
@@ -516,7 +516,7 @@ async function _twitter(link, m) {
       const capt = `*Username: ${res.result.user_name} ${res.result.user_screen_name}*\n*Title: ${res.result.text}*\n*Replies: ${res.result.replies}*\n*Retweet: ${res.result.retweets}*`;
       for (const url of mediaURLs) {
         const response = await fetch(url);
-        const buffer = await response.buffer();
+        const buffer = await response.arrayBuffer().then(Buffer.from);
         await delay(3000); //3 detik jeda agar tidak spam
         conn.sendFile(m.chat, buffer, null, capt, m);
       }

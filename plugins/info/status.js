@@ -1,21 +1,27 @@
+import os from "os";
 import { performance } from "perf_hooks";
 import osu from "node-os-utils";
+const toMb = (bytes) => +(bytes / 1024 / 1024).toFixed(2);
+const toGb = (bytes) => +(bytes / 1024 / 1024 / 1024).toFixed(2);
 const handler = async function (m, { conn, command, usedPrefix, DevMode }) {
   try {
     let NotDetect = "Not Detect";
     let old = performance.now();
-    let cpu = osu.cpu;
+    // node-os-utils v2: monitors live on a createOSUtils() instance and return
+    // { success, data } envelopes with byte-based values.
+    let osInstance = osu.createOSUtils();
+    let cpu = osInstance.cpu;
+    let drive = osInstance.disk;
+    let mem = osInstance.memory;
+    let netstat = osInstance.network;
+    let OS = os.platform();
     let cpuCore = cpu.count();
-    let drive = osu.drive;
-    let mem = osu.mem;
-    let netstat = osu.netstat;
-    let OS = osu.os.platform();
     let cpuModel = cpu.model();
     let cpuPer;
     let p1 = cpu
       .usage()
-      .then((cpuPercentage) => {
-        cpuPer = cpuPercentage;
+      .then((res) => {
+        cpuPer = typeof res?.data === "number" ? res.data.toFixed(2) : (res?.data ?? NotDetect);
       })
       .catch(() => {
         cpuPer = NotDetect;
@@ -23,10 +29,11 @@ const handler = async function (m, { conn, command, usedPrefix, DevMode }) {
     let driveTotal, driveUsed, drivePer;
     let p2 = drive
       .info()
-      .then((info) => {
-        ((driveTotal = info.totalGb + " GB"),
-          (driveUsed = info.usedGb),
-          (drivePer = info.usedPercentage + "%"));
+      .then((res) => {
+        let info = Array.isArray(res?.data) ? res.data[0] : res?.data;
+        ((driveTotal = toGb(info.total.bytes) + " GB"),
+          (driveUsed = toGb(info.used.bytes) + " GB"),
+          (drivePer = info.usagePercentage + "%"));
       })
       .catch(() => {
         ((driveTotal = NotDetect), (driveUsed = NotDetect), (drivePer = NotDetect));
@@ -34,8 +41,9 @@ const handler = async function (m, { conn, command, usedPrefix, DevMode }) {
     let ramTotal, ramUsed;
     let p3 = mem
       .info()
-      .then((info) => {
-        ((ramTotal = info.totalMemMb), (ramUsed = info.usedMemMb));
+      .then((res) => {
+        let info = res?.data ?? res;
+        ((ramTotal = toMb(info.total.bytes)), (ramUsed = toMb(info.used.bytes)));
       })
       .catch(() => {
         ((ramTotal = NotDetect), (ramUsed = NotDetect));
@@ -44,7 +52,8 @@ const handler = async function (m, { conn, command, usedPrefix, DevMode }) {
     let p4 = netstat
       .inOut()
       .then((info) => {
-        ((netsIn = info.total.inputMb + " MB"), (netsOut = info.total.outputMb + " MB"));
+        ((netsIn = (info?.total?.inputMb ?? 0) + " MB"),
+          (netsOut = (info?.total?.outputMb ?? 0) + " MB"));
       })
       .catch(() => {
         ((netsIn = NotDetect), (netsOut = NotDetect));

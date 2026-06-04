@@ -18,8 +18,12 @@ const handler = async function (m, { conn, usedPrefix, command }) {
       if (!convert.result || !convert.result.img_1 || !convert.result.img_2) {
         return m.reply("[ ! ] Gagal mendapatkan hasil.");
       }
-      let img1 = await fetch(convert.result.img_1).then((res) => res.buffer());
-      let img2 = await fetch(convert.result.img_2).then((res) => res.buffer());
+      let img1 = await fetch(convert.result.img_1).then((res) =>
+        res.arrayBuffer().then(Buffer.from)
+      );
+      let img2 = await fetch(convert.result.img_2).then((res) =>
+        res.arrayBuffer().then(Buffer.from)
+      );
       await conn.sendMessage(
         m.chat,
         {

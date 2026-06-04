@@ -16,7 +16,7 @@ export default {
       const res = await (await fetch(api.url("/download/scribd", { url: text }))).json();
       if (!res.status || !res.result?.download) throw "Gagal mengambil file.";
       const { title, sizeKB, download } = res.result;
-      const fileBuffer = await (await fetch(download)).buffer();
+      const fileBuffer = await (await fetch(download)).arrayBuffer().then(Buffer.from);
       await conn.sendMessage(
         m.chat,
         {

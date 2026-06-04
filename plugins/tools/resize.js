@@ -1,4 +1,4 @@
-import jimp from "jimp";
+import { Jimp } from "jimp";
 import uploadImage from "../../lib/media/uploadImage.js";
 import uploadFile from "../../lib/media/uploadFile.js";
 const handler = async function (m, { conn, usedPrefix, args }) {
@@ -13,11 +13,11 @@ const handler = async function (m, { conn, usedPrefix, args }) {
   let isMedia = /image\/(png|jpe?g|gif)|video\/mp4/.test(mime);
   if (!isMedia) throw `The "${mime}" type is not supported.`;
   let link = await (isMedia ? uploadImage : uploadImage)(media);
-  let source = await jimp.read(await media);
+  let source = await Jimp.read(await media);
   let size = {
     before: {
-      height: await source.getHeight(),
-      width: await source.getWidth(),
+      height: source.height,
+      width: source.width,
     },
     after: {
       height: toHeight,

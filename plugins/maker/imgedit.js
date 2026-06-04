@@ -94,7 +94,7 @@ const handler = async function (m, { conn, usedPrefix, command, text }) {
         let res = await fetch(
           `https://api.betabotz.eu.org/api/maker/jadi${endpoint}?url=${out}&apikey=${Config.lann}`
         );
-        let convert = await res.buffer();
+        let convert = await res.arrayBuffer().then(Buffer.from);
         await conn.sendMessage(
           m.chat,
           {

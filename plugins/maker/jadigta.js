@@ -15,7 +15,9 @@ const handler = async function (m, { conn, usedPrefix, command }) {
         })
       );
       let convert = await res.json();
-      let buff = await fetch(convert.result).then((result) => result.buffer());
+      let buff = await fetch(convert.result).then((result) =>
+        result.arrayBuffer().then(Buffer.from)
+      );
       await conn.sendMessage(
         m.chat,
         {

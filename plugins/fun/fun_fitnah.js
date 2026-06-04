@@ -1,4 +1,4 @@
-import PhoneNumber from "awesome-phonenumber";
+import { parsePhoneNumber } from "awesome-phonenumber";
 import { createHash } from "crypto";
 const handler = async function (m, { conn, text }) {
   function getRandomElement(arr) {

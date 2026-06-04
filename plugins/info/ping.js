@@ -1,7 +1,6 @@
 import { totalmem, freemem } from "os";
 import os from "os";
 import util from "util";
-import osu from "node-os-utils";
 import { performance } from "perf_hooks";
 import { sizeFormatter } from "human-readable";
 import __imp_os_43 from "os";
@@ -56,14 +55,7 @@ const handler = async function (m, { conn }) {
   var old = performance.now();
   var neww = performance.now();
   var speed = neww - old;
-  var cpux = osu.cpu;
-  var cpuCore = cpux.count();
-  var drive = osu.drive;
-  var mem = osu.mem;
-  var netstat = osu.netstat;
-  var HostN = osu.os.hostname();
-  var OS = osu.os.platform();
-  var cpuModel = cpux.model();
+  var OS = os.platform();
   var d = new Date(new Date() + 3600000);
   var locale = "id";
   var weeks = d.toLocaleDateString(locale, {

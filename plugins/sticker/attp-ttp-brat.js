@@ -22,7 +22,7 @@ const handler = async function (m, { conn, args, text, usedPrefix, command }) {
         text: text.substring(0, 151),
       });
       let fetchResult = await fetch(res);
-      let imageBuffer = await fetchResult.buffer();
+      let imageBuffer = await fetchResult.arrayBuffer().then(Buffer.from);
       let stiker = await sticker5(imageBuffer, null, packname, author, ["🎨"]);
       if (stiker) {
         await conn.sendFile(m.chat, stiker, "sticker.webp", "", m);
@@ -34,7 +34,7 @@ const handler = async function (m, { conn, args, text, usedPrefix, command }) {
         text: text.substring(0, 151),
       });
       let fetchResult = await fetch(res);
-      let imageBuffer = await fetchResult.buffer();
+      let imageBuffer = await fetchResult.arrayBuffer().then(Buffer.from);
       let stiker = await sticker5(imageBuffer, null, packname, author, ["🎨"]);
       if (stiker) {
         await conn.sendFile(m.chat, stiker, "sticker.webp", "", m);
@@ -46,7 +46,7 @@ const handler = async function (m, { conn, args, text, usedPrefix, command }) {
         text: text.substring(0, 151),
       });
       let fetchResult = await fetch(res);
-      let imageBuffer = await fetchResult.buffer();
+      let imageBuffer = await fetchResult.arrayBuffer().then(Buffer.from);
       let stiker = await sticker5(imageBuffer, null, packname, author, ["🎨"]);
       if (stiker) {
         await conn.sendFile(m.chat, stiker, "sticker.webp", "", m);

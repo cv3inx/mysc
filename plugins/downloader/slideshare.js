@@ -16,7 +16,7 @@ const handler = async function (m, { text, usedPrefix, command }) {
       throw "Gagal mengambil data dari Slideshare.";
     }
     let { title, download, all_slides, image_count } = res.result;
-    let pdfBuffer = await (await fetch(download)).buffer();
+    let pdfBuffer = await (await fetch(download)).arrayBuffer().then(Buffer.from);
     await conn.sendMessage(
       m.chat,
       {

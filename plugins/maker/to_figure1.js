@@ -19,7 +19,7 @@ const handler = async function (m, { conn, usedPrefix, command }) {
       let errorText = await res.text();
       throw `Gagal memproses gambar di API. Status: ${res.status}. Pesan: ${errorText}`;
     }
-    let imageBuffer = await res.buffer();
+    let imageBuffer = await res.arrayBuffer().then(Buffer.from);
     await conn.sendFile(m.chat, imageBuffer, "figure.jpg", "Ini hasilnya!", m);
   } catch (e) {
     console.error(e);
