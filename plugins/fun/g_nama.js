@@ -35,7 +35,9 @@ function handler(m, { text }) {
     })
   );
 }
-handler.help = ["namaninja <teks>"];
-handler.category = ["fun"];
-handler.command = /^(namaninja|namae)$/i;
-export default handler;
+export default {
+  command: /^(namaninja|namae)$/i,
+  category: ["fun"],
+  help: ["namaninja <teks>"],
+  handler,
+};

@@ -1,4 +1,4 @@
-const __default_45 = {
+export default {
   before: async function (m) {
     // let setting = global.db.data.settings[conn.user.jid]
     let chat = global.db.data.chats[m.chat];
@@ -18,8 +18,6 @@ const __default_45 = {
     }
   },
 };
-export default __default_45;
-export const before = __default_45.before;
 function clockString(ms) {
   let h = isNaN(ms) ? "--" : Math.floor(ms / 3600000);
   let m = isNaN(ms) ? "--" : Math.floor(ms / 60000) % 60;

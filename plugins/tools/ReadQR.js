@@ -25,8 +25,11 @@ async function handler(m, { conn, usedPrefix, command }) {
     m.reply(`Identifikasi gagal. Silakan coba lagi.`);
   }
 }
-handler.help = handler.command = ["decodeqr", "readqr"];
-handler.category = ["tools"];
-handler.premium = false;
-handler.limit = false;
-export default handler;
+export default {
+  command: ["decodeqr", "readqr"],
+  category: ["tools"],
+  limit: false,
+  isPremium: false,
+  help: ["decodeqr", "readqr"],
+  handler,
+};

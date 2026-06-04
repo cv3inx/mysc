@@ -1,7 +1,7 @@
 import { loadBaileys } from "../../lib/core/baileys.js";
 let baileys;
 //const util = require('util')
-const __default_46 = {
+export default {
   async all(m, chatUpdate) {
     if (!baileys) baileys = await loadBaileys();
     const { proto, generateWAMessage, areJidsSameUser } = baileys;
@@ -117,5 +117,3 @@ const __default_46 = {
     this.ev.emit("messages.upsert", msg);
   },
 };
-export default __default_46;
-export const all = __default_46.all;

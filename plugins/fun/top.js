@@ -37,11 +37,14 @@ function handler(m, { groupMetadata, command, conn, text, usedPrefix }) {
     mentions: [a, b, c, d, e],
   });
 }
-handler.help = handler.command = ["top"];
-handler.category = ["fun"];
-handler.group = true;
-handler.limit = 2;
-export default handler;
+export default {
+  command: ["top"],
+  category: ["fun"],
+  limit: 2,
+  isGroup: true,
+  help: ["top"],
+  handler,
+};
 function pickRandom(list) {
   return list[Math.floor(Math.random() * list.length)];
 }

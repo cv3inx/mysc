@@ -29,9 +29,11 @@ async function handler(m, { conn, usedPrefix, command, args, text }) {
     );
   }
 }
-handler.help = ["fakesecond <angka>"];
-handler.category = ["tools"];
-handler.command = ["fakesecond"];
-handler.premium = false;
-handler.limit = false;
-export default handler;
+export default {
+  command: ["fakesecond"],
+  category: ["tools"],
+  limit: false,
+  isPremium: false,
+  help: ["fakesecond <angka>"],
+  handler,
+};

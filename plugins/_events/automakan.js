@@ -1,4 +1,4 @@
-const __default_47 = {
+export default {
   before: async function (m) {
     this.automakan = this.automakan || {};
     let who =
@@ -41,6 +41,3 @@ const __default_47 = {
   },
   disabled: false,
 };
-export default __default_47;
-export const before = __default_47.before;
-export const disabled = __default_47.disabled;

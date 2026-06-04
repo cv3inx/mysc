@@ -1,4 +1,4 @@
-const __default_59 = {
+export default {
   async all(m) {
     if (!m.isGroup) return;
     let chats = global.db.data.chats[m.chat];
@@ -11,5 +11,3 @@ const __default_59 = {
     }
   },
 };
-export default __default_59;
-export const all = __default_59.all;

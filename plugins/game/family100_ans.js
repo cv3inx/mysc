@@ -1,6 +1,6 @@
 import similarity from "similarity";
 const threshold = 0.72;
-const __default_38 = {
+export default {
   async before(m) {
     this.game = this.game ? this.game : {};
     let id = "family100_" + m.chat;
@@ -72,5 +72,3 @@ ${room.jawaban
     return !0;
   },
 };
-export default __default_38;
-export const before = __default_38.before;

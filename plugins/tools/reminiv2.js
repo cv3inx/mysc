@@ -30,10 +30,12 @@ async function handler(m, { conn, usedPrefix, command, text }) {
     );
   }
 }
-handler.help = ["remini2 <scale>"];
-handler.category = ["tools"];
-handler.command = ["remini2"];
-handler.premium = false;
-handler.limit = false;
-handler.group = true;
-export default handler;
+export default {
+  command: ["remini2"],
+  category: ["tools"],
+  limit: false,
+  isPremium: false,
+  isGroup: true,
+  help: ["remini2 <scale>"],
+  handler,
+};

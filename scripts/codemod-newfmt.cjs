@@ -63,18 +63,24 @@ function transform(code) {
   if (expIdx === -1) return null;
   const handlerName = body[expIdx].declaration.name;
 
-  // 2) find the handler declaration `let/const/var handler = <fn>`
+  // 2) find the handler definition. Two shapes:
+  //    a) `let/const/var handler = <arrow|function>`  (declNode)
+  //    b) `function handler(...) {}`                  (funcDecl, already a fn)
   let declNode = null;
+  let funcDecl = null;
   for (const n of body) {
-    if (!t.isVariableDeclaration(n)) continue;
-    for (const d of n.declarations) {
-      if (t.isIdentifier(d.id, { name: handlerName }) && d.init &&
-          (t.isArrowFunctionExpression(d.init) || t.isFunctionExpression(d.init))) {
-        declNode = { varDecl: n, declarator: d };
+    if (t.isVariableDeclaration(n)) {
+      for (const d of n.declarations) {
+        if (t.isIdentifier(d.id, { name: handlerName }) && d.init &&
+            (t.isArrowFunctionExpression(d.init) || t.isFunctionExpression(d.init))) {
+          declNode = { varDecl: n, declarator: d };
+        }
       }
+    } else if (t.isFunctionDeclaration(n) && t.isIdentifier(n.id, { name: handlerName })) {
+      funcDecl = n;
     }
   }
-  if (!declNode) return null;
+  if (!declNode && !funcDecl) return null;
 
   // 3) collect `handler.X = <expr>` assignment statements.
   // Handles chained assignments too: `handler.command = handler.help = VALUE`
@@ -115,22 +121,23 @@ function transform(code) {
   if (hasHook) return null;
   if (!Object.keys(props).length) return null; // nothing to convert (e.g. event-only)
 
-  // 4) make the handler a function expression bound-friendly (so `this` works),
-  //    preserving async + params + body. Arrow with expression body -> block.
-  const fn = declNode.declarator.init;
-  let funcExpr;
-  if (t.isArrowFunctionExpression(fn)) {
-    const bodyNode = t.isBlockStatement(fn.body)
-      ? fn.body
-      : t.blockStatement([t.returnStatement(fn.body)]);
-    funcExpr = t.functionExpression(null, fn.params, bodyNode, false, fn.async);
-  } else {
-    funcExpr = fn; // already a function expression
+  // 4) for the `let handler = <arrow>` shape, make it a function expression so
+  //    `this` binds to conn (arrows have no this). Arrow with expression body ->
+  //    block. The `function handler(){}` declaration shape already has `this`.
+  if (declNode) {
+    const fn = declNode.declarator.init;
+    let funcExpr;
+    if (t.isArrowFunctionExpression(fn)) {
+      const bodyNode = t.isBlockStatement(fn.body)
+        ? fn.body
+        : t.blockStatement([t.returnStatement(fn.body)]);
+      funcExpr = t.functionExpression(null, fn.params, bodyNode, false, fn.async);
+    } else {
+      funcExpr = fn; // already a function expression
+    }
+    declNode.declarator.init = funcExpr;
+    declNode.varDecl.kind = "const";
   }
-  // rebind: `const handler = <funcExpr>;`
-  declNode.declarator.init = funcExpr;
-  // force `const`
-  declNode.varDecl.kind = "const";
 
   // 5) build the object expression with renamed + ordered fields + handler ref
   const objProps = [];

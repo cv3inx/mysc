@@ -68,8 +68,10 @@ async function handler(m, { command }) {
     }
   }
 }
-handler.help = ["start", "leave", "next"];
-handler.category = "anonymous";
-handler.command = ["start", "leave", "next"];
-handler.private = true;
-export default handler;
+export default {
+  command: ["start", "leave", "next"],
+  category: "anonymous",
+  isPrivate: true,
+  help: ["start", "leave", "next"],
+  handler,
+};

@@ -20,8 +20,6 @@ async function before(m, { isAdmin, isBotAdmin }) {
     await this.sendMessage(m.chat, deleteMessage);
   }
 }
-const __default_48 = {
+export default {
   before,
 };
-export default __default_48;
-export { before };

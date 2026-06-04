@@ -14,8 +14,6 @@ PERINGATAN JANGAN GUNAKAN KATA TOXIC UNTUK KENYAMANAN CHAT!
   }
   return true;
 }
-const __default_52 = {
+export default {
   before,
 };
-export default __default_52;
-export { before };

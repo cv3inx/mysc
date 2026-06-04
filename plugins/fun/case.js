@@ -28,8 +28,10 @@ function handler(m, { text }) {
       })
   );
 }
-handler.help = ["alay"];
-handler.category = ["fun"];
-handler.command = ["case"];
-handler.limit = true;
-export default handler;
+export default {
+  command: ["case"],
+  category: ["fun"],
+  limit: true,
+  help: ["alay"],
+  handler,
+};

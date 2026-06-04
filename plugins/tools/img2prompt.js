@@ -42,10 +42,12 @@ async function handler(m, { conn, usedPrefix, command }) {
     m.reply(`Identifikasi gagal. Silakan coba lagi.`);
   }
 }
-handler.help = ["img2prompt"];
-handler.category = ["tools"];
-handler.command = ["img2prompt"];
-handler.premium = false;
-handler.limit = false;
-handler.group = true;
-export default handler;
+export default {
+  command: ["img2prompt"],
+  category: ["tools"],
+  limit: false,
+  isPremium: false,
+  isGroup: true,
+  help: ["img2prompt"],
+  handler,
+};

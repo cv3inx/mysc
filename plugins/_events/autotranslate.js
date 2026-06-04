@@ -1,5 +1,5 @@
 import axios from "axios";
-const __default_51 = {
+export default {
   before: async function (m) {
     const chat = global.db.data.chats[m.chat];
     if (!chat || !chat.autotranslate) return;
@@ -20,5 +20,3 @@ const __default_51 = {
     }
   },
 };
-export default __default_51;
-export const before = __default_51.before;

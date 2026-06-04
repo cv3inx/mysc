@@ -6,7 +6,7 @@ async function getBaileys() {
   }
   return baileysCache;
 }
-const __default_54 = {
+export default {
   async all(m, chatUpdate) {
     if (m.isBaileys) return;
     if (!m.message) return;
@@ -47,5 +47,3 @@ const __default_54 = {
     }
   },
 };
-export default __default_54;
-export const all = __default_54.all;

@@ -38,5 +38,4 @@ if (global.conn) {
 } else {
   console.error("Koneksi ke grup belum ada!");
 }
-const __default_44 = {};
-export default __default_44;
+export default {};

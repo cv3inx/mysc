@@ -1,4 +1,4 @@
-const __default_50 = {
+export default {
   before: async function (m) {
     this.autosholat = this.autosholat || {};
     let who =
@@ -47,6 +47,3 @@ const __default_50 = {
   },
   disabled: false,
 };
-export default __default_50;
-export const before = __default_50.before;
-export const disabled = __default_50.disabled;

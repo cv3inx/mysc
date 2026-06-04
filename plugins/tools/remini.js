@@ -25,9 +25,11 @@ async function handler(m, { conn, usedPrefix, command }) {
     m.reply(`Identifikasi gagal. Silakan coba lagi.`);
   }
 }
-handler.help = ["remini"];
-handler.category = ["tools"];
-handler.command = ["remini"];
-handler.premium = false;
-handler.limit = false;
-export default handler;
+export default {
+  command: ["remini"],
+  category: ["tools"],
+  limit: false,
+  isPremium: false,
+  help: ["remini"],
+  handler,
+};

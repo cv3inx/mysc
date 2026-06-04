@@ -20,8 +20,6 @@ async function before(m, { isAdmin, isBotAdmin }) {
   }
   return;
 }
-const __default_49 = {
+export default {
   before,
 };
-export default __default_49;
-export { before };

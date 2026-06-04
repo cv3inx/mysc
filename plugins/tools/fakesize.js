@@ -35,9 +35,11 @@ async function handler(m, { conn, usedPrefix, command, args, text }) {
     );
   }
 }
-handler.help = ["fakesize <angka>"];
-handler.category = ["tools"];
-handler.command = ["fakesize"];
-handler.premium = false;
-handler.limit = false;
-export default handler;
+export default {
+  command: ["fakesize"],
+  category: ["tools"],
+  limit: false,
+  isPremium: false,
+  help: ["fakesize <angka>"],
+  handler,
+};

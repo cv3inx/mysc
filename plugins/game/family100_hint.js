@@ -1,7 +1,7 @@
 import similarity from "similarity";
 const threshold = 0.72;
 let rewardAmount = 1000; //ganti ini buat jumlah money nya
-const __default_41 = {
+export default {
   async before(m) {
     this.family = this.family ? this.family : {};
     let id = m.chat;
@@ -85,5 +85,3 @@ ${Array.from(room.jawaban, (jawaban, index) => {
     return !0;
   },
 };
-export default __default_41;
-export const before = __default_41.before;

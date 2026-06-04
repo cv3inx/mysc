@@ -28,7 +28,9 @@ function handler(m, { text }) {
       })
   );
 }
-handler.help = ["alay"];
-handler.category = ["fun"];
-handler.command = ["alay"];
-export default handler;
+export default {
+  command: ["alay"],
+  category: ["fun"],
+  help: ["alay"],
+  handler,
+};

@@ -23,10 +23,12 @@ function listAfkHandler(m, { conn }) {
     conn.reply(m.chat, "Tidak ada pengguna yang sedang AFK saat ini.", m);
   }
 }
-listAfkHandler.help = ["listafk"];
-listAfkHandler.category = ["group"];
-listAfkHandler.command = /^listafk$/i;
-export default listAfkHandler;
+export default {
+  command: /^listafk$/i,
+  category: ["group"],
+  help: ["listafk"],
+  handler: listAfkHandler,
+};
 function formatTime(ms) {
   let days = Math.floor(ms / (1000 * 60 * 60 * 24));
   let hours = Math.floor((ms % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));

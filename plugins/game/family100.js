@@ -57,18 +57,20 @@ async function handler(m) {
     }, 180000), // 3 minutes
   };
 }
-handler.help = ["family100"];
-handler.category = ["game"];
-handler.group = true;
-handler.command = /^family100$/i;
-handler.nyerah = async function (m) {
-  let id = m.chat;
-  if (id in conn.family) {
-    conn.reply(m.chat, "Permainan berakhir karena menyerah.", conn.family[id].msg);
-    clearTimeout(conn.family[id].timeout);
-    delete conn.family[id];
-  } else {
-    conn.reply(m.chat, "Tidak ada permainan yang sedang berlangsung.", m);
-  }
+export default {
+  command: /^family100$/i,
+  category: ["game"],
+  isGroup: true,
+  help: ["family100"],
+  nyerah: async function (m) {
+    let id = m.chat;
+    if (id in conn.family) {
+      conn.reply(m.chat, "Permainan berakhir karena menyerah.", conn.family[id].msg);
+      clearTimeout(conn.family[id].timeout);
+      delete conn.family[id];
+    } else {
+      conn.reply(m.chat, "Tidak ada permainan yang sedang berlangsung.", m);
+    }
+  },
+  handler,
 };
-export default handler;
