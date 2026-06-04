@@ -9,7 +9,8 @@ export default {
       let alias = Object.values(global.plugins)
         .filter((v) => v.help && !v.disabled)
         .map((v) => v.help)
-        .flat(1);
+        .flat(1)
+        .filter((h) => typeof h === "string");
       if (alias.includes(noPrefix)) return;
       let mean = didyoumean(noPrefix, alias);
       let sim = similarity(noPrefix, mean);
