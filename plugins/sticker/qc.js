@@ -1,4 +1,4 @@
-import { sticker5 } from "../../lib/sticker.js";
+import { sticker5 } from "../../lib/media/sticker.js";
 import axios from "axios";
 let handler = async (m, { conn, args }) => {
   let text;

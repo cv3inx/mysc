@@ -1,6 +1,6 @@
 import fetch from "node-fetch";
-import uploadFile from "../../lib/uploadFile.js";
-import uploadImage from "../../lib/uploadImage.js";
+import uploadFile from "../../lib/media/uploadFile.js";
+import uploadImage from "../../lib/media/uploadImage.js";
 //cuma bisa di gc
 
 const commandList = ["upsw"];

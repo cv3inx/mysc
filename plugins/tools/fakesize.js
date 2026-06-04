@@ -1,5 +1,5 @@
 import fetch from "node-fetch";
-import uploadImage from "../../lib/uploadImage.js";
+import uploadImage from "../../lib/media/uploadImage.js";
 async function handler(m, { conn, usedPrefix, command, args, text }) {
   if (!text) return m.reply("kirim video/gambar/audio dengan caption .fakesize <angka>");
   const angka = args.join` `;

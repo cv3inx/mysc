@@ -1,5 +1,5 @@
 import fetch from "node-fetch";
-import uploadImage from "../../lib/uploadImage.js";
+import uploadImage from "../../lib/media/uploadImage.js";
 async function handler(m, { conn, usedPrefix, command, text }) {
   try {
     const q = m.quoted ? m.quoted : m;

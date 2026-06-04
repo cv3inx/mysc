@@ -1,6 +1,6 @@
-import uploadImage from "../../lib/uploadImage.js";
+import uploadImage from "../../lib/media/uploadImage.js";
 import ocrapi from "ocr-space-api-wrapper";
-import { loadBaileys } from "../../lib/baileys.js";
+import { loadBaileys } from "../../lib/core/baileys.js";
 let baileys;
 let handler = async (m, { conn, text }) => {
   if (!baileys) baileys = await loadBaileys();

@@ -1,6 +1,6 @@
 import jimp from "jimp";
-import uploadImage from "../../lib/uploadImage.js";
-import uploadFile from "../../lib/uploadFile.js";
+import uploadImage from "../../lib/media/uploadImage.js";
+import uploadFile from "../../lib/media/uploadFile.js";
 let handler = async (m, { conn, usedPrefix, args }) => {
   let toWidth = args[0];
   let toHeight = args[1];

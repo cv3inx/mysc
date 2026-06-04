@@ -1,4 +1,4 @@
-import uploadImage from "../../lib/uploadImage.js";
+import uploadImage from "../../lib/media/uploadImage.js";
 import fetch from "node-fetch";
 import axios from "axios";
 let handler = async (m, { conn, usedPrefix, command, text }) => {

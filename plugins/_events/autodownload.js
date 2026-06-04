@@ -1,4 +1,4 @@
-import { loadBaileys } from "../../lib/baileys.js";
+import { loadBaileys } from "../../lib/core/baileys.js";
 import fetch from "node-fetch";
 import axios from "axios";
 let baileys;

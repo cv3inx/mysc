@@ -1,4 +1,4 @@
-import { drawBoard } from "../../lib/ular_tangga.js";
+import { drawBoard } from "../../lib/games/ular_tangga.js";
 /* TITENI NEK DIHAPUS
  * BY NAAAZZZ
  * NANDA

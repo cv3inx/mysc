@@ -1,4 +1,4 @@
-import { loadBaileys } from "../../lib/baileys.js";
+import { loadBaileys } from "../../lib/core/baileys.js";
 let baileys;
 const qrisUrl = Config.qris || "https://cdn.filn.pp.ua/uploads/betabotzapi/41616.jpg";
 const handler = async (message, { conn }) => {

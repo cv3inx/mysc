@@ -1,5 +1,5 @@
 import { createHash } from "crypto";
-//import db from '../../lib/database.js'
+//import db from '../../lib/database/database.js'
 
 let handler = async function (m, { conn, args, command, usedPrefix }) {
   if (!args[0])

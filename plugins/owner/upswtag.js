@@ -1,5 +1,5 @@
 import crypto from "crypto";
-import { loadBaileys } from "../../lib/baileys.js";
+import { loadBaileys } from "../../lib/core/baileys.js";
 let baileys;
 const handler = async (m, { conn, text, command, prefix, isOwner, isSewa, isBotAdmin }) => {
   if (!baileys) baileys = await loadBaileys();

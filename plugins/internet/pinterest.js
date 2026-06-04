@@ -1,5 +1,5 @@
 import fetch from "node-fetch";
-import { loadBaileys } from "../../lib/baileys.js";
+import { loadBaileys } from "../../lib/core/baileys.js";
 let baileys;
 let handler = async (m, { usedPrefix, command, conn, args }) => {
   if (!baileys) baileys = await loadBaileys();

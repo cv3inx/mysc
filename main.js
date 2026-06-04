@@ -20,12 +20,12 @@ import { dirname } from "path";
 
 import { useMultiFileAuthState, DisconnectReason, fetchLatestBaileysVersion } from "baileys";
 
-import * as simple from "./lib/simple.js";
-import mongoDB from "./lib/mongoDB.js";
-import * as localLowdb from "./lib/lowdb/index.js";
-import api from "./lib/api.js";
-import { loadPlugins } from "./lib/plugin-loader.js";
-import { quickTest } from "./lib/quick-test.js";
+import * as simple from "./lib/core/simple.js";
+import mongoDB from "./lib/database/mongoDB.js";
+import * as localLowdb from "./lib/database/lowdb/index.js";
+import api from "./lib/api/api.js";
+import { loadPlugins } from "./lib/core/plugin-loader.js";
+import { quickTest } from "./lib/core/quick-test.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -65,7 +65,7 @@ const { Low, JSONFile } = lowdbModule;
 // CloudDBAdapter (and its `got` dep) is imported lazily, only for http(s) DBs.
 let dbAdapter;
 if (/https?:\/\//.test(opts.db || "")) {
-  const { default: CloudDBAdapter } = await import("./lib/cloudDBAdapter.js");
+  const { default: CloudDBAdapter } = await import("./lib/database/cloudDBAdapter.js");
   dbAdapter = new CloudDBAdapter(opts.db);
 } else if (/mongodb/.test(opts.db)) {
   dbAdapter = new mongoDB(opts.db);

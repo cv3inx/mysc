@@ -1,5 +1,5 @@
 import fetch from "node-fetch";
-import uploader from "../../lib/uploadImage.js";
+import uploader from "../../lib/media/uploadImage.js";
 let handler = (m) => m;
 handler.before = async function (m, { conn }) {
   let q = m.quoted ? m.quoted : m;

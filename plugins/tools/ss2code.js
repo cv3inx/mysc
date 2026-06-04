@@ -1,5 +1,5 @@
 import fetch from "node-fetch";
-import uploadImage from "../../lib/uploadImage.js";
+import uploadImage from "../../lib/media/uploadImage.js";
 let handler = async (m, { conn, usedPrefix, command }) => {
   var q = m.quoted ? m.quoted : m;
   var mime = (q.msg || q).mimetype || q.mediaType || "";

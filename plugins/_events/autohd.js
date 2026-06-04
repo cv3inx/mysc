@@ -1,5 +1,5 @@
 import fetch from "node-fetch";
-import uploadImage from "../../lib/uploadImage.js";
+import uploadImage from "../../lib/media/uploadImage.js";
 export const before = async function (m, { isAdmin, isBotAdmin }) {
   if (global.db.data.users[m.sender].limit > 0) {
     if (m.isBaileys && m.fromMe) return;

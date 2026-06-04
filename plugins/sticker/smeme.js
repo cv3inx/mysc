@@ -1,4 +1,4 @@
-import uploadImage from "../../lib/uploadImage.js";
+import uploadImage from "../../lib/media/uploadImage.js";
 let handler = async (m, { conn, text, usedPrefix, command }) => {
   let [atas, bawah] = text.split`|`;
   let q = m.quoted ? m.quoted : m;

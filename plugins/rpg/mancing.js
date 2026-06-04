@@ -1,4 +1,4 @@
-import { loadBaileys } from "../../lib/baileys.js";
+import { loadBaileys } from "../../lib/core/baileys.js";
 let baileys;
 let wm = Config.wm;
 let handler = async (m, { conn, usedPrefix, owner }) => {

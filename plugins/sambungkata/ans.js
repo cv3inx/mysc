@@ -1,4 +1,4 @@
-import { sKata, cKata } from "../../lib/sambung-kata.js";
+import { sKata, cKata } from "../../lib/games/sambung-kata.js";
 let handler = (m) => m;
 handler.before = async function (m, { conn }) {
   this.skata = this.skata || {};

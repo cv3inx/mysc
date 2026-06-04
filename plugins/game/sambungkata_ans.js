@@ -1,4 +1,4 @@
-// const { sKata, cKata } = require('../../lib/sambung-kata.js')
+// const { sKata, cKata } = require('../../lib/games/sambung-kata.js')
 
 // let handler = m => m
 

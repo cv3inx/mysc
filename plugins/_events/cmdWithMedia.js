@@ -1,4 +1,4 @@
-import { loadBaileys } from "../../lib/baileys.js";
+import { loadBaileys } from "../../lib/core/baileys.js";
 let baileysCache = null;
 async function getBaileys() {
   if (!baileysCache) {

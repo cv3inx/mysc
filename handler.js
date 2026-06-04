@@ -1,10 +1,10 @@
-import * as simple from "./lib/simple.js";
+import * as simple from "./lib/core/simple.js";
 import util from "util";
-import { ensureUser, ensureChat, ensureMemgc } from "./lib/db.js";
-import printMessage from "./lib/print.js";
-import { dfail } from "./lib/messages.js";
-import { resolvePermissions } from "./lib/permissions.js";
-import { matchPrefix, commandMatches, checkAccess } from "./lib/plugin-runner.js";
+import { ensureUser, ensureChat, ensureMemgc } from "./lib/database/db.js";
+import printMessage from "./lib/core/print.js";
+import { dfail } from "./lib/utils/messages.js";
+import { resolvePermissions } from "./lib/core/permissions.js";
+import { matchPrefix, commandMatches, checkAccess } from "./lib/core/plugin-runner.js";
 
 // dfail stays global for plugins that reference it as a fallback `fail` handler.
 global.dfail = dfail;

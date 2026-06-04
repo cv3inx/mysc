@@ -1,6 +1,6 @@
 /* 
 
-const { loadBaileys } = require('../../lib/baileys.js')
+const { loadBaileys } = require('../../lib/core/baileys.js')
 let baileys
 module.exports = {
 before: async function before(m) {

@@ -1,5 +1,5 @@
 import PhoneNumber from "awesome-phonenumber";
-import levelling from "../../lib/levelling.js";
+import levelling from "../../lib/utils/levelling.js";
 import { createHash } from "crypto";
 let handler = async (m, { conn, usedPrefix, command, text }) => {
   let who = m.sender;

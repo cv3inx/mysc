@@ -1,4 +1,4 @@
-import { loadBaileys } from "../../lib/baileys.js";
+import { loadBaileys } from "../../lib/core/baileys.js";
 let baileys;
 let handler = async (m, { conn, groupMetadata, usedPrefix, text, command }) => {
   if (!text && !m.quoted) return m.reply("Input text\nReply pesan");

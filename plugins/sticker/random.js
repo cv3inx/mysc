@@ -1,4 +1,4 @@
-import { sticker5 } from "../../lib/sticker.js";
+import { sticker5 } from "../../lib/media/sticker.js";
 var handler = async (m, { conn, command }) => {
   var error = `https://telegra.ph/file/12141dd462ecabeed1347.png`;
   try {

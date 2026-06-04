@@ -1,7 +1,7 @@
 import fetch from "node-fetch";
 import fs from "fs";
-import { loadBaileys } from "../../lib/baileys.js";
-import { sticker5 } from "../../lib/sticker.js";
+import { loadBaileys } from "../../lib/core/baileys.js";
+import { sticker5 } from "../../lib/media/sticker.js";
 let baileys;
 let handler = async (m, { conn, text, args }) => {
   if (!baileys) baileys = await loadBaileys();

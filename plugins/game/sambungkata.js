@@ -1,4 +1,4 @@
-import { sKata, cKata } from "../../lib/sambung-kata.js";
+import { sKata, cKata } from "../../lib/games/sambung-kata.js";
 const game = `• *S A M B U N G - K A T A*
 
 > Game Kata Bersambung adalah permainan yang dimana setiap pemainnya diharuskan membuat kata dari akhir kata yang berasal dari kata sebelumnya.

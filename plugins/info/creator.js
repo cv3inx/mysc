@@ -1,4 +1,4 @@
-import { loadBaileys } from "../../lib/baileys.js";
+import { loadBaileys } from "../../lib/core/baileys.js";
 var name = Config.nameowner;
 var numberowner = Config.numberowner;
 var gmail = Config.mail;

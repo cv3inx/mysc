@@ -1,4 +1,4 @@
-import { sticker5 } from "../../lib/sticker.js";
+import { sticker5 } from "../../lib/media/sticker.js";
 import fs from "fs";
 import fetch from "node-fetch";
 let handler = async (m, { conn, args, text, usedPrefix, command }) => {

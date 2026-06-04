@@ -1,6 +1,6 @@
-import uploadImage from "../../lib/uploadImage.js";
-import { loadBaileys } from "../../lib/baileys.js";
-import { sticker } from "../../lib/sticker.js";
+import uploadImage from "../../lib/media/uploadImage.js";
+import { loadBaileys } from "../../lib/core/baileys.js";
+import { sticker } from "../../lib/media/sticker.js";
 let baileys;
 let handler = async (m, { conn, text, usedPrefix, command }) => {
   if (!baileys) baileys = await loadBaileys();

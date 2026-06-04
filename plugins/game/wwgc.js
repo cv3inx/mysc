@@ -37,7 +37,7 @@ import {
   run_vote,
   run_malam,
   run_pagi,
-} from "../../lib/werewolf.js";
+} from "../../lib/games/werewolf.js";
 const resize = async (image, width, height) => {
   const read = await jimp.read(image);
   const data = await read.resize(width, height).getBufferAsync(jimp.MIME_JPEG);

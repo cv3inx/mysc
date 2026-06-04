@@ -1,6 +1,6 @@
 import fetch from "node-fetch";
-import uploader from "../../lib/uploadImage.js";
-import uploadFile from "../../lib/uploadFile.js";
+import uploader from "../../lib/media/uploadImage.js";
+import uploadFile from "../../lib/media/uploadFile.js";
 let handler = async (m, { conn, text, command, usedPrefix }) => {
   if (!text) throw `Reply media with text\nExample: ${usedPrefix + command} what is this?`;
   let q = m.quoted ? m.quoted : m;
