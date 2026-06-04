@@ -112,7 +112,7 @@ const authFolder = "" + (opts._[0] || "sessions");
 global.isInit = !fs.existsSync(authFolder);
 
 const logger = pino({ level: "silent" });
-const { state: authState, saveCreds } = await useMultiFileAuthState(authFolder);
+let { state: authState, saveCreds } = await useMultiFileAuthState(authFolder);
 const { version, isLatest } = await fetchLatestBaileysVersion();
 console.log(chalk.magenta(`-- using WA v${version.join(".")}, isLatest: ${isLatest} --`));
 
@@ -186,48 +186,6 @@ global.cacheMessage = ({ messages }) => {
   }
 };
 
-// ── pairing-code login ───────────────────────────────────────────────────────
-// Must run AFTER the socket starts connecting (the WS noise handshake needs a
-// moment) — calling requestPairingCode too early throws 428 "Connection
-// Closed". We do it once here with a short delay, NOT inside connection.update
-// (which fires repeatedly and would re-request on every state change).
-let pairingInFlight = false;
-async function requestPairing() {
-  // guard: only one pairing loop at a time (socket restarts could call twice)
-  if (pairingInFlight) return;
-  pairingInFlight = true;
-  const phone = String(Config.botNumber || "").replace(/\D/g, "");
-  if (!phone || phone.length < 10) {
-    console.log(
-      chalk.red("Config.botNumber tidak valid — isi nomor bot (cth: 62xxx) di config.js")
-    );
-    process.exit(1);
-  }
-  // keep trying until the code is accepted (creds.registered flips to true)
-  while (Config.usePairing && !global.conn.authState.creds.registered) {
-    await delay(3000);
-    try {
-      console.log(chalk.bgWhite(chalk.blue("-- Please wait, generating pairing code... --")));
-      let code = await global.conn.requestPairingCode(phone, Config.pairingCode);
-      code = code?.match(/.{1,4}/g)?.join("-") || code;
-      console.log(
-        chalk.black(chalk.bgGreen("Your Pairing Code : ")),
-        chalk.black(chalk.white(code))
-      );
-      // code issued — wait for the user to enter it on their phone. The socket
-      // will reconnect via connection.update; stop looping once registered.
-      break;
-    } catch (e) {
-      console.log(chalk.red("-- Gagal generate pairing code, mencoba lagi... --"), e?.message || e);
-      await delay(5000);
-    }
-  }
-  pairingInFlight = false;
-}
-if (Config.usePairing && !conn.authState.creds.registered) {
-  requestPairing();
-}
-
 // ── periodic db save + tmp cleanup ───────────────────────────────────────────
 if (!opts.test && global.db) {
   setInterval(async () => {
@@ -239,9 +197,52 @@ if (!opts.test && global.db) {
   }, 30 * 1000);
 }
 
+// wipe the dead session folder and re-init a fresh in-memory auth state, then
+// point connectionOptions.auth at it. Without the re-init, an in-process
+// reconnect would reuse the stale (logged-out) creds and loop on 401.
+async function resetSession() {
+  try {
+    fs.rmSync(authFolder, { recursive: true, force: true });
+  } catch {}
+  ({ state: authState, saveCreds } = await useMultiFileAuthState(authFolder));
+  connectionOptions.auth = {
+    creds: authState.creds,
+    keys: makeCacheableSignalKeyStore(authState.keys, logger),
+  };
+}
+
+// re-entrancy guard: a single close event must trigger exactly ONE reconnect.
+// Without this, every "close" stacks another reloadHandler(true) → sockets
+// pile up → each closes again → the cascading 401 reconnect loop.
+let isRestarting = false;
+
 async function connectionUpdate(update) {
   const { connection, lastDisconnect, qr } = update;
   global.timestamp.connect = new Date();
+
+  // Pairing code: request it once the socket starts connecting (the noise
+  // handshake is ready by then), only while unregistered. The `registered`
+  // guard + reconnect routing below is what stops it from spamming codes.
+  if (connection === "connecting" && Config.usePairing && !conn.authState.creds.registered) {
+    const phone = String(Config.botNumber || "").replace(/\D/g, "");
+    if (!/^\d{7,15}$/.test(phone)) {
+      console.log(
+        chalk.red("Config.botNumber tidak valid — isi nomor bot (cth: 62xxx) di config.js")
+      );
+      process.exit(0);
+    }
+    await delay(1500);
+    try {
+      let code = await conn.requestPairingCode(phone, Config.pairingCode);
+      code = code?.match(/.{1,4}/g)?.join("-") || code;
+      console.log(
+        chalk.black(chalk.bgGreen("Your Pairing Code : ")),
+        chalk.black(chalk.white(code))
+      );
+    } catch (e) {
+      console.log(chalk.red("-- Gagal generate pairing code --"), e?.message || e);
+    }
+  }
 
   // Render the QR ourselves when not using pairing (printQRInTerminal is
   // deprecated in Baileys v7).
@@ -255,38 +256,49 @@ async function connectionUpdate(update) {
   if (connection === "open")
     console.log(chalk.green(`-- ✅ Connected as ${conn.user?.name || conn.user?.id || ""} --`));
 
-  // Handle disconnection
-  if (connection === "close") {
+  if (connection === "close" && !isRestarting) {
+    isRestarting = true;
     const reason = new Boom(lastDisconnect?.error)?.output?.statusCode;
 
-    // loggedOut/forbidden is only a *permanent* stop once we're actually
-    // registered. While still pairing, a close just means "handshake not done
-    // yet" — keep reconnecting so requestPairing() can retry.
-    const registered = conn.authState?.creds?.registered;
-    if (
-      registered &&
-      (reason === DisconnectReason.loggedOut || reason === DisconnectReason.forbidden)
-    ) {
-      console.log(
-        chalk.red(
-          `-- ❌ Sesi logout (${reason}). Hapus folder '${authFolder}' lalu login ulang. --`
-        )
-      );
-      return;
-    }
+    switch (reason) {
+      // transient — reconnect in-process, keep the session.
+      case DisconnectReason.connectionLost:
+      case DisconnectReason.connectionClosed:
+      case DisconnectReason.timedOut:
+      case DisconnectReason.connectionReplaced:
+        console.log(chalk.yellow(`-- ⚠️ Koneksi terputus (${reason}), menyambung ulang... --`));
+        await delay(2000);
+        isRestarting = false;
+        return void global.reloadHandler(true).catch(console.error);
 
-    if (reason === DisconnectReason.restartRequired) {
-      console.log(chalk.cyan("-- 🔄 Restart diperlukan, menyambung ulang... --"));
-      await global.reloadHandler(true).catch(console.error);
-      return;
-    }
+      // fires right after a successful pair — reconnect cleanly, keep creds.
+      case DisconnectReason.restartRequired:
+        console.log(
+          chalk.cyan("-- 🔄 Restart diperlukan (pairing sukses), menyambung ulang... --")
+        );
+        isRestarting = false;
+        return void global.reloadHandler(true).catch(console.error);
 
-    console.log(
-      chalk.yellow(`-- ⚠️ Koneksi tertutup (${reason ?? "unknown"}), menyambung ulang... --`)
-    );
-    await delay(1500);
-    await global.reloadHandler(true).catch(console.error);
-    return;
+      // fatal — the session is dead. Wipe it, re-init fresh auth, then
+      // reconnect in-process so the pairing flow runs again on a clean state.
+      case DisconnectReason.loggedOut:
+      case DisconnectReason.badSession:
+      case DisconnectReason.forbidden:
+      case DisconnectReason.multideviceMismatch:
+        console.log(chalk.red(`-- ❌ Sesi tidak valid (${reason}), reset & pairing ulang... --`));
+        await resetSession();
+        await delay(2000);
+        isRestarting = false;
+        return void global.reloadHandler(true).catch(console.error);
+
+      default:
+        console.log(
+          chalk.yellow(`-- ⚠️ Koneksi tertutup (${reason ?? "unknown"}), menyambung ulang... --`)
+        );
+        await delay(2000);
+        isRestarting = false;
+        return void global.reloadHandler(true).catch(console.error);
+    }
   }
 
   if (global.db.data == null) await loadDatabase();
