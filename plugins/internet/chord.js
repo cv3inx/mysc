@@ -4,7 +4,9 @@ let handler = async (m, { text, command, usedPrefix }) => {
   m.reply(Config.wait);
   try {
     let response = await fetch(
-      `https://api.betabotz.eu.org/api/search/chord?song=${text}&apikey=${Config.lann}`
+      api.url("/search/chord", {
+        song: text,
+      })
     );
     let data = await response.json();
     if (data.status && data.result) {

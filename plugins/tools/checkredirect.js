@@ -6,7 +6,9 @@ let handler = async (m, { text, usedPrefix, command }) => {
     await m.reply(Config.wait);
     let res = await (
       await fetch(
-        `https://api.betabotz.eu.org/api/tools/cekredirect?url=${text}&apikey=${Config.lann}`
+        api.url("/tools/cekredirect", {
+          url: text,
+        })
       )
     ).json();
     if (!res.status || !res.result) throw "Gagal mendapatkan data!";

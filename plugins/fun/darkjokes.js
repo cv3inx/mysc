@@ -1,9 +1,7 @@
 import fetch from "node-fetch";
 let handler = async (m, { conn, text }) => {
   try {
-    let img = await fetch(
-      `https://api.betabotz.eu.org/api/wallpaper/darkjokes?apikey=${Config.lann}`
-    ).then((result) => result.buffer());
+    let img = await fetch(api.url("/wallpaper/darkjokes")).then((result) => result.buffer());
     await conn.sendFile(m.chat, img, "file.jpg", Config.wm, m);
   } catch (e) {
     throw `Error ${Config.eror}`;

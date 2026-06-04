@@ -1,6 +1,6 @@
 let handler = async (m, { conn }) => {
   try {
-    let apiUrl = `https://api.betabotz.eu.org/api/wallpaper/wallhp2?apikey=${Config.lann}`;
+    let apiUrl = api.url("/wallpaper/wallhp2");
     await conn.sendMessage(
       m.chat,
       {

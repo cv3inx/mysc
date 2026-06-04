@@ -10,7 +10,9 @@ let handler = async (m, { conn, args }) => {
   try {
     m.reply(Config.wait);
     let img = await fetch(
-      `https://api.betabotz.eu.org/api/maker/carbon?text=${text}&apikey=${Config.lann}`
+      api.url("/maker/carbon", {
+        text: text,
+      })
     ).then((res) => res.json());
     await conn.sendFile(m.chat, img.result, "img.jpeg", "", m);
   } catch (e) {

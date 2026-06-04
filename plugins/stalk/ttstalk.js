@@ -4,7 +4,9 @@ let handler = async (m, { text, usedPrefix, command }) => {
   await m.reply(Config.wait);
   try {
     let json = await fetch(
-      `https://api.betabotz.eu.org/api/stalk/tt?username=${text}&apikey=${Config.lann}`
+      api.url("/stalk/tt", {
+        username: text,
+      })
     ).then((res) => res.json());
     let caption = `⦿  *T I K T O K - S T A L K*\n\n`;
     caption += `	◦  *Username* : ${json.result.username}\n`;

@@ -2,7 +2,9 @@ import fs from "fs";
 import fetch from "node-fetch";
 let handler = async (m, { conn, command, usedPrefix, text }) => {
   if (!text) throw `Kirim prompt dengan cara ${usedPrefix + command} <prompt>`;
-  let apiUrl = `https://api.betabotz.eu.org/api/search/openai-image?text=${text}&apikey=${Config.lann}`;
+  let apiUrl = api.url("/search/openai-image", {
+    text: text,
+  });
   let res = await fetch(apiUrl);
   if (!res.ok) throw "Gagal mengambil gambar dari API";
   let buffer = await res.buffer();

@@ -4,7 +4,9 @@ const timeZone = "Asia/Jakarta";
 async function getPrayerTimesAndSetReminders() {
   try {
     let city = "jakarta";
-    let url = `https://api.betabotz.eu.org/api/tools/jadwalshalat?kota=${city}&apikey=${Config.lann}`;
+    let url = api.url("/tools/jadwalshalat", {
+      kota: city,
+    });
     let response = await axios.get(url);
     let data = response.data;
     if (!data || data.result.code !== 200) {

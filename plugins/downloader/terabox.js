@@ -6,7 +6,9 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
   try {
     let data = await (
       await fetch(
-        `https://api.betabotz.eu.org/api/download/terabox?url=${text}&apikey=${Config.lann}`
+        api.url("/download/terabox", {
+          url: text,
+        })
       )
     ).json();
     if (!data.result || data.result.length === 0) {

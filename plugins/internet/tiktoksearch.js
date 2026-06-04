@@ -3,7 +3,9 @@ let handler = async (m, { conn, args, usedPrefix, command }) => {
   if (!args[0]) throw `🚩 *Example:* ${usedPrefix + command} anime`;
   try {
     const res = await fetch(
-      `https://api.betabotz.eu.org/api/search/tiktoks?query=${args[0]}&apikey=${Config.lann}`
+      api.url("/search/tiktoks", {
+        query: args[0],
+      })
     );
     const api = await res.json();
     const randomIndex = Math.floor(Math.random() * api.result.data.length);

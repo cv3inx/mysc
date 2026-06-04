@@ -5,7 +5,9 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
   if (!text) throw "masukan link youtube";
   m.reply(Config.wait);
   const response = await axios.get(
-    `https://api.betabotz.eu.org/api/download/ytmp3?url=${text}&apikey=${Config.lann}`
+    api.url("/download/ytmp3", {
+      url: text,
+    })
   );
   const res = response.data.result;
   var { mp3, id, title, source, duration } = res;

@@ -23,7 +23,10 @@ let handler = async (m, { text, usedPrefix, command }) => {
   try {
     let res = await (
       await fetch(
-        `https://api.betabotz.eu.org/api/tools/cek-ewallet?wallet=${wallet}&nomer=${nomor}&apikey=${Config.lann}`
+        api.url("/tools/cek-ewallet", {
+          wallet: wallet,
+          nomer: nomor,
+        })
       )
     ).json();
     let caption = `*CEK E-WALLET ${wallet.toUpperCase()}*\n\n`;

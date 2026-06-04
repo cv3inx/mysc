@@ -6,7 +6,9 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
     if (!text.match(/likee/gi)) throw `URL Tidak Ditemukan!`;
     m.reply(Config.wait);
     const response = await axios.get(
-      `https://api.betabotz.eu.org/api/download/likee?url=${text}&apikey=${Config.lann}`
+      api.url("/download/likee", {
+        url: text,
+      })
     );
     const res = response.data.result;
     var { title, withwm, nowm } = res;

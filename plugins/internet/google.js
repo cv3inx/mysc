@@ -4,7 +4,9 @@ let handler = async (m, { conn, command, args }) => {
   if (!text) return conn.reply(m.chat, "Tidak ada teks untuk dicari", m);
   try {
     let response = await fetch(
-      `https://api.betabotz.eu.org/api/search/google?text1=${encodeURIComponent(text)}&apikey=${Config.lann}`
+      api.url("/search/google", {
+        text1: text,
+      })
     );
     let data = await response.json();
     if (!data.status) throw Config.eror;

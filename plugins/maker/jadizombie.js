@@ -10,7 +10,9 @@ let handler = async (m, { conn, usedPrefix, command }) => {
       let out = await uploadImage(img);
       let old = new Date();
       let res = await fetch(
-        `https://api.betabotz.eu.org/api/maker/jadizombie?url=${out}&apikey=${Config.lann}`
+        api.url("/maker/jadizombie", {
+          url: out,
+        })
       );
       let convert = await res.json();
       let buff = await fetch(convert.result).then((res) => res.buffer());

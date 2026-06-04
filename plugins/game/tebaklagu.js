@@ -8,9 +8,7 @@ let handler = async (m, { conn, command, usedPrefix }) => {
     conn.reply(m.chat, "Masih ada soal belum terjawab di chat ini", conn.tebaklagu[id][0]);
     throw false;
   }
-  let data = await (
-    await fetch(`https://api.betabotz.eu.org/api/game/tebaklagu?apikey=${Config.lann}`)
-  ).json();
+  let data = await (await fetch(api.url("/game/tebaklagu"))).json();
   let json = data;
   let caption = `*${command.toUpperCase()}*
 Penyanyi: ${json.artis}

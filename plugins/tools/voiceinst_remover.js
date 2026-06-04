@@ -13,7 +13,9 @@ let handler = async (m, { conn, usedPrefix, command }) => {
       }
       let media = await uploader(buffer);
       let response = await fetch(
-        `https://api.betabotz.eu.org/api/tools/voiceremover?url=${media}&apikey=${Config.lann}`
+        api.url("/tools/voiceremover", {
+          url: media,
+        })
       );
       let res = await response.json();
       if (!res.status) {

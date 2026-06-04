@@ -3,7 +3,9 @@ import { setInterval } from "timers";
 let location = "Jakarta";
 async function getWeatherInfo() {
   try {
-    const url = `https://api.betabotz.eu.org/api/tools/cuaca?query=${encodeURIComponent(location)}&apikey=${Config.lann}`;
+    const url = api.url("/tools/cuaca", {
+      query: location,
+    });
     const response = await axios.get(url);
     const res = response.data.result;
     if (!res) {

@@ -7,7 +7,9 @@ let handler = async (m, { text, usedPrefix, command }) => {
     const waiting = `_Sedang mencari informasi WHOIS untuk ${text}..._`;
     m.reply(waiting);
     let data = fetch(
-      `https://api.betabotz.eu.org/api/webzone/whois?query=${text}&apikey=${Config.lann}`
+      api.url("/webzone/whois", {
+        query: text,
+      })
     )
       .then((result) => result.json())
       .then((response) => {

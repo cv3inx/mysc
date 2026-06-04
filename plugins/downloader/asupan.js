@@ -1,17 +1,17 @@
 let handler = async (m, { conn }) => {
   const asupan = [
-    `https://api.betabotz.eu.org/api/asupan/rikagusriani?apikey=${Config.lann}`,
-    `https://api.betabotz.eu.org/api/asupan/santuy?apikey=${Config.lann}`,
-    `https://api.betabotz.eu.org/api/asupan/ukhty?apikey=${Config.lann}`,
-    `https://api.betabotz.eu.org/api/asupan/bocil?apikey=${Config.lann}`,
-    `https://api.betabotz.eu.org/api/asupan/gheayubi?apikey=${Config.lann}`,
-    `https://api.betabotz.eu.org/api/asupan/natajadeh?apikey=${Config.lann}`,
-    `https://api.betabotz.eu.org/api/asupan/euni?apikey=${Config.lann}`,
-    `https://api.betabotz.eu.org/api/asupan/douyin?apikey=${Config.lann}`,
-    `https://api.betabotz.eu.org/api/api/asupan/cecan?apikey=${Config.lann}`,
-    `https://api.betabotz.eu.org/api/api/asupan/hijaber?apikey=${Config.lann}`,
-    `https://api.betabotz.eu.org/api/api/asupan/asupan?apikey=${Config.lann}`,
-    `https://api.betabotz.eu.org/api/api/asupan/anony?apikey=${Config.lann}`,
+    api.url("/asupan/rikagusriani"),
+    api.url("/asupan/santuy"),
+    api.url("/asupan/ukhty"),
+    api.url("/asupan/bocil"),
+    api.url("/asupan/gheayubi"),
+    api.url("/asupan/natajadeh"),
+    api.url("/asupan/euni"),
+    api.url("/asupan/douyin"),
+    api.url("/api/asupan/cecan"),
+    api.url("/api/asupan/hijaber"),
+    api.url("/api/asupan/asupan"),
+    api.url("/api/asupan/anony"),
   ];
   try {
     const url = pickRandom(asupan);

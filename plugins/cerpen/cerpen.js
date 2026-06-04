@@ -13,112 +13,172 @@ let handler = async (m, { conn, command }) => {
   let anu = `----(*${command}*)----\n\n`;
   if (command === "remaja") {
     const res = await (
-      await fetch(`https://api.betabotz.eu.org/api/story/cerpen?type=remaja&apikey=${Config.lann}`)
+      await fetch(
+        api.url("/story/cerpen", {
+          type: "remaja",
+        })
+      )
     ).json();
     anu += `Judul: *${res.result.title}*\nAuthor: *${res.result.author}*\nKategori: *${res.result.kategori}*\nLolos: *${res.result.lolos}*\n\n*Cerita:* ${res.result.cerita}\n `;
   } else if (command === "anak") {
     const res = await (
-      await fetch(`https://api.betabotz.eu.org/api/story/cerpen?type=anak&apikey=${Config.lann}`)
+      await fetch(
+        api.url("/story/cerpen", {
+          type: "anak",
+        })
+      )
     ).json();
     anu += `Judul: *${res.result.title}*\nAuthor: *${res.result.author}*\nKategori: *${res.result.kategori}*\nLolos: *${res.result.lolos}*\n\n*Cerita:* ${res.result.cerita}\n `;
   } else if (command === "misteri") {
     const res = await (
-      await fetch(`https://api.betabotz.eu.org/api/story/cerpen?type=misteri&apikey=${Config.lann}`)
+      await fetch(
+        api.url("/story/cerpen", {
+          type: "misteri",
+        })
+      )
     ).json();
     anu += `Judul: *${res.result.title}*\nAuthor: *${res.result.author}*\nKategori: *${res.result.kategori}*\nLolos: *${res.result.lolos}*\n\n*Cerita:* ${res.result.cerita}\n `;
   } else if (command === "budaya") {
     const res = await (
-      await fetch(`https://api.betabotz.eu.org/api/story/cerpen?type=budaya&apikey=${Config.lann}`)
+      await fetch(
+        api.url("/story/cerpen", {
+          type: "budaya",
+        })
+      )
     ).json();
     anu += `Judul: *${res.result.title}*\nAuthor: *${res.result.author}*\nKategori: *${res.result.kategori}*\nLolos: *${res.result.lolos}*\n\n*Cerita:* ${res.result.cerita}\n `;
   } else if (command === "romantis") {
     const res = await (
       await fetch(
-        `https://api.betabotz.eu.org/api/story/cerpen?type=romantis&apikey=${Config.lann}`
+        api.url("/story/cerpen", {
+          type: "romantis",
+        })
       )
     ).json();
     anu += `Judul: *${res.result.title}*\nAuthor: *${res.result.author}*\nKategori: *${res.result.kategori}*\nLolos: *${res.result.lolos}*\n\n*Cerita:* ${res.result.cerita}\n `;
   } else if (command === "galau") {
     const res = await (
-      await fetch(`https://api.betabotz.eu.org/api/story/cerpen?type=galau&apikey=${Config.lann}`)
+      await fetch(
+        api.url("/story/cerpen", {
+          type: "galau",
+        })
+      )
     ).json();
     anu += `Judul: *${res.result.title}*\nAuthor: *${res.result.author}*\nKategori: *${res.result.kategori}*\nLolos: *${res.result.lolos}*\n\n*Cerita:* ${res.result.cerita}\n `;
   } else if (command === "gokil") {
     const res = await (
-      await fetch(`https://api.betabotz.eu.org/api/story/cerpen?type=gokil&apikey=${Config.lann}`)
+      await fetch(
+        api.url("/story/cerpen", {
+          type: "gokil",
+        })
+      )
     ).json();
     anu += `Judul: *${res.result.title}*\nAuthor: *${res.result.author}*\nKategori: *${res.result.kategori}*\nLolos: *${res.result.lolos}*\n\n*Cerita:* ${res.result.cerita}\n `;
   } else if (command === "inspiratif") {
     const res = await (
       await fetch(
-        `https://api.betabotz.eu.org/api/story/cerpen?type=inspiratif&apikey=${Config.lann}`
+        api.url("/story/cerpen", {
+          type: "inspiratif",
+        })
       )
     ).json();
     anu += `Judul: *${res.result.title}*\nAuthor: *${res.result.author}*\nKategori: *${res.result.kategori}*\nLolos: *${res.result.lolos}*\n\n*Cerita:* ${res.result.cerita}\n `;
   } else if (command === "kehidupan") {
     const res = await (
       await fetch(
-        `https://api.betabotz.eu.org/api/story/cerpen?type=kehidupan&apikey=${Config.lann}`
+        api.url("/story/cerpen", {
+          type: "kehidupan",
+        })
       )
     ).json();
     anu += `Judul: *${res.result.title}*\nAuthor: *${res.result.author}*\nKategori: *${res.result.kategori}*\nLolos: *${res.result.lolos}*\n\n*Cerita:* ${res.result.cerita}\n `;
   } else if (command === "sastra") {
     const res = await (
-      await fetch(`https://api.betabotz.eu.org/api/story/cerpen?type=sastra&apikey=${Config.lann}`)
+      await fetch(
+        api.url("/story/cerpen", {
+          type: "sastra",
+        })
+      )
     ).json();
     anu += `Judul: *${res.result.title}*\nAuthor: *${res.result.author}*\nKategori: *${res.result.kategori}*\nLolos: *${res.result.lolos}*\n\n*Cerita:* ${res.result.cerita}\n `;
   } else if (command === "cerjapan") {
     const res = await (
-      await fetch(`https://api.betabotz.eu.org/api/story/cerpen?type=jepang&apikey=${Config.lann}`)
+      await fetch(
+        api.url("/story/cerpen", {
+          type: "jepang",
+        })
+      )
     ).json();
     anu += `Judul: *${res.result.title}*\nAuthor: *${res.result.author}*\nKategori: *${res.result.kategori}*\nLolos: *${res.result.lolos}*\n\n*Cerita:* ${res.result.cerita}\n `;
   } else if (command === "cerkorea") {
     const res = await (
-      await fetch(`https://api.betabotz.eu.org/api/story/cerpen?type=korea&apikey=${Config.lann}`)
+      await fetch(
+        api.url("/story/cerpen", {
+          type: "korea",
+        })
+      )
     ).json();
     anu += `Judul: *${res.result.title}*\nAuthor: *${res.result.author}*\nKategori: *${res.result.kategori}*\nLolos: *${res.result.lolos}*\n\n*Cerita:* ${res.result.cerita}\n `;
   } else if (command === "keluarga") {
     const res = await (
       await fetch(
-        `https://api.betabotz.eu.org/api/story/cerpen?type=keluarga&apikey=${Config.lann}`
+        api.url("/story/cerpen", {
+          type: "keluarga",
+        })
       )
     ).json();
     anu += `Judul: *${res.result.title}*\nAuthor: *${res.result.author}*\nKategori: *${res.result.kategori}*\nLolos: *${res.result.lolos}*\n\n*Cerita:* ${res.result.cerita}\n `;
   } else if (command === "persahabatan") {
     const res = await (
       await fetch(
-        `https://api.betabotz.eu.org/api/story/cerpen?type=persahabatan&apikey=${Config.lann}`
+        api.url("/story/cerpen", {
+          type: "persahabatan",
+        })
       )
     ).json();
     anu += `Judul: *${res.result.title}*\nAuthor: *${res.result.author}*\nKategori: *${res.result.kategori}*\nLolos: *${res.result.lolos}*\n\n*Cerita:* ${res.result.cerita}\n `;
   } else if (command === "kristen") {
     const res = await (
-      await fetch(`https://api.betabotz.eu.org/api/story/cerpen?type=kristen&apikey=${Config.lann}`)
+      await fetch(
+        api.url("/story/cerpen", {
+          type: "kristen",
+        })
+      )
     ).json();
     anu += `Judul: *${res.result.title}*\nAuthor: *${res.result.author}*\nKategori: *${res.result.kategori}*\nLolos: *${res.result.lolos}*\n\n*Cerita:* ${res.result.cerita}\n `;
   } else if (command === "ramadhan") {
     const res = await (
       await fetch(
-        `https://api.betabotz.eu.org/api/story/cerpen?type=ramadhan&apikey=${Config.lann}`
+        api.url("/story/cerpen", {
+          type: "ramadhan",
+        })
       )
     ).json();
     anu += `Judul: *${res.result.title}*\nAuthor: *${res.result.author}*\nKategori: *${res.result.kategori}*\nLolos: *${res.result.lolos}*\n\n*Cerita:* ${res.result.cerita}\n `;
   } else if (command === "liburan") {
     const res = await (
-      await fetch(`https://api.betabotz.eu.org/api/story/cerpen?type=liburan&apikey=${Config.lann}`)
+      await fetch(
+        api.url("/story/cerpen", {
+          type: "liburan",
+        })
+      )
     ).json();
     anu += `Judul: *${res.result.title}*\nAuthor: *${res.result.author}*\nKategori: *${res.result.kategori}*\nLolos: *${res.result.lolos}*\n\n*Cerita:* ${res.result.cerita}\n `;
   } else if (command === "lingkungan") {
     const res = await (
       await fetch(
-        `https://api.betabotz.eu.org/api/story/cerpen?type=lingkungan&apikey=${Config.lann}`
+        api.url("/story/cerpen", {
+          type: "lingkungan",
+        })
       )
     ).json();
     anu += `Judul: *${res.result.title}*\nAuthor: *${res.result.author}*\nKategori: *${res.result.kategori}*\nLolos: *${res.result.lolos}*\n\n*Cerita:* ${res.result.cerita}\n `;
   } else if (command === "mengharukan") {
     const res = await (
       await fetch(
-        `https://api.betabotz.eu.org/api/story/cerpen?type=mengharukan&apikey=${Config.lann}`
+        api.url("/story/cerpen", {
+          type: "mengharukan",
+        })
       )
     ).json();
     anu += `Judul: *${res.result.title}*\nAuthor: *${res.result.author}*\nKategori: *${res.result.kategori}*\nLolos: *${res.result.lolos}*\n\n*Cerita:* ${res.result.cerita}\n `;

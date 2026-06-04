@@ -11,7 +11,11 @@ let handler = async (m, { text, usedPrefix, command }) => {
   m.reply(Config.wait);
   try {
     let res = await fetch(
-      `https://api.betabotz.eu.org/api/tools/cvuang?from=${from.toUpperCase()}&to=${to.toUpperCase()}&jumlah=${jumlah}&apikey=${btc}`
+      api.url("/tools/cvuang", {
+        from: from.toUpperCase(),
+        to: to.toUpperCase(),
+        jumlah: jumlah,
+      })
     );
     let json = await res.json();
     if (!json.status || json.result.status !== "SUCCESS") throw "Gagal melakukan konversi.";

@@ -3,7 +3,9 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
   if (!text) throw `Masukan nama Hp!\n\nContoh:\n${usedPrefix + command} oppo`;
   m.reply(Config.wait);
   const response = await axios.get(
-    `https://api.betabotz.eu.org/api/search/ringtone?text1=${text}&apikey=${Config.lann}`
+    api.url("/search/ringtone", {
+      text1: text,
+    })
   );
   global.res = [
     `${response.data.result[0].audio}`,

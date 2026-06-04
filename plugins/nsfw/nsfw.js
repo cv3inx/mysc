@@ -2,107 +2,107 @@ let handler = async (m, { conn, command }) => {
   await conn.reply(m.chat, Config.wait, m);
   try {
     if (command == "gay") {
-      const res = `https://api.betabotz.eu.org/api/nsfw/gay?apikey=${Config.lann}`;
+      const res = api.url("/nsfw/gay");
       await conn.sendFile(m.chat, res, "nsfw.jpg", "", m);
     }
     if (command == "ahegao") {
-      const res = `https://api.betabotz.eu.org/api/nsfw/ahegao?apikey=${Config.lann}`;
+      const res = api.url("/nsfw/ahegao");
       await conn.sendFile(m.chat, res, "nsfw.jpg", "", m);
     }
     if (command == "ass") {
-      const res = `https://api.betabotz.eu.org/api/nsfw/ass?apikey=${Config.lann}`;
+      const res = api.url("/nsfw/ass");
       await conn.sendFile(m.chat, res, "nsfw.jpg", "", m);
     }
     if (command == "bdsm") {
-      const res = `https://api.betabotz.eu.org/api/nsfw/bdsm?apikey=${Config.lann}`;
+      const res = api.url("/nsfw/bdsm");
       await conn.sendFile(m.chat, res, "nsfw.jpg", "", m);
     }
     if (command == "blowjob") {
-      const res = `https://api.betabotz.eu.org/api/nsfw/blowjob?apikey=${Config.lann}`;
+      const res = api.url("/nsfw/blowjob");
       await conn.sendFile(m.chat, res, "nsfw.jpg", "", m);
     }
     if (command == "cuckold") {
-      const res = `https://api.betabotz.eu.org/api/nsfw/cuckold?apikey=ct${Config.lann}`;
+      const res = api.url("/nsfw/cuckold");
       await conn.sendFile(m.chat, res, "nsfw.jpg", "", m);
     }
     if (command == "cum") {
-      const res = `https://api.betabotz.eu.org/api/nsfw/cum?apikey=${Config.lann}`;
+      const res = api.url("/nsfw/cum");
       await conn.sendFile(m.chat, res, "nsfw.jpg", "", m);
     }
     if (command == "ero") {
-      const res = `https://api.betabotz.eu.org/api/nsfw/ero?apikey=${Config.lann}`;
+      const res = api.url("/nsfw/ero");
       await conn.sendFile(m.chat, res, "nsfw.jpg", "", m);
     }
     if (command == "femdom") {
-      const res = `https://api.betabotz.eu.org/api/nsfw/femdom?apikey=${Config.lann}`;
+      const res = api.url("/nsfw/femdom");
       await conn.sendFile(m.chat, res, "nsfw.jpg", "", m);
     }
     if (command == "foot") {
-      const res = `https://api.betabotz.eu.org/api/nsfw/foot?apikey=${Config.lann}`;
+      const res = api.url("/nsfw/foot");
       await conn.sendFile(m.chat, res, "nsfw.jpg", "", m);
     }
     if (command == "gangbang") {
-      const res = `https://api.betabotz.eu.org/api/nsfw/gangbang?apikey=${Config.lann}`;
+      const res = api.url("/nsfw/gangbang");
       await conn.sendFile(m.chat, res, "nsfw.jpg", "", m);
     }
     if (command == "glasses") {
-      const res = `https://api.betabotz.eu.org/api/nsfw/glasses?apikey=${Config.lann}`;
+      const res = api.url("/nsfw/glasses");
       await conn.sendFile(m.chat, res, "nsfw.jpg", "", m);
     }
     if (command == "hentai") {
-      const res = `https://api.betabotz.eu.org/api/nsfw/hentai?apikey=${Config.lann}`;
+      const res = api.url("/nsfw/hentai");
       await conn.sendFile(m.chat, res, "nsfw.jpg", "", m);
     }
     if (command == "gifs") {
-      const res = `https://api.betabotz.eu.org/api/nsfw/gifs?apikey=${Config.lann}`;
+      const res = api.url("/nsfw/gifs");
       await conn.sendFile(m.chat, res, null, "", m);
     }
     if (command == "jahy") {
-      const res = `https://api.betabotz.eu.org/api/nsfw/jahy?apikey=${Config.lann}`;
+      const res = api.url("/nsfw/jahy");
       await conn.sendFile(m.chat, res, "nsfw.jpg", "", m);
     }
     if (command == "manga") {
-      const res = `https://api.betabotz.eu.org/api/nsfw/manga?apikey=${Config.lann}`;
+      const res = api.url("/nsfw/manga");
       await conn.sendFile(m.chat, res, "nsfw.jpg", "", m);
     }
     if (command == "masturbation") {
-      const res = `https://api.betabotz.eu.org/api/nsfw/masturbation?apikey=${Config.lann}`;
+      const res = api.url("/nsfw/masturbation");
       await conn.sendFile(m.chat, res, "nsfw.jpg", "", m);
     }
     if (command == "neko") {
-      const res = `https://api.betabotz.eu.org/api/nsfw/neko?apikey=${Config.lann}`;
+      const res = api.url("/nsfw/neko");
       await conn.sendFile(m.chat, res, "nsfw.jpg", "", m);
     }
     if (command == "neko2") {
-      const res = `https://api.betabotz.eu.org/api/nsfw/neko2?apikey=${Config.lann}`;
+      const res = api.url("/nsfw/neko2");
       await conn.sendFile(m.chat, res, "nsfw.jpg", "", m);
     }
     if (command == "orgy") {
-      const res = `https://api.betabotz.eu.org/api/nsfw/orgy?apikey=${Config.lann}`;
+      const res = api.url("/nsfw/orgy");
       await conn.sendFile(m.chat, res, "nsfw.jpg", "", m);
     }
     if (command == "panties") {
-      const res = `https://api.betabotz.eu.org/api/nsfw/panties?apikey=${Config.lann}`;
+      const res = api.url("/nsfw/panties");
       await conn.sendFile(m.chat, res, "nsfw.jpg", "", m);
     }
     if (command == "pussy") {
-      const res = `https://api.betabotz.eu.org/api/nsfw/pussy?apikey=${Config.lann}`;
+      const res = api.url("/nsfw/pussy");
       await conn.sendFile(m.chat, res, "nsfw.jpg", "", m);
     }
     if (command == "tentacles") {
-      const res = `https://api.betabotz.eu.org/api/nsfw/tentacles?apikey=${Config.lann}`;
+      const res = api.url("/nsfw/tentacles");
       await conn.sendFile(m.chat, res, "nsfw.jpg", "", m);
     }
     if (command == "yuri") {
-      const res = `https://api.betabotz.eu.org/api/nsfw/yuri?apikey=${Config.lann}`;
+      const res = api.url("/nsfw/yuri");
       await conn.sendFile(m.chat, res, "nsfw.jpg", "", m);
     }
     if (command == "thighs") {
-      const res = `https://api.betabotz.eu.org/api/nsfw/thighs?apikey=${Config.lann}`;
+      const res = api.url("/nsfw/thighs");
       await conn.sendFile(m.chat, res, "nsfw.jpg", "", m);
     }
     if (command == "zettai") {
-      const res = `https://api.betabotz.eu.org/api/nsfw/zettai?apikey=${Config.lann}`;
+      const res = api.url("/nsfw/zettai");
       await conn.sendFile(m.chat, res, "nsfw.jpg", "", m);
     }
   } catch (err) {

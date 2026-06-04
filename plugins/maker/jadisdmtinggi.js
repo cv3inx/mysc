@@ -11,7 +11,9 @@ let handler = async (m, { conn, usedPrefix, command }) => {
       let old = new Date();
       let img_url_api = await (
         await fetch(
-          `https://api.betabotz.eu.org/api/maker/jadisdmtinggi?url=${out}&apikey=${Config.lann}`
+          api.url("/maker/jadisdmtinggi", {
+            url: out,
+          })
         )
       ).buffer();
       await conn.sendMessage(

@@ -6,7 +6,9 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
     if (!text.match(/videy/gi)) throw `URL Tidak Ditemukan!`;
     m.reply(Config.wait);
     let res = await axios.get(
-      `https://api.betabotz.eu.org/api/download/videy?url=${text}&apikey=${Config.lann}`
+      api.url("/download/videy", {
+        url: text,
+      })
     );
     let data = res.data.result;
     await conn.sendFile(m.chat, data, "videy.mp4", "*DONE*", m);

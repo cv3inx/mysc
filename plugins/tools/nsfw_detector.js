@@ -9,7 +9,9 @@ let handler = async (m, { conn, command, usedPrefix }) => {
     try {
       let media = await uploader(buffer);
       let api = await fetch(
-        `https://api.betabotz.eu.org/api/tools/nsfw-detect?url=${media}&apikey=${Config.lann}`
+        api.url("/tools/nsfw-detect", {
+          url: media,
+        })
       );
       let response = await api.json();
       if (response.status) {

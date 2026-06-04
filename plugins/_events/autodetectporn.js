@@ -10,7 +10,9 @@ handler.before = async function (m, { conn }) {
     let media = await q.download();
     let url = await uploader(media);
     const response = await fetch(
-      `https://api.betabotz.eu.org/api/tools/nsfw-detect?url=${url}&apikey=${Config.lann}`
+      api.url("/tools/nsfw-detect", {
+        url: url,
+      })
     );
     const res = await response.json();
     if (res.result.labelName === "Porn") {

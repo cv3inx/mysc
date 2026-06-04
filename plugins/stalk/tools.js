@@ -5,7 +5,9 @@ let handler = async (m, { conn, args, text, usedPrefix, command }) => {
     m.reply(Config.wait);
     try {
       let ff = await fetch(
-        `https://api.betabotz.eu.org/api/stalk/ff?id=${text}&apikey=${Config.lann}`
+        api.url("/stalk/ff", {
+          id: text,
+        })
       ).then((res) => res.json());
       await conn.reply(m.chat, ff.result.userNameGame, m);
     } catch (e) {
@@ -19,7 +21,10 @@ let handler = async (m, { conn, args, text, usedPrefix, command }) => {
     let [id, server] = text.split("|");
     try {
       let ml = await fetch(
-        `https://api.betabotz.eu.org/api/stalk/ml?id=${id}&server=${server}&apikey=${Config.lann}`
+        api.url("/stalk/ml", {
+          id: id,
+          server: server,
+        })
       ).then((res) => res.json());
       await conn.reply(
         m.chat,
@@ -37,7 +42,10 @@ let handler = async (m, { conn, args, text, usedPrefix, command }) => {
     let [id, server] = text.split("|");
     try {
       let ml = await fetch(
-        `https://api.betabotz.eu.org/api/stalk/ml-v2?id=${id}&server=${server}&apikey=${Config.lann}`
+        api.url("/stalk/ml-v2", {
+          id: id,
+          server: server,
+        })
       ).then((res) => res.json());
       if (!ml.status) throw "Failed to fetch Mobile Legends data";
       let result = ml.result.data.stalk_info;
@@ -94,7 +102,9 @@ let handler = async (m, { conn, args, text, usedPrefix, command }) => {
     m.reply(Config.wait);
     try {
       let sus = await fetch(
-        `https://api.betabotz.eu.org/api/stalk/supersus?id=${text}&apikey=${Config.lann}`
+        api.url("/stalk/supersus", {
+          id: text,
+        })
       ).then((res) => res.json());
       let results = sus.result;
       let caption = `*S U P E R S U S*\n\n`;
@@ -120,7 +130,9 @@ let handler = async (m, { conn, args, text, usedPrefix, command }) => {
     m.reply(Config.wait);
     try {
       let npm = await fetch(
-        `https://api.betabotz.eu.org/api/stalk/npm?name=${text}&apikey=${Config.lann}`
+        api.url("/stalk/npm", {
+          name: text,
+        })
       ).then((res) => res.json());
       let caption = `*N P M S T A L K*\n\n`;
       caption += `*ID:* ${npm.result._id}\n`;
@@ -154,7 +166,9 @@ let handler = async (m, { conn, args, text, usedPrefix, command }) => {
     m.reply(Config.wait);
     try {
       let repo = await fetch(
-        `https://api.betabotz.eu.org/api/stalk/repo?repo=${text}&apikey=${Config.lann}`
+        api.url("/stalk/repo", {
+          repo: text,
+        })
       ).then((res) => res.json());
       let caption = `*R E P O S T A L K*\n\n`;
       caption += `*ID:* ${repo.result.items[0].id}\n`;
@@ -194,7 +208,9 @@ let handler = async (m, { conn, args, text, usedPrefix, command }) => {
     m.reply(Config.wait);
     try {
       let genshin = await fetch(
-        `https://api.betabotz.eu.org/api/stalk/genshin?id=${text}&apikey=${Config.lann}`
+        api.url("/stalk/genshin", {
+          id: text,
+        })
       ).then((res) => res.json());
       if (!genshin.status) throw "Failed to fetch Genshin Impact data";
       let result = genshin.result[0];
@@ -218,7 +234,9 @@ let handler = async (m, { conn, args, text, usedPrefix, command }) => {
     m.reply(Config.wait);
     try {
       let { result } = await fetch(
-        `https://api.betabotz.eu.org/api/stalk/hok?id=${text}&apikey=${Config.lann}`
+        api.url("/stalk/hok", {
+          id: text,
+        })
       ).then((res) => res.json());
       if (!result.ok) throw "Player not found!";
       conn.reply(m.chat, result.name, m);

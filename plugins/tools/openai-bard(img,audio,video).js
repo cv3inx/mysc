@@ -11,16 +11,25 @@ let handler = async (m, { conn, text, command, usedPrefix }) => {
     if (/image/g.test(mime) && !/webp/g.test(mime)) {
       let buffer = await q.download();
       media = await uploader(buffer);
-      urlAPI = `https://api.betabotz.eu.org/api/search/bard-img?url=${media}&text=${text}&apikey=${Config.lann}`;
+      urlAPI = api.url("/search/bard-img", {
+        url: media,
+        text: text,
+      });
     } else if (/video/g.test(mime)) {
       if (q.seconds > 60) throw "Maximum video duration is 60 seconds!";
       let buffer = await q.download();
       media = await uploadFile(buffer);
-      urlAPI = `https://api.betabotz.eu.org/api/search/bard-video?url=${media}&text=${text}&apikey=${Config.lann}`;
+      urlAPI = api.url("/search/bard-video", {
+        url: media,
+        text: text,
+      });
     } else if (/audio/g.test(mime)) {
       let buffer = await q.download();
       media = await uploadFile(buffer);
-      urlAPI = `https://api.betabotz.eu.org/api/search/bard-audio?url=${media}&text=${text}&apikey=${Config.lann}`;
+      urlAPI = api.url("/search/bard-audio", {
+        url: media,
+        text: text,
+      });
     } else {
       throw `Reply image/video/audio with command ${usedPrefix + command} your_question`;
     }

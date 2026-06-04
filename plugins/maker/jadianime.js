@@ -10,7 +10,9 @@ let handler = async (m, { conn, usedPrefix, command }) => {
       let out = await uploadImage(img);
       let old = new Date();
       let res = await fetch(
-        `https://api.betabotz.eu.org/api/maker/jadianime?url=${out}&apikey=${Config.lann}`
+        api.url("/maker/jadianime", {
+          url: out,
+        })
       );
       let convert = await res.json();
       if (!convert.result || !convert.result.img_1 || !convert.result.img_2) {

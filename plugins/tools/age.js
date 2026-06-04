@@ -10,7 +10,9 @@ let handler = async (m, { conn, usedPrefix, command }) => {
       let out = await uploadImage(img);
       let old = new Date();
       let res = await fetch(
-        `https://api.betabotz.eu.org/api/search/agedetect?url=${out}&apikey=${Config.lann}`
+        api.url("/search/agedetect", {
+          url: out,
+        })
       );
       let convert = await res.json();
       let txt = `*乂 A G E   D E T E C T I O N:*\n\n`;

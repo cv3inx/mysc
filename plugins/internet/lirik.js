@@ -5,7 +5,9 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
   try {
     let data = await (
       await fetch(
-        `https://api.betabotz.eu.org/api/search/lirik?lirik=${text}&apikey=${Config.lann}`
+        api.url("/search/lirik", {
+          lirik: text,
+        })
       )
     ).json();
     let caption = `

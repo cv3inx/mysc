@@ -5,7 +5,9 @@ let handler = async (m, { text, usedPrefix, command }) => {
     await m.reply(Config.wait);
     let res = await (
       await fetch(
-        `https://api.betabotz.eu.org/api/search/lepton-ai?apikey=${Config.lann}&text=${text}`
+        api.url("/search/lepton-ai", {
+          text: text,
+        })
       )
     ).json();
     await m.reply(res.result.result);

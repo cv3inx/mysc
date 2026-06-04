@@ -3,7 +3,9 @@ let handler = async (m, { text, usedPrefix, command }) => {
   if (!text) throw `contoh:\n${usedPrefix + command} betabotz`;
   try {
     let json = await fetch(
-      `https://api.betabotz.eu.org/api/tools/styletext?text=${text}&apikey=${Config.lann}`
+      api.url("/tools/styletext", {
+        text: text,
+      })
     );
     let data = await json.json();
     let caption = "";

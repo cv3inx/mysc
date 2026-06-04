@@ -3,7 +3,11 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
   if (!text)
     throw `*🚩 Example:* ${usedPrefix}${command} https://krakenfiles.com/view/HG9WxZaL08/file.html`;
   let data = await (
-    await fetch(`https://api.betabotz.eu.org/api/download/kraken?url=${text}&apikey=${Config.lann}`)
+    await fetch(
+      api.url("/download/kraken", {
+        url: text,
+      })
+    )
   ).json();
   let msg = `乂 *K R A K E N  D O W N L O A D E R*\n\n`;
   msg += ` ◦ *Name :* ${data.result.fileName}`;

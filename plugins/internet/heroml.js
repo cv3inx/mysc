@@ -5,7 +5,9 @@ let handler = async (m, { conn, usedPrefix, text, command }) => {
     m.reply(Config.wait);
     const res = await (
       await fetch(
-        `https://api.betabotz.eu.org/api/search/heroml?hero=${encodeURIComponent(text)}&apikey=${Config.lann}`
+        api.url("/search/heroml", {
+          hero: text,
+        })
       )
     ).json();
     const hero = res.result;

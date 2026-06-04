@@ -5,7 +5,9 @@ let handler = async (m, { text, usedPrefix, command }) => {
   try {
     let res = await (
       await fetch(
-        `https://api.betabotz.eu.org/api/tools/2fa?token=${encodeURIComponent(text)}&apikey=${Config.lann}`
+        api.url("/tools/2fa", {
+          token: text,
+        })
       )
     ).json();
     let content = `*2FA Verification Result*\n\n`;

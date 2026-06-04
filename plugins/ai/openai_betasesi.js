@@ -41,7 +41,10 @@ handler.before = async (m, { conn, text }) => {
     // Custom logic for Betabotz AI
     const logic = `Mulai dari sekarang nama anda adalah Beta-Ai, anda adalah seorang kecerdasan buatan yang di buat oleh Shina Arthenon. \nSifat anda adalah baik, ramah, lucu. Kepribadian anda adalah suka membantu semua orang yang bertanya tanpa terkecuali. \nBahasa anda adalah bahasa Indonesia. Ubahlah gaya bahasa kamu menjadi sangat tidak formal seperti gaya bahasa sehari-hari \nyang dipakai oleh manusia. Anda menjawab semua pertanyaan dengan jawaban yang dihasilkan tidak terlalu panjang. \nTambahkan sedikit emoticon lucu pada jawaban kamu. Buatlah obrolan yang menyenangkan dan tidak membosankan.`;
     const response = await fetch(
-      `https://api.betabotz.eu.org/api/search/openai-logic?text=${encodeURIComponent(m.text)}&logic=${encodeURIComponent(logic)}&apikey=${Config.lann}`
+      api.url("/search/openai-logic", {
+        text: m.text,
+        logic: logic,
+      })
     );
     const json = await response.json();
     if (json.message) {
@@ -64,7 +67,9 @@ handler.before = async (m, { conn, text }) => {
       const convert = look.videos[0];
       if (!convert) throw "Video/Audio Tidak Ditemukan";
       const ress = await fetch(
-        `https://api.betabotz.eu.org/api/download/ytmp4?url=${convert.url}&apikey=${Config.lann}`
+        api.url("/download/ytmp4", {
+          url: convert.url,
+        })
       );
       const res = await ress.json();
       var { mp4, id, title, source, duration } = res.result;
@@ -97,7 +102,9 @@ handler.before = async (m, { conn, text }) => {
       const convert = look.videos[0];
       if (!convert) throw "Video/Audio Tidak Ditemukan";
       const response = await axios.get(
-        `https://api.betabotz.eu.org/api/download/ytmp3?url=${convert.url}&apikey=${Config.lann}`
+        api.url("/download/ytmp3", {
+          url: convert.url,
+        })
       );
       const res = response.data.result;
       const { mp3, title, duration } = res;
@@ -129,7 +136,9 @@ handler.before = async (m, { conn, text }) => {
       const query = m.text.split("foto")[1]?.trim();
       if (!query) throw "Harap tulis kata kunci setelah 'foto'. Contoh: foto kucing lucu";
       const pinterestRes = await fetch(
-        `https://api.betabotz.eu.org/api/search/pinterest?text1=${encodeURIComponent(query)}&apikey=${Config.lann}`
+        api.url("/search/pinterest", {
+          text1: query,
+        })
       );
       const pinData = await pinterestRes.json();
       const pinImage = pinData.result[0];

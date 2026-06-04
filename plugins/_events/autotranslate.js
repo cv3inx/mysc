@@ -6,7 +6,10 @@ const __default_51 = {
     let text = m.text;
     try {
       let res = await axios.get(
-        `https://api.betabotz.eu.org/api/tools/translate?text=${encodeURIComponent(text)}&lang=id&apikey=${Config.lann}`
+        api.url("/tools/translate", {
+          text: text,
+          lang: "id",
+        })
       );
       if (res.data.status && res.data.result && res.data.result !== text) {
         let translatedText = res.data.result;

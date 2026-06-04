@@ -7,7 +7,9 @@ let handler = async (m, { text, usedPrefix, command }) => {
   try {
     let res = await (
       await fetch(
-        `https://api.betabotz.eu.org/api/download/scribd?url=${encodeURIComponent(text)}&apikey=${Config.lann}`
+        api.url("/download/scribd", {
+          url: text,
+        })
       )
     ).json();
     if (!res.status || !res.result?.download) throw "Gagal mengambil file.";

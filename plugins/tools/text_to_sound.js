@@ -4,7 +4,10 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
   m.reply(Config.wait);
   if (command == "texttorusia") {
     const response = await axios.get(
-      `https://api.betabotz.eu.org/api/sound/texttosound?text1=${text}&lang=ru-RU&apikey=${Config.lann}`
+      api.url("/sound/texttosound", {
+        text1: text,
+        lang: "ru-RU",
+      })
     );
     const res = response.data.result;
     var mp3 = res;
@@ -12,7 +15,10 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
     await conn.sendFile(m.chat, mp3, null, m);
   } else if (command == "texttoindo") {
     const response = await axios.get(
-      `https://api.betabotz.eu.org/api/sound/texttosound?text1=${text}&lang=id-ID&apikey=${Config.lann}`
+      api.url("/sound/texttosound", {
+        text1: text,
+        lang: "id-ID",
+      })
     );
     const res = response.data.result;
     var mp3 = res;
@@ -20,7 +26,10 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
     await conn.sendFile(m.chat, mp3, null, m);
   } else if (command == "texttoeng") {
     const response = await axios.get(
-      `https://api.betabotz.eu.org/api/sound/texttosound?text1=${text}&lang=en-US&apikey=${Config.lann}`
+      api.url("/sound/texttosound", {
+        text1: text,
+        lang: "en-US",
+      })
     );
     const res = response.data.result;
     var mp3 = res;
@@ -28,7 +37,10 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
     await conn.sendFile(m.chat, mp3, null, m);
   } else if (command == "texttojp") {
     const response = await axios.get(
-      `https://api.betabotz.eu.org/api/sound/texttosound?text1=${text}&lang=ja-JP&apikey=${Config.lann}`
+      api.url("/sound/texttosound", {
+        text1: text,
+        lang: "ja-JP",
+      })
     );
     const res = response.data.result;
     var mp3 = res;
@@ -36,7 +48,10 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
     await conn.sendFile(m.chat, mp3, null, m);
   } else if (command == "texttofr") {
     const response = await axios.get(
-      `https://api.betabotz.eu.org/api/sound/texttosound?text1=${text}&lang=fr-FR&apikey=${Config.lann}`
+      api.url("/sound/texttosound", {
+        text1: text,
+        lang: "fr-FR",
+      })
     );
     const res = response.data.result;
     var mp3 = res;
@@ -44,7 +59,10 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
     await conn.sendFile(m.chat, mp3, null, m);
   } else if (command == "texttopny") {
     const response = await axios.get(
-      `https://api.betabotz.eu.org/api/sound/texttosound?text1=${text}&lang=fil-PH&apikey=${Config.lann}`
+      api.url("/sound/texttosound", {
+        text1: text,
+        lang: "fil-PH",
+      })
     );
     const res = response.data.result;
     var mp3 = res;
@@ -52,7 +70,10 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
     await conn.sendFile(m.chat, mp3, null, m);
   } else if (command == "texttomy") {
     const response = await axios.get(
-      `https://api.betabotz.eu.org/api/sound/texttosound?text1=${text}&lang=my&apikey=${Config.lann}`
+      api.url("/sound/texttosound", {
+        text1: text,
+        lang: "my",
+      })
     );
     const res = response.data.result;
     var mp3 = res;
@@ -60,7 +81,10 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
     await conn.sendFile(m.chat, mp3, null, m);
   } else if (command == "texttojrmn") {
     const response = await axios.get(
-      `https://api.betabotz.eu.org/api/sound/texttosound?text1=${text}&lang=de-DE&apikey=${Config.lann}`
+      api.url("/sound/texttosound", {
+        text1: text,
+        lang: "de-DE",
+      })
     );
     const res = response.data.result;
     var mp3 = res;
@@ -68,7 +92,10 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
     await conn.sendFile(m.chat, mp3, null, m);
   } else if (command == "texttoitly") {
     const response = await axios.get(
-      `https://api.betabotz.eu.org/api/sound/texttosound?text1=${text}&lang=it-IT&apikey=${Config.lann}`
+      api.url("/sound/texttosound", {
+        text1: text,
+        lang: "it-IT",
+      })
     );
     const res = response.data.result;
     var mp3 = res;
@@ -76,7 +103,10 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
     await conn.sendFile(m.chat, mp3, null, m);
   } else if (command == "texttokr") {
     const response = await axios.get(
-      `https://api.betabotz.eu.org/api/sound/texttosound?text1=${text}&lang=jko-KR&apikey=${Config.lann}`
+      api.url("/sound/texttosound", {
+        text1: text,
+        lang: "jko-KR",
+      })
     );
     const res = response.data.result;
     var mp3 = res;
@@ -84,7 +114,10 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
     await conn.sendFile(m.chat, mp3, null, m);
   } else if (command == "texttothai") {
     const response = await axios.get(
-      `https://api.betabotz.eu.org/api/sound/texttosound?text1=${text}&lang=th-TH&apikey=${Config.lann}`
+      api.url("/sound/texttosound", {
+        text1: text,
+        lang: "th-TH",
+      })
     );
     const res = response.data.result;
     var mp3 = res;
@@ -92,7 +125,10 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
     await conn.sendFile(m.chat, mp3, null, m);
   } else if (command == "texttoindia") {
     const response = await axios.get(
-      `https://api.betabotz.eu.org/api/sound/texttosound?text1=${text}&lang=hi-IN&apikey=${Config.lann}`
+      api.url("/sound/texttosound", {
+        text1: text,
+        lang: "hi-IN",
+      })
     );
     const res = response.data.result;
     var mp3 = res;

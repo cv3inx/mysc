@@ -15,7 +15,9 @@ export const before = async function (m, { isAdmin, isBotAdmin }) {
           const img = await q.download();
           const out = await uploadImage(img);
           const api = await fetch(
-            `https://api.betabotz.eu.org/api/tools/remini?url=${out}&apikey=${Config.lann}`
+            api.url("/tools/remini", {
+              url: out,
+            })
           );
           const image = await api.json();
           const { url } = image;

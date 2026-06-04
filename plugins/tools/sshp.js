@@ -16,12 +16,18 @@ var handler = async (m, { conn, command, args }) => {
   var url = args[0].startsWith("http") ? args[0] : "https://" + args[0];
   try {
     var img = await fetch(
-      `https://api.betabotz.eu.org/api/tools/ssweb?url=${url}&device=phone&apikey=${Config.lann}`
+      api.url("/tools/ssweb", {
+        url: url,
+        device: "phone",
+      })
     );
     if (!img) {
       await m.reply("Gagal saat percobaan pertama. Memulai percobaan kedua...");
       img = await fetch(
-        `https://api.betabotz.eu.org/api/tools/ssweb?url=${url}&device=phone&apikey=${Config.lann}`
+        api.url("/tools/ssweb", {
+          url: url,
+          device: "phone",
+        })
       );
       if (!img) return conn.reply(m.chat, "Gambar tidak tersedia", m);
     }

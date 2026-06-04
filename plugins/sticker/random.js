@@ -3,31 +3,31 @@ var handler = async (m, { conn, command }) => {
   var error = `https://telegra.ph/file/12141dd462ecabeed1347.png`;
   try {
     if (command == "dinokuning" || command == "sdino") {
-      const res = `https://api.betabotz.eu.org/api/sticker/dinokuning?apikey=${Config.lann}`;
+      const res = api.url("/sticker/dinokuning");
       var stiker = await sticker5(res, {
         packname: Config.packname,
       });
       await conn.sendFile(m.chat, stiker, "emror.webp", "", m);
     } else if (command == "patrick" || command == "spatrick") {
-      const res = `https://api.betabotz.eu.org/api/sticker/patrick?apikey=${Config.lann}`;
+      const res = api.url("/sticker/patrick");
       var stiker = await sticker5(res, {
         packname: Config.packname,
       });
       await conn.sendFile(m.chat, stiker, "emror.webp", "", m);
     } else if (command == "spongebob" || command == "sspongebob") {
-      const res = `https://api.betabotz.eu.org/api/sticker/spongebob?apikey=${Config.lann}`;
+      const res = api.url("/sticker/spongebob");
       var stiker = await sticker5(res, {
         packname: Config.packname,
       });
       await conn.sendFile(m.chat, stiker, "emror.webp", "", m);
     } else if (command == "doge" || command == "sdoge") {
-      const res = `https://api.betabotz.eu.org/api/sticker/doge?apikey=${Config.lann}`;
+      const res = api.url("/sticker/doge");
       var stiker = await sticker5(res, {
         packname: Config.packname,
       });
       await conn.sendFile(m.chat, stiker, "emror.webp", "", m);
     } else if (command == "manusialidi" || command == "smanusialidi") {
-      const res = `https://api.betabotz.eu.org/api/sticker/manusialidi?apikey=${Config.lann}`;
+      const res = api.url("/sticker/manusialidi");
       var stiker = await sticker5(res, {
         packname: Config.packname,
       });

@@ -6,7 +6,9 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
   m.reply(Config.wait);
   try {
     const res = await axios.get(
-      `https://api.betabotz.eu.org/api/download/rednote?url=${text}&apikey=${btc}`
+      api.url("/download/rednote", {
+        url: text,
+      })
     );
     const result = res.data?.result;
     if (!result || !result.media) throw `Gagal mengambil data!`;

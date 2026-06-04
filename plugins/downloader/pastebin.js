@@ -5,7 +5,9 @@ let handler = async (m, { text, usedPrefix, command }) => {
   try {
     await m.reply(Config.wait);
     let res = await fetch(
-      `https://api.betabotz.eu.org/api/download/pastebin?url=${text}&apikey=${Config.lann}`
+      api.url("/download/pastebin", {
+        url: text,
+      })
     );
     let json = await res.json();
     if (!json.status) throw "❌ Gagal mengambil data dari Pastebin!";

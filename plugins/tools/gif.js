@@ -12,13 +12,17 @@ let handler = async (m, { conn, usedPrefix, command }) => {
       if (command === "togif") {
         json = await (
           await fetch(
-            `https://api.betabotz.eu.org/api/tools/webp2mp4?url=${media}&apikey=${Config.lann}`
+            api.url("/tools/webp2mp4", {
+              url: media,
+            })
           )
         ).json();
       } else if (command === "toimg") {
         json = await (
           await fetch(
-            `https://api.betabotz.eu.org/api/tools/webp2png?url=${media}&apikey=${Config.lann}`
+            api.url("/tools/webp2png", {
+              url: media,
+            })
           )
         ).json();
       }

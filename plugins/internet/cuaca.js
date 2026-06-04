@@ -4,7 +4,9 @@ let handler = async (m, { text, usedPrefix, command }) => {
     throw `Penggunaan:\n${usedPrefix + command} <teks>\n\nContoh:\n${usedPrefix + command} Jakarta`;
   try {
     let res = await fetch(
-      `https://api.betabotz.eu.org/api/tools/cuaca?query=${encodeURIComponent(text)}&apikey=${Config.lann}`
+      api.url("/tools/cuaca", {
+        query: text,
+      })
     );
     if (!res.ok) throw "Lokasi tidak ditemukan";
     let json = await res.json();

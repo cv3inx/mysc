@@ -6,7 +6,9 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
     throw `url invalid, please input a valid url. Try with add http:// or https://`;
   try {
     let res = await fetch(
-      `https://api.betabotz.eu.org/api/download/soundcloud?url=${text}&apikey=${Config.lann}`
+      api.url("/download/soundcloud", {
+        url: text,
+      })
     );
     let anu = await res.json();
     anu = anu.result;

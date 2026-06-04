@@ -12,9 +12,7 @@ let handler = async (m, { conn, usedPrefix }) => {
     throw false;
   }
   conn.tekateki[id] = [];
-  let src = await (
-    await fetch(`https://api.betabotz.eu.org/api/game/tekateki?apikey=${Config.lann}`)
-  ).json();
+  let src = await (await fetch(api.url("/game/tekateki"))).json();
   let json = src;
   let caption = `
 *TEKA TEKI*

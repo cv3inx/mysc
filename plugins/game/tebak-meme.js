@@ -8,9 +8,7 @@ let handler = async (m, { conn, usedPrefix }) => {
     conn.reply(m.chat, "Masih ada soal belum terjawab di chat ini", conn.tebakmeme[id][0]);
     throw false;
   }
-  let src = await (
-    await fetch(`https://api.betabotz.eu.org/api/game/tebakmeme?apikey=${Config.lann}`)
-  ).json();
+  let src = await (await fetch(api.url("/game/tebakmeme"))).json();
   let json = src;
   if (!json) throw "Terjadi kesalahan, ulangi lagi perintah!";
   let caption = `

@@ -5,7 +5,9 @@ let handler = async (m, { text, usedPrefix, command }) => {
   m.reply(Config.wait);
   try {
     let json = await fetch(
-      `https://api.betabotz.eu.org/api/download/gdrive?url=${text}&apikey=${Config.lann}`
+      api.url("/download/gdrive", {
+        url: text,
+      })
     ).then((res) => res.json());
     conn.sendMessage(
       m.chat,

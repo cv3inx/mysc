@@ -1,8 +1,6 @@
 import fetch from "node-fetch";
 let handler = async (m, { conn }) => {
-  let res = await fetch(`https://api.betabotz.eu.org/api/webzone/gore?apikey=${Config.lann}`).then(
-    (result) => result.json()
-  );
+  let res = await fetch(api.url("/webzone/gore")).then((result) => result.json());
   let anu = `
 ─────> *GORE* <─────
 

@@ -5,7 +5,10 @@ let handler = async (m, { text, usedPrefix, command }) => {
     let [prompt, logic] = text.split("|");
     m.reply(`Tunggu sebentar...`);
     let res = await fetch(
-      `https://api.betabotz.eu.org/api/search/c-ai?prompt=${prompt}?&char=${logic}&apikey=${Config.lann}`
+      api.url("/search/c-ai", {
+        prompt: `${prompt}?`,
+        char: logic,
+      })
     );
     let json = await res.json();
     m.reply(json.message);

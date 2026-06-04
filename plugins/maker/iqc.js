@@ -6,7 +6,9 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
   }
   if (quoteText.length > 500) return m.reply("Teks terlalu panjang, maksimal 500 karakter!");
   try {
-    const apiUrl = `https://api.betabotz.eu.org/api/maker/iqc?text=${encodeURIComponent(quoteText)}&apikey=${Config.lann}`;
+    const apiUrl = api.url("/maker/iqc", {
+      text: quoteText,
+    });
     const response = await axios.get(apiUrl, {
       responseType: "arraybuffer",
     });

@@ -6,7 +6,11 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
     let [tanggal1, bulan1, tahun1] = part1.split(",");
     await m.reply(Config.wait);
     let res = await fetch(
-      `https://api.betabotz.eu.org/api/primbon/nagahari?tanggal=${tanggal1}&bulan=${bulan1}&tahun=${tahun1}&apikey=${Config.lann}`
+      api.url("/primbon/nagahari", {
+        tanggal: tanggal1,
+        bulan: bulan1,
+        tahun: tahun1,
+      })
     );
     let json = await res.json();
     let anu = [

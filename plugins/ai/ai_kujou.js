@@ -162,18 +162,42 @@ async function aiBeta(message) {
   });
 }
 const img = [
-  `https://api.betabotz.eu.org/api/tools/get-upload?id=f/qgmarj9o.jpg`,
-  `https://api.betabotz.eu.org/api/tools/get-upload?id=f/y5m0m1n6.jpg`,
-  `https://api.betabotz.eu.org/api/tools/get-upload?id=f/iwhn6ihv.jpg`,
-  `https://api.betabotz.eu.org/api/tools/get-upload?id=f/yndsx07.jpg`,
-  `https://api.betabotz.eu.org/api/tools/get-upload?id=f/iwhn6ihv.jpg`,
-  `https://api.betabotz.eu.org/api/tools/get-upload?id=f/7py3p713.jpg`,
-  `https://api.betabotz.eu.org/api/tools/get-upload?id=f/mgys82by.jpg`,
-  `https://api.betabotz.eu.org/api/tools/get-upload?id=f/i0x89aln.jpg`,
-  `https://api.betabotz.eu.org/api/tools/get-upload?id=f/yr7ixo0b.jpg`,
-  `https://api.betabotz.eu.org/api/tools/get-upload?id=f/p7j7whps.jpg`,
-  `https://api.betabotz.eu.org/api/tools/get-upload?id=f/f82mti6r.jpg`,
-  `https://api.betabotz.eu.org/api/tools/get-upload?id=f/s2yb0w8.jpg`,
+  api.url("/tools/get-upload", {
+    id: "f/qgmarj9o.jpg",
+  }),
+  api.url("/tools/get-upload", {
+    id: "f/y5m0m1n6.jpg",
+  }),
+  api.url("/tools/get-upload", {
+    id: "f/iwhn6ihv.jpg",
+  }),
+  api.url("/tools/get-upload", {
+    id: "f/yndsx07.jpg",
+  }),
+  api.url("/tools/get-upload", {
+    id: "f/iwhn6ihv.jpg",
+  }),
+  api.url("/tools/get-upload", {
+    id: "f/7py3p713.jpg",
+  }),
+  api.url("/tools/get-upload", {
+    id: "f/mgys82by.jpg",
+  }),
+  api.url("/tools/get-upload", {
+    id: "f/i0x89aln.jpg",
+  }),
+  api.url("/tools/get-upload", {
+    id: "f/yr7ixo0b.jpg",
+  }),
+  api.url("/tools/get-upload", {
+    id: "f/p7j7whps.jpg",
+  }),
+  api.url("/tools/get-upload", {
+    id: "f/f82mti6r.jpg",
+  }),
+  api.url("/tools/get-upload", {
+    id: "f/s2yb0w8.jpg",
+  }),
 ];
 function pickRandom(list) {
   return list[Math.floor(list.length * Math.random())];

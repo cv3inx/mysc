@@ -5,7 +5,9 @@ let handler = async (m, { conn, args, text, usedPrefix, command }) => {
     m.reply(Config.wait);
     try {
       let vcc = await fetch(
-        `https://api.betabotz.eu.org/api/tools/vccgen?jumlah=${jumlah}&apikey=${btc}`
+        api.url("/tools/vccgen", {
+          jumlah: jumlah,
+        })
       ).then((res) => res.json());
       if (!vcc.status) throw "Failed to generate VCC";
       await conn.reply(m.chat, vcc.result, m);
@@ -19,7 +21,9 @@ let handler = async (m, { conn, args, text, usedPrefix, command }) => {
     try {
       if (!text) {
         let list_country = await fetch(
-          `https://api.betabotz.eu.org/api/tools/random-address?country=&apikey=${btc}`
+          api.url("/tools/random-address", {
+            country: "",
+          })
         ).then((res) => res.json());
         if (!list_country.status) throw "Failed to fetch country list";
         let caption = `*Available Countries:*\n\n`;
@@ -31,7 +35,9 @@ let handler = async (m, { conn, args, text, usedPrefix, command }) => {
         await conn.reply(m.chat, caption, m);
       } else {
         let address = await fetch(
-          `https://api.betabotz.eu.org/api/tools/random-address?country=${text}&apikey=${btc}`
+          api.url("/tools/random-address", {
+            country: text,
+          })
         ).then((res) => res.json());
         if (!address.status) throw "Failed to generate address or invalid country name";
         let result = address.result;

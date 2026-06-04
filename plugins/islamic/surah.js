@@ -4,7 +4,9 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
   try {
     await m.reply(Config.wait);
     let res = await fetch(
-      `https://api.betabotz.eu.org/api/muslim/surah?no=${text}&apikey=${Config.lann}`
+      api.url("/muslim/surah", {
+        no: text,
+      })
     );
     if (!text) throw `Masukkan No Surah!\n\ncontoh: ${usedPrefix + command} 2 `;
     let json = await res.json();

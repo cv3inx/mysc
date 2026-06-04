@@ -10,7 +10,10 @@ async function handler(m, { conn, usedPrefix, command, text }) {
       const img = await q.download();
       const out = await uploadImage(img);
       const api = await fetch(
-        `https://api.betabotz.eu.org/api/tools/remini-v4?url=${out}&resolusi=${text}&apikey=${Config.lann}`
+        api.url("/tools/remini-v4", {
+          url: out,
+          resolusi: text,
+        })
       );
       const image = await api.json();
       const { url } = image;

@@ -6,7 +6,9 @@ var handler = async (m, { conn, args, usedPrefix, command }) => {
     m.reply("*Please wait..*");
     const url = args[0];
     const get = await fetch(
-      `https://api.betabotz.eu.org/api/download/fbdown?url=${url}&apikey=${Config.lann}`
+      api.url("/download/fbdown", {
+        url: url,
+      })
     );
     var js = await get.json();
     conn.sendFile(m.chat, js.result[0]._url, "fb.mp4", "", m);

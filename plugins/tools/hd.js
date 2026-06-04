@@ -10,7 +10,9 @@ let handler = async (m, { conn, usedPrefix, command }) => {
       m.reply(Config.wait);
       if (command === "hd") {
         const api = await fetch(
-          `https://api.betabotz.eu.org/api/tools/remini?url=${out}&apikey=${Config.lann}`
+          api.url("/tools/remini", {
+            url: out,
+          })
         );
         const image = await api.json();
         const { url } = image;
@@ -18,7 +20,9 @@ let handler = async (m, { conn, usedPrefix, command }) => {
       } else if (command === "hd2") {
         try {
           const api = await fetch(
-            `https://api.betabotz.eu.org/api/tools/remini-v2?url=${out}&apikey=${Config.lann}`
+            api.url("/tools/remini-v2", {
+              url: out,
+            })
           );
           const response = await api.text();
           let image;
@@ -35,14 +39,19 @@ let handler = async (m, { conn, usedPrefix, command }) => {
         }
       } else if (command === "hd3") {
         const api = await fetch(
-          `https://api.betabotz.eu.org/api/tools/remini-v3?url=${out}&resolusi=4&apikey=${Config.lann}`
+          api.url("/tools/remini-v3", {
+            url: out,
+            resolusi: "4",
+          })
         );
         const image = await api.json();
         const url = image.url;
         conn.sendFile(m.chat, url, null, Config.wm, m);
       } else if (command === "removebg" || command === "nobg") {
         const api = await fetch(
-          `https://api.betabotz.eu.org/api/tools/removebg?url=${out}&apikey=${Config.lann}`
+          api.url("/tools/removebg", {
+            url: out,
+          })
         );
         const image = await api.json();
         const url = image.url;

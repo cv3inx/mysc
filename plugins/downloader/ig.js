@@ -12,14 +12,18 @@ let handler = async (m, { conn, args, usedPrefix, command }) => {
     isV2 = false;
   try {
     api = await fetch(
-      `https://api.betabotz.eu.org/api/download/igdowloader?url=${args[0]}&apikey=${Config.lann}`
+      api.url("/download/igdowloader", {
+        url: args[0],
+      })
     );
     try {
       res = await api.json();
     } catch (err) {
       // jika gagal parse JSON, fallback ke v2
       api = await fetch(
-        `https://api.betabotz.eu.org/api/download/igdowloader-v2?url=${args[0]}&apikey=${Config.lann}`
+        api.url("/download/igdowloader-v2", {
+          url: args[0],
+        })
       );
       try {
         res = await api.json();

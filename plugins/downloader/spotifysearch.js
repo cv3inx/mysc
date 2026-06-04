@@ -4,7 +4,9 @@ let handler = async (m, { text, conn, usedPrefix, command }) => {
   let teks = "";
   try {
     const api = await fetch(
-      `https://api.betabotz.eu.org/api/search/spotify?query=${text}&apikey=${Config.lann}`
+      api.url("/search/spotify", {
+        query: text,
+      })
     );
     let json = await api.json();
     let res = json.result.data;

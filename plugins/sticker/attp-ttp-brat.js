@@ -18,7 +18,9 @@ let handler = async (m, { conn, args, text, usedPrefix, command }) => {
   var error = fs.readFileSync(`./media/sticker/emror.webp`);
   try {
     if (command === "attp") {
-      res = `https://api.betabotz.eu.org/api/maker/attp?text=${encodeURIComponent(text.substring(0, 151))}&apikey=${Config.lann}`;
+      res = api.url("/maker/attp", {
+        text: text.substring(0, 151),
+      });
       let fetchResult = await fetch(res);
       let imageBuffer = await fetchResult.buffer();
       let stiker = await sticker5(imageBuffer, null, packname, author, ["🎨"]);
@@ -28,7 +30,9 @@ let handler = async (m, { conn, args, text, usedPrefix, command }) => {
         throw new Error("Pembuatan stiker gagal");
       }
     } else if (command === "ttp") {
-      res = `https://api.betabotz.eu.org/api/maker/ttp?text=${encodeURIComponent(text.substring(0, 151))}&apikey=${Config.lann}`;
+      res = api.url("/maker/ttp", {
+        text: text.substring(0, 151),
+      });
       let fetchResult = await fetch(res);
       let imageBuffer = await fetchResult.buffer();
       let stiker = await sticker5(imageBuffer, null, packname, author, ["🎨"]);
@@ -38,7 +42,9 @@ let handler = async (m, { conn, args, text, usedPrefix, command }) => {
         throw new Error("Pembuatan stiker gagal");
       }
     } else if (command === "brat") {
-      res = `https://api.betabotz.eu.org/api/maker/brat?text=${encodeURIComponent(text.substring(0, 151))}&apikey=${Config.lann}`;
+      res = api.url("/maker/brat", {
+        text: text.substring(0, 151),
+      });
       let fetchResult = await fetch(res);
       let imageBuffer = await fetchResult.buffer();
       let stiker = await sticker5(imageBuffer, null, packname, author, ["🎨"]);
@@ -48,7 +54,9 @@ let handler = async (m, { conn, args, text, usedPrefix, command }) => {
         throw new Error("Pembuatan stiker gagal");
       }
     } else if (command === "bratvideo") {
-      res = `https://api.betabotz.eu.org/api/maker/brat-video?text=${encodeURIComponent(text.substring(0, 151))}&apikey=${Config.lann}`;
+      res = api.url("/maker/brat-video", {
+        text: text.substring(0, 151),
+      });
       await conn.sendVideoAsSticker(m.chat, res, m, {
         packname: packname,
         author: author,

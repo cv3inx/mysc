@@ -5,7 +5,9 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
   try {
     await m.reply(Config.wait);
     let res = await fetch(
-      `https://api.betabotz.eu.org/api/muslim/kisahnabi?nabi=${text}&apikey=${Config.lann}`
+      api.url("/muslim/kisahnabi", {
+        nabi: text,
+      })
     );
     let json = await res.json();
     global.anu = [

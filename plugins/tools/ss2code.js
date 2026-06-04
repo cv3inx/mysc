@@ -9,7 +9,9 @@ let handler = async (m, { conn, usedPrefix, command }) => {
       const img = await q.download?.();
       let out = await uploadImage(img);
       let res = await fetch(
-        `https://api.betabotz.eu.org/api/tools/ss2code?url=${out}&apikey=${Config.lann}`
+        api.url("/tools/ss2code", {
+          url: out,
+        })
       );
       let json = await res.json();
       await m.reply(json.result);

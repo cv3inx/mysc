@@ -4,7 +4,9 @@ let handler = async (m, { text, usedPrefix, command }) => {
   try {
     await m.reply(Config.wait);
     const response = await fetch(
-      `https://api.betabotz.eu.org/api/search/linkgroupwa?text1=${encodeURIComponent(text)}&apikey=${Config.lann}`
+      api.url("/search/linkgroupwa", {
+        text1: text,
+      })
     );
     const data = await response.json();
     if (!data.result || data.result.length === 0) throw "Group tidak ditemukan ¯\\_(ツ)_/¯";

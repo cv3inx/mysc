@@ -9,7 +9,9 @@ let handler = async (m, { conn, args, usedPrefix, command }) => {
   m.reply(Config.wait);
   try {
     const api = await fetch(
-      `https://api.betabotz.eu.org/api/download/threads?url=${args[0]}&apikey=${Config.lann}`
+      api.url("/download/threads", {
+        url: args[0],
+      })
     ).then((results) => results.json());
     const foto = api.result.image_urls[0] || null;
     const video = api.result.video_urls[0] || null;

@@ -5,7 +5,9 @@ let handler = async (m, { conn, args, usedPrefix, command }) => {
   const q = await encodeURIComponent(args[0]);
   try {
     const response = await fetch(
-      `https://api.betabotz.eu.org/api/download/mediafire?url=${q}&apikey=${Config.lann}`
+      api.url("/download/mediafire", {
+        url: q,
+      })
     );
     const json = await response.json();
     if (!json.result) throw "Failed to fetch!";

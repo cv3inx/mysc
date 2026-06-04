@@ -3,7 +3,9 @@ var handler = async (m, { text, usedPrefix, command }) => {
   if (!text) throw "Masukkan Query Link!";
   try {
     let anu = await fetch(
-      `https://api.betabotz.eu.org/api/download/xnxxdl?url=${text}&apikey=${Config.lann}`
+      api.url("/download/xnxxdl", {
+        url: text,
+      })
     );
     let hasil = await anu.json();
     conn.sendMessage(

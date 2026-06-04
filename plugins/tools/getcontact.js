@@ -4,7 +4,10 @@ let handler = async (m, { text, usedPrefix, command }) => {
   m.reply(Config.wait);
   try {
     let res = await fetch(
-      `https://api.betabotz.eu.org/api/tools/getcontact?nomer=${text}&aksesKey=${Config.aksesKey}`
+      api.url("/tools/getcontact", {
+        nomer: text,
+        aksesKey: Config.aksesKey,
+      })
     );
     let json = await res.json();
     if (json.status && json.profile) {

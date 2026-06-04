@@ -16,7 +16,9 @@ var handler = async (m, { conn, args, usedPrefix, command }) => {
     },
   });
   var apis = await fetch(
-    `https://api.betabotz.eu.org/api/download/telesticker?url=${args[0]}&apikey=${Config.lann}`
+    api.url("/download/telesticker", {
+      url: args[0],
+    })
   );
   if (!apis.ok) throw await apis.text();
   var jsons = await apis.json();

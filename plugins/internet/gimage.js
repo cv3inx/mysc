@@ -4,7 +4,9 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
   try {
     const res = await (
       await fetch(
-        `https://api.betabotz.eu.org/api/search/googleimage?text1=${encodeURIComponent(text)}&apikey=${Config.lann}`
+        api.url("/search/googleimage", {
+          text1: text,
+        })
       )
     ).json();
     if (!res.status) throw Config.eror;

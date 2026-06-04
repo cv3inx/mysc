@@ -2,9 +2,7 @@ import fetch from "node-fetch";
 let handler = async (m, { conn }) => {
   try {
     conn.reply(m.chat, Config.wait, m);
-    let res = await fetch(
-      `https://api.betabotz.eu.org/api/download/storyanime?apikey=${Config.lann}`
-    );
+    let res = await fetch(api.url("/download/storyanime"));
     let json = await res.json();
     conn.sendFile(m.chat, json.result.url, "anime_story.mp4", "*STORY ANIME*", m);
   } catch (e) {

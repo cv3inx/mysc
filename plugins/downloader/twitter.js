@@ -6,7 +6,9 @@ const handler = async (m, { conn, args, usedPrefix, command }) => {
   m.reply(Config.wait);
   try {
     const api = await fetch(
-      `https://api.betabotz.eu.org/api/download/twitter2?url=${args[0]}&apikey=${Config.lann}`
+      api.url("/download/twitter2", {
+        url: args[0],
+      })
     );
     const res = await api.json();
     const mediaURLs = res.result.mediaURLs;

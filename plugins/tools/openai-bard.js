@@ -4,7 +4,9 @@ var handler = async (m, { text, usedPrefix, command }) => {
   try {
     await m.reply(Config.wait);
     var apii = await fetch(
-      `https://api.betabotz.eu.org/api/search/bard-ai?apikey=${Config.lann}&text=${text}`
+      api.url("/search/bard-ai", {
+        text: text,
+      })
     );
     var res = await apii.json();
     await m.reply(res.message);

@@ -36,7 +36,9 @@ handler.before = async (m, { conn }) => {
           try {
             await conn.sendPresenceUpdate("composing", m.chat);
             const response = await axios.get(
-              `https://api.betabotz.eu.org/api/search/openai-image?apikey=${Config.lann}&text=${encodeURIComponent(imagePrompt)}`,
+              api.url("/search/openai-image", {
+                text: imagePrompt,
+              }),
               {
                 responseType: "arraybuffer",
               }

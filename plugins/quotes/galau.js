@@ -1,8 +1,6 @@
 import fetch from "node-fetch";
 let handler = async (m, { conn }) => {
-  const res = await fetch(
-    `https://api.betabotz.eu.org/api/random/katasenja?apikey=${Config.lann}`
-  ).then((result) => result.json());
+  const res = await fetch(api.url("/random/katasenja")).then((result) => result.json());
   let anu = `─────〔 *Galau* 〕─────
 
 ${res.senja}

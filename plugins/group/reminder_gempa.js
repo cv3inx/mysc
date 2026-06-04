@@ -3,7 +3,7 @@ import { setInterval } from "timers";
 let lastGempaData = null;
 async function getGempaInfo() {
   try {
-    const url = `https://api.betabotz.eu.org/api/search/gempa?apikey=${Config.lann}`;
+    const url = api.url("/search/gempa");
     const response = await axios.get(url);
     const res = response.data.result.result;
     if (!res) {

@@ -9,7 +9,9 @@ let handler = async (m, { usedPrefix, command, conn, args }) => {
   try {
     const q = encodeURIComponent(args.join(" "));
     let response = await fetch(
-      `https://api.betabotz.eu.org/api/search/pinterest?text1=${q}&apikey=${Config.lann}`
+      api.url("/search/pinterest", {
+        text1: q,
+      })
     );
     let data = await response.json();
     let res = data.result;

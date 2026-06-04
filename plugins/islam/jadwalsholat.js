@@ -17,7 +17,9 @@ let handler = async (m, { text, usedPrefix, command }) => {
   try {
     const res = await (
       await fetch(
-        `https://api.betabotz.eu.org/api/tools/jadwalshalat?kota=${text}&apikey=${Config.lann}`
+        api.url("/tools/jadwalshalat", {
+          kota: text,
+        })
       )
     ).json();
     if (!res.status || res.result.code !== 200) {

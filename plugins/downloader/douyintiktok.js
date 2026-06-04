@@ -16,10 +16,14 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
     command === "tiktoknowm"
   ) {
     capt = `乂 *T I K T O K*`;
-    urlApi = `https://api.betabotz.eu.org/api/download/tiktok?url=${text}&apikey=${Config.lann}`;
+    urlApi = api.url("/download/tiktok", {
+      url: text,
+    });
   } else if (command === "douyin" || command === "douyindl") {
     capt = `乂 *D O U Y I N*`;
-    urlApi = `https://api.betabotz.eu.org/api/download/douyin?url=${text}&apikey=${Config.lann}`;
+    urlApi = api.url("/download/douyin", {
+      url: text,
+    });
   }
   try {
     m.reply(Config.wait);

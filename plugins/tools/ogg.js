@@ -10,7 +10,9 @@ let handler = async (m, { conn, usedPrefix, command }) => {
       let media = await uploader(buffer);
       let json = await (
         await fetch(
-          `https://api.betabotz.eu.org/api/tools/video2audio?url=${media}&apikey=${Config.lann}`
+          api.url("/tools/video2audio", {
+            url: media,
+          })
         )
       ).json();
       await conn.sendFile(m.chat, json.result, "audio.mp3", "*DONE*", m);

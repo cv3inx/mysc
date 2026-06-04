@@ -5,7 +5,9 @@ let handler = async (m, { text, usedPrefix, command }) => {
   try {
     let res = await (
       await fetch(
-        `https://api.betabotz.eu.org/api/tools/cekbillpln?id=${text}&apikey=${Config.lann}`
+        api.url("/tools/cekbillpln", {
+          id: text,
+        })
       )
     ).json();
     let content = `*T A G I H A N  P L N*\n\n`;

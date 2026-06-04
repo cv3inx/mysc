@@ -5,7 +5,9 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
     throw `Masukkan username Roblox yang ingin dicari.\n\n*Contoh:*\n${usedPrefix + command} betabotzz`;
   try {
     m.reply(`- 🕵️‍♂️ Sedang mencari profil Roblox *${text}*...`);
-    const apiUrl = `https://api.betabotz.eu.org/api/stalk/roblox?username=${encodeURIComponent(text)}&apikey=${Config.lann}`;
+    const apiUrl = api.url("/stalk/roblox", {
+      username: text,
+    });
     const response = await axios.get(apiUrl);
     const res = response.data;
     if (!res || res.code !== 200 || !res.result) {

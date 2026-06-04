@@ -39,7 +39,7 @@ handler.before = async (m, { conn }) => {
       m.text,
     ];
     try {
-      const response = await axios.get(`https://api.betabotz.eu.org/api/search/openai-logic`, {
+      const response = await axios.get(api.url("/search/openai-logic"), {
         params: {
           text: m.text,
           logic: JSON.stringify(messages),

@@ -10,9 +10,7 @@ let handler = async (m, { conn, usedPrefix }) => {
     throw false;
   }
   // di sini dia ngambil data dari file JSON
-  let data = await (
-    await fetch(`https://api.betabotz.eu.org/api/game/kuisislami?apikey=${Config.lann}`)
-  ).json();
+  let data = await (await fetch(api.url("/game/kuisislami"))).json();
   let json = data;
   // buat caption buat di tampilin di wa
   let options = json.pilihan.map((opt, i) => `${String.fromCharCode(65 + i)}. ${opt}`).join("\n");

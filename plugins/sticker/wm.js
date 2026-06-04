@@ -13,7 +13,9 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
     let media = await uploadImage(img, "true");
     if (q.isAnimated === true) {
       let res = await fetch(
-        `https://api.betabotz.eu.org/api/tools/webp2mp4?url=${media}&apikey=${Config.lann}`
+        api.url("/tools/webp2mp4", {
+          url: media,
+        })
       );
       let json = await res.json();
       if (!json.result) throw "Gagal mengubah stiker animasi ke video.";

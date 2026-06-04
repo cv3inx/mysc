@@ -10,7 +10,9 @@ let handler = async (m, { conn, usedPrefix, command }) => {
       let media = await uploader(buffer);
       let json = await (
         await fetch(
-          `https://api.betabotz.eu.org/api/tools/whatmusic?url=${media}&apikey=${Config.lann}`
+          api.url("/tools/whatmusic", {
+            url: media,
+          })
         )
       ).json();
       conn.sendMessage(

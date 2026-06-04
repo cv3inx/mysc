@@ -10,7 +10,10 @@ let handler = async (m, { conn, text, args }) => {
   try {
     let [emoji1, emoji2] = text.split`+`;
     let anu = await fetch(
-      `https://api.betabotz.eu.org/api/emoji/emojimix?emoji1=${emoji1}&emoji2=${emoji2}&apikey=${Config.lann}`
+      api.url("/emoji/emojimix", {
+        emoji1: emoji1,
+        emoji2: emoji2,
+      })
     );
     let res = await anu.json();
     let stiker = await sticker5(

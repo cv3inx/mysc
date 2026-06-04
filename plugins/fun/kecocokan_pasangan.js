@@ -7,7 +7,10 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
     let [nama2] = part2.split(",");
     await m.reply(Config.wait);
     let res = await fetch(
-      `https://api.betabotz.eu.org/api/primbon/kecocokanpasangan?cowo=${nama1}&cewe=${nama2}&apikey=${Config.lann}`
+      api.url("/primbon/kecocokanpasangan", {
+        cowo: nama1,
+        cewe: nama2,
+      })
     );
     let json = await res.json();
     let anu = [
