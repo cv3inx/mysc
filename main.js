@@ -116,14 +116,6 @@ const { state: authState, saveCreds } = await useMultiFileAuthState(authFolder);
 const { version, isLatest } = await fetchLatestBaileysVersion();
 console.log(chalk.magenta(`-- using WA v${version.join(".")}, isLatest: ${isLatest} --`));
 
-// In-memory caches that keep the socket healthy and cut down on reconnect loops:
-//   - msgRetryCounterCache: tracks decrypt-retry attempts so the socket doesn't
-//     spin in a "Waiting for this message" / retry storm.
-//   - groupCache: feeds cachedGroupMetadata so group sends don't refetch
-//     metadata on every message (a common source of timeouts → close).
-//   - userDevicesCache: caches device lists for the same reason.
-//   - msgCache: recent outgoing/incoming messages for getMessage(). Kept ONLY
-//     in memory (TTL-evicted) so it never bloats the database file on disk.
 const msgRetryCounterCache = new NodeCache();
 const userDevicesCache = new NodeCache();
 const groupCache = new NodeCache({ stdTTL: 5 * 60, useClones: false });
@@ -194,8 +186,16 @@ global.cacheMessage = ({ messages }) => {
   }
 };
 
-// pairing-code login — uses Config.botNumber (no interactive prompt)
-if (Config.usePairing && !conn.authState.creds.registered) {
+// ── pairing-code login ───────────────────────────────────────────────────────
+// Must run AFTER the socket starts connecting (the WS noise handshake needs a
+// moment) — calling requestPairingCode too early throws 428 "Connection
+// Closed". We do it once here with a short delay, NOT inside connection.update
+// (which fires repeatedly and would re-request on every state change).
+let pairingInFlight = false;
+async function requestPairing() {
+  // guard: only one pairing loop at a time (socket restarts could call twice)
+  if (pairingInFlight) return;
+  pairingInFlight = true;
   const phone = String(Config.botNumber || "").replace(/\D/g, "");
   if (!phone || phone.length < 10) {
     console.log(
@@ -203,11 +203,29 @@ if (Config.usePairing && !conn.authState.creds.registered) {
     );
     process.exit(1);
   }
-  console.log(chalk.bgWhite(chalk.blue("-- Please wait, generating pairing code... --")));
-  await delay(3000);
-  let code = await conn.requestPairingCode(phone, Config.pairingCode);
-  code = code?.match(/.{1,4}/g)?.join("-") || code;
-  console.log(chalk.black(chalk.bgGreen("Your Pairing Code : ")), chalk.black(chalk.white(code)));
+  // keep trying until the code is accepted (creds.registered flips to true)
+  while (Config.usePairing && !global.conn.authState.creds.registered) {
+    await delay(3000);
+    try {
+      console.log(chalk.bgWhite(chalk.blue("-- Please wait, generating pairing code... --")));
+      let code = await global.conn.requestPairingCode(phone, Config.pairingCode);
+      code = code?.match(/.{1,4}/g)?.join("-") || code;
+      console.log(
+        chalk.black(chalk.bgGreen("Your Pairing Code : ")),
+        chalk.black(chalk.white(code))
+      );
+      // code issued — wait for the user to enter it on their phone. The socket
+      // will reconnect via connection.update; stop looping once registered.
+      break;
+    } catch (e) {
+      console.log(chalk.red("-- Gagal generate pairing code, mencoba lagi... --"), e?.message || e);
+      await delay(5000);
+    }
+  }
+  pairingInFlight = false;
+}
+if (Config.usePairing && !conn.authState.creds.registered) {
+  requestPairing();
 }
 
 // ── periodic db save + tmp cleanup ───────────────────────────────────────────
@@ -221,32 +239,34 @@ if (!opts.test && global.db) {
   }, 30 * 1000);
 }
 
-// ── connection updates ───────────────────────────────────────────────────────
 async function connectionUpdate(update) {
   const { connection, lastDisconnect, qr } = update;
   global.timestamp.connect = new Date();
 
-  // Render the QR ourselves (printQRInTerminal is deprecated in Baileys v7).
-  if (!Config.usePairing) {
-    console.log(chalk.yellow("-- QR on v7 has been deprecated, please use pairing instead --"));
-    
+  // Render the QR ourselves when not using pairing (printQRInTerminal is
+  // deprecated in Baileys v7).
+  if (qr && !Config.usePairing) {
+    console.log(chalk.yellow("-- Scan QR di bawah ini dengan WhatsApp --"));
+    qrcode.generate(qr, { small: true });
   }
 
-  if (connection === "connecting") {
-    console.log(chalk.yellow("-- Connecting... --"));
-  }
+  if (connection === "connecting") console.log(chalk.yellow("-- Connecting... --"));
 
-  if (connection === "open") {
-    console.log(
-      chalk.green(`-- ✅ Connected as ${conn.user?.name || conn.user?.id || ""} --`)
-    );
-  }
+  if (connection === "open")
+    console.log(chalk.green(`-- ✅ Connected as ${conn.user?.name || conn.user?.id || ""} --`));
 
+  // Handle disconnection
   if (connection === "close") {
     const reason = new Boom(lastDisconnect?.error)?.output?.statusCode;
 
-    // loggedOut / forbidden are permanent — the session is dead, stop trying.
-    if (reason === DisconnectReason.loggedOut || reason === DisconnectReason.forbidden) {
+    // loggedOut/forbidden is only a *permanent* stop once we're actually
+    // registered. While still pairing, a close just means "handshake not done
+    // yet" — keep reconnecting so requestPairing() can retry.
+    const registered = conn.authState?.creds?.registered;
+    if (
+      registered &&
+      (reason === DisconnectReason.loggedOut || reason === DisconnectReason.forbidden)
+    ) {
       console.log(
         chalk.red(
           `-- ❌ Sesi logout (${reason}). Hapus folder '${authFolder}' lalu login ulang. --`
@@ -255,16 +275,12 @@ async function connectionUpdate(update) {
       return;
     }
 
-    // restartRequired (515) fires right after pairing — Baileys wants a fresh
-    // socket; reconnect immediately without delay.
     if (reason === DisconnectReason.restartRequired) {
       console.log(chalk.cyan("-- 🔄 Restart diperlukan, menyambung ulang... --"));
       await global.reloadHandler(true).catch(console.error);
       return;
     }
 
-    // everything else (connectionClosed/Lost/timedOut/badSession/replaced/…):
-    // back off briefly and reconnect.
     console.log(
       chalk.yellow(`-- ⚠️ Koneksi tertutup (${reason ?? "unknown"}), menyambung ulang... --`)
     );
@@ -337,3 +353,4 @@ quickTest(conn.logger)
   .catch(console.error);
 
 process.on("uncaughtException", console.error);
+process.on("unhandledRejection", console.error);
