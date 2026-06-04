@@ -14,9 +14,8 @@ import os from "os";
 import cp from "child_process";
 import _ from "lodash";
 import yargs from "yargs/yargs";
-import fetch from "node-fetch";
 import chalk from "chalk";
-import { fileURLToPath, pathToFileURL } from "url";
+import { fileURLToPath } from "url";
 import { dirname } from "path";
 
 import { useMultiFileAuthState, DisconnectReason, fetchLatestBaileysVersion } from "baileys";
@@ -25,6 +24,8 @@ import * as simple from "./lib/simple.js";
 import mongoDB from "./lib/mongoDB.js";
 import * as localLowdb from "./lib/lowdb/index.js";
 import api from "./lib/api.js";
+import { loadPlugins } from "./lib/plugin-loader.js";
+import { quickTest } from "./lib/quick-test.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -239,88 +240,13 @@ global.reloadHandler = async function (restartSocket) {
 
 // ── plugin loader ────────────────────────────────────────────────────────────
 const pluginsDir = path.join(__dirname, "plugins");
-const isJsFile = (name) => /\.js$/.test(name);
-
-// Recursively collect relative posix-style paths to all .js plugins.
-const walkPlugins = (dir, prefix = "") => {
-  const out = [];
-  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-    const rel = prefix ? prefix + "/" + entry.name : entry.name;
-    if (entry.isDirectory()) out.push(...walkPlugins(path.join(dir, entry.name), rel));
-    else if (entry.isFile() && isJsFile(entry.name)) out.push(rel);
-  }
-  return out;
-};
-
-// Command plugins default-export a function-with-props; event-only plugins
-// expose named exports (before/all/…) with no default. Normalize to the object.
-const normalizePlugin = (ns) => (ns && ns.default != null ? ns.default : ns);
-
-global.plugins = {};
-for (const file of walkPlugins(pluginsDir)) {
-  try {
-    const ns = await import(pathToFileURL(path.join(pluginsDir, file)).href);
-    global.plugins[file] = normalizePlugin(ns);
-  } catch (e) {
-    conn.logger.error(e);
-    delete global.plugins[file];
-  }
-}
-global.plugins = Object.fromEntries(
-  Object.entries(global.plugins).sort(([a], [b]) => a.localeCompare(b))
-);
+global.plugins = await loadPlugins(pluginsDir, conn.logger);
 console.log(Object.keys(global.plugins));
 
 await global.reloadHandler();
 
 // ── quick environment check (helper binaries) ────────────────────────────────
-async function quickTest() {
-  const tests = [
-    ["ffmpeg"],
-    ["ffprobe"],
-    [
-      "ffmpeg",
-      [
-        "-hide_banner",
-        "-loglevel",
-        "error",
-        "-filter_complex",
-        "color",
-        "-frames:v",
-        "1",
-        "-f",
-        "webp",
-        "-",
-      ],
-    ],
-    ["convert"],
-    ["magick"],
-    ["gm"],
-    ["find", ["--version"]],
-  ];
-  const probes = await Promise.all(
-    tests.map(([cmd, args]) =>
-      Promise.race([
-        new Promise((resolve) =>
-          cp.spawn(cmd, args || []).on("close", (code) => resolve(code !== 127))
-        ),
-        new Promise((resolve) => cp.spawn(cmd, args || []).on("error", () => resolve(false))),
-      ])
-    )
-  );
-  const [ffmpeg, ffprobe, ffmpegWebp, convert, magick, gm, find] = probes;
-  const support = (global.support = { ffmpeg, ffprobe, ffmpegWebp, convert, magick, gm, find });
-  Object.freeze(global.support);
-
-  if (!support.ffmpeg)
-    conn.logger.warn("Please install ffmpeg for sending videos (pkg install ffmpeg)");
-  if (support.ffmpeg && !support.ffmpegWebp)
-    conn.logger.warn("Stickers may not be animated without libwebp on ffmpeg");
-  if (!support.convert && !support.magick && !support.gm)
-    conn.logger.warn("Stickers may not work without imagemagick (pkg install imagemagick)");
-}
-
-quickTest()
+quickTest(conn.logger)
   .then(() => conn.logger.info("Quick Test Done"))
   .catch(console.error);
 
