@@ -42,7 +42,7 @@ const handler = async (message, { isOwner }) => {
   }
   const item = storeData.find((item) => item.key.toLowerCase() === transaction.itemKey);
   if (item) {
-    const replyMessage = `「 PROSES ADMIN AQUA 」\n\n📆 TANGGAL : ${now.format("YYYY-MM-DD")}\n⌚ JAM     : ${now.format("HH:mm")}\n✨ STATUS  : proses\n📝 Catatan : ${item.response}\n\nPesanan @${quotedMessage.sender.split("@")[0]} sedang di proses!\n\nMohon ditunggu ya`;
+    const replyMessage = `「 PROSES ADMIN AQUA 」\n\n📆 TANGGAL : ${now.format("YYYY-MM-DD")}\n⌚ JAM     : ${now.format("HH:mm")}\n✨ STATUS  : proses\n📝 Catatan : ${item.response}\n\nPesanan @${quotedMessage.sender.split("@")[0]} sedang diproses!\n\nMohon ditunggu ya`;
     message.reply(replyMessage, null, {
       mentions: [quotedMessage.sender],
     });

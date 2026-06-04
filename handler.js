@@ -164,7 +164,7 @@ async function runCommandPlugin(conn, m, name, plugin, match, flags) {
   if (!flags.isPrems && plugin.limit && _user.limit < plugin.limit * 1) {
     conn.reply(
       m.chat,
-      `Limit anda habis, silahkan beli melalui *${usedPrefix}buy* atau beli di *${usedPrefix}shop*`,
+      `Limit anda habis, silakan beli melalui *${usedPrefix}buy* atau beli di *${usedPrefix}shop*`,
       m
     );
     return false;

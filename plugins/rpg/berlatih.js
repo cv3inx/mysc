@@ -21,7 +21,7 @@ let handler = async (m, { conn, text }) => {
           image: {
             url: "https://telegra.ph/file/05daab7b42157c06636b3.jpg",
           },
-          caption: `乂 *B E R L A T I H*\n\nSilahkan pilih *Attribute* yang kamu ingin latih :\n\n- Attack\n- Speed\n- Strenght\n- Health\n- Defense\n\n_Example_ :\n.berlatih defense`,
+          caption: `乂 *B E R L A T I H*\n\nSilakan pilih *Attribute* yang kamu ingin latih :\n\n- Attack\n- Speed\n- Strenght\n- Health\n- Defense\n\n_Example_ :\n.berlatih defense`,
           mentions: [m.sender],
         },
         {

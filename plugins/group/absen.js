@@ -22,7 +22,7 @@ ${conn.absen[id][2]}
 ├ Total: ${absen.length}
 ${list} 
 └────
-_Silahkan Ketik ${usedPrefix}absen Untuk Absen_
+_Silakan Ketik ${usedPrefix}absen Untuk Absen_
 _Ketik ${usedPrefix}cekabsen Untuk Cek Absen_`.trim();
   await conn.reply(m.chat, caption, m, {
     contextInfo: {

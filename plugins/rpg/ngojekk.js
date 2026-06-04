@@ -28,7 +28,7 @@ let handler = async (m, { conn }) => {
     m.reply(
       `*—[ Hasil Ngojek ]—*\n➕ 💹 Uang = [ ${zero4} ]\n➕ ✨ Exp = [ ${zero5} ]\n➕ 😍 Order Selesai = +1\n➕  📥Total Order Sebelumnya : ${order}`
     );
-  } else m.reply(`Sepertinya anda sudah kecapekan silahkan istirahat dulu sekitar\n*${timers}*`);
+  } else m.reply(`Sepertinya anda sudah kecapekan silakan istirahat dulu sekitar\n*${timers}*`);
 };
 handler.help = ["ojek"];
 handler.category = ["rpg"];

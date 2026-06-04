@@ -57,7 +57,7 @@ ${data.result.lyrics}
     );
   } catch (e) {
     console.log(e);
-    m.reply("Terjadi kesalahan, silahkan coba lagi nanti");
+    m.reply("Terjadi kesalahan, silakan coba lagi nanti");
   }
 };
 handler.help = ["lirik"].map((v) => v + " <Title>");

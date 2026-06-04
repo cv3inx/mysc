@@ -177,7 +177,7 @@ ${Object.keys(ut[m.chat].players)
       m.reply("Sukses keluar dari permainan");
       if (!Object.keys(ut[m.chat].players).length) {
         delete ut[m.chat];
-        return m.reply("Karena tidak ada players, maka sesi permainan akan di hapus");
+        return m.reply("Karena tidak ada players, maka sesi permainan akan dihapus");
       }
       if (ut[m.chat].status === "PLAYING") {
         const players = Object.keys(ut[m.chat].players);

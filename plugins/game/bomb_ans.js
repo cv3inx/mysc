@@ -48,7 +48,7 @@ handler.before = async function (m) {
       } else if (json.state) {
         return conn.reply(
           m.chat,
-          `🚩 Kotak ${json.number} sudah di buka silahkan pilih kotak yang lain.`,
+          `🚩 Kotak ${json.number} sudah di buka silakan pilih kotak yang lain.`,
           m
         );
       } else {

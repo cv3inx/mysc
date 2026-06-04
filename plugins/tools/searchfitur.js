@@ -1,5 +1,5 @@
 /*
- Jangan delete wm ini,kalo mau recode silahkan tapi sertain juga credits saya Lann
+ Jangan delete wm ini,kalo mau recode silakan tapi sertain juga credits saya Lann
  Dibuat pada 22 February 2025
  © Betabotz
 */

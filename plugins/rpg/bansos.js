@@ -34,7 +34,7 @@ let handler = async (m, { conn, command }) => {
       );
       user.lastbansos = new Date() * 1;
     }
-  } else m.reply(`Silahkan Menunggu ${timers} Untuk ${command} Lagi`);
+  } else m.reply(`Silakan Menunggu ${timers} Untuk ${command} Lagi`);
 };
 handler.help = ["korupsi"];
 handler.category = ["rpg"];

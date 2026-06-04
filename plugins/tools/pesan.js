@@ -3,13 +3,13 @@ let handler = async (m, { conn, text, usedPrefix }) => {
   if (!number)
     return conn.reply(
       m.chat,
-      "Silahkan masukan nomor yang akan dikirim\n_Contoh : .pesan 6281395861695|Halo Bang_",
+      "Silakan masukan nomor yang akan dikirim\n_Contoh : .pesan 6281395861695|Halo Bang_",
       m
     );
   if (!pesan)
     return conn.reply(
       m.chat,
-      "Silahkan masukan pesannya\n_Contoh : .pesan 6281395861695|Halo Bang_",
+      "Silakan masukan pesannya\n_Contoh : .pesan 6281395861695|Halo Bang_",
       m
     );
   if (text > 500) return conn.reply(m.chat, "Teks Kepanjangan!", m);

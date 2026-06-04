@@ -30,7 +30,7 @@ Dan Gratis Boba + Nasi Padang
     }, 0);
     user.lastngewe = new Date() * 1;
   } else
-    conn.reply(m.chat, `*Kamu Sudah Kecapekan*\n*Silahkan Istirahat Dulu Selama* ${timers}`, m);
+    conn.reply(m.chat, `*Kamu Sudah Kecapekan*\n*Silakan Istirahat Dulu Selama* ${timers}`, m);
 };
 handler.help = ["openbo"];
 handler.category = ["rpg"];

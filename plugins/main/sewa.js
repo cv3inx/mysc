@@ -7,7 +7,7 @@ let handler = async (m, { conn, command }) => {
     m.chat,
     buffer,
     "hasil.jpg",
-    `*Jika telah melakukan pembayaran silahkan kirimkan bukti pembayaran ke WhatsApp Owner.*`,
+    `*Jika telah melakukan pembayaran silakan kirimkan bukti pembayaran ke WhatsApp Owner.*`,
     m
   );
 };

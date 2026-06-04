@@ -75,7 +75,7 @@ let handler = async (m, { conn }) => {
     user.lastberburu = new Date() * 1;
   } else {
     m.reply(
-      `\nSepertinya Anda Sudah kecapean, Silahkan Istirahat dulu sekitar *${timers}* Untuk bisa melanjutkan berburu.`
+      `\nSepertinya Anda Sudah kecapean, Silakan Istirahat dulu sekitar *${timers}* Untuk bisa melanjutkan berburu.`
     );
   }
 };

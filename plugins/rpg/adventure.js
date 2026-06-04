@@ -364,7 +364,7 @@ let handler = async (m, { conn, usedPrefix, owner }) => {
       } else {
         conn.reply(
           m.chat,
-          `💧 Anda sudah berpetualang dan kelelahan, silahkan coba *${timers}* lagi`,
+          `💧 Anda sudah berpetualang dan kelelahan, silakan coba *${timers}* lagi`,
           m
         );
       }

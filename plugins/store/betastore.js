@@ -6,7 +6,7 @@ import { dirname as __dn } from "path";
 const __filename = __f2p(import.meta.url);
 const __dirname = __dn(__filename);
 //free source code store by betabotz di buat oleh danapura133
-//silahkan di ganti ganti sesuka hati kalian
+//silakan di ganti ganti sesuka hati kalian
 
 const storeDatabaseFilePath = path.join(__dirname, "store-database.json");
 const loadStoreDatabase = () => {
@@ -42,7 +42,7 @@ const handler = async (message, { usedPrefix, text, command, isOwner, conn }) =>
     if (!storeData.length)
       throw `Belum ada item di store. Gunakan *${usedPrefix}addlist* untuk menambahkan.`;
     if (!setlist) {
-      return message.reply(`Setlist belum diatur! Silahkan buat dahulu di *${usedPrefix}setlist*`);
+      return message.reply(`Setlist belum diatur! Silakan buat dahulu di *${usedPrefix}setlist*`);
     }
     const greetings = (() => {
       const hours = moment().tz("Asia/Jakarta").hour();

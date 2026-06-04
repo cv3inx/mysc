@@ -30,7 +30,7 @@ let handler = async (m, { conn }) => {
     );
   } else
     m.reply(
-      `Sepertinya anda sudah kecapekan dari tambang... silahkan istirahat dulu sekitar\n*${timers}*`
+      `Sepertinya anda sudah kecapekan dari tambang... silakan istirahat dulu sekitar\n*${timers}*`
     );
 };
 handler.help = ["nambang"];

@@ -63,7 +63,7 @@ let handler = async (m, { conn }) => {
       m.reply("🔍Mencari Target pembunuhan.....");
     }, 0);
     user.kerjaempat = new Date() * 1;
-  } else m.reply(`Silahkan Menunggu Selama ${timers}, Untuk Menyelesaikan Misi Kembali`);
+  } else m.reply(`Silakan Menunggu Selama ${timers}, Untuk Menyelesaikan Misi Kembali`);
 };
 handler.help = ["hitman"];
 handler.category = ["rpg"];

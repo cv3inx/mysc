@@ -88,7 +88,7 @@ async function handler(m, { conn, usedPrefix, command, text }) {
   if (timing < 100)
     return conn.reply(
       m.chat,
-      `Silahkan tunggu ${clockString(100 - timing)} untuk bisa ke Dungeon`,
+      `Silakan tunggu ${clockString(100 - timing)} untuk bisa ke Dungeon`,
       m
     ); // Cooldown
   let room = Object.values(global.dungeon).find(
@@ -376,7 +376,7 @@ Nyawa *${M(p1)}*, *${M(p2)}*, *${M(p3)}* dan *${M(p4)}* masing masing berkurang 
             let sI = data(SDH);
             let sH = data(SDM1L);
             let H = data(HEALT);
-            let str3 = `${SDH || SDH.length > 0 || SDM1L || SDM1L.length > 0 ? `⚔️Sword ${(SDH || SDH.length > 0 ? sI + " Hancur, silahkan crafting ⚔️Sword kembali dengan mengetik *" + usedPrefix + "craft sword*" : "") + (SDM1L || SDM1L.length > 0 ? (SDH || SDH.length > 0 ? ", Sedangkan ⚔️Sword " : "") + sH + " Hancur, dan Menurun *1* Level" : "")}` : ""}${HEALT || HEALT.length > 0 ? `❤️Nyawa ${H} habis, silahkan isi ❤️Nyawa dengan mengetik ${usedPrefix}heal` : ""}`;
+            let str3 = `${SDH || SDH.length > 0 || SDM1L || SDM1L.length > 0 ? `⚔️Sword ${(SDH || SDH.length > 0 ? sI + " Hancur, silakan crafting ⚔️Sword kembali dengan mengetik *" + usedPrefix + "craft sword*" : "") + (SDM1L || SDM1L.length > 0 ? (SDH || SDH.length > 0 ? ", Sedangkan ⚔️Sword " : "") + sH + " Hancur, dan Menurun *1* Level" : "")}` : ""}${HEALT || HEALT.length > 0 ? `❤️Nyawa ${H} habis, silakan isi ❤️Nyawa dengan mengetik ${usedPrefix}heal` : ""}`;
             await m.reply(str3, c1, {
               contextInfo: {
                 mentionedJid: conn.parseMention(str3),
@@ -495,7 +495,7 @@ handler.before = function (m) {
     let P = data(PLAYER);
     if (/^(sendiri|dewean|solo)$/i.test(m.text.toLowerCase())) {
       let lmao =
-        "Kamu tidak bisa bermain sendiri karena memiliki partner. Silahkan ketik *gass* untuk bermain dengan partner lainnya...";
+        "Kamu tidak bisa bermain sendiri karena memiliki partner. Silakan ketik *gass* untuk bermain dengan partner lainnya...";
       conn.sendMessage(
         m.chat,
         {
@@ -598,7 +598,7 @@ Nyawa Kamu berkurang -${healt * 1}, dan durability Sword Kamu -${sword * 1} kare
               users[p1].sword -= 1;
               users[p1].sworddurability = 0;
             }
-            let str3 = `${__sword1 ? ` Sword Kamu ${_sword1 ? ` Level nya berkurang 1 karena hancur` : ` Hancur, dan silahkan crafting Sword kembali dengan mengetik ${usedPrefix}`}craft sword` : ""} ${healt1 ? `${__sword1 ? "Dan " : ""}Nyawa Kamu habis, silahkan isi kembali dengan ketik ${usedPrefix}heal` : ""}`;
+            let str3 = `${__sword1 ? ` Sword Kamu ${_sword1 ? ` Level nya berkurang 1 karena hancur` : ` Hancur, dan silakan crafting Sword kembali dengan mengetik ${usedPrefix}`}craft sword` : ""} ${healt1 ? `${__sword1 ? "Dan " : ""}Nyawa Kamu habis, silakan isi kembali dengan ketik ${usedPrefix}heal` : ""}`;
             m.reply(str3, room.player1, {
               contextInfo: {
                 mentionedJid: this.parseMention(str3),
@@ -842,7 +842,7 @@ Nyawa ${P} masing masing berkurang *-${healt * 1}*, dan durability Sword kalian 
         let sI = data(SDH);
         let sH = data(SDM1L);
         let H = data(HEALT);
-        let str3 = `${SDH || SDH.length > 0 || SDM1L || SDM1L.length > 0 ? `⚔️Sword ${(SDH || SDH.length > 0 ? sI + " Hancur, silahkan crafting ⚔️Sword kembali dengan mengetik *" + usedPrefix + "craft sword*" : "") + (SDM1L || SDM1L.length > 0 ? (SDH || SDH.length > 0 ? ", Sedangkan ⚔️Sword " : "") + sH + " Hancur, dan Menurun *1* Level" : "")}` : ""}${HEALT || HEALT.length > 0 ? `❤️Nyawa ${H} habis, silahkan isi ❤️Nyawa dengan mengetik ${usedPrefix}heal` : ""}`;
+        let str3 = `${SDH || SDH.length > 0 || SDM1L || SDM1L.length > 0 ? `⚔️Sword ${(SDH || SDH.length > 0 ? sI + " Hancur, silakan crafting ⚔️Sword kembali dengan mengetik *" + usedPrefix + "craft sword*" : "") + (SDM1L || SDM1L.length > 0 ? (SDH || SDH.length > 0 ? ", Sedangkan ⚔️Sword " : "") + sH + " Hancur, dan Menurun *1* Level" : "")}` : ""}${HEALT || HEALT.length > 0 ? `❤️Nyawa ${H} habis, silakan isi ❤️Nyawa dengan mengetik ${usedPrefix}heal` : ""}`;
         m.reply(str3, c1, {
           contextInfo: {
             mentionedJid: this.parseMention(str3),

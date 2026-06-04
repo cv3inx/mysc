@@ -265,7 +265,7 @@ handler.before = async (m, { conn }) => {
             ];
           } else {
             m.reply(
-              "Kesalahan dalam mengambil data silahkan @mention /reset untuk mencoba percakapan baru."
+              "Kesalahan dalam mengambil data silakan @mention /reset untuk mencoba percakapan baru."
             );
           }
         } catch (e) {

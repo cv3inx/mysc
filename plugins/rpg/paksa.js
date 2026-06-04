@@ -68,7 +68,7 @@ let handler = async (m, { conn }) => {
       );
     }, _timers);
     user.lastngewe = new Date() * 1;
-  } else m.reply(`Silahkan Menunggu Selama ${timers} lagi untuk melakukan *Ewe-paksa* kembali`);
+  } else m.reply(`Silakan Menunggu Selama ${timers} lagi untuk melakukan *Ewe-paksa* kembali`);
 };
 handler.help = ["ewe-paksa @tag"];
 handler.category = ["rpg"];

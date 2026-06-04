@@ -22,7 +22,7 @@ handler.before = async function (m, { user, isBotAdmin, isAdmin }) {
 
 module.exports = handler */
 
-// di bawah kode jika user send link grub lain maka pesan nya akan di hapus
+// di bawah kode jika user send link grub lain maka pesan nya akan dihapus
 /* let handler = m => m
 
 handler.before = async function (m, { isAdmin, isBotAdmin }) {

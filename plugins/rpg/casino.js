@@ -47,7 +47,7 @@ let handler = async (m, { conn, args, usedPrefix, DevMode }) => {
     } else
       conn.reply(
         m.chat,
-        `Uang kamu tidak mencukupi untuk Casino silahkan *#kerja* terlebih dahulu!`.trim(),
+        `Uang kamu tidak mencukupi untuk Casino silakan *#kerja* terlebih dahulu!`.trim(),
         m
       );
   } catch (e) {

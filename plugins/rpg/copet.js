@@ -75,7 +75,7 @@ Dan stamina anda berkurang -20
       m.reply(`🔍Mencari orang.....`);
     }, 0);
     user.kerjatiga = new Date() * 1;
-  } else m.reply(`Sepertinya anda sudah kecapekan silahkan istirahat dulu sekitar\n*${timers}*`);
+  } else m.reply(`Sepertinya anda sudah kecapekan silakan istirahat dulu sekitar\n*${timers}*`);
 };
 handler.help = ["copet"];
 handler.category = ["rpg"];

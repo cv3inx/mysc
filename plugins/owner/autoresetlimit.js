@@ -1,7 +1,7 @@
 /*
 *reset limit auto on/off*
 di buat oleh dana putra | Betabotz | aqua bot
-wm ini boleh di hapus bebas kalian juga boleh belajar cara kerja code ny. Happy code!:)
+wm ini boleh dihapus bebas kalian juga boleh belajar cara kerja code ny. Happy code!:)
 jangan lupa follow github admin = danaputra133
 */
 

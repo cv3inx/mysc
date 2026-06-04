@@ -153,7 +153,7 @@ let handler = async (m, { conn, command, usedPrefix, args }) => {
       // [ Werewolf ]
       if (ww[chat].player[i].role === "werewolf") {
         if (ww[chat].player[i].isdead != true) {
-          var text = `Hai ${await conn.getName(ww[chat].player[i].id)}, Kamu telah dipilih untuk memerankan *Werewolf* ${emoji_role("werewolf")} pada permainan kali ini, silahkan pilih salah satu player yang ingin kamu makan pada malam hari ini\n*LIST PLAYER*:\n${list2}\n\nKetik *.wwpc kill nomor* untuk membunuh player`;
+          var text = `Hai ${await conn.getName(ww[chat].player[i].id)}, Kamu telah dipilih untuk memerankan *Werewolf* ${emoji_role("werewolf")} pada permainan kali ini, silakan pilih salah satu player yang ingin kamu makan pada malam hari ini\n*LIST PLAYER*:\n${list2}\n\nKetik *.wwpc kill nomor* untuk membunuh player`;
           await conn.sendMessage(ww[chat].player[i].id, {
             text: text,
             mentions: player,
@@ -183,7 +183,7 @@ let handler = async (m, { conn, command, usedPrefix, args }) => {
         // [ Guardian ]
       } else if (ww[chat].player[i].role === "guardian") {
         if (ww[chat].player[i].isdead != true) {
-          let text = `Hai ${await conn.getName(ww[chat].player[i].id)} Kamu terpilih untuk memerankan *Malaikat Pelindung* ${emoji_role("guardian")}, dengan kekuatan yang kamu miliki, kamu bisa melindungi para warga, silahkan pilih salah 1 player yang ingin kamu lindungi\n*LIST PLAYER*:\n${list1}\n\nKetik *.wwpc deff nomor* untuk melindungi player`;
+          let text = `Hai ${await conn.getName(ww[chat].player[i].id)} Kamu terpilih untuk memerankan *Malaikat Pelindung* ${emoji_role("guardian")}, dengan kekuatan yang kamu miliki, kamu bisa melindungi para warga, silakan pilih salah 1 player yang ingin kamu lindungi\n*LIST PLAYER*:\n${list1}\n\nKetik *.wwpc deff nomor* untuk melindungi player`;
           await conn.sendMessage(ww[chat].player[i].id, {
             text: text,
             mentions: player,
@@ -208,7 +208,7 @@ let handler = async (m, { conn, command, usedPrefix, args }) => {
           url: thumb,
         },
         caption:
-          "*⌂ W E R E W O L F - G A M E*\n\nGame telah dimulai, para player akan memerankan perannya masing masing, silahkan cek chat pribadi untuk melihat role kalian. Berhati-hatilah para warga, mungkin malam ini adalah malah terakhir untukmu",
+          "*⌂ W E R E W O L F - G A M E*\n\nGame telah dimulai, para player akan memerankan perannya masing masing, silakan cek chat pribadi untuk melihat role kalian. Berhati-hatilah para warga, mungkin malam ini adalah malah terakhir untukmu",
         mentions: [m.sender],
       },
       {

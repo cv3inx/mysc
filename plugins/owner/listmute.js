@@ -12,7 +12,7 @@ let handler = async (m, { conn, args }) => {
     let [chatId] = mutedChats[index];
     chats[chatId].isBanned = false;
     m.reply(
-      `✅ Berhasil meng-unmute grup dengan ID: ${chatId}\n\nSilahkan Cek List Mute Terbaru Dengan Data Terbaru`
+      `✅ Berhasil meng-unmute grup dengan ID: ${chatId}\n\nSilakan Cek List Mute Terbaru Dengan Data Terbaru`
     );
   } else {
     let message = "*🔒 Daftar Grup yang Di-Mute:*\n\n";

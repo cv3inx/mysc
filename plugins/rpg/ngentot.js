@@ -88,7 +88,7 @@ Rahim mu terasa hangat
       conn.reply(m.chat, `🔍 ${name} Mencari Om Om.....`, m);
     }, 0);
     user.lastngewe = new Date() * 1;
-  } else m.reply(`Silahkan Menunggu Selama ${timers}, Untuk Melakukan ngentot lagi`);
+  } else m.reply(`Silakan Menunggu Selama ${timers}, Untuk Melakukan ngentot lagi`);
 };
 handler.help = ["ngentot"];
 handler.category = ["rpg"];

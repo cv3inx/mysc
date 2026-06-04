@@ -12,7 +12,7 @@ let handler = async (m, { isPrems, conn, text, usedPrefix, command }) => {
 
   // Jika user belum melamar pekerjaan
   if (user.job === "-") {
-    throw "Kamu belum melamar kerja. Silahkan melamar kerja terlebih dahulu untuk memulai job. Contoh: .lamarkerja _gojek_";
+    throw "Kamu belum melamar kerja. Silakan melamar kerja terlebih dahulu untuk memulai job. Contoh: .lamarkerja _gojek_";
   }
 
   // Pastikan jobexp terdefinisi

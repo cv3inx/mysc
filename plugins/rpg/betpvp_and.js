@@ -35,7 +35,7 @@ export const before = async function (m) {
       room.spin = room.p;
       await this.reply(
         room.asal,
-        `Silahkan Spin @${room.p.split("@")[0]}\n\nSpin dengan cara ketik *Spin/Judi*`,
+        `Silakan Spin @${room.p.split("@")[0]}\n\nSpin dengan cara ketik *Spin/Judi*`,
         m,
         {
           contextInfo: {
@@ -71,7 +71,7 @@ export const before = async function (m) {
       }, 60000);
       this.reply(
         room.asal,
-        `@${m.sender.split("@")[0]} Berhasil mendapatkan score ${score}\nSekarang giliran @${room.p2.split("@")[0]} untuk spin\n\nSilahkan ketik *Spin/Judi* Untuk spin`,
+        `@${m.sender.split("@")[0]} Berhasil mendapatkan score ${score}\nSekarang giliran @${room.p2.split("@")[0]} untuk spin\n\nSilakan ketik *Spin/Judi* Untuk spin`,
         m,
         {
           contextInfo: {

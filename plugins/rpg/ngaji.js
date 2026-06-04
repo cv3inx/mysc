@@ -58,7 +58,7 @@ Ngasih tau, kalo qalqalah itu dipantulkan
     let clock = clockString(timers);
     conn.reply(
       m.chat,
-      `Sepertinya Kamu Sudah Kecapekan Silahkan Istirahat Dulu Selama\n*${clock}*`,
+      `Sepertinya Kamu Sudah Kecapekan Silakan Istirahat Dulu Selama\n*${clock}*`,
       m
     );
   }
