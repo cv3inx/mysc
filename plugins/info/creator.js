@@ -1,7 +1,7 @@
-import { loadBaileys } from "../../baileys-loader.mjs";
-var name = global.nameowner;
-var numberowner = global.numberowner;
-var gmail = global.mail;
+import { loadBaileys } from "../../lib/baileys.js";
+var name = Config.nameowner;
+var numberowner = Config.numberowner;
+var gmail = Config.mail;
 let baileys;
 var handler = async (m, { conn }) => {
   if (!baileys) baileys = await loadBaileys();
@@ -32,7 +32,7 @@ item4.EMAIL;type=INTERNET:support@tioprm.eu.org
 item4.X-ABLabel:Email Developer 
 item3.ADR:;;🇮🇩 Indonesia;;;;
 item3.X-ABADR:ac 
-item5.URL:${instagram}
+item5.URL:${Config.instagram}
 item5.X-ABLabel:Website
 END:VCARD`;
   const sentMsg = await conn.sendMessage(m.chat, {

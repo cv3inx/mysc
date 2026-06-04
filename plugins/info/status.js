@@ -81,9 +81,9 @@ Internet OUT : *${netsOut}*
     console.log(OS);
   } catch (e) {
     console.log(e);
-    conn.reply(m.chat, eror, m);
+    conn.reply(m.chat, Config.eror, m);
     if (DevMode) {
-      for (let jid of global.owner
+      for (let jid of Config.owner
         .map((v) => v.replace(/[^0-9]/g, "") + "@s.whatsapp.net")
         .filter((v) => v != conn.user.jid)) {
         conn.reply(

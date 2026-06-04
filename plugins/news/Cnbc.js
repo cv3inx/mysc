@@ -1,7 +1,7 @@
 import fetch from "node-fetch";
 let handler = async (m, { conn }) => {
   try {
-    let res = await fetch(`https://api.betabotz.eu.org/api/news/cnbc?&apikey=${lann}`);
+    let res = await fetch(`https://api.betabotz.eu.org/api/news/cnbc?&apikey=${Config.lann}`);
     let json = await res.json();
     //   array 1-> array terakhir
     let anu = `―CNBC―\n\nBerita: ${json.result[0].berita}\n\nBeritaUrl: ${json.result[0].berita_url}\n\nBerita di upload: ${json.result[0].berita_diupload} `;

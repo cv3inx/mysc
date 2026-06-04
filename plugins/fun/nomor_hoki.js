@@ -4,9 +4,9 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
   if (!text)
     throw `Masukkan Nomor nya!\n\ncontoh: ${usedPrefix + command} 6281289694906\n\n*Gunakan 62!*`;
   try {
-    await m.reply(wait);
+    await m.reply(Config.wait);
     let res = await fetch(
-      `https://api.betabotz.eu.org/api/primbon/nomerhoki?nomer=${text}&apikey=${lann}`
+      `https://api.betabotz.eu.org/api/primbon/nomerhoki?nomer=${text}&apikey=${Config.lann}`
     );
     let json = await res.json();
     let anu = [

@@ -1,10 +1,10 @@
 import fetch from "node-fetch";
 let handler = async (m, { text, command, usedPrefix }) => {
   if (!text) throw `Example: ${usedPrefix + command} Janji Suci Yovie Nuno`;
-  m.reply(wait);
+  m.reply(Config.wait);
   try {
     let response = await fetch(
-      `https://api.betabotz.eu.org/api/search/chord?song=${text}&apikey=${lann}`
+      `https://api.betabotz.eu.org/api/search/chord?song=${text}&apikey=${Config.lann}`
     );
     let data = await response.json();
     if (data.status && data.result) {
@@ -17,7 +17,7 @@ let handler = async (m, { text, command, usedPrefix }) => {
       await m.reply("Lagu tidak ditemukan!");
     }
   } catch (error) {
-    throw eror;
+    throw Config.eror;
   }
 };
 handler.help = ["chord <judul lagu>"];

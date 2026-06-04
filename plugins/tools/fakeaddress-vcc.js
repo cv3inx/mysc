@@ -2,7 +2,7 @@ import fetch from "node-fetch";
 let handler = async (m, { conn, args, text, usedPrefix, command }) => {
   if (command == "vccgenerator" || command == "vccgen") {
     let jumlah = args[0] ? args[0] : "10";
-    m.reply(wait);
+    m.reply(Config.wait);
     try {
       let vcc = await fetch(
         `https://api.betabotz.eu.org/api/tools/vccgen?jumlah=${jumlah}&apikey=${btc}`
@@ -11,11 +11,11 @@ let handler = async (m, { conn, args, text, usedPrefix, command }) => {
       await conn.reply(m.chat, vcc.result, m);
     } catch (e) {
       console.log(e);
-      throw eror;
+      throw Config.eror;
     }
   }
   if (command == "fakeaddress" || command == "addressgenerator") {
-    m.reply(wait);
+    m.reply(Config.wait);
     try {
       if (!text) {
         let list_country = await fetch(
@@ -51,7 +51,7 @@ let handler = async (m, { conn, args, text, usedPrefix, command }) => {
       }
     } catch (e) {
       console.log(e);
-      throw eror;
+      throw Config.eror;
     }
   }
 };

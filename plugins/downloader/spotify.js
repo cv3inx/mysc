@@ -7,7 +7,7 @@ let handler = async (m, { conn, args, usedPrefix, command }) => {
   const urll = args[0];
   try {
     const res = await fetch(
-      `https://api.betabotz.eu.org/api/download/spotify?url=${args[0]}&apikey=${lann}`
+      `https://api.betabotz.eu.org/api/download/spotify?url=${args[0]}&apikey=${Config.lann}`
     );
     let jsons = await res.json();
     const { thumbnail, title, name, duration, url } = jsons.result.data;

@@ -1,4 +1,4 @@
-import { loadBaileys } from "../../baileys-loader.mjs";
+import { loadBaileys } from "../../lib/baileys.js";
 let baileys;
 //const util = require('util')
 const __default_46 = {
@@ -45,7 +45,7 @@ const __default_46 = {
         ? plugin.customPrefix
         : this.prefix
           ? this.prefix
-          : global.prefix;
+          : Config.prefix;
       let match = (
         _prefix instanceof RegExp
           ? // RegExp Mode?

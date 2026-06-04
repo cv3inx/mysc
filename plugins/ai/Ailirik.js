@@ -3,7 +3,7 @@ let handler = async (m, { text, usedPrefix, command }) => {
   if (!text) throw `Masukkan prompt lirik!\nContoh: ${usedPrefix + command} salahkah aku`;
   try {
     m.reply(`⏳ Tunggu sebentar, sedang membuat lirik...`);
-    const url = `https://api.betabotz.eu.org/api/maker/generateLirik?prompt=${encodeURIComponent(text)}&aksesKey=${aksesKey}`;
+    const url = `https://api.betabotz.eu.org/api/maker/generateLirik?prompt=${encodeURIComponent(text)}&aksesKey=${Config.aksesKey}`;
     const res = await fetch(url);
     const json = await res.json();
     if (!json.status || !json.result || !Array.isArray(json.result)) {

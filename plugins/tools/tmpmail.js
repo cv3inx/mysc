@@ -16,7 +16,7 @@ let handler = async (m, { conn, command, usedPrefix }) => {
     }
     try {
       let res = await axios.get(
-        `https://api.betabotz.eu.org/api/tools/create-temp-mail?apikey=${lann}`
+        `https://api.betabotz.eu.org/api/tools/create-temp-mail?apikey=${Config.lann}`
       );
       if (!res.data.status) throw "❌ Gagal membuat email sementara!";
       let email = res.data.result;
@@ -42,7 +42,7 @@ let handler = async (m, { conn, command, usedPrefix }) => {
     conn.sessionsMail[m.sender].lastCheckedAt = Date.now();
     try {
       let res = await axios.get(
-        `https://api.betabotz.eu.org/api/tools/cek-msg-tmp-mail?email=${email}&apikey=${lann}`
+        `https://api.betabotz.eu.org/api/tools/cek-msg-tmp-mail?email=${email}&apikey=${Config.lann}`
       );
       if (!res.data.status) throw "❌ Gagal mengambil pesan email!";
       let messages = res.data.result;

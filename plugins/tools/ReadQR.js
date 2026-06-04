@@ -8,7 +8,7 @@ async function handler(m, { conn, usedPrefix, command }) {
       const img = await q.download();
       const out = await uploadImage(img);
       const api = await fetch(
-        `https://api.betabotz.eu.org/api/tools/decode-qr?url=${out}&apikey=${lann}`
+        `https://api.betabotz.eu.org/api/tools/decode-qr?url=${out}&apikey=${Config.lann}`
       );
       const image = await api.json();
       const result = image.result;

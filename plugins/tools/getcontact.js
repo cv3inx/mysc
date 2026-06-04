@@ -1,10 +1,10 @@
 import fetch from "node-fetch";
 let handler = async (m, { text, usedPrefix, command }) => {
   if (!text) throw `*Example:* ${usedPrefix + command} 081324323543`;
-  m.reply(wait);
+  m.reply(Config.wait);
   try {
     let res = await fetch(
-      `https://api.betabotz.eu.org/api/tools/getcontact?nomer=${text}&aksesKey=${aksesKey}`
+      `https://api.betabotz.eu.org/api/tools/getcontact?nomer=${text}&aksesKey=${Config.aksesKey}`
     );
     let json = await res.json();
     if (json.status && json.profile) {

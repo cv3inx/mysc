@@ -9,7 +9,7 @@ let handler = async (m, { conn, usedPrefix }) => {
     throw false;
   }
   let src = await (
-    await fetch(`https://api.betabotz.eu.org/api/game/tebakgambar?apikey=${lann}`)
+    await fetch(`https://api.betabotz.eu.org/api/game/tebakgambar?apikey=${Config.lann}`)
   ).json();
   let json = src;
   if (!json) throw "Terjadi kesalahan, ulangi lagi perintah!";

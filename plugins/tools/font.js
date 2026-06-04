@@ -3,7 +3,7 @@ let handler = async (m, { text, usedPrefix, command }) => {
   if (!text) throw `contoh:\n${usedPrefix + command} betabotz`;
   try {
     let json = await fetch(
-      `https://api.betabotz.eu.org/api/tools/styletext?text=${text}&apikey=${lann}`
+      `https://api.betabotz.eu.org/api/tools/styletext?text=${text}&apikey=${Config.lann}`
     );
     let data = await json.json();
     let caption = "";
@@ -14,7 +14,7 @@ ${x.result}\n`;
     return m.reply(caption);
   } catch (e) {
     console.log(e);
-    throw `${eror}`;
+    throw `${Config.eror}`;
   }
 };
 handler.help = ["font", "styletext"].map((v) => v + " <text>");

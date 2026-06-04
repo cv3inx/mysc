@@ -65,7 +65,7 @@ let handler = async (m, { conn, usedPrefix, command, text }) => {
       return m.reply("[ ! ] Command tidak dikenali.");
   }
   if (/image/g.test(mime) && !/webp/g.test(mime)) {
-    await conn.reply(m.chat, wait, m);
+    await conn.reply(m.chat, Config.wait, m);
     try {
       const img = await q.download?.();
       let out = await uploadImage(img);
@@ -92,7 +92,7 @@ let handler = async (m, { conn, usedPrefix, command, text }) => {
         Edit image no prompt 
         */
         let res = await fetch(
-          `https://api.betabotz.eu.org/api/maker/jadi${endpoint}?url=${out}&apikey=${lann}`
+          `https://api.betabotz.eu.org/api/maker/jadi${endpoint}?url=${out}&apikey=${Config.lann}`
         );
         let convert = await res.buffer();
         await conn.sendMessage(
@@ -164,7 +164,7 @@ async function imageedit(text, url) {
     const { data } = await axios.post("https://api.betabotz.eu.org/api/maker/imgedit", {
       text: text,
       url: url,
-      apikey: lann,
+      apikey: Config.lann,
     });
     return data.result;
   } catch (error) {

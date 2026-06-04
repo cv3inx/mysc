@@ -5,9 +5,9 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
     let [part1, part2] = text.split("|");
     let [nama1] = part1.split(",");
     let [nama2] = part2.split(",");
-    await m.reply(wait);
+    await m.reply(Config.wait);
     let res = await fetch(
-      `https://api.betabotz.eu.org/api/primbon/kecocokanpasangan?cowo=${nama1}&cewe=${nama2}&apikey=${lann}`
+      `https://api.betabotz.eu.org/api/primbon/kecocokanpasangan?cowo=${nama1}&cewe=${nama2}&apikey=${Config.lann}`
     );
     let json = await res.json();
     let anu = [

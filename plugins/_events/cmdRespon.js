@@ -1,4 +1,4 @@
-import { loadBaileys } from "../../baileys-loader.mjs";
+import { loadBaileys } from "../../lib/baileys.js";
 let baileys;
 const __default_53 = {
   async all(m, chatUpdate) {

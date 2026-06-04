@@ -4,7 +4,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
   let [action, ...args] = text.split(" ");
   let payload = args.join(" ");
   let jidgrub = m.chat;
-  let apikey = global.lann;
+  let apikey = Config.lann;
   const showHelp = () => {
     m.reply(`*Format Penggunaan Reminder Group:*
 Fitur reminder ini memungkinkan kamu untuk menyimpan catatan penting dengan waktu pengingat di grup.\nBerikut cara penggunaannya:

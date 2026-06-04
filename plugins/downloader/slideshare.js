@@ -3,11 +3,11 @@ let handler = async (m, { text, usedPrefix, command }) => {
   if (!text)
     throw `*Contoh:*\n${usedPrefix + command} https://www.slideshare.net/slideshow/advanced-machine-learning-introduction-to-machine-learning/273225055`;
   if (!text.includes("slideshare.net")) throw "Link harus dari Slideshare!";
-  m.reply(wait);
+  m.reply(Config.wait);
   try {
     let res = await (
       await fetch(
-        `https://api.betabotz.eu.org/api/download/slideshare?url=${encodeURIComponent(text)}&apikey=${lann}`
+        `https://api.betabotz.eu.org/api/download/slideshare?url=${encodeURIComponent(text)}&apikey=${Config.lann}`
       )
     ).json();
     if (!res.status || !res.result?.success || !res.result.download) {
@@ -55,7 +55,7 @@ let handler = async (m, { text, usedPrefix, command }) => {
     }
   } catch (e) {
     console.error(e);
-    throw eror;
+    throw Config.eror;
   }
 };
 handler.help = ["slideshare"].map((v) => v + " <url>");

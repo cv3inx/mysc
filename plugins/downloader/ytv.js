@@ -3,9 +3,9 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
   if (!text)
     throw `Masukan URL!\n\ncontoh:\n${usedPrefix + command} https://youtu.be/4rDOsvzTicY?si=3Ps-SJyRGzMa83QT`;
   if (!text) throw "masukan link youtube";
-  m.reply(wait);
+  m.reply(Config.wait);
   const response = await axios.get(
-    `https://api.betabotz.eu.org/api/download/ytmp4?url=${text}&apikey=${lann}`
+    `https://api.betabotz.eu.org/api/download/ytmp4?url=${text}&apikey=${Config.lann}`
   );
   const res = response.data.result;
   var { mp4, id, title, source, duration } = res;

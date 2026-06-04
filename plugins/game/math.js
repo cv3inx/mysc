@@ -66,7 +66,7 @@ Contoh penggunaan: ${usedPrefix}math medium
     return conn.reply(m.chat, "Masih ada soal yang belum terjawab di chat ini.", conn.math[id][0]);
   }
   try {
-    const url = `https://api.betabotz.eu.org/api/game/math?apikey=${lann}`;
+    const url = `https://api.betabotz.eu.org/api/game/math?apikey=${Config.lann}`;
     const res = await fetch(url);
     const json = await res.json();
     const soalDitemukan = json.filter((q) => q.level && q.level.toLowerCase() === mode);

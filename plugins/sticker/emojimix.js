@@ -1,6 +1,6 @@
 import fetch from "node-fetch";
 import fs from "fs";
-import { loadBaileys } from "../../baileys-loader.mjs";
+import { loadBaileys } from "../../lib/baileys.js";
 import { sticker5 } from "../../lib/sticker.js";
 let baileys;
 let handler = async (m, { conn, text, args }) => {
@@ -10,14 +10,14 @@ let handler = async (m, { conn, text, args }) => {
   try {
     let [emoji1, emoji2] = text.split`+`;
     let anu = await fetch(
-      `https://api.betabotz.eu.org/api/emoji/emojimix?emoji1=${emoji1}&emoji2=${emoji2}&apikey=${lann}`
+      `https://api.betabotz.eu.org/api/emoji/emojimix?emoji1=${emoji1}&emoji2=${emoji2}&apikey=${Config.lann}`
     );
     let res = await anu.json();
     let stiker = await sticker5(
       res.result.results[0].media_formats.png_transparent.url,
       false,
-      packname,
-      author
+      Config.packname,
+      Config.author
     );
     await conn.sendFile(m.chat, stiker, "sticker.webp", "", m);
   } catch (e) {

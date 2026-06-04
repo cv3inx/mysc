@@ -3,9 +3,11 @@ let handler = async (m, { text, usedPrefix, command }) => {
   if (!text)
     throw `Masukkan URL yang ingin diperiksa!\n\n*Contoh:* ${usedPrefix + command} https://tinyurl.com/bdtf7se9`;
   try {
-    await m.reply(wait);
+    await m.reply(Config.wait);
     let res = await (
-      await fetch(`https://api.betabotz.eu.org/api/tools/cekredirect?url=${text}&apikey=${lann}`)
+      await fetch(
+        `https://api.betabotz.eu.org/api/tools/cekredirect?url=${text}&apikey=${Config.lann}`
+      )
     ).json();
     if (!res.status || !res.result) throw "Gagal mendapatkan data!";
     let message = res.result

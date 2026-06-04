@@ -66,7 +66,7 @@ let handler = async (m, { conn, command, usedPrefix, text, participants }) => {
           let remainingTime = global.db.data.chats[who].expired - new Date() * 1;
           if (!global.db.data.chats[who]) throw `Grup tidak ditemukan di database.`;
           if (!expired) throw "masukan angka untuk mengubah jangka waktu";
-          m.reply(wait);
+          m.reply(Config.wait);
           global.db.data.chats[who].expired = now + jumlahHari;
           let caption = `[ *Groups Notifikasi* ]
   

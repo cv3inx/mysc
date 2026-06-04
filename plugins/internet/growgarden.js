@@ -7,10 +7,12 @@ let handler = async (m, { usedPrefix, command, text }) => {
       );
       return;
     }
-    m.reply(wait);
+    m.reply(Config.wait);
     if (text.toLowerCase() === "stock") {
       let res = await (
-        await fetch(`https://api.betabotz.eu.org/api/webzone/grow-and-garden-stock?apikey=${lann}`)
+        await fetch(
+          `https://api.betabotz.eu.org/api/webzone/grow-and-garden-stock?apikey=${Config.lann}`
+        )
       ).json();
       let content = `*🌱 G R O W  &  G A R D E N  S T O C K S 🌱*\n\n`;
       if (res.status && res.result) {
@@ -51,7 +53,7 @@ let handler = async (m, { usedPrefix, command, text }) => {
     } else if (text.toLowerCase() === "weather") {
       let res = await (
         await fetch(
-          `https://api.betabotz.eu.org/api/webzone/grow-and-garden-weather?apikey=${lann}`
+          `https://api.betabotz.eu.org/api/webzone/grow-and-garden-weather?apikey=${Config.lann}`
         )
       ).json();
       let content = `*🌦️ G R O W  &  G A R D E N  W E A T H E R 🌦️*\n\n`;
@@ -76,7 +78,7 @@ let handler = async (m, { usedPrefix, command, text }) => {
       return;
     }
   } catch (error) {
-    throw eror;
+    throw Config.eror;
   }
 };
 handler.command = ["growgarden"];

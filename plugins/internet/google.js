@@ -4,10 +4,10 @@ let handler = async (m, { conn, command, args }) => {
   if (!text) return conn.reply(m.chat, "Tidak ada teks untuk dicari", m);
   try {
     let response = await fetch(
-      `https://api.betabotz.eu.org/api/search/google?text1=${encodeURIComponent(text)}&apikey=${lann}`
+      `https://api.betabotz.eu.org/api/search/google?text1=${encodeURIComponent(text)}&apikey=${Config.lann}`
     );
     let data = await response.json();
-    if (!data.status) throw eror;
+    if (!data.status) throw Config.eror;
     let msg = data.result
       .map(({ title, url, description }) => {
         return `*${title}*\n_${url}_\n_${description}_`;
@@ -27,7 +27,7 @@ let handler = async (m, { conn, command, args }) => {
       }
     );
   } catch (e) {
-    throw eror;
+    throw Config.eror;
   }
 };
 handler.help = ["google"].map((v) => v + " <pencarian>");

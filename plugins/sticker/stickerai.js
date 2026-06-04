@@ -2,7 +2,7 @@ import fs from "fs";
 import fetch from "node-fetch";
 let handler = async (m, { conn, command, usedPrefix, text }) => {
   if (!text) throw `Kirim prompt dengan cara ${usedPrefix + command} <prompt>`;
-  let apiUrl = `https://api.betabotz.eu.org/api/search/openai-image?text=${text}&apikey=${lann}`;
+  let apiUrl = `https://api.betabotz.eu.org/api/search/openai-image?text=${text}&apikey=${Config.lann}`;
   let res = await fetch(apiUrl);
   if (!res.ok) throw "Gagal mengambil gambar dari API";
   let buffer = await res.buffer();
@@ -10,8 +10,8 @@ let handler = async (m, { conn, command, usedPrefix, text }) => {
   fs.writeFileSync(filePath, buffer);
   m.reply(stiker_wait);
   let encmedia = await conn.sendImageAsSticker(m.chat, buffer, m, {
-    packname: global.packname,
-    author: global.author,
+    packname: Config.packname,
+    author: Config.author,
   });
   await fs.unlinkSync(encmedia);
   await fs.unlinkSync(filePath);

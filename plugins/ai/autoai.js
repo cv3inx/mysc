@@ -43,7 +43,7 @@ handler.before = async (m, { conn }) => {
         params: {
           text: m.text,
           logic: JSON.stringify(messages),
-          apikey: `${lann}`,
+          apikey: `${Config.lann}`,
         },
       });
       const responseData = response.data;

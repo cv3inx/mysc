@@ -2,24 +2,24 @@ import fetch from "node-fetch";
 let handler = async (m, { conn, args, text, usedPrefix, command }) => {
   if (command == "ffstalk") {
     if (!text) throw `Example : ${usedPrefix + command} 919044185`;
-    m.reply(wait);
+    m.reply(Config.wait);
     try {
       let ff = await fetch(
-        `https://api.betabotz.eu.org/api/stalk/ff?id=${text}&apikey=${lann}`
+        `https://api.betabotz.eu.org/api/stalk/ff?id=${text}&apikey=${Config.lann}`
       ).then((res) => res.json());
       await conn.reply(m.chat, ff.result.userNameGame, m);
     } catch (e) {
       console.log(e);
-      throw eror;
+      throw Config.eror;
     }
   }
   if (command == "mlstalk") {
     if (text.length < 2) throw `Contoh: ${usedPrefix + command} 2480197|2001`;
-    m.reply(wait);
+    m.reply(Config.wait);
     let [id, server] = text.split("|");
     try {
       let ml = await fetch(
-        `https://api.betabotz.eu.org/api/stalk/ml?id=${id}&server=${server}&apikey=${lann}`
+        `https://api.betabotz.eu.org/api/stalk/ml?id=${id}&server=${server}&apikey=${Config.lann}`
       ).then((res) => res.json());
       await conn.reply(
         m.chat,
@@ -28,16 +28,16 @@ let handler = async (m, { conn, args, text, usedPrefix, command }) => {
       );
     } catch (e) {
       console.log(e);
-      throw eror;
+      throw Config.eror;
     }
   }
   if (command == "mlstalk2") {
     if (text.length < 2) throw `Contoh: ${usedPrefix + command} 214885010|2253`;
-    m.reply(wait);
+    m.reply(Config.wait);
     let [id, server] = text.split("|");
     try {
       let ml = await fetch(
-        `https://api.betabotz.eu.org/api/stalk/ml-v2?id=${id}&server=${server}&apikey=${lann}`
+        `https://api.betabotz.eu.org/api/stalk/ml-v2?id=${id}&server=${server}&apikey=${Config.lann}`
       ).then((res) => res.json());
       if (!ml.status) throw "Failed to fetch Mobile Legends data";
       let result = ml.result.data.stalk_info;
@@ -86,15 +86,15 @@ let handler = async (m, { conn, args, text, usedPrefix, command }) => {
       await conn.reply(m.chat, caption, m);
     } catch (e) {
       console.log(e);
-      throw eror;
+      throw Config.eror;
     }
   }
   if (command == "supersusstalk") {
     if (!text) throw `Example : ${usedPrefix + command} 20431364`;
-    m.reply(wait);
+    m.reply(Config.wait);
     try {
       let sus = await fetch(
-        `https://api.betabotz.eu.org/api/stalk/supersus?id=${text}&apikey=${lann}`
+        `https://api.betabotz.eu.org/api/stalk/supersus?id=${text}&apikey=${Config.lann}`
       ).then((res) => res.json());
       let results = sus.result;
       let caption = `*S U P E R S U S*\n\n`;
@@ -112,15 +112,15 @@ let handler = async (m, { conn, args, text, usedPrefix, command }) => {
       await conn.reply(m.chat, caption, m);
     } catch (e) {
       console.log(e);
-      throw eror;
+      throw Config.eror;
     }
   }
   if (command == "npmstalk") {
     if (!text) throw `Example : ${usedPrefix + command} tiktokdl`;
-    m.reply(wait);
+    m.reply(Config.wait);
     try {
       let npm = await fetch(
-        `https://api.betabotz.eu.org/api/stalk/npm?name=${text}&apikey=${lann}`
+        `https://api.betabotz.eu.org/api/stalk/npm?name=${text}&apikey=${Config.lann}`
       ).then((res) => res.json());
       let caption = `*N P M S T A L K*\n\n`;
       caption += `*ID:* ${npm.result._id}\n`;
@@ -146,15 +146,15 @@ let handler = async (m, { conn, args, text, usedPrefix, command }) => {
       }
       await conn.reply(m.chat, caption, m);
     } catch (e) {
-      throw eror;
+      throw Config.eror;
     }
   }
   if (command == "repostalk") {
     if (!text) throw `Example : ${usedPrefix + command} RTXZY-MD`;
-    m.reply(wait);
+    m.reply(Config.wait);
     try {
       let repo = await fetch(
-        `https://api.betabotz.eu.org/api/stalk/repo?repo=${text}&apikey=${lann}`
+        `https://api.betabotz.eu.org/api/stalk/repo?repo=${text}&apikey=${Config.lann}`
       ).then((res) => res.json());
       let caption = `*R E P O S T A L K*\n\n`;
       caption += `*ID:* ${repo.result.items[0].id}\n`;
@@ -186,15 +186,15 @@ let handler = async (m, { conn, args, text, usedPrefix, command }) => {
       caption += `*Is Site Admin:* ${repo.result.items[0].author.isSiteAdmin}\n`;
       await conn.reply(m.chat, caption, m);
     } catch (error) {
-      throw eror;
+      throw Config.eror;
     }
   }
   if (command == "genshinstalk" || command == "stalkgenshin" || command == "gistalk") {
     if (!text) throw `Example : ${usedPrefix + command} 843829161`;
-    m.reply(wait);
+    m.reply(Config.wait);
     try {
       let genshin = await fetch(
-        `https://api.betabotz.eu.org/api/stalk/genshin?id=${text}&apikey=${lann}`
+        `https://api.betabotz.eu.org/api/stalk/genshin?id=${text}&apikey=${Config.lann}`
       ).then((res) => res.json());
       if (!genshin.status) throw "Failed to fetch Genshin Impact data";
       let result = genshin.result[0];
@@ -210,20 +210,20 @@ let handler = async (m, { conn, args, text, usedPrefix, command }) => {
       await conn.reply(m.chat, caption, m);
     } catch (e) {
       console.log(e);
-      throw eror;
+      throw Config.eror;
     }
   }
   if (command == "hokstalk") {
     if (!text) throw `Example: ${usedPrefix + command} 6467015277108375938`;
-    m.reply(wait);
+    m.reply(Config.wait);
     try {
       let { result } = await fetch(
-        `https://api.betabotz.eu.org/api/stalk/hok?id=${text}&apikey=${lann}`
+        `https://api.betabotz.eu.org/api/stalk/hok?id=${text}&apikey=${Config.lann}`
       ).then((res) => res.json());
       if (!result.ok) throw "Player not found!";
       conn.reply(m.chat, result.name, m);
     } catch (e) {
-      throw eror;
+      throw Config.eror;
     }
   }
 };

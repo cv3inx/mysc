@@ -2,7 +2,7 @@ let handler = async (m, { command, usedPrefix, DevMode, args }) => {
   let type = (args[0] || "").toLowerCase();
   let msk = (args[0] || "").toLowerCase();
   let user = global.db.data.users[m.sender];
-  let author = global.author;
+  let author = Config.author;
   let cok = `「 *C O O K I N G* 」
 
 
@@ -253,7 +253,7 @@ gunakan spasi`;
     conn.reply(m.chat, `Sepertinya ada yg eror,coba laporin ke owner deh`, m);
     console.log(e);
     if (DevMode) {
-      for (let jid of global.owner
+      for (let jid of Config.owner
         .map((v) => v.replace(/[^0-9]/g, "") + "@s.whatsapp.net")
         .filter((v) => v != conn.user.jid)) {
         conn.reply(

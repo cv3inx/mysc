@@ -2,9 +2,9 @@ import fetch from "node-fetch";
 let handler = async (m, { text, usedPrefix, command }) => {
   if (!text) throw `uhm.. cari apa?\n\ncontoh:\n${usedPrefix + command} mabar`;
   try {
-    await m.reply(wait);
+    await m.reply(Config.wait);
     const response = await fetch(
-      `https://api.betabotz.eu.org/api/search/linkgroupwa?text1=${encodeURIComponent(text)}&apikey=${lann}`
+      `https://api.betabotz.eu.org/api/search/linkgroupwa?text1=${encodeURIComponent(text)}&apikey=${Config.lann}`
     );
     const data = await response.json();
     if (!data.result || data.result.length === 0) throw "Group tidak ditemukan ¯\\_(ツ)_/¯";
@@ -12,7 +12,7 @@ let handler = async (m, { text, usedPrefix, command }) => {
     m.reply(teks);
   } catch (error) {
     console.error(error);
-    throw eror;
+    throw Config.eror;
   }
 };
 handler.help = ["carigrup <pencarian>"];

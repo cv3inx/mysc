@@ -1,10 +1,10 @@
 import fetch from "node-fetch";
 let handler = async (m, { text, usedPrefix, command }) => {
   if (!text) throw `*Example:* ${usedPrefix + command} chenggu_4`;
-  await m.reply(wait);
+  await m.reply(Config.wait);
   try {
     let json = await fetch(
-      `https://api.betabotz.eu.org/api/stalk/tt?username=${text}&apikey=${lann}`
+      `https://api.betabotz.eu.org/api/stalk/tt?username=${text}&apikey=${Config.lann}`
     ).then((res) => res.json());
     let caption = `⦿  *T I K T O K - S T A L K*\n\n`;
     caption += `	◦  *Username* : ${json.result.username}\n`;
@@ -27,7 +27,7 @@ let handler = async (m, { text, usedPrefix, command }) => {
       }
     );
   } catch (e) {
-    throw `Error: ${eror}`;
+    throw `Error: ${Config.eror}`;
   }
 };
 handler.help = ["ttstalk <username>"];

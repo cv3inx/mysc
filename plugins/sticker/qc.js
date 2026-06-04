@@ -71,7 +71,7 @@ let handler = async (m, { conn, args }) => {
     },
   });
   const buffer = Buffer.from(json.data.result.image, "base64");
-  let stiker = await sticker5(buffer, false, global.packname, global.author);
+  let stiker = await sticker5(buffer, false, Config.packname, Config.author);
   if (stiker) return conn.sendFile(m.chat, stiker, "Quotly.webp", "", m);
 };
 handler.help = ["qc"];

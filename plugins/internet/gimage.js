@@ -4,10 +4,10 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
   try {
     const res = await (
       await fetch(
-        `https://api.betabotz.eu.org/api/search/googleimage?text1=${encodeURIComponent(text)}&apikey=${lann}`
+        `https://api.betabotz.eu.org/api/search/googleimage?text1=${encodeURIComponent(text)}&apikey=${Config.lann}`
       )
     ).json();
-    if (!res.status) throw eror;
+    if (!res.status) throw Config.eror;
     let image = pickRandom(res.result).url;
     conn.sendFile(
       m.chat,
@@ -17,7 +17,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
       m
     );
   } catch (e) {
-    throw eror;
+    throw Config.eror;
   }
 };
 handler.help = ["gimage <query>", "image <query>"];

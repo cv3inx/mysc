@@ -90,7 +90,7 @@ let handler = async (m, { conn, args, usedPrefix, command }) => {
   const query = args[0] ? args[0] : pickuser;
   try {
     const res = await fetch(
-      `https://api.betabotz.eu.org/api/asupan/tiktok?query=${query}&apikey=${lann}`
+      `https://api.betabotz.eu.org/api/asupan/tiktok?query=${query}&apikey=${Config.lann}`
     );
     const api = await res.json();
     const video = api.result.data;

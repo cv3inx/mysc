@@ -1,7 +1,9 @@
 import fetch from "node-fetch";
 let handler = async (m, { conn }) => {
   try {
-    let res = await fetch(`https://api.betabotz.eu.org/api/random/quotesanime?apikey=${lann}`);
+    let res = await fetch(
+      `https://api.betabotz.eu.org/api/random/quotesanime?apikey=${Config.lann}`
+    );
     let json = await res.json();
     if (json.status && json.result && json.result.length > 0) {
       let randomIndex = Math.floor(Math.random() * json.result.length);

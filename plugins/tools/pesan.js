@@ -16,7 +16,7 @@ let handler = async (m, { conn, text, usedPrefix }) => {
   let user = global.db.data.users[m.sender];
   let korban = `${number}`;
   var nomor = m.sender;
-  let spam1 = `*「 PENITIPAN PESAN 」*\n\nUntuk : wa.me/${korban}\nPesan : ${pesan}\n\n*${global.wm}*`;
+  let spam1 = `*「 PENITIPAN PESAN 」*\n\nUntuk : wa.me/${korban}\nPesan : ${pesan}\n\n*${Config.wm}*`;
   conn.reply(korban + "@s.whatsapp.net", spam1, m);
   let logs = `[ ✔️ ] Berhasil mengirim pesan wa ke nomor wa.me/${korban}`;
   conn.reply(m.chat, logs, m);

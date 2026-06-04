@@ -52,7 +52,7 @@ async function generateMusic(title, style, lyrics) {
     title,
     style,
     lyrics,
-    aksesKey: aksesKey,
+    aksesKey: Config.aksesKey,
   };
   const { data } = await axios.post("https://api.betabotz.eu.org/api/maker/aimusic", payload);
   let status = "pending";

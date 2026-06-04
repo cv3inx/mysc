@@ -1,4 +1,4 @@
-import { loadBaileys } from "../../baileys-loader.mjs";
+import { loadBaileys } from "../../lib/baileys.js";
 let baileys;
 let handler = async (m, { conn, text }) => {
   if (!baileys) baileys = await loadBaileys();

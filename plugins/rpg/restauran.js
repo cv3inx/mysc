@@ -1,4 +1,4 @@
-import { loadBaileys } from "../../baileys-loader.mjs";
+import { loadBaileys } from "../../lib/baileys.js";
 let baileys;
 const Hab = 20000;
 const Hag = 15000;
@@ -480,7 +480,7 @@ let handler = async (m, { conn, command, args, usedPrefix, DevMode }) => {
             }
             break*/
         default:
-          return conn.sendFile(m.chat, thumb, "pasar.jpg", `${Kchat}`, m);
+          return conn.sendFile(m.chat, Config.thumb, "pasar.jpg", `${Kchat}`, m);
       }
     } else if (/beli/i.test(command)) {
       const count =
@@ -873,7 +873,7 @@ let handler = async (m, { conn, command, args, usedPrefix, DevMode }) => {
     conn.reply(m.chat, Kchat, m);
     console.log(e);
     if (DevMode) {
-      for (let jid of global.owner
+      for (let jid of Config.owner
         .map((v) => v.replace(/[^0-9]/g, "") + "@s.whatsapp.net")
         .filter((v) => v != conn.user.jid)) {
         conn.sendMessage(

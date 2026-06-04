@@ -9,7 +9,7 @@ let handler = async (m) => {
     },
     message: {
       documentMessage: {
-        title: wm,
+        title: Config.wm,
       },
     },
   };

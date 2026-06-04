@@ -141,7 +141,7 @@ async function aiBeta(message) {
     try {
       const params = {
         message: message,
-        apikey: `${lann}`,
+        apikey: `${Config.lann}`,
       };
       const { data } = await axios.post(
         "https://api.betabotz.eu.org/api/search/openai-custom",

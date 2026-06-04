@@ -4,9 +4,9 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
   try {
     let [part1] = text.split("|");
     let [tanggal1, bulan1, tahun1] = part1.split(",");
-    await m.reply(wait);
+    await m.reply(Config.wait);
     let res = await fetch(
-      `https://api.betabotz.eu.org/api/primbon/nagahari?tanggal=${tanggal1}&bulan=${bulan1}&tahun=${tahun1}&apikey=${lann}`
+      `https://api.betabotz.eu.org/api/primbon/nagahari?tanggal=${tanggal1}&bulan=${bulan1}&tahun=${tahun1}&apikey=${Config.lann}`
     );
     let json = await res.json();
     let anu = [

@@ -3,33 +3,33 @@ var handler = async (m, { conn, command }) => {
   var error = `https://telegra.ph/file/12141dd462ecabeed1347.png`;
   try {
     if (command == "dinokuning" || command == "sdino") {
-      const res = `https://api.betabotz.eu.org/api/sticker/dinokuning?apikey=${lann}`;
+      const res = `https://api.betabotz.eu.org/api/sticker/dinokuning?apikey=${Config.lann}`;
       var stiker = await sticker5(res, {
-        packname,
+        packname: Config.packname,
       });
       await conn.sendFile(m.chat, stiker, "emror.webp", "", m);
     } else if (command == "patrick" || command == "spatrick") {
-      const res = `https://api.betabotz.eu.org/api/sticker/patrick?apikey=${lann}`;
+      const res = `https://api.betabotz.eu.org/api/sticker/patrick?apikey=${Config.lann}`;
       var stiker = await sticker5(res, {
-        packname,
+        packname: Config.packname,
       });
       await conn.sendFile(m.chat, stiker, "emror.webp", "", m);
     } else if (command == "spongebob" || command == "sspongebob") {
-      const res = `https://api.betabotz.eu.org/api/sticker/spongebob?apikey=${lann}`;
+      const res = `https://api.betabotz.eu.org/api/sticker/spongebob?apikey=${Config.lann}`;
       var stiker = await sticker5(res, {
-        packname,
+        packname: Config.packname,
       });
       await conn.sendFile(m.chat, stiker, "emror.webp", "", m);
     } else if (command == "doge" || command == "sdoge") {
-      const res = `https://api.betabotz.eu.org/api/sticker/doge?apikey=${lann}`;
+      const res = `https://api.betabotz.eu.org/api/sticker/doge?apikey=${Config.lann}`;
       var stiker = await sticker5(res, {
-        packname,
+        packname: Config.packname,
       });
       await conn.sendFile(m.chat, stiker, "emror.webp", "", m);
     } else if (command == "manusialidi" || command == "smanusialidi") {
-      const res = `https://api.betabotz.eu.org/api/sticker/manusialidi?apikey=${lann}`;
+      const res = `https://api.betabotz.eu.org/api/sticker/manusialidi?apikey=${Config.lann}`;
       var stiker = await sticker5(res, {
-        packname,
+        packname: Config.packname,
       });
       await conn.sendFile(m.chat, stiker, "emror.webp", "", m);
     }

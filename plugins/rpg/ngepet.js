@@ -9,7 +9,7 @@ let handler = async (m, { conn, args, usedPrefix }) => {
     let temout = "https://telegra.ph/file/d9fdd23790ab42280ca30.jpg";
     let kngepet = "https://telegra.ph/file/eff11a638fed2a3260b8f.jpg";
     let mngepet = "https://telegra.ph/file/a1410ce010b59486bc122.jpg";
-    let botol = global.wm;
+    let botol = Config.wm;
     let __timers = new Date() - global.db.data.users[m.sender].lastngepet;
     let _timers = 18000000 - __timers;
     let timers = clockString(_timers);

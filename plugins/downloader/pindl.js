@@ -9,7 +9,7 @@ let handler = async (m, { conn, args, usedPrefix, command }) => {
   try {
     m.reply("Mohon tunggu, sedang memproses...");
     const api = await fetch(
-      `https://api.betabotz.eu.org/api/download/pinterest?url=${args[0]}&apikey=${lann}`
+      `https://api.betabotz.eu.org/api/download/pinterest?url=${args[0]}&apikey=${Config.lann}`
     );
     const res = await api.json();
     if (!res.result || !res.result.success) throw `Gagal mengambil data dari API!`;

@@ -1,4 +1,4 @@
-import { loadBaileys } from "../../baileys-loader.mjs";
+import { loadBaileys } from "../../lib/baileys.js";
 import fetch from "node-fetch";
 import axios from "axios";
 let baileys;
@@ -107,7 +107,7 @@ async function downloadTikTok(link, m) {
   try {
     if (global.db.data.users[m.sender].limit > 0) {
       const response = await fetch(
-        `https://api.betabotz.eu.org/api/download/tiktok?url=${link}&apikey=${lann}`
+        `https://api.betabotz.eu.org/api/download/tiktok?url=${link}&apikey=${Config.lann}`
       );
       global.db.data.users[m.sender].limit -= 1;
       const data = await response.json();
@@ -147,7 +147,7 @@ async function downloadDouyin(link, m) {
   try {
     if (global.db.data.users[m.sender].limit > 0) {
       const response = await fetch(
-        `https://api.betabotz.eu.org/api/download/douyin?url=${link}&apikey=${lann}`
+        `https://api.betabotz.eu.org/api/download/douyin?url=${link}&apikey=${Config.lann}`
       );
       const data = await response.json();
       if (!data.result.video) {
@@ -273,7 +273,7 @@ async function downloadpin(link, m) {
   try {
     if (global.db.data.users[m.sender].limit > 0) {
       const response = await fetch(
-        `https://api.betabotz.eu.org/api/download/pinterest?url=${link}&apikey=${lann}`
+        `https://api.betabotz.eu.org/api/download/pinterest?url=${link}&apikey=${Config.lann}`
       );
       const res = await response.json();
       let { media_type, image, title, pin_url, video } = res.result.data;
@@ -307,7 +307,7 @@ async function downloadyt(link, m) {
   try {
     if (global.db.data.users[m.sender].limit > 0) {
       const response = await axios.get(
-        `https://api.betabotz.eu.org/api/download/ytmp4?url=${link}&apikey=${lann}`
+        `https://api.betabotz.eu.org/api/download/ytmp4?url=${link}&apikey=${Config.lann}`
       );
       const res = response.data.result;
       var { mp4, id, title, source, duration, mp3 } = res;
@@ -351,7 +351,7 @@ async function downloadInstagram(link, m) {
     let isV2 = false;
     try {
       const res = await fetch(
-        `https://api.betabotz.eu.org/api/download/igdowloader?url=${encodeURIComponent(link)}&apikey=${lann}`
+        `https://api.betabotz.eu.org/api/download/igdowloader?url=${encodeURIComponent(link)}&apikey=${Config.lann}`
       );
       const text = await res.text();
       try {
@@ -371,7 +371,7 @@ async function downloadInstagram(link, m) {
       console.log("Fallback ke API V2:", e.message);
       isV2 = true;
       const res2 = await fetch(
-        `https://api.betabotz.eu.org/api/download/igdowloader-v2?url=${encodeURIComponent(link)}&apikey=${lann}`
+        `https://api.betabotz.eu.org/api/download/igdowloader-v2?url=${encodeURIComponent(link)}&apikey=${Config.lann}`
       );
       const text2 = await res2.text();
       try {
@@ -444,7 +444,7 @@ async function downloadFacebook(link, m) {
   try {
     if (global.db.data.users[m.sender].limit > 0) {
       const response = await fetch(
-        `https://api.betabotz.eu.org/api/download/fbdown?url=${link}&apikey=${lann}`
+        `https://api.betabotz.eu.org/api/download/fbdown?url=${link}&apikey=${Config.lann}`
       );
       var js = await response.json();
       global.db.data.users[m.sender].limit -= 1;
@@ -461,7 +461,7 @@ async function _spotify(link, m) {
   try {
     if (global.db.data.users[m.sender].limit > 0) {
       const res = await fetch(
-        `https://api.betabotz.eu.org/api/download/spotify?url=${link}&apikey=${lann}`
+        `https://api.betabotz.eu.org/api/download/spotify?url=${link}&apikey=${Config.lann}`
       );
       global.db.data.users[m.sender].limit -= 1;
       let jsons = await res.json();
@@ -502,7 +502,7 @@ async function _twitter(link, m) {
   try {
     if (global.db.data.users[m.sender].limit > 0) {
       const api = await fetch(
-        `https://api.betabotz.eu.org/api/download/twitter2?url=${link}&apikey=${lann}`
+        `https://api.betabotz.eu.org/api/download/twitter2?url=${link}&apikey=${Config.lann}`
       );
       global.db.data.users[m.sender].limit -= 1;
       const res = await api.json();
@@ -529,7 +529,7 @@ async function _threads(link, m) {
   try {
     if (global.db.data.users[m.sender].limit > 0) {
       const api = await fetch(
-        `https://api.betabotz.eu.org/api/download/threads?url=${link}&apikey=${lann}`
+        `https://api.betabotz.eu.org/api/download/threads?url=${link}&apikey=${Config.lann}`
       ).then((results) => results.json());
       global.db.data.users[m.sender].limit -= 1;
       const foto = api.result.image_urls[0] || null;
@@ -561,7 +561,7 @@ async function _capcut(link, m) {
   try {
     if (global.db.data.users[m.sender].limit > 0) {
       const response = await fetch(
-        `https://api.betabotz.eu.org/api/download/capcut?url=${link}&apikey=${lann}`
+        `https://api.betabotz.eu.org/api/download/capcut?url=${link}&apikey=${Config.lann}`
       );
       global.db.data.users[m.sender].limit -= 1;
       if (!response.ok) {

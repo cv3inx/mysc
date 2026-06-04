@@ -1,14 +1,14 @@
 import axios from "axios";
 var handler = async (m, { conn, args, usedPrefix, command }) => {
-  m.reply(wait);
+  m.reply(Config.wait);
   try {
-    let url = `https://api.betabotz.eu.org/api/anime/${command}?apikey=${lann}`;
+    let url = `https://api.betabotz.eu.org/api/anime/${command}?apikey=${Config.lann}`;
     let response = await axios.get(url, {
       responseType: "arraybuffer",
     });
     conn.sendFile(m.chat, response.data, "", "", m);
   } catch (e) {
-    conn.reply(m.chat, eror, m);
+    conn.reply(m.chat, Config.eror, m);
   }
 };
 handler.help = [

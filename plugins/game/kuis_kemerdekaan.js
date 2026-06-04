@@ -10,7 +10,7 @@ let handler = async (m, { conn, usedPrefix }) => {
   }
   // di sini dia ngambil data dari api
   let src = await (
-    await fetch(`https://api.betabotz.eu.org/api/game/kuismerdeka?apikey=${lann}`)
+    await fetch(`https://api.betabotz.eu.org/api/game/kuismerdeka?apikey=${Config.lann}`)
   ).json();
   let json = src;
   // buat caption buat di tampilin di wa

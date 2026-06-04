@@ -5,11 +5,11 @@ let handler = async (m, { conn, usedPrefix, command }) => {
   var mime = (q.msg || q).mimetype || q.mediaType || "";
   if (/image/g.test(mime) && !/webp/g.test(mime)) {
     try {
-      await conn.reply(m.chat, wait, m);
+      await conn.reply(m.chat, Config.wait, m);
       const img = await q.download?.();
       let out = await uploadImage(img);
       let res = await fetch(
-        `https://api.betabotz.eu.org/api/tools/ss2code?url=${out}&apikey=${lann}`
+        `https://api.betabotz.eu.org/api/tools/ss2code?url=${out}&apikey=${Config.lann}`
       );
       let json = await res.json();
       await m.reply(json.result);

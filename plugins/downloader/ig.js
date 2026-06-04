@@ -5,21 +5,21 @@ let handler = async (m, { conn, args, usedPrefix, command }) => {
   if (!args[0].match(/instagram/gi)) {
     throw `URL Instagram Tidak Valid!`;
   }
-  await m.reply(wait);
+  await m.reply(Config.wait);
   let res,
     api,
     limitnya = 3,
     isV2 = false;
   try {
     api = await fetch(
-      `https://api.betabotz.eu.org/api/download/igdowloader?url=${args[0]}&apikey=${lann}`
+      `https://api.betabotz.eu.org/api/download/igdowloader?url=${args[0]}&apikey=${Config.lann}`
     );
     try {
       res = await api.json();
     } catch (err) {
       // jika gagal parse JSON, fallback ke v2
       api = await fetch(
-        `https://api.betabotz.eu.org/api/download/igdowloader-v2?url=${args[0]}&apikey=${lann}`
+        `https://api.betabotz.eu.org/api/download/igdowloader-v2?url=${args[0]}&apikey=${Config.lann}`
       );
       try {
         res = await api.json();

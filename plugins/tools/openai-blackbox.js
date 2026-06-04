@@ -2,9 +2,9 @@ import fetch from "node-fetch";
 var handler = async (m, { text, usedPrefix, command }) => {
   if (!text) throw `Masukkan pertanyaan!\n\n*Contoh:* buatkan saya code express.js`;
   try {
-    await m.reply(wait);
+    await m.reply(Config.wait);
     var apii = await fetch(
-      `https://api.betabotz.eu.org/api/search/blackbox-chat?text=${text}&apikey=${lann}`
+      `https://api.betabotz.eu.org/api/search/blackbox-chat?text=${text}&apikey=${Config.lann}`
     );
     var res = await apii.json();
     await m.reply(res.message);

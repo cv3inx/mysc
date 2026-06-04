@@ -8,7 +8,7 @@ let handler = async (m, { text, usedPrefix, command }) => {
   let from = parts[0];
   let to = parts[2];
   let jumlah = parts[3];
-  m.reply(wait);
+  m.reply(Config.wait);
   try {
     let res = await fetch(
       `https://api.betabotz.eu.org/api/tools/cvuang?from=${from.toUpperCase()}&to=${to.toUpperCase()}&jumlah=${jumlah}&apikey=${btc}`

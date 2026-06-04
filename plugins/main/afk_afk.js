@@ -1,4 +1,4 @@
-let maxWarnLink = Number(global.maxwarn);
+let maxWarnLink = Number(Config.maxwarn);
 async function checkAntiLink(m, { conn, isAdmin, isBotAdmin }) {
   if (m.isBaileys || m.fromMe || !m.isGroup) return false;
   let chat = global.db.data.chats[m.chat];

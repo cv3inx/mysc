@@ -13,7 +13,7 @@ let handler = async (m, { args, usedPrefix, command }) => {
   ).headers
     .get("content-disposition")
     .match(/attachment; filename=(.*)/)[1];
-  m.reply(wait);
+  m.reply(Config.wait);
   await conn.sendMessage(
     m.chat,
     {

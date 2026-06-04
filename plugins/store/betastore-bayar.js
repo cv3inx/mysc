@@ -1,6 +1,6 @@
-import { loadBaileys } from "../../baileys-loader.mjs";
+import { loadBaileys } from "../../lib/baileys.js";
 let baileys;
-const qrisUrl = global.qris || "https://cdn.filn.pp.ua/uploads/betabotzapi/41616.jpg";
+const qrisUrl = Config.qris || "https://cdn.filn.pp.ua/uploads/betabotzapi/41616.jpg";
 const handler = async (message, { conn }) => {
   if (!baileys) baileys = await loadBaileys();
   const { generateWAMessageContent, generateWAMessageFromContent, proto } = baileys;

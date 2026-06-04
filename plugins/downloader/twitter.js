@@ -3,10 +3,10 @@ const handler = async (m, { conn, args, usedPrefix, command }) => {
   if (!args[0])
     throw `Masukkan URL!\n\ncontoh:\n${usedPrefix + command} https://twitter.com/gofoodindonesia/status/1229369819511709697`;
   if (!args[0].match(/https?:\/\/(www\.)?(twitter\.com|x\.com)/gi)) throw "URL Tidak Ditemukan!";
-  m.reply(wait);
+  m.reply(Config.wait);
   try {
     const api = await fetch(
-      `https://api.betabotz.eu.org/api/download/twitter2?url=${args[0]}&apikey=${lann}`
+      `https://api.betabotz.eu.org/api/download/twitter2?url=${args[0]}&apikey=${Config.lann}`
     );
     const res = await api.json();
     const mediaURLs = res.result.mediaURLs;

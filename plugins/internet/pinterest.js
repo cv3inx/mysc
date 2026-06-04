@@ -1,5 +1,5 @@
 import fetch from "node-fetch";
-import { loadBaileys } from "../../baileys-loader.mjs";
+import { loadBaileys } from "../../lib/baileys.js";
 let baileys;
 let handler = async (m, { usedPrefix, command, conn, args }) => {
   if (!baileys) baileys = await loadBaileys();
@@ -9,7 +9,7 @@ let handler = async (m, { usedPrefix, command, conn, args }) => {
   try {
     const q = encodeURIComponent(args.join(" "));
     let response = await fetch(
-      `https://api.betabotz.eu.org/api/search/pinterest?text1=${q}&apikey=${lann}`
+      `https://api.betabotz.eu.org/api/search/pinterest?text1=${q}&apikey=${Config.lann}`
     );
     let data = await response.json();
     let res = data.result;

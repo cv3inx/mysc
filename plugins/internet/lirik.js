@@ -1,10 +1,12 @@
 import fetch from "node-fetch";
 let handler = async (m, { conn, text, usedPrefix, command }) => {
   if (!text) throw `Ex: ${usedPrefix}${command} Bawa dia kembali`;
-  await m.reply(wait);
+  await m.reply(Config.wait);
   try {
     let data = await (
-      await fetch(`https://api.betabotz.eu.org/api/search/lirik?lirik=${text}&apikey=${lann}`)
+      await fetch(
+        `https://api.betabotz.eu.org/api/search/lirik?lirik=${text}&apikey=${Config.lann}`
+      )
     ).json();
     let caption = `
 ${data.result.lyrics}

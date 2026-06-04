@@ -1,7 +1,7 @@
 import fetch from "node-fetch";
 let handler = async (m, { conn }) => {
   try {
-    let res = await fetch(`https://api.betabotz.eu.org/api/random/motivasi?&apikey=${lann}`);
+    let res = await fetch(`https://api.betabotz.eu.org/api/random/motivasi?&apikey=${Config.lann}`);
     let json = await res.json();
     conn.reply(m.chat, `―MOTIVASI―\n\n"${json.result}"`);
   } catch (e) {

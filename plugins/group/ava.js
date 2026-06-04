@@ -15,7 +15,7 @@ let handler = async (m, { conn, command }) => {
     let pp = await conn
       .profilePictureUrl(sender, "image")
       .catch((_) => "https://telegra.ph/file/24fa902ead26340f3df2c.png");
-    conn.sendFile(m.chat, pp, "pp.png", wm, m, {
+    conn.sendFile(m.chat, pp, "pp.png", Config.wm, m, {
       jpegThumbnail: await (await fetch(pp)).buffer(),
     });
   }

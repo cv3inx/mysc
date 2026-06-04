@@ -4,11 +4,11 @@ let handler = async (m, { text, usedPrefix, command }) => {
     throw `Penggunaan:\n${usedPrefix + command} <nama daerah>\n\nContoh:\n${usedPrefix + command} Cilacap`;
   try {
     let res = await fetch(
-      `https://api.betabotz.eu.org/api/search/kodepos?query=${encodeURIComponent(text)}&apikey=${lann}`
+      `https://api.betabotz.eu.org/api/search/kodepos?query=${encodeURIComponent(text)}&apikey=${Config.lann}`
     );
     if (!res.ok) throw "Data tidak ditemukan";
     let json = await res.json();
-    if (!json.status || json.code !== 200) throw eror;
+    if (!json.status || json.code !== 200) throw Config.eror;
     let result = json.result;
     if (result.length === 0) throw "Kode pos tidak ditemukan";
     let message = result

@@ -1,7 +1,7 @@
 import fetch from "node-fetch";
 let handler = async (m, { conn }) => {
   try {
-    let res = await fetch(`https://api.betabotz.eu.org/api/news/detik?&apikey=${lann}`);
+    let res = await fetch(`https://api.betabotz.eu.org/api/news/detik?&apikey=${Config.lann}`);
     let json = await res.json();
     // array berisi result berita
     global.anu = [

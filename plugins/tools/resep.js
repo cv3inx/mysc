@@ -4,7 +4,7 @@ let handler = async (m, { text, usedPrefix, command }) => {
   m.reply("Tunggu sebentar, mencari resep...");
   try {
     let res = await fetch(
-      `https://api.betabotz.eu.org/api/search/resep?query=${encodeURIComponent(text)}&apikey=${lann}`
+      `https://api.betabotz.eu.org/api/search/resep?query=${encodeURIComponent(text)}&apikey=${Config.lann}`
     );
     let json = await res.json();
     if (json.status && json.detail) {

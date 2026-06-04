@@ -10,11 +10,11 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
     if (text.length > 100) throw `teks terlalu panjang, maksimal 100 karakter!`;
     let img = await q.download();
     let teks = `*PESAN ERROR!*\n\nDari : *@${m.sender.split`@`[0]}*\n\nPESAN : ${text}\n`;
-    conn.sendMessage(global.groupLapor, {
+    conn.sendMessage(Config.groupLapor, {
       image: img,
       caption: teks,
       contextInfo: {
-        mentionedJid: [m.sender, ...global.owner.map((v) => v + "@s.whatsapp.net")],
+        mentionedJid: [m.sender, ...Config.owner.map((v) => v + "@s.whatsapp.net")],
       },
     });
     m.reply(`Pesan terkirim ke owner!\n\n mohon tunggu ya :D`);

@@ -4,13 +4,13 @@ let handler = (m) => m;
 handler.before = async function (m, { conn }) {
   let q = m.quoted ? m.quoted : m;
   let mime = (q.msg || q).mimetype || "";
-  if (!global.antiporn) return;
+  if (!Config.antiporn) return;
   if (!/image/.test(mime)) return;
   try {
     let media = await q.download();
     let url = await uploader(media);
     const response = await fetch(
-      `https://api.betabotz.eu.org/api/tools/nsfw-detect?url=${url}&apikey=${lann}`
+      `https://api.betabotz.eu.org/api/tools/nsfw-detect?url=${url}&apikey=${Config.lann}`
     );
     const res = await response.json();
     if (res.result.labelName === "Porn") {

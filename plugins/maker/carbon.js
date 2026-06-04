@@ -8,13 +8,13 @@ let handler = async (m, { conn, args }) => {
   } else throw "Input teks atau reply teks yang ingin di jadikan carbon!";
   if (!text) return m.reply("masukan text");
   try {
-    m.reply(wait);
+    m.reply(Config.wait);
     let img = await fetch(
-      `https://api.betabotz.eu.org/api/maker/carbon?text=${text}&apikey=${lann}`
+      `https://api.betabotz.eu.org/api/maker/carbon?text=${text}&apikey=${Config.lann}`
     ).then((res) => res.json());
     await conn.sendFile(m.chat, img.result, "img.jpeg", "", m);
   } catch (e) {
-    throw `${eror}`;
+    throw `${Config.eror}`;
   }
 };
 handler.help = ["carbon"];

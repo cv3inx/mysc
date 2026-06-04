@@ -1,10 +1,12 @@
 import fetch from "node-fetch";
 let handler = async (m, { text, usedPrefix, command }) => {
   if (!text) throw `*Example:* ${usedPrefix + command} 172720204487`;
-  m.reply(wait);
+  m.reply(Config.wait);
   try {
     let res = await (
-      await fetch(`https://api.betabotz.eu.org/api/tools/cekbillpln?id=${text}&apikey=${lann}`)
+      await fetch(
+        `https://api.betabotz.eu.org/api/tools/cekbillpln?id=${text}&apikey=${Config.lann}`
+      )
     ).json();
     let content = `*T A G I H A N  P L N*\n\n`;
     if (res.status && res.result) {

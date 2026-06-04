@@ -1,4 +1,4 @@
-// const { loadBaileys } = require('../../baileys-loader.mjs')
+// const { loadBaileys } = require('../../lib/baileys.js')
 // let baileys
 // const fetch = require('node-fetch')
 

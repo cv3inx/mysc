@@ -15,8 +15,8 @@ handler.all = async function (m, { isAdmin, isBotAdmin }) {
         if (!img) return;
         fs.writeFileSync(imgPath, img);
         await conn.sendImageAsSticker(m.chat, imgPath, m, {
-          packname: global.packname,
-          author: global.author,
+          packname: Config.packname,
+          author: Config.author,
         });
         fs.unlink(imgPath, (err) => {
           if (err) console.error("Gagal menghapus file gambar sementara:", err);
@@ -35,8 +35,8 @@ handler.all = async function (m, { isAdmin, isBotAdmin }) {
         if (!video) return;
         fs.writeFileSync(videoPath, video);
         await conn.sendVideoAsSticker(m.chat, videoPath, m, {
-          packname: global.packname,
-          author: global.author,
+          packname: Config.packname,
+          author: Config.author,
         });
         fs.unlink(videoPath, (err) => {
           if (err) console.error("Gagal menghapus file video sementara:", err);

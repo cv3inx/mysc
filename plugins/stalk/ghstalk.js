@@ -3,7 +3,7 @@ let handler = async (m, { text, usedPrefix, command }) => {
   if (!text) throw `*Example:* ${usedPrefix + command} ERLANRAHMAT`;
   try {
     let json = await fetch(
-      `https://api.betabotz.eu.org/api/stalk/github?username=${text}&apikey=${lann}`
+      `https://api.betabotz.eu.org/api/stalk/github?username=${text}&apikey=${Config.lann}`
     ).then((res) => res.json());
     let caption = `⦿  *G H - S T A L K*\n\n`;
     caption += `	◦  *Name* : ${json.result.user.username}\n`;
@@ -33,7 +33,7 @@ let handler = async (m, { text, usedPrefix, command }) => {
       }
     );
   } catch (e) {
-    throw `Error: ${eror}`;
+    throw `Error: ${Config.eror}`;
   }
 };
 handler.help = ["ghstalk <username>"];

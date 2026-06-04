@@ -3,7 +3,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
   if (command == "bing") {
     if (!text) throw `Example : ${usedPrefix + command} siapa presiden Indonesia?`;
     try {
-      m.reply(wait);
+      m.reply(Config.wait);
       let response = await fetch("https://api.betabotz.eu.org/api/search/bing-chat", {
         method: "POST",
         headers: {
@@ -11,20 +11,20 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
         },
         body: JSON.stringify({
           text: text,
-          apikey: lann,
+          apikey: Config.lann,
         }),
       }).then((res) => res.json());
       await conn.reply(m.chat, response.message, m);
     } catch (e) {
       console.log(e);
-      throw `*Error:* ${eror}`;
+      throw `*Error:* ${Config.eror}`;
     }
   }
   if (command == "bingimg") {
     if (!text)
       throw `Contoh: ${usedPrefix + command} anak berlari menggunakan pakaian merah 3d animation`;
     try {
-      m.reply(wait);
+      m.reply(Config.wait);
       let response = await fetch("https://api.betabotz.eu.org/api/search/bing-img", {
         method: "POST",
         headers: {
@@ -32,7 +32,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
         },
         body: JSON.stringify({
           text: text,
-          apikey: lann,
+          apikey: Config.lann,
         }),
       }).then((res) => res.json());
       for (let i = 0; i < 4; i++) {
@@ -41,7 +41,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
         await conn.sendFile(m.chat, img, "bing_img.png", `*PROMPT:* ${text}`, m);
       }
     } catch (error) {
-      throw `Error: ${eror}`;
+      throw `Error: ${Config.eror}`;
     }
   }
 };

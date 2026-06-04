@@ -2,10 +2,10 @@ import fetch from "node-fetch";
 let handler = async (m, { conn, usedPrefix, text, command }) => {
   if (!text) throw `Example: \`${usedPrefix + command} kadita\``;
   try {
-    m.reply(wait);
+    m.reply(Config.wait);
     const res = await (
       await fetch(
-        `https://api.betabotz.eu.org/api/search/heroml?hero=${encodeURIComponent(text)}&apikey=${lann}`
+        `https://api.betabotz.eu.org/api/search/heroml?hero=${encodeURIComponent(text)}&apikey=${Config.lann}`
       )
     ).json();
     const hero = res.result;
@@ -99,7 +99,7 @@ let handler = async (m, { conn, usedPrefix, text, command }) => {
       "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSLClzmCZRv9Ly5D-xaVy16Ph4VvI0-fP-hAWGSlcB2q5PzSLcwav9TBZc&s=10";
     await conn.sendFile(m.chat, imageUrl, "heroml.jpg", content, m);
   } catch (error) {
-    throw eror;
+    throw Config.eror;
   }
 };
 handler.command = /^heroml$/i;

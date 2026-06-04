@@ -1,9 +1,9 @@
 import axios from "axios";
 let handler = async (m, { conn, text, usedPrefix, command }) => {
   if (!text) throw `Masukan nama Hp!\n\nContoh:\n${usedPrefix + command} oppo`;
-  m.reply(wait);
+  m.reply(Config.wait);
   const response = await axios.get(
-    `https://api.betabotz.eu.org/api/search/ringtone?text1=${text}&apikey=${lann}`
+    `https://api.betabotz.eu.org/api/search/ringtone?text1=${text}&apikey=${Config.lann}`
   );
   global.res = [
     `${response.data.result[0].audio}`,

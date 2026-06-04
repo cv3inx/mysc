@@ -2,7 +2,7 @@ import fetch from "node-fetch";
 let handler = async (m, { text, usedPrefix, command }) => {
   if (!text) throw `*Example:* ${usedPrefix + command} 112.90.150.204`;
   try {
-    await m.reply(wait);
+    await m.reply(Config.wait);
     let res = await fetch(`https://ipwho.is/${text}`).then((result) => result.json());
     await conn.sendMessage(
       m.chat,

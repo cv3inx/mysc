@@ -1,6 +1,6 @@
 let handler = async (m, { command, usedPrefix, args }) => {
   let user = global.db.data.users[m.sender];
-  let author = global.author;
+  let author = Config.author;
   let upgrd = (args[0] || "").toLowerCase();
   let type = (args[0] || "").toLowerCase();
   let _type = (args[1] || "").toLowerCase();
@@ -243,7 +243,7 @@ gunakan spasi
     }
     console.log(e);
     if (DevMode) {
-      for (let jid of global.owner
+      for (let jid of Config.owner
         .map((v) => v.replace(/[^0-9]/g, "") + "@s.whatsapp.net")
         .filter((v) => v != conn.user.jid)) {
         conn.reply(

@@ -2,9 +2,9 @@ import fetch from "node-fetch";
 var handler = async (m, { text, usedPrefix, command }) => {
   if (!text) throw `Masukkan pertanyaan!\n\n*Contoh:* Siapa presiden Indonesia? `;
   try {
-    await m.reply(wait);
+    await m.reply(Config.wait);
     var apii = await fetch(
-      `https://api.betabotz.eu.org/api/search/bard-ai?apikey=${lann}&text=${text}`
+      `https://api.betabotz.eu.org/api/search/bard-ai?apikey=${Config.lann}&text=${text}`
     );
     var res = await apii.json();
     await m.reply(res.message);

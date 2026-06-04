@@ -1,5 +1,5 @@
 let handler = async (m, { conn }) => {
-  let wm = global.wm;
+  let wm = Config.wm;
   let _uptime = process.uptime() * 1000;
   let uptimex = clockString(_uptime);
   let tio = `

@@ -5,7 +5,7 @@ var handler = async (m, { text, usedPrefix, command }) => {
   }
   try {
     const search = await axios.get(
-      `https://api.betabotz.eu.org/api/search/xvideos?query=${text}&apikey=${lann}`
+      `https://api.betabotz.eu.org/api/search/xvideos?query=${text}&apikey=${Config.lann}`
     );
     const hasil = search.data.result;
     let teks = `*XVIDEOS RESULTS* \n\n🔍 *KEYWORDS*: *${text}*\n\n`;

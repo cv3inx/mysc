@@ -10,7 +10,7 @@ let handler = async (m, { conn, usedPrefix }) => {
   }
   let json;
   try {
-    let res = await fetch(`https://api.betabotz.eu.org/api/game/tebaktempat?apikey=${lann}`);
+    let res = await fetch(`https://api.betabotz.eu.org/api/game/tebaktempat?apikey=${Config.lann}`);
     if (!res.ok) throw new Error("Gagal mengambil data dari API");
     let result = await res.json();
     json = result;

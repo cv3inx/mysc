@@ -6,14 +6,14 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
   let mime = (q.msg || q).mimetype || "";
   if (!text) throw `Example ${usedPrefix} ${command} lann`;
   if (/video/g.test(mime) && (q.msg || q).seconds > 11) return m.reply("Maksimal 10 detik!");
-  await m.reply(wait);
+  await m.reply(Config.wait);
   try {
     let img = await q.download();
     if (!img) throw `Balas gambar/video/stiker dengan perintah ${usedPrefix} ${command}`;
     let media = await uploadImage(img, "true");
     if (q.isAnimated === true) {
       let res = await fetch(
-        `https://api.betabotz.eu.org/api/tools/webp2mp4?url=${media}&apikey=${lann}`
+        `https://api.betabotz.eu.org/api/tools/webp2mp4?url=${media}&apikey=${Config.lann}`
       );
       let json = await res.json();
       if (!json.result) throw "Gagal mengubah stiker animasi ke video.";

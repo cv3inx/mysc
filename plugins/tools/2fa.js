@@ -1,11 +1,11 @@
 import fetch from "node-fetch";
 let handler = async (m, { text, usedPrefix, command }) => {
   if (!text) throw `*Example:* ${usedPrefix + command} <token>`;
-  m.reply(wait);
+  m.reply(Config.wait);
   try {
     let res = await (
       await fetch(
-        `https://api.betabotz.eu.org/api/tools/2fa?token=${encodeURIComponent(text)}&apikey=${lann}`
+        `https://api.betabotz.eu.org/api/tools/2fa?token=${encodeURIComponent(text)}&apikey=${Config.lann}`
       )
     ).json();
     let content = `*2FA Verification Result*\n\n`;
@@ -16,7 +16,7 @@ let handler = async (m, { text, usedPrefix, command }) => {
     }
     await m.reply(content);
   } catch (error) {
-    throw eror;
+    throw Config.eror;
   }
 };
 handler.command = handler.help = ["2fa", "authenticator", "autentikator"];

@@ -4,11 +4,11 @@ let handler = async (m, { text, usedPrefix, command }) => {
     throw `Penggunaan:\n${usedPrefix + command} <teks>\n\nContoh:\n${usedPrefix + command} Jakarta`;
   try {
     let res = await fetch(
-      `https://api.betabotz.eu.org/api/tools/cuaca?query=${encodeURIComponent(text)}&apikey=${lann}`
+      `https://api.betabotz.eu.org/api/tools/cuaca?query=${encodeURIComponent(text)}&apikey=${Config.lann}`
     );
     if (!res.ok) throw "Lokasi tidak ditemukan";
     let json = await res.json();
-    if (!json.status || json.code !== 200) throw eror;
+    if (!json.status || json.code !== 200) throw Config.eror;
     let result = json.result;
     m.reply(
       `Lokasi: ${result.location}\nNegara: ${result.country}\nCuaca: ${result.weather}\nSuhu saat ini: ${result.currentTemp}\nSuhu tertinggi: ${result.maxTemp}\nSuhu terendah: ${result.minTemp}\nKelembapan: ${result.humidity}\nAngin: ${result.windSpeed}`

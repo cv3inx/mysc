@@ -4,15 +4,15 @@ var handler = async (m, { text, usedPrefix, command }) => {
   //Set Logic Disini
   let logic =
     "Hai Saya Adalah BetaBotz-Md Bot Whatsapp Yang Dikembangkan Oleh Lann,Saya Bernama Betabotz-Md,Saya Dibuat Oleh Lann Dengan Penuh Kesempurnaan Yang Tiada Taraa,Jika Kamu Ingin Mencari Tau Lebih Dalam Tentang Ownerku Visit https://api.betabotz.org";
-  await m.reply(wait);
+  await m.reply(Config.wait);
   var js = await fetch(
-    `https://api.betabotz.eu.org/api/search/openai-logic?text=${text}&logic=${logic}&apikey=${lann}`
+    `https://api.betabotz.eu.org/api/search/openai-logic?text=${text}&logic=${logic}&apikey=${Config.lann}`
   );
   var json = await js.json();
   try {
     await m.reply(json.message);
   } catch (err) {
-    m.reply(`${eror}`);
+    m.reply(`${Config.eror}`);
   }
 };
 handler.command = handler.help = ["ai2", "openai2", "chatgpt2"];

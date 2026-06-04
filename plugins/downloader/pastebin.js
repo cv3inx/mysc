@@ -3,9 +3,9 @@ let handler = async (m, { text, usedPrefix, command }) => {
   if (!text)
     throw `Masukkan URL Pastebin!\n\n*Contoh:* ${usedPrefix + command} https://pastebin.com/eQLV4GfE`;
   try {
-    await m.reply(wait);
+    await m.reply(Config.wait);
     let res = await fetch(
-      `https://api.betabotz.eu.org/api/download/pastebin?url=${text}&apikey=${lann}`
+      `https://api.betabotz.eu.org/api/download/pastebin?url=${text}&apikey=${Config.lann}`
     );
     let json = await res.json();
     if (!json.status) throw "❌ Gagal mengambil data dari Pastebin!";

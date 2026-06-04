@@ -4,13 +4,13 @@ let handler = async (m, { conn, usedPrefix, command }) => {
   var q = m.quoted ? m.quoted : m;
   var mime = q.mimetype || q.mediaType || "";
   if (/image/g.test(mime) && !/webp/g.test(mime)) {
-    await conn.reply(m.chat, wait, m);
+    await conn.reply(m.chat, Config.wait, m);
     try {
       const img = await q.download?.();
       let out = await uploadImage(img);
       let old = new Date();
       let res = await fetch(
-        `https://api.betabotz.eu.org/api/search/agedetect?url=${out}&apikey=${lann}`
+        `https://api.betabotz.eu.org/api/search/agedetect?url=${out}&apikey=${Config.lann}`
       );
       let convert = await res.json();
       let txt = `*乂 A G E   D E T E C T I O N:*\n\n`;

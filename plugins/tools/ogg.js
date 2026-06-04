@@ -5,15 +5,17 @@ let handler = async (m, { conn, usedPrefix, command }) => {
   let mime = (q.msg || q).mimetype || q.mediaType || "";
   if (/video/.test(mime)) {
     let buffer = await q.download();
-    await m.reply(wait);
+    await m.reply(Config.wait);
     try {
       let media = await uploader(buffer);
       let json = await (
-        await fetch(`https://api.betabotz.eu.org/api/tools/video2audio?url=${media}&apikey=${lann}`)
+        await fetch(
+          `https://api.betabotz.eu.org/api/tools/video2audio?url=${media}&apikey=${Config.lann}`
+        )
       ).json();
       await conn.sendFile(m.chat, json.result, "audio.mp3", "*DONE*", m);
     } catch (err) {
-      throw eror;
+      throw Config.eror;
     }
   } else throw `Reply video with command ${usedPrefix + command}`;
 };

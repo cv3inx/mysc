@@ -12,7 +12,7 @@ const __default_45 = {
           month: "long",
           year: "numeric",
         });
-        let bio = `『${global.wm}』Aktif selama ${uptime} || Mode: ${global.opts["self"] ? "Private" : "Public"}, Tanggal: ${tanggal}`;
+        let bio = `『${Config.wm}』Aktif selama ${uptime} || Mode: ${global.opts["self"] ? "Private" : "Public"}, Tanggal: ${tanggal}`;
         await conn.updateProfileStatus(bio).catch((_) => _);
       }
     }

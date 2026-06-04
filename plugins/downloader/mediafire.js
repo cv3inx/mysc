@@ -5,7 +5,7 @@ let handler = async (m, { conn, args, usedPrefix, command }) => {
   const q = await encodeURIComponent(args[0]);
   try {
     const response = await fetch(
-      `https://api.betabotz.eu.org/api/download/mediafire?url=${q}&apikey=${lann}`
+      `https://api.betabotz.eu.org/api/download/mediafire?url=${q}&apikey=${Config.lann}`
     );
     const json = await response.json();
     if (!json.result) throw "Failed to fetch!";
@@ -31,7 +31,7 @@ let handler = async (m, { conn, args, usedPrefix, command }) => {
       }
     );
   } catch (e) {
-    throw eror;
+    throw Config.eror;
   }
 };
 handler.help = ["mediafire"].map((v) => v + " <url>");

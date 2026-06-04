@@ -7,7 +7,7 @@ let handler = async (m, { text, usedPrefix, command }) => {
     const waiting = `_Sedang mencari informasi Subdomain untuk ${text}..._`;
     m.reply(waiting);
     let data = await fetch(
-      `https://api.betabotz.eu.org/api/tools/subdomain-finder?query=${text}&apikey=${lann}`
+      `https://api.betabotz.eu.org/api/tools/subdomain-finder?query=${text}&apikey=${Config.lann}`
     )
       .then((result) => result.json())
       .then((response) => {

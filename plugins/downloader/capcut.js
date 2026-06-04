@@ -9,7 +9,7 @@ let handler = async (m, { conn, args, usedPrefix, command }) => {
     }
     m.reply("*Mohon tunggu..*");
     const response = await fetch(
-      `https://api.betabotz.eu.org/api/download/capcut?url=${args[0]}&apikey=${lann}`
+      `https://api.betabotz.eu.org/api/download/capcut?url=${args[0]}&apikey=${Config.lann}`
     );
     if (!response.ok) {
       throw new Error(`HTTP error! Status: ${response.status}`);

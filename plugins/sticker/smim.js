@@ -1,5 +1,5 @@
 import uploadImage from "../../lib/uploadImage.js";
-import { loadBaileys } from "../../baileys-loader.mjs";
+import { loadBaileys } from "../../lib/baileys.js";
 import { sticker } from "../../lib/sticker.js";
 let baileys;
 let handler = async (m, { conn, text, usedPrefix, command }) => {
@@ -15,7 +15,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
   let url = await uploadImage(img, "true");
   meme = `https://api.memegen.link/images/custom/${encodeURIComponent(atas ? atas : "")}/${encodeURIComponent(bawah ? bawah : "")}.png?background=${url}`;
   try {
-    let stiker = await sticker(null, meme, global.packname, global.author);
+    let stiker = await sticker(null, meme, Config.packname, Config.author);
     await conn.sendFile(m.chat, stiker, {
       quoted: m,
     });

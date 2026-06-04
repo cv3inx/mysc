@@ -16,7 +16,7 @@ var handler = async (m, { conn, args, usedPrefix, command }) => {
     },
   });
   var apis = await fetch(
-    `https://api.betabotz.eu.org/api/download/telesticker?url=${args[0]}&apikey=${lann}`
+    `https://api.betabotz.eu.org/api/download/telesticker?url=${args[0]}&apikey=${Config.lann}`
   );
   if (!apis.ok) throw await apis.text();
   var jsons = await apis.json();
@@ -28,8 +28,8 @@ var handler = async (m, { conn, args, usedPrefix, command }) => {
   for (var i = 0; i < result.length; i++) {
     var url = result[i].url;
     await conn.sendImageAsSticker(m.chat, url, null, {
-      packname: global.packname,
-      author: global.author,
+      packname: Config.packname,
+      author: Config.author,
     });
   }
   await conn.reply(m.chat, `Total ${totalStickers} stiker telah berhasil dikirim`, m);

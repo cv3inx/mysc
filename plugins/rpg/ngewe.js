@@ -33,7 +33,7 @@ let handler = async (m, { conn }) => {
 ➕ 📛 Warn = +1		 
 ➕ 😍 Order Selesai = +1
 ➕  📥Total Order Sebelumnya : ${order}
-${wm}`,
+${Config.wm}`,
     ];
     let { key } = await conn.sendMessage(m.chat, {
       text: "🔍Mencari pelanggan.....",

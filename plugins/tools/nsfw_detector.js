@@ -5,11 +5,11 @@ let handler = async (m, { conn, command, usedPrefix }) => {
   let mime = (q.msg || q).mimetype || q.mediaType || "";
   if (/image/g.test(mime) && !/webp/g.test(mime)) {
     let buffer = await q.download();
-    await m.reply(wait);
+    await m.reply(Config.wait);
     try {
       let media = await uploader(buffer);
       let api = await fetch(
-        `https://api.betabotz.eu.org/api/tools/nsfw-detect?url=${media}&apikey=${lann}`
+        `https://api.betabotz.eu.org/api/tools/nsfw-detect?url=${media}&apikey=${Config.lann}`
       );
       let response = await api.json();
       if (response.status) {
@@ -22,7 +22,7 @@ let handler = async (m, { conn, command, usedPrefix }) => {
         m.reply(capt);
       }
     } catch (err) {
-      throw `${eror}`;
+      throw `${Config.eror}`;
     }
   } else {
     throw `Reply image with command ${usedPrefix + command}`;

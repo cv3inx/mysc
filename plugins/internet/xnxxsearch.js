@@ -5,7 +5,7 @@ var handler = async (m, { text, usedPrefix, command }) => {
   }
   try {
     const search = await fetch(
-      `https://api.betabotz.eu.org/api/search/xnxx?query=${text}&apikey=${lann}`
+      `https://api.betabotz.eu.org/api/search/xnxx?query=${text}&apikey=${Config.lann}`
     );
     const hasil = await search.json();
     let teks = `*XNXX RESULTS* \n\n🔍 *KEYWORDS* *${text}*\n\n`;

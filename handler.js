@@ -2,10 +2,8 @@ import * as simple from "./lib/simple.js";
 import util from "util";
 import { ensureUser, ensureChat, ensureMemgc } from "./lib/db.js";
 import printMessage from "./lib/print.js";
-
 const isNumber = (x) => typeof x === "number" && !isNaN(x);
 const delay = (ms) => isNumber(ms) && new Promise((resolve) => setTimeout(resolve, ms));
-
 const handlerModule = {
   async handler(chatUpdate) {
     if (global.db.data == null) await loadDatabase();
@@ -36,7 +34,7 @@ const handlerModule = {
       if (opts["nyimak"]) return;
       if (!m.fromMe && (opts["self"] || global.opts?.self)) {
         // When bot is in self mode, only allow owner's messages through
-        const ownersList = (global.owner || []).map(
+        const ownersList = (Config.owner || []).map(
           (v) => String(v).replace(/[^0-9]/g, "") + "@s.whatsapp.net"
         );
         if (global.conn && global.conn.user && global.conn.user.jid)
@@ -83,7 +81,7 @@ const handlerModule = {
                   ? conn.getJid(m.sender)?.replace(/[^0-9]/g, '') + '@s.whatsapp.net' 
                   : m.sender.replace(/[^0-9]/g, '') + '@s.whatsapp.net'
               );**/
-      let isROwner = [global.conn.user.jid, ...(global.owner || [])]
+      let isROwner = [global.conn.user.jid, ...(Config.owner || [])]
         .filter((v) => v != null)
         .map((v) => String(v).replace(/[^0-9]/g, "") + "@s.whatsapp.net")
         .includes(
@@ -94,7 +92,7 @@ const handlerModule = {
       let isOwner = isROwner || m.fromMe;
       let isMods =
         isOwner ||
-        global.mods.map((v) => v.replace(/[^0-9]/g, "") + "@s.whatsapp.net").includes(m.sender);
+        Config.mods.map((v) => v.replace(/[^0-9]/g, "") + "@s.whatsapp.net").includes(m.sender);
       let isPrems =
         isROwner || db.data.users[m.sender].premiumTime > 0 || db.data.users[m.sender].premium;
       const groupMetadata =
@@ -123,7 +121,7 @@ const handlerModule = {
           ? plugin.customPrefix
           : conn.prefix
             ? conn.prefix
-            : global.prefix;
+            : Config.prefix;
         let match = (
           _prefix instanceof RegExp // RegExp Mode?
             ? [[_prefix.exec(m.text), _prefix]]
@@ -311,10 +309,10 @@ const handlerModule = {
             console.error(e);
             if (e) {
               let text = util.format(e);
-              for (let key of Object.values(APIKeys))
+              for (let key of Object.values(Config.APIKeys))
                 text = text.replace(new RegExp(key, "g"), "#HIDDEN#");
               if (e.name)
-                for (let jid of owner
+                for (let jid of Config.owner
                   .map((v) => v.replace(/[^0-9]/g, "") + "@s.whatsapp.net")
                   .filter((v) => v != this.user.jid)) {
                   let data = (await this.onWhatsApp(jid))[0] || {};

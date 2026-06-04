@@ -9,7 +9,7 @@ let handler = async (m, { conn, command, usedPrefix }) => {
     throw false;
   }
   let data = await (
-    await fetch(`https://api.betabotz.eu.org/api/game/tebaklagu?apikey=${lann}`)
+    await fetch(`https://api.betabotz.eu.org/api/game/tebaklagu?apikey=${Config.lann}`)
   ).json();
   let json = data;
   let caption = `*${command.toUpperCase()}*

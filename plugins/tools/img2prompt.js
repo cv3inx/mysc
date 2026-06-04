@@ -8,7 +8,7 @@ async function handler(m, { conn, usedPrefix, command }) {
       const img = await q.download();
       const out = await uploadImage(img);
       const api = await fetch(
-        `https://api.betabotz.eu.org/api/tools/img2prompt?url=${out}&apikey=${lann}`
+        `https://api.betabotz.eu.org/api/tools/img2prompt?url=${out}&apikey=${Config.lann}`
       );
       const res = await api.json();
       await conn.sendMessage(

@@ -1,8 +1,10 @@
 import fetch from "node-fetch";
 let handler = async (m, { conn, usedPrefix, command }) => {
   try {
-    await m.reply(wait);
-    let res = await fetch(`https://api.betabotz.eu.org/api/muslim/wirid?text=adam&apikey=${lann}`);
+    await m.reply(Config.wait);
+    let res = await fetch(
+      `https://api.betabotz.eu.org/api/muslim/wirid?text=adam&apikey=${Config.lann}`
+    );
     let json = await res.json();
     global.anu = [
       `―-WIRID-―\n\nId: ${json.result.data[0].id}\n\nWaktu: ${json.result.data[0].times}\n\nArabic: ${json.result.data[0].arabic}`,

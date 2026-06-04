@@ -64,7 +64,7 @@ export default handler;
 async function youtube(url) {
   try {
     const { data } = await axios.get(
-      "https://api.betabotz.eu.org/api/download/ytmp4?url=" + url + "&apikey=" + lann
+      "https://api.betabotz.eu.org/api/download/ytmp4?url=" + url + "&apikey=" + Config.lann
     );
     return data;
   } catch (e) {

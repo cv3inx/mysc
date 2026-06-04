@@ -3,7 +3,7 @@ let handler = async (m, { text, usedPrefix, command }) => {
   if (!text) throw `contoh:\n${usedPrefix + command} jokowi`;
   try {
     let api = await fetch(
-      `https://api.betabotz.eu.org/api/stalk/twitter?username=${text}&apikey=${lann}`
+      `https://api.betabotz.eu.org/api/stalk/twitter?username=${text}&apikey=${Config.lann}`
     );
     let response = await api.json();
     if (response.status) {

@@ -1,52 +1,59 @@
 import dotenv from "dotenv";
 dotenv.config();
-global.owner = ["6281289694906"]; // wajib di isi tidak boleh kosong
-global.mods = ["6281289694906"]; // wajib di isi tidak boleh kosong
-global.prems = ["6281289694906"]; // wajib di isi tidak boleh kosong
-global.nameowner = "LANN"; // wajib di isi tidak boleh kosong
-global.numberowner = "6281289694906"; // wajib di isi tidak boleh kosong
-global.mail = "danaputra10012@gmail.com"; // wajib di isi tidak boleh kosong
-global.gc = "https://chat.whatsapp.com/I5RpePh2b5u37OyFjzCNTr"; // wajib di isi tidak boleh kosong
-global.instagram = "https://www.instagram.com/dana_putra13/"; // wajib di isi tidak boleh kosong
-global.wm = "© BETABOTZ"; // isi nama bot atau nama kalian
-global.wait = "_*Tunggu sedang di proses...*_"; // ini pesan simulasi loading
-global.eror = "_*Server Error*_"; // ini pesan saat terjadi kesalahan
-global.stiker_wait = "*⫹⫺ Stiker sedang dibuat...*"; // ini pesan simulasi saat loading pembuatan sticker
-global.qris = "https://cdn.filn.pp.ua/uploads/betabotzapi/41616.jpg";
-global.thumb = "https://telegra.ph/file/3a34bfa58714bdef500d9.jpg";
-global.packname = "Made With"; // watermark stikcker packname
-global.author = "Bot WhatsApp"; // watermark stikcker author
-global.maxwarn = "3"; // Peringatan maksimum Warn
-global.groupLapor = "120363216901617825@g.us"; // grub dimana bot mengirim laporan error dari user
 
-global.autobio = false; // Set true/false untuk mengaktifkan atau mematikan autobio (default: false)
-global.antiporn = false; // Set true/false untuk Auto delete pesan porno (bot harus admin) (default: false)
-global.spam = false; // Set true/false untuk anti spam (default: false)
-global.gcspam = false; // Set true/false untuk menutup grup ketika spam (default: false)
+global.Config = {
+  owner: ["6281289694906"],
+  mods: ["6281289694906"],
+  prems: ["6281289694906"],
+  botNumber: "6281289694906",
+  
+  // Info Owner
+  nameowner: "LANN",
+  numberowner: "6281289694906",
+  mail: "danaputra10012@gmail.com",
 
-// Prefix dari bot
-global.prefix = "./#";
+  // Sosial Media & Link
+  gc: "https://chat.whatsapp.com/I5RpePh2b5u37OyFjzCNTr",
+  instagram: "https://www.instagram.com/dana_putra13/",
 
-// APIKEY INI WAJIB DI ISI! //
-global.lann = "";
-// global.lann = process.env.API_KEY_BETABOTZ;
-// aktifkan akses .env di atas jika kamu ingin menaruh key api di .env
-// Daftar terlebih dahulu https://api.betabotz.eu.org
+  // Pesan Bot
+  wm: "// @cv3inx",
+  wait: "*Please Wait...*",
+  eror: "_*An unknown error on server side*_",
 
-// AKSESKEY INI DI ISI JIKA DIPERLUKAN (e.g suno ai (ai music ) & fitur prem lainnya//
-global.aksesKey = "";
-// global.aksesKey = process.env.API_KEY_BETABOTZ_AKSESKEY;
-// aktifkan akses .env di atas jika kamu ingin menaruh key api di .env
-// Daftar terlebih dahulu https://api.betabotz.eu.org
+  // Media
+  qris: "https://cdn.filn.pp.ua/uploads/betabotzapi/41616.jpg",
+  thumb: "https://telegra.ph/file/3a34bfa58714bdef500d9.jpg",
 
-// Tidak boleh diganti atau di ubah
-global.APIs = {
-  lann: "https://api.betabotz.eu.org",
+  // Sticker
+  packname: "Sticker by",
+  author: "Nekobot",
+
+  // Pengaturan
+  maxwarn: "3",
+  groupLapor: "120363216901617825@g.us",
+
+  // Fitur Toggle
+  autobio: false,
+  antiporn: false,
+  spam: false,
+  gcspam: false,
+
+  // Prefix
+  prefix: "./#",
+
+  // API Keys
+  lann: process.env.API_KEY_BETABOTZ || "",
+  aksesKey: process.env.API_KEY_BETABOTZ_AKSESKEY || "",
+
+  // Tidak boleh diubah
+  APIs: {
+    lann: "https://api.betabotz.eu.org",
+  },
+
+  get APIKeys() {
+    return {
+      "https://api.betabotz.eu.org": this.lann,
+    };
+  },
 };
-
-//Tidak boleh diganti atau di ubah
-global.APIKeys = {
-  "https://api.betabotz.eu.org": global.lann,
-};
-// NOTE: the previous self-watch/hot-reload of config.js (require.cache based)
-// was removed during the ESM migration — ESM modules cannot be re-required.

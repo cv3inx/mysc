@@ -8,7 +8,7 @@ let handler = async (m, { conn }) => {
   const pick = q[Math.floor(Math.random() * q.length)];
   try {
     const res = await fetch(
-      `https://api.betabotz.eu.org/api/search/xnxx?query=${pick}&apikey=${lann}`
+      `https://api.betabotz.eu.org/api/search/xnxx?query=${pick}&apikey=${Config.lann}`
     );
     const api = await res.json();
     const ranData = await getRandomResult(api);
@@ -20,7 +20,7 @@ let handler = async (m, { conn }) => {
     capt += `  ◦ Link : ${ranData.link}\n`;
     const getDl = await (
       await fetch(
-        `https://api.betabotz.eu.org/api/download/xnxxdl?url=${ranData.link}&apikey=${lann}`
+        `https://api.betabotz.eu.org/api/download/xnxxdl?url=${ranData.link}&apikey=${Config.lann}`
       )
     ).json();
     conn.sendFile(m.chat, getDl.result.url, null, capt, m);

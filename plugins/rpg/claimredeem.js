@@ -24,7 +24,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
                 responseType: "arraybuffer",
               })
               .then((res) => res.data),
-            sourceUrl: global.gc,
+            sourceUrl: Config.gc,
             mediaType: 1,
             renderLargerThumbnail: true,
           },
@@ -74,7 +74,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
             responseType: "arraybuffer",
           })
           .then((res) => res.data),
-        sourceUrl: global.gc,
+        sourceUrl: Config.gc,
         mediaType: 1,
         renderLargerThumbnail: true,
       },

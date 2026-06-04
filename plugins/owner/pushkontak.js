@@ -1,4 +1,4 @@
-import { loadBaileys } from "../../baileys-loader.mjs";
+import { loadBaileys } from "../../lib/baileys.js";
 let baileys;
 let handler = async (m, { conn, groupMetadata, usedPrefix, text, command }) => {
   if (!text && !m.quoted) return m.reply("Input text\nReply pesan");
@@ -7,7 +7,7 @@ let handler = async (m, { conn, groupMetadata, usedPrefix, text, command }) => {
     .map((v) => v.phoneNumber);
   let count = get.length;
   let sentCount = 0;
-  m.reply(wait);
+  m.reply(Config.wait);
   for (let i = 0; i < get.length; i++) {
     setTimeout(async function () {
       if (text) {
@@ -23,11 +23,11 @@ let handler = async (m, { conn, groupMetadata, usedPrefix, text, command }) => {
       }
       const vcard = `BEGIN:VCARD
 VERSION:3.0
-FN: ${nameowner}
+FN: ${Config.nameowner}
 item.ORG: Contact
-item1.TEL;waid=${numberowner}:${numberowner}@s.whatsapp.net
+item1.TEL;waid=${Config.numberowner}:${Config.numberowner}@s.whatsapp.net
 item1.X-ABLabel:Ponsel
-item2.EMAIL;type=INTERNET:${mail}
+item2.EMAIL;type=INTERNET:${Config.mail}
 item2.X-ABLabel:Email
 item3.ADR:;;Indonesia;;;;
 item3.X-ABADR:ac

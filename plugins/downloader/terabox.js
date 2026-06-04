@@ -2,10 +2,12 @@ import fetch from "node-fetch";
 let handler = async (m, { conn, text, usedPrefix, command }) => {
   if (!text)
     throw `*🚩 Example:* ${usedPrefix}${command} https://terabox.com/s/1aD9T7_Xe0oroBwlfzyWXUA`;
-  await m.reply(wait);
+  await m.reply(Config.wait);
   try {
     let data = await (
-      await fetch(`https://api.betabotz.eu.org/api/download/terabox?url=${text}&apikey=${lann}`)
+      await fetch(
+        `https://api.betabotz.eu.org/api/download/terabox?url=${text}&apikey=${Config.lann}`
+      )
     ).json();
     if (!data.result || data.result.length === 0) {
       throw "No files found in the response";
@@ -53,7 +55,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
       }
     }
   } catch (error) {
-    throw eror;
+    throw Config.eror;
   }
 };
 handler.help = ["teraboxdl"].map((v) => v + " <url>");

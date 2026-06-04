@@ -11,7 +11,7 @@ let handler = async (m, { conn, usedPrefix }) => {
   }
   // di sini dia ngambil data dari file JSON
   let data = await (
-    await fetch(`https://api.betabotz.eu.org/api/game/kuisislami?apikey=${lann}`)
+    await fetch(`https://api.betabotz.eu.org/api/game/kuisislami?apikey=${Config.lann}`)
   ).json();
   let json = data;
   // buat caption buat di tampilin di wa

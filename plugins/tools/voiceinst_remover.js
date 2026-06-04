@@ -5,7 +5,7 @@ let handler = async (m, { conn, usedPrefix, command }) => {
   let mime = (q.msg || q).mimetype || q.mediaType || "";
   if (/audio/.test(mime)) {
     let buffer = await q.download();
-    await m.reply(wait);
+    await m.reply(Config.wait);
     try {
       let fileSizeLimit = 5 * 1024 * 1024;
       if (buffer.length > fileSizeLimit) {
@@ -13,7 +13,7 @@ let handler = async (m, { conn, usedPrefix, command }) => {
       }
       let media = await uploader(buffer);
       let response = await fetch(
-        `https://api.betabotz.eu.org/api/tools/voiceremover?url=${media}&apikey=${lann}`
+        `https://api.betabotz.eu.org/api/tools/voiceremover?url=${media}&apikey=${Config.lann}`
       );
       let res = await response.json();
       if (!res.status) {

@@ -11,7 +11,7 @@ let handler = async (m, { conn, usedPrefix, command }) => {
     let img = await q.download();
     let mediaUrl = await uploadImage(img, "true");
     if (!mediaUrl) throw "Gagal mengunggah gambar.";
-    const apiUrl = `https://api.betabotz.eu.org/api/maker/tofigurev2?url=${encodeURIComponent(mediaUrl)}&apikey=${lann}`;
+    const apiUrl = `https://api.betabotz.eu.org/api/maker/tofigurev2?url=${encodeURIComponent(mediaUrl)}&apikey=${Config.lann}`;
     let res = await fetch(apiUrl);
     if (!res.ok) {
       let errorText = await res.text();

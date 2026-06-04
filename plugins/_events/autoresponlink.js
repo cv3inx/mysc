@@ -12,10 +12,10 @@ handler.all = async function (m, { isBlocked }) {
   ) {
     let teks = `Invite Group
 • 30 Day / Rp 10k
-Jika berminat hubungi: @${global.owner[0]} untuk order:)
+Jika berminat hubungi: @${Config.owner[0]} untuk order:)
 `;
     this.reply(m.chat, teks, m);
-    const data = global.owner.filter(([id, isCreator]) => id && isCreator);
+    const data = Config.owner.filter(([id, isCreator]) => id && isCreator);
     this.sendContact(
       m.chat,
       data.map(([id, name]) => [id, name]),

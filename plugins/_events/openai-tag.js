@@ -36,7 +36,7 @@ handler.before = async (m, { conn }) => {
           try {
             await conn.sendPresenceUpdate("composing", m.chat);
             const response = await axios.get(
-              `https://api.betabotz.eu.org/api/search/openai-image?apikey=${global.lann}&text=${encodeURIComponent(imagePrompt)}`,
+              `https://api.betabotz.eu.org/api/search/openai-image?apikey=${Config.lann}&text=${encodeURIComponent(imagePrompt)}`,
               {
                 responseType: "arraybuffer",
               }
@@ -110,7 +110,7 @@ handler.before = async (m, { conn }) => {
         async function youtube(url) {
           try {
             const { data } = await axios.get(
-              "https://api.betabotz.eu.org/api/download/yt?url=" + url + "&apikey=" + lann
+              "https://api.betabotz.eu.org/api/download/yt?url=" + url + "&apikey=" + Config.lann
             );
             return data;
           } catch (e) {
@@ -188,7 +188,7 @@ handler.before = async (m, { conn }) => {
         async function yts(url) {
           try {
             const { data } = await axios.get(
-              "https://api.betabotz.eu.org/api/download/ytmp4?url=" + url + "&apikey=" + lann
+              "https://api.betabotz.eu.org/api/download/ytmp4?url=" + url + "&apikey=" + Config.lann
             );
             return data;
           } catch (e) {
@@ -241,7 +241,7 @@ handler.before = async (m, { conn }) => {
               try {
                 const params = {
                   message: message,
-                  apikey: global.lann,
+                  apikey: Config.lann,
                 };
                 const { data } = await axios.post(
                   "https://api.betabotz.eu.org/api/search/openai-custom",

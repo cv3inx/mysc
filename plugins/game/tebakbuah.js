@@ -10,7 +10,7 @@ let handler = async (m, { conn, usedPrefix }) => {
   let json;
   try {
     json = await (
-      await fetch(`https://api.betabotz.eu.org/api/game/tebakbuah?apikey=${lann}`)
+      await fetch(`https://api.betabotz.eu.org/api/game/tebakbuah?apikey=${Config.lann}`)
     ).json();
   } catch (e) {
     console.error(e);

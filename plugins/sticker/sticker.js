@@ -18,16 +18,16 @@ let handler = async (m, { conn, command, usedPrefix }) => {
       .png()
       .toBuffer();
     let encmedia = await conn.sendImageAsSticker(m.chat, processedMedia, m, {
-      packname: global.packname,
-      author: global.author,
+      packname: Config.packname,
+      author: Config.author,
     });
     await fs.unlinkSync(encmedia);
   } else if (/video/.test(mime)) {
     if ((q.msg || q).seconds > 7) return m.reply("Maksimal 6 detik!");
     let media = await q.download();
     let encmedia = await conn.sendVideoAsSticker(m.chat, media, m, {
-      packname: global.packname,
-      author: global.author,
+      packname: Config.packname,
+      author: Config.author,
     });
     await fs.unlinkSync(encmedia);
   } else {

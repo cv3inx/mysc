@@ -10,7 +10,9 @@ let handler = async (m, { conn, usedPrefix, command }) => {
       let out = await uploadImage(img);
       let old = new Date();
       let img_url_api = await (
-        await fetch(`https://api.betabotz.eu.org/api/maker/jadisdmtinggi?url=${out}&apikey=${lann}`)
+        await fetch(
+          `https://api.betabotz.eu.org/api/maker/jadisdmtinggi?url=${out}&apikey=${Config.lann}`
+        )
       ).buffer();
       await conn.sendMessage(
         m.chat,

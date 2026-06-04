@@ -1,6 +1,6 @@
-import { loadBaileys } from "../../baileys-loader.mjs";
+import { loadBaileys } from "../../lib/baileys.js";
 let baileys;
-let wm = global.wm;
+let wm = Config.wm;
 let handler = async (m, { conn, usedPrefix, owner }) => {
   let lastFishingTime = global.db.data.users[m.sender].lastmancing || 0;
   let timeDiff = Date.now() - lastFishingTime;

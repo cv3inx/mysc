@@ -47,7 +47,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
         try {
           const params = {
             message: message,
-            apikey: lann,
+            apikey: Config.lann,
           };
           const { data } = await axios.post(
             "https://api.betabotz.eu.org/api/search/openai-custom",
@@ -67,7 +67,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
       throw "Kesalahan dalam mengambil data";
     }
   } catch (e) {
-    throw eror;
+    throw Config.eror;
   }
 };
 handler.command = handler.help = ["ai", "openai", "chatgpt"];

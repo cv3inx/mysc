@@ -1,4 +1,4 @@
-import { loadBaileys } from "../../baileys-loader.mjs";
+import { loadBaileys } from "../../lib/baileys.js";
 import { deobfuscate } from "obfuscator-io-deobfuscator";
 import fs from "fs";
 import path from "path";

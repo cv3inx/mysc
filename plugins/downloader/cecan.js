@@ -1,6 +1,6 @@
 import fetch from "node-fetch";
 let handler = async (m, { conn, command }) => {
-  let api1 = `https://api.betabotz.eu.org/api/cecan/${command}?apikey=${lann}`;
+  let api1 = `https://api.betabotz.eu.org/api/cecan/${command}?apikey=${Config.lann}`;
   let api2 = `https://api.botcahx.eu.org/api/cecan/${command}?apikey=${btc}`;
   let buffer = await fetch(api1)
     .then((res) => res.buffer())

@@ -17,7 +17,7 @@ async function handler(m) {
   }
   conn.family[id] = {};
   let src = await (
-    await fetch(`https://api.betabotz.eu.org/api/game/family100-2?apikey=${lann}`)
+    await fetch(`https://api.betabotz.eu.org/api/game/family100-2?apikey=${Config.lann}`)
   ).json();
   let json = src;
   let caption = `

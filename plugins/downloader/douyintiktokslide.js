@@ -6,7 +6,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
       throw `Masukkan URL!\n\ncontoh: ${usedPrefix + command} https://vt.tiktok.com/ZSY8XX78X/`;
     try {
       const api = await fetch(
-        `https://api.betabotz.eu.org/api/download/ttslide?url=${text}&apikey=${lann}`
+        `https://api.betabotz.eu.org/api/download/ttslide?url=${text}&apikey=${Config.lann}`
       );
       const res = await api.json();
       for (let i of res.result.images) {
@@ -37,7 +37,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
       throw `Masukkan URL!\n\ncontoh: ${usedPrefix + command} https://v.douyin.com/i2bPkLLo/`;
     try {
       const api = await fetch(
-        `https://api.betabotz.eu.org/api/download/douyin-slide?url=${text}&apikey=${lann}`
+        `https://api.betabotz.eu.org/api/download/douyin-slide?url=${text}&apikey=${Config.lann}`
       );
       const res = await api.json();
       for (let i of res.result.images) {

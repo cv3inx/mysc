@@ -19,11 +19,11 @@ let handler = async (m, { text, usedPrefix, command }) => {
     throw `E-wallet tidak dikenali!\nTersedia: ${ewalletList.join(", ")}\n\nPastikan format: nomor|ewallet`;
   }
   if (!nomor || nomor.length < 8) throw `Nomor tidak valid!\nContoh: 082221792667`;
-  m.reply(wait);
+  m.reply(Config.wait);
   try {
     let res = await (
       await fetch(
-        `https://api.betabotz.eu.org/api/tools/cek-ewallet?wallet=${wallet}&nomer=${nomor}&apikey=${lann}`
+        `https://api.betabotz.eu.org/api/tools/cek-ewallet?wallet=${wallet}&nomer=${nomor}&apikey=${Config.lann}`
       )
     ).json();
     let caption = `*CEK E-WALLET ${wallet.toUpperCase()}*\n\n`;
@@ -41,7 +41,7 @@ let handler = async (m, { text, usedPrefix, command }) => {
     await m.reply(caption);
   } catch (e) {
     console.error(e);
-    throw eror;
+    throw Config.eror;
   }
 };
 handler.help = ["cekewallet"].map((v) => v + " nomor|ewallet");

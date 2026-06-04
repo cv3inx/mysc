@@ -31,7 +31,7 @@ let handler = async (m, { conn, args, usedPrefix, DevMode }) => {
               m.reply("Gagal Menstransfer");
               console.log(e);
               if (DevMode) {
-                for (let jid of global.owner
+                for (let jid of Config.owner
                   .map((v) => v.replace(/[^0-9]/g, "") + "@s.whatsapp.net")
                   .filter((v) => v != conn.user.jid)) {
                   conn.reply(
@@ -66,7 +66,7 @@ let handler = async (m, { conn, args, usedPrefix, DevMode }) => {
               m.reply("Gagal Menstransfer");
               console.log(e);
               if (DevMode) {
-                for (let jid of global.owner
+                for (let jid of Config.owner
                   .map((v) => v.replace(/[^0-9]/g, "") + "@s.whatsapp.net")
                   .filter((v) => v != conn.user.jid)) {
                   conn.reply(
@@ -101,7 +101,7 @@ let handler = async (m, { conn, args, usedPrefix, DevMode }) => {
               m.reply("Gagal Menstransfer");
               console.log(e);
               if (DevMode) {
-                for (let jid of global.owner
+                for (let jid of Config.owner
                   .map((v) => v.replace(/[^0-9]/g, "") + "@s.whatsapp.net")
                   .filter((v) => v != conn.user.jid)) {
                   conn.reply(
@@ -136,7 +136,7 @@ let handler = async (m, { conn, args, usedPrefix, DevMode }) => {
               m.reply("Gagal Menstransfer");
               console.log(e);
               if (DevMode) {
-                for (let jid of global.owner
+                for (let jid of Config.owner
                   .map((v) => v.replace(/[^0-9]/g, "") + "@s.whatsapp.net")
                   .filter((v) => v != conn.user.jid)) {
                   conn.reply(
@@ -171,7 +171,7 @@ let handler = async (m, { conn, args, usedPrefix, DevMode }) => {
               m.reply("Gagal Menstransfer");
               console.log(e);
               if (DevMode) {
-                for (let jid of global.owner
+                for (let jid of Config.owner
                   .map((v) => v.replace(/[^0-9]/g, "") + "@s.whatsapp.net")
                   .filter((v) => v != conn.user.jid)) {
                   conn.reply(
@@ -201,7 +201,7 @@ let handler = async (m, { conn, args, usedPrefix, DevMode }) => {
               m.reply("Gagal Menstransfer");
               console.log(e);
               if (DevMode) {
-                for (let jid of global.owner
+                for (let jid of Config.owner
                   .map((v) => v.replace(/[^0-9]/g, "") + "@s.whatsapp.net")
                   .filter((v) => v != conn.user.jid)) {
                   conn.reply(
@@ -231,7 +231,7 @@ let handler = async (m, { conn, args, usedPrefix, DevMode }) => {
               m.reply("Gagal Menstransfer");
               console.log(e);
               if (DevMode) {
-                for (let jid of global.owner
+                for (let jid of Config.owner
                   .map((v) => v.replace(/[^0-9]/g, "") + "@s.whatsapp.net")
                   .filter((v) => v != conn.user.jid)) {
                   conn.reply(
@@ -261,7 +261,7 @@ let handler = async (m, { conn, args, usedPrefix, DevMode }) => {
               m.reply("Gagal Menstransfer");
               console.log(e);
               if (DevMode) {
-                for (let jid of global.owner
+                for (let jid of Config.owner
                   .map((v) => v.replace(/[^0-9]/g, "") + "@s.whatsapp.net")
                   .filter((v) => v != conn.user.jid)) {
                   conn.reply(
@@ -291,7 +291,7 @@ let handler = async (m, { conn, args, usedPrefix, DevMode }) => {
               m.reply("Gagal Menstransfer");
               console.log(e);
               if (DevMode) {
-                for (let jid of global.owner
+                for (let jid of Config.owner
                   .map((v) => v.replace(/[^0-9]/g, "") + "@s.whatsapp.net")
                   .filter((v) => v != conn.user.jid)) {
                   conn.reply(
@@ -321,7 +321,7 @@ let handler = async (m, { conn, args, usedPrefix, DevMode }) => {
               m.reply("Gagal Menstransfer");
               console.log(e);
               if (DevMode) {
-                for (let jid of global.owner
+                for (let jid of Config.owner
                   .map((v) => v.replace(/[^0-9]/g, "") + "@s.whatsapp.net")
                   .filter((v) => v != conn.user.jid)) {
                   conn.reply(
@@ -351,7 +351,7 @@ let handler = async (m, { conn, args, usedPrefix, DevMode }) => {
               m.reply("Gagal Menstransfer");
               console.log(e);
               if (DevMode) {
-                for (let jid of global.owner
+                for (let jid of Config.owner
                   .map((v) => v.replace(/[^0-9]/g, "") + "@s.whatsapp.net")
                   .filter((v) => v != conn.user.jid)) {
                   conn.reply(
@@ -381,7 +381,7 @@ let handler = async (m, { conn, args, usedPrefix, DevMode }) => {
               m.reply("Gagal Menstransfer");
               console.log(e);
               if (DevMode) {
-                for (let jid of global.owner
+                for (let jid of Config.owner
                   .map((v) => v.replace(/[^0-9]/g, "") + "@s.whatsapp.net")
                   .filter((v) => v != conn.user.jid)) {
                   conn.reply(
@@ -416,7 +416,7 @@ let handler = async (m, { conn, args, usedPrefix, DevMode }) => {
               m.reply("Gagal Menstransfer");
               console.log(e);
               if (DevMode) {
-                for (let jid of global.owner
+                for (let jid of Config.owner
                   .map((v) => v.replace(/[^0-9]/g, "") + "@s.whatsapp.net")
                   .filter((v) => v != conn.user.jid)) {
                   conn.reply(
@@ -451,7 +451,7 @@ let handler = async (m, { conn, args, usedPrefix, DevMode }) => {
               m.reply("Gagal Menstransfer");
               console.log(e);
               if (DevMode) {
-                for (let jid of global.owner
+                for (let jid of Config.owner
                   .map((v) => v.replace(/[^0-9]/g, "") + "@s.whatsapp.net")
                   .filter((v) => v != conn.user.jid)) {
                   conn.reply(
@@ -486,7 +486,7 @@ let handler = async (m, { conn, args, usedPrefix, DevMode }) => {
               m.reply("Gagal Menstransfer");
               console.log(e);
               if (DevMode) {
-                for (let jid of global.owner
+                for (let jid of Config.owner
                   .map((v) => v.replace(/[^0-9]/g, "") + "@s.whatsapp.net")
                   .filter((v) => v != conn.user.jid)) {
                   conn.reply(
@@ -525,7 +525,7 @@ let handler = async (m, { conn, args, usedPrefix, DevMode }) => {
       );
       console.log(e);
       if (DevMode) {
-        for (let jid of global.owner
+        for (let jid of Config.owner
           .map((v) => v.replace(/[^0-9]/g, "") + "@s.whatsapp.net")
           .filter((v) => v != conn.user.jid)) {
           conn.reply(

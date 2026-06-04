@@ -135,7 +135,7 @@ Dan hanya bisa dimainkan oleh player yang terdaftar`.trim();
     conn.skata[id] = {
       id,
       player: isDebug
-        ? [owner[0] + "@s.whatsapp.net", conn.user.jid, owner[0] + "@s.whatsapp.net"]
+        ? [Config.owner[0] + "@s.whatsapp.net", conn.user.jid, Config.owner[0] + "@s.whatsapp.net"]
         : [],
       status: "wait",
       eliminated: [],

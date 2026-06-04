@@ -4,7 +4,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
   if (!(from && to)) throw `Ex: ${usedPrefix + command} jakarta|bandung`;
   try {
     let data = await fetch(
-      `https://api.betabotz.eu.org/api/search/jarak?from=${from}&to=${to}&apikey=${lann}`
+      `https://api.betabotz.eu.org/api/search/jarak?from=${from}&to=${to}&apikey=${Config.lann}`
     );
     let json = await data.json();
     if (!json.status) throw `🚩 *Jarak Tidak Ditemukan*`;

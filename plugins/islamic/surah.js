@@ -2,8 +2,10 @@ import fetch from "node-fetch";
 let handler = async (m, { conn, text, usedPrefix, command }) => {
   if (!text) throw `Masukkan No Surah!\n\ncontoh: ${usedPrefix + command} 2`;
   try {
-    await m.reply(wait);
-    let res = await fetch(`https://api.betabotz.eu.org/api/muslim/surah?no=${text}&apikey=${lann}`);
+    await m.reply(Config.wait);
+    let res = await fetch(
+      `https://api.betabotz.eu.org/api/muslim/surah?no=${text}&apikey=${Config.lann}`
+    );
     if (!text) throw `Masukkan No Surah!\n\ncontoh: ${usedPrefix + command} 2 `;
     let json = await res.json();
     global.anu = [

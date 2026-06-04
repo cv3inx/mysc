@@ -10,8 +10,8 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
   let url = await uploadImage(img, "true");
   let meme = `https://api.memegen.link/images/custom/${encodeURIComponent(atas ? atas : "")}/${encodeURIComponent(bawah ? bawah : "")}.png?background=${url}`;
   conn.sendImageAsSticker(m.chat, meme, m, {
-    packname: packname,
-    author: author,
+    packname: Config.packname,
+    author: Config.author,
   });
 };
 handler.help = ["stickermeme <teks>|<teks>"];

@@ -16,7 +16,9 @@ let handler = async (m, { text, usedPrefix, command }) => {
   if (!text) throw `Gunakan contoh: ${usedPrefix}${command} semarang`;
   try {
     const res = await (
-      await fetch(`https://api.betabotz.eu.org/api/tools/jadwalshalat?kota=${text}&apikey=${lann}`)
+      await fetch(
+        `https://api.betabotz.eu.org/api/tools/jadwalshalat?kota=${text}&apikey=${Config.lann}`
+      )
     ).json();
     if (!res.status || res.result.code !== 200) {
       throw "Error: API response tidak valid";

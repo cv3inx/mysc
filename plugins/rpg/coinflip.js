@@ -14,7 +14,7 @@ const handler = async (m, { conn, args, text }) => {
   let player = global.db.data.users[m.sender];
   if (terbang == "atas") {
     res = "https://cdn-icons-png.flaticon.com/512/1490/1490832.png";
-    stiker = await createSticker(false, res, wm, author, 30);
+    stiker = await createSticker(false, res, Config.wm, Config.author, 30);
     conn.sendFile(m.chat, stiker, "sticker.webp", text);
     pesan = `*[ Menang ]*
 
@@ -30,7 +30,7 @@ ${new Intl.NumberFormat("en-US").format(exp)} XP
     global.db.data.users[m.sender].tiketcoin += 1;
   } else if (terbang == "bawah") {
     res = "https://cdn-icons-png.flaticon.com/512/4315/4315581.png";
-    stiker = await createSticker(false, res, wm, author, 30);
+    stiker = await createSticker(false, res, Config.wm, Config.author, 30);
     conn.sendFile(m.chat, stiker, "sticker.webp", text);
     pesan = `*[ Kalah ]*
 

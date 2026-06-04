@@ -3,9 +3,9 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
   if (!text)
     throw `Masukkan kisah nabi yang ingin kamu cari!\n\ncontoh: ${usedPrefix + command} ISA`;
   try {
-    await m.reply(wait);
+    await m.reply(Config.wait);
     let res = await fetch(
-      `https://api.betabotz.eu.org/api/muslim/kisahnabi?nabi=${text}&apikey=${lann}`
+      `https://api.betabotz.eu.org/api/muslim/kisahnabi?nabi=${text}&apikey=${Config.lann}`
     );
     let json = await res.json();
     global.anu = [

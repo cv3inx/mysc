@@ -25,7 +25,7 @@ ${list}
 │ 
 └────
 
-_${global.wm}_`,
+_${Config.wm}_`,
     m,
     {
       contextInfo: {

@@ -3,11 +3,11 @@ let handler = async (m, { text, usedPrefix, command }) => {
   if (!text)
     throw `*Contoh:*\n${usedPrefix + command} https://www.scribd.com/document/806367834/Pengembangan-Meta-AI`;
   if (!text.includes("scribd.com")) throw "Link harus dari Scribd!";
-  m.reply(wait);
+  m.reply(Config.wait);
   try {
     let res = await (
       await fetch(
-        `https://api.betabotz.eu.org/api/download/scribd?url=${encodeURIComponent(text)}&apikey=${lann}`
+        `https://api.betabotz.eu.org/api/download/scribd?url=${encodeURIComponent(text)}&apikey=${Config.lann}`
       )
     ).json();
     if (!res.status || !res.result?.download) throw "Gagal mengambil file.";
@@ -26,7 +26,7 @@ let handler = async (m, { text, usedPrefix, command }) => {
       }
     );
   } catch (e) {
-    throw eror;
+    throw Config.eror;
   }
 };
 handler.help = ["scribd"].map((v) => v + " <url>");

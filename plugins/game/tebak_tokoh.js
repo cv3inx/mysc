@@ -10,7 +10,7 @@ let handler = async (m, { conn, usedPrefix }) => {
     throw false;
   }
   let src = await (
-    await fetch(`https://api.betabotz.eu.org/api/game/tebaknamatokoh?apikey=${lann}`)
+    await fetch(`https://api.betabotz.eu.org/api/game/tebaknamatokoh?apikey=${Config.lann}`)
   ).json();
   let json = src;
   let caption = `

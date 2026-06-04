@@ -1,4 +1,4 @@
-import { loadBaileys } from "../../baileys-loader.mjs";
+import { loadBaileys } from "../../lib/baileys.js";
 let baileys;
 async function handler(m, { command }) {
   if (!baileys) baileys = await loadBaileys();
@@ -26,10 +26,28 @@ async function handler(m, { command }) {
         (room) => room.state === "WAITING" && !room.check(m.sender)
       );
       if (room) {
-        conn.send2But(room.a, "Menemukan partner", wm, "leave", ".leave", "next", ".next", m);
+        conn.send2But(
+          room.a,
+          "Menemukan partner",
+          Config.wm,
+          "leave",
+          ".leave",
+          "next",
+          ".next",
+          m
+        );
         room.b = m.sender;
         room.state = "CHATTING";
-        conn.send2But(room.b, "Menemukan partner", wm, "leave", ".leave", "next", ".next", m);
+        conn.send2But(
+          room.b,
+          "Menemukan partner",
+          Config.wm,
+          "leave",
+          ".leave",
+          "next",
+          ".next",
+          m
+        );
       } else {
         let id = +new Date();
         this.anonymous[id] = {
