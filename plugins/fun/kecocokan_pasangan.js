@@ -13,39 +13,15 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
       })
     );
     let json = await res.json();
-    let anu = [
-      `―-KECOCOKAN PASANGAN-―\n\nNama kamu: ${json.result.message.nama_anda}\n\nNama pasangan kamu: ${json.result.message.nama_pasangan}\n\nSisi positif:${json.result.message.sisi_positif}\n\nSisi negatif:${json.result.message.sisi_negatif}\n\nCatatan:${json.result.message.catatan}`,
-    ];
-
-    //    var logos= [ `${json.result.message.gambar}`
-
-    //    ]
+    let anu = `―-KECOCOKAN PASANGAN-―\n\nNama kamu: ${json.result.message.nama_anda}\n\nNama pasangan kamu: ${json.result.message.nama_pasangan}\n\nSisi positif:${json.result.message.sisi_positif}\n\nSisi negatif:${json.result.message.sisi_negatif}\n\nCatatan:${json.result.message.catatan}`;
 
     if (json.status) {
-      conn.reply(m.chat, `${anu}`);
-
-      //  conn.reply(m.chat,`${(anu)}`);;
-      // conn.relayMessage(m.chat, {
-      //     extendedTextMessage:{
-      //                     text: `${(anu)}`,
-      //                     contextInfo: {
-      //                          externalAdReply: {
-      //                             mediaType: 1,
-      //                             previewType: 1,
-      //                             renderLargerThumbnail: true,
-      //                             thumbnailUrl: `${(anu1)}`,
-      //                             sourceUrl: ''
-      //                         }
-      //                     }, mentions: [m.sender]
-      //     }}, {})
-
-      //conn.reply(m.chat, `―-HASIL RAMALAN JODOH-―\n\nNama 1: ${nama1}\nTanggal Lahir 1: ${tanggal1}-${bulan1}-${tahun1}\n\nNama 2: ${nama2}\nTanggal Lahir 2: ${tanggal2}-${bulan2}-${tahun2}\n\nHasil: ${json.result.kecocokan}`, m);
+      conn.reply(m.chat, anu, m);
     } else {
       conn.reply(m.chat, `Maaf, terjadi kesalahan: ${json.message}`, m);
     }
   } catch (e) {
     throw e;
-    //throw `Internal server error!\n\nUlangi lagi perintah.`;
   }
 };
 handler.help = ["kecocokanpasangan"];
