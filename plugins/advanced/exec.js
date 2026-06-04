@@ -1,5 +1,9 @@
 import syntaxerror from "syntax-error";
 import util from "util";
+import { createRequire } from "module";
+
+// ESM has no global `require`; recreate one so eval'd code can still require().
+const require = createRequire(import.meta.url);
 const handler = async function (m, _2) {
   let { conn, usedPrefix, noPrefix, args, groupMetadata } = _2;
   let _return;
