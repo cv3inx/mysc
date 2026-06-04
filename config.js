@@ -2,19 +2,21 @@ import dotenv from "dotenv";
 dotenv.config();
 
 global.Config = {
-  owner: ["6281289694906"],
-  mods: ["6281289694906"],
-  prems: ["6281289694906"],
-  botNumber: "6281289694906",
+  owner: ["628988293463"],
+  mods: ["628988293493"],
+  prems: ["62898829343"],
+  botNumber: "628895412375",
+  pairingCode: 'NEKOBOTZ',
+  usePairing: true,
 
   // Info Owner
-  nameowner: "LANN",
-  numberowner: "6281289694906",
-  mail: "danaputra10012@gmail.com",
+  nameowner: "DitzzyAF",
+  numberowner: "628988293493",
+  mail: "-",
 
   // Sosial Media & Link
-  gc: "https://chat.whatsapp.com/I5RpePh2b5u37OyFjzCNTr",
-  instagram: "https://www.instagram.com/dana_putra13/",
+  gc: "-",
+  instagram: "https://www.instagram.com/cv3inx/",
 
   // Pesan Bot
   wm: "// @cv3inx",
@@ -32,7 +34,7 @@ global.Config = {
 
   // Pengaturan
   maxwarn: "3",
-  groupLapor: "120363216901617825@g.us",
+  groupLapor: "-",
 
   // Fitur Toggle
   autobio: false,

@@ -103,10 +103,10 @@ function start(file) {
     }
     console.log("\x1b[33m%s\x1b[0m", `🟡 Found ${files.length} plugins in folder ${pluginsFolder}`);
     try {
-      require.resolve("@adiwajshing/baileys");
+      require.resolve("baileys");
       console.log(
         "\x1b[33m%s\x1b[0m",
-        `🟡 Baileys library version ${require("@adiwajshing/baileys/package.json").version} is installed`
+        `🟡 Baileys library version ${require("baileys/package.json").version} is installed`
       );
     } catch (e) {
       console.error("\x1b[31m%s\x1b[0m", `❌ Baileys library is not installed`);

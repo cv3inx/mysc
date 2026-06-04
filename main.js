@@ -108,8 +108,6 @@ global.loadDatabase = async function loadDatabase() {
 loadDatabase();
 
 // ── auth + socket ────────────────────────────────────────────────────────────
-const usePairingCode = process.argv.includes("--code") || process.argv.includes("--pairing");
-
 const authFolder = "" + (opts._[0] || "sessions");
 global.isInit = !fs.existsSync(authFolder);
 
@@ -136,28 +134,20 @@ global.msgCache = msgCache;
 const connectionOptions = {
   version,
   logger,
-  // printQRInTerminal is deprecated in Baileys v7 — we render the QR ourselves
-  // inside connectionUpdate() below.
   auth: {
     creds: authState.creds,
-    // cache the signal keys in memory; far fewer disk reads → fewer stalls.
     keys: makeCacheableSignalKeyStore(authState.keys, logger),
   },
   browser: Browsers.ubuntu("Chrome"),
-  markOnlineOnConnect: false, // keep phone push-notifications working
-  syncFullHistory: false, // full history sync on every reconnect causes timeouts → close
+  markOnlineOnConnect: true,
+  syncFullHistory: true,
   generateHighQualityLinkPreview: true,
   connectTimeoutMs: 60_000,
   keepAliveIntervalMs: 30_000,
-  defaultQueryTimeoutMs: undefined, // let queries use the library default (no premature 0-timeout aborts)
+  defaultQueryTimeoutMs: undefined,
   msgRetryCounterCache,
   userDevicesCache,
-  // serve group metadata from cache when available
   cachedGroupMetadata: async (jid) => groupCache.get(jid),
-  // Baileys asks for the original message when it needs to re-send/decrypt a
-  // retry. Served from the in-memory msgCache (never persisted to the db file)
-  // to avoid the decryption-retry loop that otherwise ends in a connection
-  // close — without bloating the database on disk.
   getMessage: async (key) => {
     if (!key?.id) return undefined;
     return msgCache.get(key.id) || undefined;
@@ -205,7 +195,7 @@ global.cacheMessage = ({ messages }) => {
 };
 
 // pairing-code login — uses Config.botNumber (no interactive prompt)
-if (usePairingCode && !conn.authState.creds.registered) {
+if (Config.usePairing && !conn.authState.creds.registered) {
   const phone = String(Config.botNumber || "").replace(/\D/g, "");
   if (!phone || phone.length < 10) {
     console.log(
@@ -237,18 +227,18 @@ async function connectionUpdate(update) {
   global.timestamp.connect = new Date();
 
   // Render the QR ourselves (printQRInTerminal is deprecated in Baileys v7).
-  if (qr && !usePairingCode) {
-    console.log(chalk.yellow("-- Scan QR di bawah ini dengan WhatsApp --"));
-    qrcode.generate(qr, { small: true });
+  if (!Config.usePairing) {
+    console.log(chalk.yellow("-- QR on v7 has been deprecated, please use pairing instead --"));
+    
   }
 
   if (connection === "connecting") {
-    console.log(chalk.yellow("-- Menghubungkan ke WhatsApp... --"));
+    console.log(chalk.yellow("-- Connecting... --"));
   }
 
   if (connection === "open") {
     console.log(
-      chalk.green(`-- ✅ Terhubung sebagai ${conn.user?.name || conn.user?.id || ""} --`)
+      chalk.green(`-- ✅ Connected as ${conn.user?.name || conn.user?.id || ""} --`)
     );
   }
 
@@ -278,7 +268,7 @@ async function connectionUpdate(update) {
     console.log(
       chalk.yellow(`-- ⚠️ Koneksi tertutup (${reason ?? "unknown"}), menyambung ulang... --`)
     );
-    await delay(2000);
+    await delay(1500);
     await global.reloadHandler(true).catch(console.error);
     return;
   }
@@ -293,8 +283,6 @@ let handlerModulePromise = null;
 global.reloadHandler = async function (restartSocket) {
   if (!handlerModulePromise) handlerModulePromise = import("./handler.js");
   const handlerNs = await handlerModulePromise;
-  // handler.js default-exports { handler, participantsUpdate, delete }; `delete`
-  // is a reserved word so it's only reachable via the default export object.
   const handlerModule = handlerNs.default ?? handlerNs;
 
   if (restartSocket) {
