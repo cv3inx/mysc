@@ -1,4 +1,4 @@
-let handler = async (m, { conn, args }) => {
+const handler = async function (m, { conn, args }) {
   let chats = global.db.data.chats;
   let mutedChats = Object.entries(chats).filter(([_, chat]) => chat.isBanned);
   if (mutedChats.length === 0) {
@@ -32,8 +32,10 @@ let handler = async (m, { conn, args }) => {
     m.reply(message);
   }
 };
-handler.help = ["listmute"];
-handler.category = ["owner"];
-handler.command = ["listmute"];
-handler.owner = true;
-export default handler;
+export default {
+  command: ["listmute"],
+  category: ["owner"],
+  isOwner: true,
+  help: ["listmute"],
+  handler,
+};

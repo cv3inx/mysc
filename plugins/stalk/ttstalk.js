@@ -1,5 +1,5 @@
 import fetch from "node-fetch";
-let handler = async (m, { text, usedPrefix, command }) => {
+const handler = async function (m, { text, usedPrefix, command }) {
   if (!text) throw `*Example:* ${usedPrefix + command} chenggu_4`;
   await m.reply(Config.wait);
   try {
@@ -32,8 +32,10 @@ let handler = async (m, { text, usedPrefix, command }) => {
     throw `Error: ${Config.eror}`;
   }
 };
-handler.help = ["ttstalk <username>"];
-handler.category = ["stalk"];
-handler.command = /^(ttstalk|tiktokstalk)$/i;
-handler.limit = true;
-export default handler;
+export default {
+  command: /^(ttstalk|tiktokstalk)$/i,
+  category: ["stalk"],
+  limit: true,
+  help: ["ttstalk <username>"],
+  handler,
+};

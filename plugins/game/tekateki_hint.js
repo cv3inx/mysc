@@ -1,4 +1,4 @@
-let handler = async (m, { conn }) => {
+const handler = async function (m, { conn }) {
   conn.tekateki = conn.tekateki ? conn.tekateki : {};
   let id = m.chat;
   if (!(id in conn.tekateki)) throw false;
@@ -7,6 +7,8 @@ let handler = async (m, { conn }) => {
   let clue = ans.replace(/[AIUEOaiueo]/g, "_");
   conn.reply(m.chat, "```" + clue + "```\nReply soalnya, bukan pesan ini", conn.tekateki[id][0]);
 };
-handler.command = /^tete$/i;
-handler.limit = true;
-export default handler;
+export default {
+  command: /^tete$/i,
+  limit: true,
+  handler,
+};

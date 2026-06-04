@@ -24,7 +24,7 @@ const loadStoreDatabase = () => {
 const saveStoreDatabase = (data) => {
   fs.writeFileSync(storeDatabaseFilePath, JSON.stringify(data, null, 2));
 };
-const handler = async (message, { usedPrefix, text, command, isOwner, conn }) => {
+const handler = async function (message, { usedPrefix, text, command, isOwner, conn }) {
   const storeDatabase = loadStoreDatabase();
   storeDatabase.store = storeDatabase.store || {};
   storeDatabase.transactions = storeDatabase.transactions || {};
@@ -137,11 +137,13 @@ ${setlist.replace("⇒", itemList)}
     }
   }
 };
-handler.help = ["liststore", "dellist", "editlist", "transaksi"];
-handler.category = ["store"];
-handler.command = /^liststore|dellist|editlist|transaksi$/i;
-handler.owner = false;
-export default handler;
+export default {
+  command: /^liststore|dellist|editlist|transaksi$/i,
+  category: ["store"],
+  isOwner: false,
+  help: ["liststore", "dellist", "editlist", "transaksi"],
+  handler,
+};
 export const all = async (message) => {
   const storeDatabase = loadStoreDatabase();
   storeDatabase.store = storeDatabase.store || {};

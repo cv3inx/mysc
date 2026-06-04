@@ -1,4 +1,4 @@
-let handler = async (m, { conn, text }) => {
+const handler = async function (m, { conn, text }) {
   let chats = Object.keys(await conn.chats);
   conn.reply(m.chat, `_Mengirim pesan broadcast ke ${chats.length} chat_`, m);
   for (let id of chats) {
@@ -19,18 +19,20 @@ let handler = async (m, { conn, text }) => {
   }
   m.reply("Broadcast selesai");
 };
-handler.help = ["broadcast", "bc"].map((v) => v + " <teks>");
-handler.category = ["owner"];
-handler.command = /^(broadcast|bc)$/i;
-handler.owner = true;
-handler.mods = false;
-handler.premium = false;
-handler.group = false;
-handler.private = false;
-handler.admin = false;
-handler.botAdmin = false;
-handler.fail = null;
-export default handler;
+export default {
+  command: /^(broadcast|bc)$/i,
+  category: ["owner"],
+  isPremium: false,
+  isOwner: true,
+  isMods: false,
+  isBotAdmin: false,
+  isAdmin: false,
+  isGroup: false,
+  isPrivate: false,
+  fail: null,
+  help: ["broadcast", "bc"].map((v) => v + " <teks>"),
+  handler,
+};
 function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }

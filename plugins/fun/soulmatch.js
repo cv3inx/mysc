@@ -1,5 +1,5 @@
 import moment from "moment-timezone";
-let handler = async (m, { text, conn }) => {
+const handler = async function (m, { text, conn }) {
   if (!text) {
     return m.reply(`╭═══❯ *BELAHAN JIWA* ❮═══
 │
@@ -169,9 +169,11 @@ ${generateSoulReading(compatibility)}
 ╰═════════════════════`);
   }
 };
-handler.help = ["soulmatch"];
-handler.category = ["fun"];
-handler.command = /^soulmatch$/i;
-handler.group = true;
-handler.limit = 1;
-export default handler;
+export default {
+  command: /^soulmatch$/i,
+  category: ["fun"],
+  limit: 1,
+  isGroup: true,
+  help: ["soulmatch"],
+  handler,
+};

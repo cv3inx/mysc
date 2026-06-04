@@ -1,6 +1,6 @@
 let timeout = 100000;
 let poin = 10000;
-let handler = async (m, { conn, usedPrefix }) => {
+const handler = async function (m, { conn, usedPrefix }) {
   conn.tebakanime = conn.tebakanime ? conn.tebakanime : {};
   let id = m.chat;
   if (id in conn.tebakanime) {
@@ -57,9 +57,11 @@ let handler = async (m, { conn, usedPrefix }) => {
     }, timeout),
   ];
 };
-handler.help = ["tebakanime"];
-handler.category = ["game"];
-handler.command = /^tebakanime/i;
-handler.limit = false;
-handler.group = true;
-export default handler;
+export default {
+  command: /^tebakanime/i,
+  category: ["game"],
+  limit: false,
+  isGroup: true,
+  help: ["tebakanime"],
+  handler,
+};

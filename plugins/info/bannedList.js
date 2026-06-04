@@ -1,4 +1,4 @@
-let handler = async (m, { conn, isOwner }) => {
+const handler = async function (m, { conn, isOwner }) {
   let chats = Object.entries(global.db.data.chats).filter((chat) => chat[1].isBanned);
   let users = Object.entries(global.db.data.users).filter((user) => user[1].banned);
   let caption = `
@@ -40,8 +40,10 @@ let handler = async (m, { conn, isOwner }) => {
     },
   });
 };
-handler.help = ["bannedlist"];
-handler.category = ["info"];
-handler.command = /^listban(ned)?|ban(ned)?list|daftarban(ned)?$/i;
-handler.owner = false;
-export default handler;
+export default {
+  command: /^listban(ned)?|ban(ned)?list|daftarban(ned)?$/i,
+  category: ["info"],
+  isOwner: false,
+  help: ["bannedlist"],
+  handler,
+};

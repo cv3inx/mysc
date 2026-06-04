@@ -1,5 +1,5 @@
 import __imp_fs_55 from "fs";
-let handler = async (m, { text, usedPrefix, command }) => {
+const handler = async function (m, { text, usedPrefix, command }) {
   if (!text)
     throw `uhm.. teksnya mana?\n\npenggunaan:\n${usedPrefix + command} <teks>\n\ncontoh:\n${usedPrefix + command} plugins/menu.js`;
   if (!m.quoted.text) throw `balas pesan nya!`;
@@ -7,8 +7,10 @@ let handler = async (m, { text, usedPrefix, command }) => {
   await __imp_fs_55.writeFileSync(path, m.quoted.text);
   m.reply(`tersimpan di ${path}`);
 };
-handler.help = ["sf"].map((v) => v + " <teks>");
-handler.category = ["owner"];
-handler.command = /^sf$/i;
-handler.rowner = true;
-export default handler;
+export default {
+  command: /^sf$/i,
+  category: ["owner"],
+  isROwner: true,
+  help: ["sf"].map((v) => v + " <teks>"),
+  handler,
+};

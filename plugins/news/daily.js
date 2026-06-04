@@ -1,5 +1,5 @@
 import fetch from "node-fetch";
-let handler = async (m, { conn }) => {
+const handler = async function (m, { conn }) {
   try {
     let res = await fetch(`https://api.betabotz.eu.org/api/news/daily?&apikey=${Config.lann}`);
     let json = await res.json();
@@ -22,11 +22,13 @@ let handler = async (m, { conn }) => {
     throw `Internal server eror!`;
   }
 };
-handler.help = ["daily"];
-handler.category = ["news"];
-handler.command = /^(daily)$/i;
-handler.group = true;
-export default handler;
+export default {
+  command: /^(daily)$/i,
+  category: ["news"],
+  isGroup: true,
+  help: ["daily"],
+  handler,
+};
 function pickRandom(list) {
   return list[Math.floor(list.length * Math.random())];
 }

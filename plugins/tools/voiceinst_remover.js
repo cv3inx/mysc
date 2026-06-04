@@ -1,6 +1,6 @@
 import fetch from "node-fetch";
 import uploader from "../../lib/media/uploadFile.js";
-let handler = async (m, { conn, usedPrefix, command }) => {
+const handler = async function (m, { conn, usedPrefix, command }) {
   let q = m.quoted ? m.quoted : m;
   let mime = (q.msg || q).mimetype || q.mediaType || "";
   if (/audio/.test(mime)) {
@@ -55,7 +55,10 @@ let handler = async (m, { conn, usedPrefix, command }) => {
     await m.reply(`Reply *audio* with command ${usedPrefix + command}`);
   }
 };
-handler.command = handler.help = ["vocalremover", "instrumenremover"];
-handler.category = ["tools"];
-handler.limit = true;
-export default handler;
+export default {
+  command: ["vocalremover", "instrumenremover"],
+  category: ["tools"],
+  limit: true,
+  help: ["vocalremover", "instrumenremover"],
+  handler,
+};

@@ -1,6 +1,6 @@
 import { loadBaileys } from "../../lib/core/baileys.js";
 let baileys;
-let handler = async (m, { conn, groupMetadata, usedPrefix, text, command }) => {
+const handler = async function (m, { conn, groupMetadata, usedPrefix, text, command }) {
   if (!text && !m.quoted) return m.reply("Input text\nReply pesan");
   let get = await groupMetadata.participants
     .filter((v) => v.phoneNumber.endsWith(".net"))
@@ -50,8 +50,11 @@ END:VCARD`;
     }, i * 10000);
   }
 };
-handler.command = handler.help = ["pushkontak"];
-handler.category = ["owner"];
-handler.owner = true;
-handler.group = true;
-export default handler;
+export default {
+  command: ["pushkontak"],
+  category: ["owner"],
+  isOwner: true,
+  isGroup: true,
+  help: ["pushkontak"],
+  handler,
+};

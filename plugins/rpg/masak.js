@@ -1,4 +1,4 @@
-let handler = async (m, { command, usedPrefix, DevMode, args }) => {
+const handler = async function (m, { command, usedPrefix, DevMode, args }) {
   let type = (args[0] || "").toLowerCase();
   let msk = (args[0] || "").toLowerCase();
   let user = global.db.data.users[m.sender];
@@ -271,9 +271,11 @@ gunakan spasi`;
     }
   }
 };
-handler.help = ["masak <masakan> <args>", "cook <masakan> <args>"];
-handler.category = ["rpg"];
-handler.group = true;
-handler.command = /^(masak|cook)$/i;
-handler.rpg = true;
-export default handler;
+export default {
+  command: /^(masak|cook)$/i,
+  category: ["rpg"],
+  isGroup: true,
+  rpg: true,
+  help: ["masak <masakan> <args>", "cook <masakan> <args>"],
+  handler,
+};

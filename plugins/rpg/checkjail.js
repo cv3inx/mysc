@@ -1,4 +1,4 @@
-let handler = async (m, { isPrems, conn, text, usedPrefix, command }) => {
+const handler = async function (m, { isPrems, conn, text, usedPrefix, command }) {
   const user = global.db.data.users[m.sender];
   if (user.jail && (!user.perkerjaandua || user.pekerjaandua > Date.now())) {
     if (user.pekerjaandua) {
@@ -37,8 +37,10 @@ let handler = async (m, { isPrems, conn, text, usedPrefix, command }) => {
     }
   }
 };
-handler.help = ["checkjail", "cj", "statuspenjara", "jailstatus"];
-handler.category = ["rpg"];
-handler.command = /^(checkjail|cj|statuspenjara|jailstatus)$/i;
-handler.rpg = true;
-export default handler;
+export default {
+  command: /^(checkjail|cj|statuspenjara|jailstatus)$/i,
+  category: ["rpg"],
+  rpg: true,
+  help: ["checkjail", "cj", "statuspenjara", "jailstatus"],
+  handler,
+};

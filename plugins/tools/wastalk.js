@@ -3,7 +3,7 @@ import PhoneNum from "awesome-phonenumber";
 let regionNames = new Intl.DisplayNames(["en"], {
   type: "region",
 });
-let handler = async (m, { conn, text, usedPrefix, command: cmd }) => {
+const handler = async function (m, { conn, text, usedPrefix, command: cmd }) {
   let num = m.quoted?.sender || m.mentionedJid?.[0] || text;
   if (!num) throw `Ex: ${usedPrefix + cmd} @tag / 628xxx`;
   num = num.replace(/\D/g, "") + "@s.whatsapp.net";
@@ -33,7 +33,9 @@ let handler = async (m, { conn, text, usedPrefix, command: cmd }) => {
       )
     : m.reply(res);
 };
-handler.help = ["wastalk"];
-handler.category = ["tools"];
-handler.command = /^(wa|whatsapp)stalk$/i;
-export default handler;
+export default {
+  command: /^(wa|whatsapp)stalk$/i,
+  category: ["tools"],
+  help: ["wastalk"],
+  handler,
+};

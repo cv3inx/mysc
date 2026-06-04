@@ -10,7 +10,7 @@ Buy Script?
 */
 
 let baileys;
-let handler = async (m, { conn, text }) => {
+const handler = async function (m, { conn, text }) {
   if (!baileys) baileys = await loadBaileys();
   const { MessageType } = baileys;
   if (!text) {
@@ -49,8 +49,10 @@ let handler = async (m, { conn, text }) => {
     }
   );
 };
-handler.help = ["addlimit @user <jumlah limit>"];
-handler.category = ["xp"];
-handler.command = /^addlimit$/i;
-handler.owner = true;
-export default handler;
+export default {
+  command: /^addlimit$/i,
+  category: ["xp"],
+  isOwner: true,
+  help: ["addlimit @user <jumlah limit>"],
+  handler,
+};

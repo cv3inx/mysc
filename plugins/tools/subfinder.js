@@ -1,5 +1,5 @@
 import fetch from "node-fetch";
-let handler = async (m, { text, usedPrefix, command }) => {
+const handler = async function (m, { text, usedPrefix, command }) {
   if (!text) throw `Masukkan Domain!\n\n*Contoh:* botcahx.eu.org`;
   if (text.includes("https://") || text.includes("http://"))
     throw `Tolong masukkan tanpa domain *https/http!*. Contoh: botcahx.eu.org`;
@@ -30,9 +30,11 @@ let handler = async (m, { text, usedPrefix, command }) => {
     m.reply("Terjadi error saat mencari informasi Subdomain, silakan coba lagi nanti");
   }
 };
-handler.command = ["subdomainfinder", "subfinder"];
-handler.help = ["subdomainfinder", "subfinder"];
-handler.category = ["tools"];
-handler.premium = false;
-handler.limit = true;
-export default handler;
+export default {
+  command: ["subdomainfinder", "subfinder"],
+  category: ["tools"],
+  limit: true,
+  isPremium: false,
+  help: ["subdomainfinder", "subfinder"],
+  handler,
+};

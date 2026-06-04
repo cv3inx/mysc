@@ -1,5 +1,5 @@
 import youtube from "yt-search";
-let handler = async (m, { conn, text }) => {
+const handler = async function (m, { conn, text }) {
   if (!text) throw "Url nya mana?";
   m.reply("_Proses..._");
   var search = await youtube(text);
@@ -18,6 +18,9 @@ let handler = async (m, { conn, text }) => {
     }
   );
 };
-handler.command = handler.help = ["ytv2"];
-handler.category = ["downloader"];
-export default handler;
+export default {
+  command: ["ytv2"],
+  category: ["downloader"],
+  help: ["ytv2"],
+  handler,
+};

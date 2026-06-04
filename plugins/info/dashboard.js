@@ -1,4 +1,4 @@
-let handler = async (m, { conn }) => {
+const handler = async function (m, { conn }) {
   let stats = Object.entries(db.data.stats).map(([key, val]) => {
     let name = Array.isArray(plugins[key]?.help)
       ? plugins[key]?.help?.join(" , ")
@@ -30,9 +30,12 @@ let handler = async (m, { conn }) => {
     }
   );
 };
-handler.command = handler.help = ["dashboard", "totalhits"];
-handler.category = ["info"];
-export default handler;
+export default {
+  command: ["dashboard", "totalhits"],
+  category: ["info"],
+  help: ["dashboard", "totalhits"],
+  handler,
+};
 function formatTime(time) {
   const date = new Date(time);
   const month = getMonthName(date.getMonth());

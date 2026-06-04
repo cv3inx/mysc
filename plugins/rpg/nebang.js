@@ -1,5 +1,5 @@
 const timeout = 28800000;
-let handler = async (m, { conn, usedPrefix, text }) => {
+const handler = async function (m, { conn, usedPrefix, text }) {
   //      let timerand = `${Math.floor(Math.random() * 259200000)}`.trim()
   let time = global.db.data.users[m.sender].lastnebang + 28800000;
   if (new Date() - global.db.data.users[m.sender].lastnebang < 28800000)
@@ -17,16 +17,18 @@ let handler = async (m, { conn, usedPrefix, text }) => {
   global.db.data.users[m.sender].lastnebang = new Date() * 1;
   conn.reply(m.chat, `Selamat kamu mendapatkan : \n🪵Kayu\n+sebanyak: ${kayu}`, m);
 };
-handler.help = ["nebang"];
-handler.category = ["rpg"];
-handler.command = /^(nebang)/i;
-handler.group = true;
-handler.rpg = true;
-handler.fail = null;
-handler.limit = true;
-handler.exp = 0;
-handler.money = 0;
-export default handler;
+export default {
+  command: /^(nebang)/i,
+  category: ["rpg"],
+  limit: true,
+  isGroup: true,
+  rpg: true,
+  exp: 0,
+  fail: null,
+  help: ["nebang"],
+  money: 0,
+  handler,
+};
 function msToTime(duration) {
   var milliseconds = parseInt((duration % 1000) / 100),
     seconds = Math.floor((duration / 1000) % 60),

@@ -1,5 +1,5 @@
 import fetch from "node-fetch";
-let handler = async (m, { text }) => {
+const handler = async function (m, { text }) {
   if (!text) throw "Input Query";
   let res = await fetch(`http://registry.npmjs.com/-/v1/search?text=${text}`);
   let { objects } = await res.json();
@@ -9,8 +9,9 @@ let handler = async (m, { text }) => {
   }).join`\n\n`;
   m.reply(txt);
 };
-handler.help = ["npmsearch"];
-handler.category = ["tools"];
-handler.command = /^npm(js|search)?$/i;
-//maapin hyzer
-export default handler;
+export default {
+  command: /^npm(js|search)?$/i,
+  category: ["tools"],
+  help: ["npmsearch"],
+  handler,
+};

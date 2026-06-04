@@ -1,4 +1,4 @@
-let handler = async (m, { conn, usedPrefix, text, command }) => {
+const handler = async function (m, { conn, usedPrefix, text, command }) {
   let hash = text;
   if (m.quoted && m.quoted.fileSha256) hash = m.quoted.fileSha256.toString("hex");
   if (!hash) throw `Tidak ada hash`;
@@ -8,8 +8,10 @@ let handler = async (m, { conn, usedPrefix, text, command }) => {
   delete sticker[hash];
   m.reply(`Berhasil!`);
 };
-handler.help = ["cmd"].map((v) => "del" + v + " <teks>");
-handler.category = ["database", "premium"];
-handler.command = ["delcmd"];
-handler.premium = true;
-export default handler;
+export default {
+  command: ["delcmd"],
+  category: ["database", "premium"],
+  isPremium: true,
+  help: ["cmd"].map((v) => "del" + v + " <teks>"),
+  handler,
+};

@@ -1,5 +1,5 @@
 import fetch from "node-fetch";
-let handler = async (m, { conn }) => {
+const handler = async function (m, { conn }) {
   const q = [
     //tambahin sendiri saya ga pernah nontooon
     "japanese",
@@ -32,12 +32,15 @@ let handler = async (m, { conn }) => {
     throw `🚩 *Data Tidak Ditemukan*`;
   }
 };
-handler.help = handler.command = ["randombokep"];
-handler.category = ["internet"];
-handler.premium = true;
-handler.nsfw = true;
-handler.limit = 500;
-export default handler;
+export default {
+  command: ["randombokep"],
+  category: ["internet"],
+  limit: 500,
+  isPremium: true,
+  isNsfw: true,
+  help: ["randombokep"],
+  handler,
+};
 function getRandomResult(data) {
   const results = data.result;
   const randomIndex = Math.floor(Math.random() * results.length);

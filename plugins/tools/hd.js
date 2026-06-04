@@ -1,6 +1,6 @@
 import fetch from "node-fetch";
 import uploadImage from "../../lib/media/uploadImage.js";
-let handler = async (m, { conn, usedPrefix, command }) => {
+const handler = async function (m, { conn, usedPrefix, command }) {
   try {
     const q = m.quoted ? m.quoted : m;
     const mime = (q.msg || q).mimetype || q.mediaType || "";
@@ -67,8 +67,11 @@ let handler = async (m, { conn, usedPrefix, command }) => {
     throw `🚩 *Server Error*`;
   }
 };
-handler.command = handler.help = ["hd", "hd2", "hd3", "removebg", "nobg"];
-handler.category = ["tools"];
-handler.premium = false;
-handler.limit = false;
-export default handler;
+export default {
+  command: ["hd", "hd2", "hd3", "removebg", "nobg"],
+  category: ["tools"],
+  limit: false,
+  isPremium: false,
+  help: ["hd", "hd2", "hd3", "removebg", "nobg"],
+  handler,
+};

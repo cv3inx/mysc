@@ -1,5 +1,5 @@
 import fetch from "node-fetch";
-let handler = async (m, { conn, text, usedPrefix, command }) => {
+const handler = async function (m, { conn, text, usedPrefix, command }) {
   if (!text)
     throw `*Usage : ${usedPrefix + command} url*\n\nExample: ${usedPrefix + command} https://soundcloud.com/issabella-marchelina/sisa-rasa-mahalini-official-audio?utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing`;
   if (!(text.includes("http://") || text.includes("https://")))
@@ -31,7 +31,9 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
     m.reply(`Invalid Soundcloud URL / terjadi kesalahan.`);
   }
 };
-handler.help = ["soundcloud <url>"];
-handler.category = ["downloader"];
-handler.command = /^(s(ound)?cloud)$/i;
-export default handler;
+export default {
+  command: /^(s(ound)?cloud)$/i,
+  category: ["downloader"],
+  help: ["soundcloud <url>"],
+  handler,
+};

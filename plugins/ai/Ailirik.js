@@ -1,5 +1,5 @@
 import fetch from "node-fetch";
-let handler = async (m, { text, usedPrefix, command }) => {
+const handler = async function (m, { text, usedPrefix, command }) {
   if (!text) throw `Masukkan prompt lirik!\nContoh: ${usedPrefix + command} salahkah aku`;
   try {
     m.reply(`⏳ Tunggu sebentar, sedang membuat lirik...`);
@@ -22,10 +22,13 @@ let handler = async (m, { text, usedPrefix, command }) => {
     m.reply("❌ Terjadi kesalahan saat membuat lirik.");
   }
 };
-handler.command = handler.help = ["aimusiclyrics", "ailirik", "lyricsgen"];
-handler.category = ["ai"];
-handler.owner = false;
-handler.limit = true;
-handler.group = false;
-handler.private = false;
-export default handler;
+export default {
+  command: ["aimusiclyrics", "ailirik", "lyricsgen"],
+  category: ["ai"],
+  limit: true,
+  isOwner: false,
+  isGroup: false,
+  isPrivate: false,
+  help: ["aimusiclyrics", "ailirik", "lyricsgen"],
+  handler,
+};

@@ -16,15 +16,17 @@ const loadStoreDatabase = () => {
     setlist: {},
   };
 };
-const handler = async (message, { usedPrefix }) => {
+const handler = async function (message, { usedPrefix }) {
   const storeDatabase = loadStoreDatabase();
   storeDatabase.setlist = storeDatabase.setlist || {};
   const chatId = message.chat;
   const setlist = storeDatabase.setlist[chatId] || "Setlist belum diatur.";
   return message.reply(`Setlist untuk grup ini:\n\n${setlist}`);
 };
-handler.help = ["ceksetlist"];
-handler.category = ["store"];
-handler.command = /^ceksetlist$/i;
-handler.owner = true;
-export default handler;
+export default {
+  command: /^ceksetlist$/i,
+  category: ["store"],
+  isOwner: true,
+  help: ["ceksetlist"],
+  handler,
+};

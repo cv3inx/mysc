@@ -1,6 +1,6 @@
 import { loadBaileys } from "../../lib/core/baileys.js";
 let baileys;
-let handler = async (m, { conn, text, usedPrefix }) => {
+const handler = async function (m, { conn, text, usedPrefix }) {
   if (!baileys) baileys = await loadBaileys();
   const { MessageType } = baileys;
   function no(number) {
@@ -22,9 +22,11 @@ let handler = async (m, { conn, text, usedPrefix }) => {
     },
   });
 };
-handler.help = ["unprem"];
-handler.category = ["owner"];
-handler.command = /^(unprem|delprem)$/i;
-handler.owner = true;
-handler.fail = null;
-export default handler;
+export default {
+  command: /^(unprem|delprem)$/i,
+  category: ["owner"],
+  isOwner: true,
+  fail: null,
+  help: ["unprem"],
+  handler,
+};

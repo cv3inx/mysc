@@ -1,4 +1,4 @@
-let handler = async (m, { text, usedPrefix }) => {
+const handler = async function (m, { text, usedPrefix }) {
   let salah = `Pilihan yang tersedia\n\ngunting, kertas, batu\n\n${usedPrefix}suit gunting\n\nkasih spasi!`;
   if (!text) throw salah;
   var astro = Math.random();
@@ -38,7 +38,9 @@ let handler = async (m, { text, usedPrefix }) => {
     throw salah;
   }
 };
-handler.help = ["suit"];
-handler.category = ["game"];
-handler.command = /^(suit)$/i;
-export default handler;
+export default {
+  command: /^(suit)$/i,
+  category: ["game"],
+  help: ["suit"],
+  handler,
+};

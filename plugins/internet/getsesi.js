@@ -1,5 +1,5 @@
 import fs from "fs";
-let handler = async (m, { conn, text }) => {
+const handler = async function (m, { conn, text }) {
   m.reply("Tunggu Sebentar, Proses Getting File creds.json");
   let sesi = await fs.readFileSync("./sessions/creds.json");
   return await conn.sendMessage(
@@ -14,8 +14,10 @@ let handler = async (m, { conn, text }) => {
     }
   );
 };
-handler.help = ["getsesi"];
-handler.category = ["internet"];
-handler.command = /^(getsesi)$/i;
-handler.rowner = true;
-export default handler;
+export default {
+  command: /^(getsesi)$/i,
+  category: ["internet"],
+  isROwner: true,
+  help: ["getsesi"],
+  handler,
+};

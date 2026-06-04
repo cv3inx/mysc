@@ -1,4 +1,4 @@
-let handler = async (m, { conn, command, text }) => {
+const handler = async function (m, { conn, command, text }) {
   if (!text) throw `Siapa Yang *${command.replace("how", "").toUpperCase()}*`;
   conn.reply(
     m.chat,
@@ -16,27 +16,29 @@ ${command} *${text}*
       : {}
   );
 };
-handler.help = [
-  "gay",
-  "pintar",
-  "cantik",
-  "ganteng",
-  "gabut",
-  "gila",
-  "lesbi",
-  "stress",
-  "bucin",
-  "jones",
-  "sadboy",
-].map((v) => "how" + v + " siapa?");
-handler.category = ["kerang"];
-handler.command = /^how(gay|pintar|cantik|ganteng|gabut|gila|lesbi|stress?|bucin|jones|sadboy)/i;
-handler.owner = false;
-handler.mods = false;
-handler.premium = false;
-handler.group = false;
-handler.private = false;
-handler.admin = false;
-handler.botAdmin = false;
-handler.fail = null;
-export default handler;
+export default {
+  command: /^how(gay|pintar|cantik|ganteng|gabut|gila|lesbi|stress?|bucin|jones|sadboy)/i,
+  category: ["kerang"],
+  isPremium: false,
+  isOwner: false,
+  isMods: false,
+  isBotAdmin: false,
+  isAdmin: false,
+  isGroup: false,
+  isPrivate: false,
+  fail: null,
+  help: [
+    "gay",
+    "pintar",
+    "cantik",
+    "ganteng",
+    "gabut",
+    "gila",
+    "lesbi",
+    "stress",
+    "bucin",
+    "jones",
+    "sadboy",
+  ].map((v) => "how" + v + " siapa?"),
+  handler,
+};

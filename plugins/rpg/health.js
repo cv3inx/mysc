@@ -1,4 +1,4 @@
-let handler = async (m, { args, usedPrefix }) => {
+const handler = async function (m, { args, usedPrefix }) {
   let user = global.db.data.users[m.sender];
   if (user.healt >= 10000)
     return m.reply(
@@ -30,12 +30,14 @@ Sukses menggunakan *${count}* ramuan
 `.trim()
   );
 };
-handler.help = ["heal *jumlah*"];
-handler.category = ["rpg"];
-handler.command = /^(heal|use)$/i;
-handler.limit = true;
-handler.rpg = true;
-export default handler;
+export default {
+  command: /^(heal|use)$/i,
+  category: ["rpg"],
+  limit: true,
+  rpg: true,
+  help: ["heal *jumlah*"],
+  handler,
+};
 function isNumber(number) {
   if (!number) return number;
   number = parseInt(number);

@@ -1,5 +1,5 @@
 import axios from "axios";
-var handler = async (m, { conn }) => {
+const handler = async function (m, { conn }) {
   try {
     var response = await axios.get(api.url("/search/gempa"));
     var dataGempa = response.data.result.result;
@@ -10,8 +10,11 @@ var handler = async (m, { conn }) => {
     conn.reply(m.chat, "Terjadi kesalahan saat mengambil data gempa", m);
   }
 };
-handler.command = handler.help = ["infogempa", "gempa"];
-handler.category = ["info"];
-handler.premium = false;
-handler.limit = true;
-export default handler;
+export default {
+  command: ["infogempa", "gempa"],
+  category: ["info"],
+  limit: true,
+  isPremium: false,
+  help: ["infogempa", "gempa"],
+  handler,
+};

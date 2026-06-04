@@ -1,4 +1,4 @@
-let handler = async (m, { conn }) => {
+const handler = async function (m, { conn }) {
   let userId = m.sender;
   let user = global.db.data.users[userId];
   if (!user.guild) return conn.reply(m.chat, "Kamu belum tergabung dalam guild.", m);
@@ -26,8 +26,10 @@ Dibuat Pada: ${guild.createdAt}`;
     mentions: [guild.owner, ...guild.members],
   });
 };
-handler.help = ["myguild"];
-handler.category = ["rpgG"];
-handler.command = /^(myguild)$/i;
-handler.rpg = true;
-export default handler;
+export default {
+  command: /^(myguild)$/i,
+  category: ["rpgG"],
+  rpg: true,
+  help: ["myguild"],
+  handler,
+};

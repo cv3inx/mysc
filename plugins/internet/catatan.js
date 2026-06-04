@@ -1,4 +1,4 @@
-let handler = async (m, { conn, command, usedPrefix, text }) => {
+const handler = async function (m, { conn, command, usedPrefix, text }) {
   let fail = "format salah, example: " + usedPrefix + command + " Bot|1. Masak";
   global.db.data.users[m.sender].catatan = global.db.data.users[m.sender].catatan || [];
   let catatan = global.db.data.users[m.sender].catatan;
@@ -24,7 +24,9 @@ let handler = async (m, { conn, command, usedPrefix, text }) => {
     }
   );
 };
-handler.help = ["buatcatatan <title|isi>"];
-handler.category = ["internet"];
-handler.command = /^buatcatatan$/i;
-export default handler;
+export default {
+  command: /^buatcatatan$/i,
+  category: ["internet"],
+  help: ["buatcatatan <title|isi>"],
+  handler,
+};

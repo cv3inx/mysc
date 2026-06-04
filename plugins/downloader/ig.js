@@ -1,5 +1,5 @@
 import fetch from "node-fetch";
-let handler = async (m, { conn, args, usedPrefix, command }) => {
+const handler = async function (m, { conn, args, usedPrefix, command }) {
   if (!args[0])
     throw `*Contoh:* ${usedPrefix}${command} https://www.instagram.com/p/ByxKbUSnubS/?utm_source=ig_web_copy_link`;
   if (!args[0].match(/instagram/gi)) {
@@ -94,11 +94,13 @@ let handler = async (m, { conn, args, usedPrefix, command }) => {
     throw e;
   }
 };
-handler.help = ["instagram"].map((v) => v + " <url>");
-handler.category = ["downloader"];
-handler.command = /^(ig|instagram|igdl|instagramdl|igstory)$/i;
-handler.limit = true;
-export default handler;
+export default {
+  command: /^(ig|instagram|igdl|instagramdl|igstory)$/i,
+  category: ["downloader"],
+  limit: true,
+  help: ["instagram"].map((v) => v + " <url>"),
+  handler,
+};
 function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }

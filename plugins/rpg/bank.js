@@ -1,4 +1,4 @@
-let handler = async (m, { conn, args, usedPrefix, command }) => {
+const handler = async function (m, { conn, args, usedPrefix, command }) {
   let target = m.mentionedJid[0] || m.sender;
   let user = global.db.data.users[target];
   let name = user.name;
@@ -32,8 +32,10 @@ let handler = async (m, { conn, args, usedPrefix, command }) => {
     }
   );
 };
-handler.help = ["bank"];
-handler.category = ["rpg"];
-handler.command = /^bank$/;
-handler.rpg = true;
-export default handler;
+export default {
+  command: /^bank$/,
+  category: ["rpg"],
+  rpg: true,
+  help: ["bank"],
+  handler,
+};

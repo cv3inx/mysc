@@ -1,5 +1,5 @@
 import axios from "axios";
-let handler = async (m, { conn, text, usedPrefix, command }) => {
+const handler = async function (m, { conn, text, usedPrefix, command }) {
   if (!text) throw `*Example:* ${usedPrefix + command} hai`;
   conn.beta = conn.beta ? conn.beta : {};
   if (!conn.beta[m.sender]) {
@@ -70,7 +70,10 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
     throw Config.eror;
   }
 };
-handler.command = handler.help = ["ai", "openai", "chatgpt"];
-handler.category = ["tools"];
-handler.premium = false;
-export default handler;
+export default {
+  command: ["ai", "openai", "chatgpt"],
+  category: ["tools"],
+  isPremium: false,
+  help: ["ai", "openai", "chatgpt"],
+  handler,
+};

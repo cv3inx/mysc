@@ -1,5 +1,5 @@
 import fetch from "node-fetch";
-let handler = async (m, { text, usedPrefix, command }) => {
+const handler = async function (m, { text, usedPrefix, command }) {
   const ewalletList = ["gopay", "ovo", "shopeepay", "dana"];
   if (!text) {
     let list = ewalletList.map((e) => `• ${e}`).join("\n");
@@ -47,8 +47,10 @@ let handler = async (m, { text, usedPrefix, command }) => {
     throw Config.eror;
   }
 };
-handler.help = ["cekewallet"].map((v) => v + " nomor|ewallet");
-handler.category = ["tools"];
-handler.command = /^(cekewallet|cekwallet|saldoewallet)$/i;
-handler.limit = true;
-export default handler;
+export default {
+  command: /^(cekewallet|cekwallet|saldoewallet)$/i,
+  category: ["tools"],
+  limit: true,
+  help: ["cekewallet"].map((v) => v + " nomor|ewallet"),
+  handler,
+};

@@ -11,7 +11,7 @@ KAMIS, 28 NOVEMBER 2024 09:35
 */
 
 //wm https://whatsapp.com/channel/0029VaJYWMb7oQhareT7F40V
-let handler = async (m, { conn, args, command, participants }) => {
+const handler = async function (m, { conn, args, command, participants }) {
   if (!m.isGroup) throw "Perintah ini hanya bisa digunakan di grup!";
 
   //wm https://whatsapp.com/channel/0029VaJYWMb7oQhareT7F40V
@@ -86,10 +86,12 @@ let handler = async (m, { conn, args, command, participants }) => {
     });
   }
 };
-handler.help = ["jadiadmin @user <waktu>", "unadmin @user <waktu>", "kick2 @user <waktu>"];
-handler.command = /^(jadiadmin|unadmin|kick2)$/i;
-handler.category = ["group"];
-handler.group = true;
-handler.admin = true;
-handler.botAdmin = true;
-export default handler;
+export default {
+  command: /^(jadiadmin|unadmin|kick2)$/i,
+  category: ["group"],
+  isBotAdmin: true,
+  isAdmin: true,
+  isGroup: true,
+  help: ["jadiadmin @user <waktu>", "unadmin @user <waktu>", "kick2 @user <waktu>"],
+  handler,
+};

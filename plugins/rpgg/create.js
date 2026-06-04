@@ -1,7 +1,7 @@
 import fs from "fs";
 const dbPath = "./database.json"; // Path ke database file
 
-let handler = async (m, { conn, args }) => {
+const handler = async function (m, { conn, args }) {
   if (args.length < 1) return conn.reply(m.chat, "Contoh penggunaan: .createguild <nama_guild>", m);
   let userId = m.sender;
   let guildName = args.join(" ");
@@ -62,9 +62,11 @@ let handler = async (m, { conn, args }) => {
     conn.reply(m.chat, "Terjadi kesalahan saat membuat guild. Coba lagi.", m);
   }
 };
-handler.help = ["createguild <nama_guild>"];
-handler.category = ["rpgG"];
-handler.command = /^(createguild)$/i;
-handler.owner = false;
-handler.rpg = true;
-export default handler;
+export default {
+  command: /^(createguild)$/i,
+  category: ["rpgG"],
+  isOwner: false,
+  rpg: true,
+  help: ["createguild <nama_guild>"],
+  handler,
+};

@@ -1,4 +1,4 @@
-let handler = async (m, { conn }) => {
+const handler = async function (m, { conn }) {
   let user = global.db.data.users[m.sender];
 
   // Cek apakah pengguna adalah pemilik guild atau memiliki peran staff
@@ -17,11 +17,13 @@ let handler = async (m, { conn }) => {
   delete targetUser.guildRequest;
   conn.reply(m.chat, `Permintaan bergabung dari @${target.split("@")[0]} telah diterima.`, m);
 };
-handler.help = ["guildaccept @user"];
-handler.category = ["rpgG"];
-handler.command = /^(guildaccept)$/i;
-handler.rpg = true;
-export default handler;
+export default {
+  command: /^(guildaccept)$/i,
+  category: ["rpgG"],
+  rpg: true,
+  help: ["guildaccept @user"],
+  handler,
+};
 // Fungsi untuk mengecek apakah pengguna adalah pemilik guild
 function isGuildOwner(user) {
   // Implementasi logika untuk mengecek apakah user adalah pemilik guild

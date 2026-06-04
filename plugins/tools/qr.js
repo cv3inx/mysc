@@ -1,5 +1,5 @@
 import qrcode from "qrcode";
-let handler = async (m, { conn, text }) => {
+const handler = async function (m, { conn, text }) {
   if (!text) throw "teksnya mana?";
   conn.sendFile(
     m.chat,
@@ -11,10 +11,12 @@ let handler = async (m, { conn, text }) => {
     m
   );
 };
-handler.help = ["", "code"].map((v) => "qr" + v + " <teks>");
-handler.category = ["tools"];
-handler.command = /^qr(code)?$/i;
-handler.admin = false;
-handler.botAdmin = false;
-handler.fail = null;
-export default handler;
+export default {
+  command: /^qr(code)?$/i,
+  category: ["tools"],
+  isBotAdmin: false,
+  isAdmin: false,
+  fail: null,
+  help: ["", "code"].map((v) => "qr" + v + " <teks>"),
+  handler,
+};

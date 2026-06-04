@@ -1,6 +1,6 @@
 import fetch from "node-fetch";
 let regex = /(?:https|git)(?::\/\/|@)github\.com[\/:]([^\/:]+)\/(.+)/i;
-let handler = async (m, { args, usedPrefix, command }) => {
+const handler = async function (m, { args, usedPrefix, command }) {
   if (!args[0]) throw "link githubnya mana? contoh: https://github.com/BOTCAHX/RTXZY-MD";
   if (!regex.test(args[0])) throw "link salah!";
   let [, user, repo] = args[0].match(regex) || [];
@@ -28,8 +28,10 @@ let handler = async (m, { args, usedPrefix, command }) => {
     }
   );
 };
-handler.help = ["gitclone <url>"];
-handler.category = ["github"];
-handler.command = /gitclone/i;
-handler.limit = true;
-export default handler;
+export default {
+  command: /gitclone/i,
+  category: ["github"],
+  limit: true,
+  help: ["gitclone <url>"],
+  handler,
+};

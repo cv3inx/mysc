@@ -1,5 +1,5 @@
 import fetch from "node-fetch";
-var handler = async (m, { text, usedPrefix, command }) => {
+const handler = async function (m, { text, usedPrefix, command }) {
   if (!text) throw `Masukkan pertanyaan!\n\n*Contoh:* buatkan saya code express.js`;
   try {
     await m.reply(Config.wait);
@@ -15,7 +15,10 @@ var handler = async (m, { text, usedPrefix, command }) => {
     throw "Terjadi kesalahan dalam menjawab pertanyaan";
   }
 };
-handler.command = handler.help = ["blackbox", "blackboxai", "aicoding"];
-handler.category = ["tools"];
-handler.premium = false;
-export default handler;
+export default {
+  command: ["blackbox", "blackboxai", "aicoding"],
+  category: ["tools"],
+  isPremium: false,
+  help: ["blackbox", "blackboxai", "aicoding"],
+  handler,
+};

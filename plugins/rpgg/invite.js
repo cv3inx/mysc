@@ -1,4 +1,4 @@
-let handler = async (m, { conn, args }) => {
+const handler = async function (m, { conn, args }) {
   let userId = m.sender;
   let user = global.db.data.users[userId];
   let target = m.mentionedJid[0] || args[0];
@@ -22,8 +22,10 @@ let handler = async (m, { conn, args }) => {
     }
   );
 };
-handler.help = ["guildinvite <@user>"];
-handler.category = ["rpgG"];
-handler.command = /^(guildinvite)$/i;
-handler.rpg = true;
-export default handler;
+export default {
+  command: /^(guildinvite)$/i,
+  category: ["rpgG"],
+  rpg: true,
+  help: ["guildinvite <@user>"],
+  handler,
+};

@@ -1,5 +1,5 @@
 const cooldown = 0;
-let handler = async (m, { conn, usedPrefix, args, text }) => {
+const handler = async function (m, { conn, usedPrefix, args, text }) {
   if (!text) {
     return m.reply(
       `
@@ -77,13 +77,15 @@ Kamu sudah melakukan trading. Silakan tunggu selama *🕐${new Date(timers).toIS
   user.kerjasebelas = new Date().getTime();
   await global.db.write();
 };
-handler.help = ["trading"];
-handler.category = ["rpg"];
-handler.command = /^(trading)$/i;
-handler.cooldown = cooldown;
-handler.disabled = false;
-handler.rpg = true;
-export default handler;
+export default {
+  command: /^(trading)$/i,
+  category: ["rpg"],
+  rpg: true,
+  help: ["trading"],
+  cooldown: cooldown,
+  disabled: false,
+  handler,
+};
 function reward(user = {}, count, ewallet) {
   let rewards = {
     reward: {},

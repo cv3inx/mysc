@@ -1,5 +1,5 @@
 import fetch from "node-fetch";
-let handler = async (m, { conn, text, usedPrefix, command }) => {
+const handler = async function (m, { conn, text, usedPrefix, command }) {
   if (!text)
     throw `Masukkan kisah nabi yang ingin kamu cari!\n\ncontoh: ${usedPrefix + command} ISA`;
   try {
@@ -18,11 +18,13 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
     throw `Internal server eror!\n\nulangi lagi perintah dengan kisah lain!`;
   }
 };
-handler.help = ["kisahnabi"];
-handler.category = ["islamic"];
-handler.command = /^(kisahnabi)$/i;
-handler.group = true;
-export default handler;
+export default {
+  command: /^(kisahnabi)$/i,
+  category: ["islamic"],
+  isGroup: true,
+  help: ["kisahnabi"],
+  handler,
+};
 function pickRandom(list) {
   return list[Math.floor(list.length * Math.random())];
 }

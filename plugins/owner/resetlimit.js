@@ -1,15 +1,17 @@
-let handler = async (m, { conn, args }) => {
+const handler = async function (m, { conn, args }) {
   let list = Object.entries(global.db.data.users);
   let lim = !args || !args[0] ? 999 : isNumber(args[0]) ? parseInt(args[0]) : 10;
   lim = Math.max(1, lim);
   list.map(([user, data], i) => Number((data.limit = lim)));
   conn.reply(m.chat, `*Limit berhasil direset ${lim} / user*`, m);
 };
-handler.help = ["limit"].map((v) => "reset" + v);
-handler.category = ["owner"];
-handler.command = /^(resetlimit|risetlimit)$/i;
-handler.owner = true;
-export default handler;
+export default {
+  command: /^(resetlimit|risetlimit)$/i,
+  category: ["owner"],
+  isOwner: true,
+  help: ["limit"].map((v) => "reset" + v),
+  handler,
+};
 function isNumber(x = 0) {
   x = parseInt(x);
   return !isNaN(x) && typeof x == "number";

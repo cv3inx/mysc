@@ -59,7 +59,7 @@ async function checkAntilinkCh(m, { conn, isAdmin, isBotAdmin }) {
 
 // isi array ini dengan fungsi yang mau di tambah sebelum afk jalan
 let antiChecks = [checkAntiLink, checkAntilinkCh];
-let handler = async (m, { conn, text, isAdmin, isBotAdmin }) => {
+const handler = async function (m, { conn, text, isAdmin, isBotAdmin }) {
   for (let check of antiChecks) {
     if (
       await check(m, {
@@ -76,7 +76,9 @@ let handler = async (m, { conn, text, isAdmin, isBotAdmin }) => {
   m.reply(`@${m.sender.split`@`[0]} sekarang AFK ${text ? "\nDengan Alasan : " + text : "Tanpa Alasan"}
 `);
 };
-handler.help = ["afk [alasan]"];
-handler.category = ["main"];
-handler.command = /^afk$/i;
-export default handler;
+export default {
+  command: /^afk$/i,
+  category: ["main"],
+  help: ["afk [alasan]"],
+  handler,
+};

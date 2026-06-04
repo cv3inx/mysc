@@ -1,5 +1,5 @@
 import fetch from "node-fetch";
-let handler = async (m, { text, usedPrefix, command }) => {
+const handler = async function (m, { text, usedPrefix, command }) {
   if (!text) throw `Input Text Dan Karakter!\nExample: ${usedPrefix + command} hai Kirito|Kirito`;
   try {
     let [prompt, logic] = text.split("|");
@@ -17,10 +17,13 @@ let handler = async (m, { text, usedPrefix, command }) => {
     m.reply("Terjadi kesalahan saat menjalankan perintah.");
   }
 };
-handler.command = handler.help = ["c-ai", "character-ai"];
-handler.category = ["tools"];
-handler.owner = false;
-handler.limit = false;
-handler.group = false;
-handler.private = false;
-export default handler;
+export default {
+  command: ["c-ai", "character-ai"],
+  category: ["tools"],
+  limit: false,
+  isOwner: false,
+  isGroup: false,
+  isPrivate: false,
+  help: ["c-ai", "character-ai"],
+  handler,
+};

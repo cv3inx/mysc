@@ -1,6 +1,6 @@
 import axios from "axios";
 import moment from "moment-timezone";
-let handler = async (m, { conn, text, usedPrefix, command }) => {
+const handler = async function (m, { conn, text, usedPrefix, command }) {
   if (!text)
     throw `Masukkan username Roblox yang ingin dicari.\n\n*Contoh:*\n${usedPrefix + command} betabotzz`;
   try {
@@ -55,8 +55,10 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
     m.reply(error.message || "Terjadi kesalahan saat mengambil data.");
   }
 };
-handler.help = ["stalkroblox <username>"];
-handler.category = ["tools", "stalk"];
-handler.command = /^(roblox|stalkroblox|rbx)$/i;
-handler.limit = true;
-export default handler;
+export default {
+  command: /^(roblox|stalkroblox|rbx)$/i,
+  category: ["tools", "stalk"],
+  limit: true,
+  help: ["stalkroblox <username>"],
+  handler,
+};

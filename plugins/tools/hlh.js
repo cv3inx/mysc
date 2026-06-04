@@ -1,4 +1,4 @@
-let handler = async (m, { command, text }) => {
+const handler = async function (m, { command, text }) {
   let ter = command[1].toLowerCase();
   let txt = m.quoted
     ? m.quoted.text
@@ -11,7 +11,9 @@ let handler = async (m, { command, text }) => {
       : m.text;
   await m.reply(txt.replace(/[aiueo]/g, ter).replace(/[AIUEO]/g, ter.toUpperCase()));
 };
-handler.help = [..."aiueo"].map((v) => `h${v}l${v}h <teks>`);
-handler.category = ["tools"];
-handler.command = /^h([aiueo])l\1h/i;
-export default handler;
+export default {
+  command: /^h([aiueo])l\1h/i,
+  category: ["tools"],
+  help: [..."aiueo"].map((v) => `h${v}l${v}h <teks>`),
+  handler,
+};

@@ -1,7 +1,7 @@
 import cp from "child_process";
 import { promisify } from "util";
 let exec = promisify(cp.exec).bind(cp);
-let handler = async (m, { conn }) => {
+const handler = async function (m, { conn }) {
   await conn.reply(m.chat, `Please Wait`, m);
   let o;
   try {
@@ -14,8 +14,10 @@ let handler = async (m, { conn }) => {
     if (stderr.trim()) m.reply(stderr);
   }
 };
-handler.help = ["disk"];
-handler.category = ["info"];
-handler.command = /^(disk)$/i;
-handler.premium = false;
-export default handler;
+export default {
+  command: /^(disk)$/i,
+  category: ["info"],
+  isPremium: false,
+  help: ["disk"],
+  handler,
+};

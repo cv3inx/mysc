@@ -1,5 +1,5 @@
 import fetch from "node-fetch";
-let handler = async (m, { text, usedPrefix, command }) => {
+const handler = async function (m, { text, usedPrefix, command }) {
   if (!text)
     throw `Penggunaan:\n${usedPrefix + command} <nama daerah>\n\nContoh:\n${usedPrefix + command} Cilacap`;
   try {
@@ -24,7 +24,9 @@ let handler = async (m, { text, usedPrefix, command }) => {
     m.reply("Terjadi error saat mencari kode pos, silakan coba lagi nanti");
   }
 };
-handler.help = ["kodepos"];
-handler.category = ["internet"];
-handler.command = /^(kodepos)$/i;
-export default handler;
+export default {
+  command: /^(kodepos)$/i,
+  category: ["internet"],
+  help: ["kodepos"],
+  handler,
+};

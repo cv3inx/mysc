@@ -2,7 +2,7 @@ import fs from "fs";
 import path from "path";
 let timeout = 100000;
 let poin = 10000;
-let handler = async (m, { conn, usedPrefix }) => {
+const handler = async function (m, { conn, usedPrefix }) {
   conn.tebakislami = conn.tebakislami ? conn.tebakislami : {};
   let id = m.chat;
   if (id in conn.tebakislami) {
@@ -42,9 +42,11 @@ ${options}
     }, timeout),
   ];
 };
-handler.help = ["tebakislami"];
-handler.category = ["game"];
-handler.command = /^tebakislami/i;
-handler.register = false;
-handler.group = true;
-export default handler;
+export default {
+  command: /^tebakislami/i,
+  category: ["game"],
+  isGroup: true,
+  register: false,
+  help: ["tebakislami"],
+  handler,
+};

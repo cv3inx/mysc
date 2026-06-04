@@ -5,7 +5,7 @@ function clockString(ms) {
   let s = Math.floor(ms / 1000) % 60;
   return [h, m, s].map((v) => v.toString().padStart(2, "0")).join(":");
 }
-let handler = async (m, { conn, text }) => {
+const handler = async function (m, { conn, text }) {
   try {
     let user = global.db.data.users[m.sender];
 
@@ -73,11 +73,13 @@ let handler = async (m, { conn, text }) => {
     conn.reply(m.chat, "Error", m);
   }
 };
-handler.help = ["berlatih <atribut>"];
-handler.category = ["rpg"];
-handler.command = /^berlatih$/i;
-handler.limit = true;
-handler.group = true;
-handler.rpg = true;
-handler.fail = null;
-export default handler;
+export default {
+  command: /^berlatih$/i,
+  category: ["rpg"],
+  limit: true,
+  isGroup: true,
+  rpg: true,
+  fail: null,
+  help: ["berlatih <atribut>"],
+  handler,
+};

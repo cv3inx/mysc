@@ -1,5 +1,5 @@
 import fetch from "node-fetch";
-let handler = async (m, { usedPrefix, command, text }) => {
+const handler = async function (m, { usedPrefix, command, text }) {
   try {
     if (command === "growgarden" && !text) {
       m.reply(
@@ -73,7 +73,9 @@ let handler = async (m, { usedPrefix, command, text }) => {
     throw Config.eror;
   }
 };
-handler.command = ["growgarden"];
-handler.category = ["internet"];
-handler.limit = true;
-export default handler;
+export default {
+  command: ["growgarden"],
+  category: ["internet"],
+  limit: true,
+  handler,
+};

@@ -1,7 +1,7 @@
 import fetch from "node-fetch";
 let timeout = 100000;
 let poin = 10000;
-let handler = async (m, { conn, command, usedPrefix }) => {
+const handler = async function (m, { conn, command, usedPrefix }) {
   conn.tebaklagu = conn.tebaklagu ? conn.tebaklagu : {};
   let id = m.chat;
   if (id in conn.tebaklagu) {
@@ -36,8 +36,10 @@ Penyanyi: ${json.artis}
   ];
   await conn.sendFile(m.chat, json.lagu, "tebaklagu.mp3", "", conn.tebaklagu[id][0]);
 };
-handler.help = ["tebaklagu"];
-handler.category = ["game"];
-handler.command = /^tebaklagu/i;
-handler.limit = true;
-export default handler;
+export default {
+  command: /^tebaklagu/i,
+  category: ["game"],
+  limit: true,
+  help: ["tebaklagu"],
+  handler,
+};

@@ -1,5 +1,5 @@
 import fetch from "node-fetch";
-let handler = async (m, { conn, args, usedPrefix, command }) => {
+const handler = async function (m, { conn, args, usedPrefix, command }) {
   if (!args[0]) {
     throw `Masukkan URL!\n\nContoh:\n${usedPrefix}${command} https://pin.it/4CVodSq`;
   }
@@ -36,9 +36,11 @@ let handler = async (m, { conn, args, usedPrefix, command }) => {
     throw `Terjadi kesalahan! Pastikan URL yang diberikan valid atau coba lagi nanti.`;
   }
 };
-handler.help = ["pindl"];
-handler.command = /^(pindl|pindownload)$/i;
-handler.category = ["downloader"];
-handler.limit = true;
-handler.premium = false;
-export default handler;
+export default {
+  command: /^(pindl|pindownload)$/i,
+  category: ["downloader"],
+  limit: true,
+  isPremium: false,
+  help: ["pindl"],
+  handler,
+};

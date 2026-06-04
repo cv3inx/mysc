@@ -1,4 +1,4 @@
-let handler = async (m, { conn, isOwner, text }) => {
+const handler = async function (m, { conn, isOwner, text }) {
   if (!text)
     throw "Masukkan user/id group yang ingin di ban\n\nExample: .ban 6282361160044 atau .ban 2837372829@g.us";
   let who;
@@ -29,8 +29,10 @@ let handler = async (m, { conn, isOwner, text }) => {
     throw `nomor tidak ada didatabase!`;
   }
 };
-handler.help = ["ban"];
-handler.category = ["owner"];
-handler.command = /^ban(chat)?$/i;
-handler.owner = true;
-export default handler;
+export default {
+  command: /^ban(chat)?$/i,
+  category: ["owner"],
+  isOwner: true,
+  help: ["ban"],
+  handler,
+};

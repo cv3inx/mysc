@@ -1,6 +1,6 @@
 import fetch from "node-fetch";
 import uploader from "../../lib/media/uploadImage.js";
-let handler = async (m, { conn, command, usedPrefix }) => {
+const handler = async function (m, { conn, command, usedPrefix }) {
   let q = m.quoted ? m.quoted : m;
   let mime = (q.msg || q).mimetype || q.mediaType || "";
   if (/image/g.test(mime) && !/webp/g.test(mime)) {
@@ -30,9 +30,11 @@ let handler = async (m, { conn, command, usedPrefix }) => {
     throw `Reply image with command ${usedPrefix + command}`;
   }
 };
-handler.help = ["nsfwdetector"];
-handler.category = ["tools"];
-handler.command = /^(nsfwdetector|nsfwdetecd)$/i;
-handler.limit = 1;
-handler.group = true;
-export default handler;
+export default {
+  command: /^(nsfwdetector|nsfwdetecd)$/i,
+  category: ["tools"],
+  limit: 1,
+  isGroup: true,
+  help: ["nsfwdetector"],
+  handler,
+};

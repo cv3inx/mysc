@@ -1,4 +1,4 @@
-let handler = async (m, { conn, text, usedPrefix, command }) => {
+const handler = async function (m, { conn, text, usedPrefix, command }) {
   db.data.sticker = db.data.sticker || {};
   if (!m.quoted) throw `Balas stiker dengan perintah *${usedPrefix + command} ${usedPrefix}afk*`;
   if (!m.quoted.fileSha256) throw "SHA256 Hash Missing";
@@ -17,9 +17,11 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
   };
   m.reply(`✅ Berhasil mengaitkan perintah *${text}* ke stiker ini!`);
 };
-handler.help = ["cmd"].map((v) => "set" + v + " <teks>");
-handler.category = ["database", "premium"];
-handler.command = ["setcmd"];
-handler.premium = true;
-handler.fail = null;
-export default handler;
+export default {
+  command: ["setcmd"],
+  category: ["database", "premium"],
+  isPremium: true,
+  fail: null,
+  help: ["cmd"].map((v) => "set" + v + " <teks>"),
+  handler,
+};

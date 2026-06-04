@@ -1,5 +1,5 @@
 import TicTacToe from "../../lib/games/tictactoe.js";
-let handler = async (m, { conn, usedPrefix, command, text }) => {
+const handler = async function (m, { conn, usedPrefix, command, text }) {
   conn.game = conn.game ? conn.game : {};
   if (
     Object.values(conn.game).find(
@@ -71,7 +71,9 @@ ${usedPrefix}${command} ${text}`
     conn.game[room.id] = room;
   }
 };
-handler.help = ["tictactoe", "ttt"].map((v) => v + " [custom room name]");
-handler.category = ["game"];
-handler.command = /^(tictactoe|t{3})$/;
-export default handler;
+export default {
+  command: /^(tictactoe|t{3})$/,
+  category: ["game"],
+  help: ["tictactoe", "ttt"].map((v) => v + " [custom room name]"),
+  handler,
+};

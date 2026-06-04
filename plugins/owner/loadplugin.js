@@ -6,7 +6,7 @@ const pluginFilter = (file) => file.endsWith(".js");
 
 // Pastikan global.plugins sudah didefinisikan
 global.plugins = global.plugins || {};
-const handler = async (m) => {
+const handler = async function (m) {
   let loaded = 0;
   let failed = [];
   for (let filename of readdirSync(pluginFolder).filter(pluginFilter)) {
@@ -33,8 +33,10 @@ const handler = async (m) => {
   }
   m.reply(reply);
 };
-handler.help = ["loadplugin"];
-handler.category = ["owner"];
-handler.command = /^loadplug(in)?$/i;
-handler.owner = true;
-export default handler;
+export default {
+  command: /^loadplug(in)?$/i,
+  category: ["owner"],
+  isOwner: true,
+  help: ["loadplugin"],
+  handler,
+};

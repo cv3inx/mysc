@@ -1,4 +1,4 @@
-let handler = async (m, { conn, args, usedPrefix }) => {
+const handler = async function (m, { conn, args, usedPrefix }) {
   try {
     global.DATABASE.data.users[m.sender].lastngepet =
       global.db.data.users[m.sender].lastngepet || 0;
@@ -74,14 +74,16 @@ let handler = async (m, { conn, args, usedPrefix }) => {
     throw `${e}`;
   }
 };
-handler.help = ["ngepet"];
-handler.category = ["rpg"];
-handler.command = /^(ngepet|ngefet)$/i;
-handler.premium = true;
-handler.group = true;
-handler.rpg = true;
-handler.fail = null;
-export default handler;
+export default {
+  command: /^(ngepet|ngefet)$/i,
+  category: ["rpg"],
+  isPremium: true,
+  isGroup: true,
+  rpg: true,
+  fail: null,
+  help: ["ngepet"],
+  handler,
+};
 function pickRandom(list) {
   return list[Math.floor(Math.random() * list.length)];
 }

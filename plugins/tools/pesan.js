@@ -1,4 +1,4 @@
-let handler = async (m, { conn, text, usedPrefix }) => {
+const handler = async function (m, { conn, text, usedPrefix }) {
   let [number, pesan] = text.split`|`;
   if (!number)
     return conn.reply(
@@ -21,14 +21,15 @@ let handler = async (m, { conn, text, usedPrefix }) => {
   let logs = `[ ✔️ ] Berhasil mengirim pesan wa ke nomor wa.me/${korban}`;
   conn.reply(m.chat, logs, m);
 };
-handler.command = /^(pesan|chat)$/i;
-handler.rowner = false;
-handler.limit = false;
-handler.premium = false;
-handler.group = false;
-handler.private = false;
-handler.admin = false;
-handler.botAdmin = false;
-handler.fail = null;
-handler.limit = false;
-export default handler;
+export default {
+  command: /^(pesan|chat)$/i,
+  limit: false,
+  isPremium: false,
+  isROwner: false,
+  isBotAdmin: false,
+  isAdmin: false,
+  isGroup: false,
+  isPrivate: false,
+  fail: null,
+  handler,
+};

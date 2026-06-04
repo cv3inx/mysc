@@ -20,7 +20,7 @@ const Hbb = 15000;
 const Hub = 15000;
 const Hpb = 200000;
 const Hkb = 20000;
-let handler = async (m, { conn, command, args, usedPrefix, DevMode }) => {
+const handler = async function (m, { conn, command, args, usedPrefix, DevMode }) {
   if (!baileys) baileys = await loadBaileys();
   const { MessageType } = baileys;
   const _armor = global.db.data.users[m.sender].armor;
@@ -891,8 +891,10 @@ let handler = async (m, { conn, command, args, usedPrefix, DevMode }) => {
     }
   }
 };
-handler.help = ["resto *<beli> <args>*"];
-handler.category = ["rpg"];
-handler.command = /^(resto|beli)$/i;
-handler.rpg = true;
-export default handler;
+export default {
+  command: /^(resto|beli)$/i,
+  category: ["rpg"],
+  rpg: true,
+  help: ["resto *<beli> <args>*"],
+  handler,
+};

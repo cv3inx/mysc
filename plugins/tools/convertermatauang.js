@@ -1,5 +1,5 @@
 import fetch from "node-fetch";
-let handler = async (m, { text, usedPrefix, command }) => {
+const handler = async function (m, { text, usedPrefix, command }) {
   if (!text) throw `*Contoh:* ${usedPrefix + command} cny|to|idr|10000`;
   let parts = text.split("|").map((v) => v.trim().toLowerCase());
   if (parts.length !== 4 || parts[1] !== "to") {
@@ -36,7 +36,10 @@ let handler = async (m, { text, usedPrefix, command }) => {
     throw "Terjadi kesalahan saat mengonversi.";
   }
 };
-handler.command = handler.help = ["matauang", "convertuang", "konversiuang"];
-handler.category = ["tools"];
-handler.limit = true;
-export default handler;
+export default {
+  command: ["matauang", "convertuang", "konversiuang"],
+  category: ["tools"],
+  limit: true,
+  help: ["matauang", "convertuang", "konversiuang"],
+  handler,
+};

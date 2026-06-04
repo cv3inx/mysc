@@ -1,4 +1,7 @@
-let handler = async (m, { conn, usedPrefix, command, args, isOwner, isAdmin, isROwner }) => {
+const handler = async function (
+  m,
+  { conn, usedPrefix, command, args, isOwner, isAdmin, isROwner }
+) {
   let isEnable = /true|enable|(turn)?on|1/i.test(command);
   let chat = global.db.data.chats[m.chat];
   let user = global.db.data.users[m.sender];
@@ -397,7 +400,9 @@ ${usedPrefix}disable welcome
 `.trim()
   );
 };
-handler.help = ["en", "dis"].map((v) => v + "able <option>");
-handler.category = ["group", "owner"];
-handler.command = /^((en|dis)able|(tru|fals)e|(turn)?o(n|ff))$/i;
-export default handler;
+export default {
+  command: /^((en|dis)able|(tru|fals)e|(turn)?o(n|ff))$/i,
+  category: ["group", "owner"],
+  help: ["en", "dis"].map((v) => v + "able <option>"),
+  handler,
+};

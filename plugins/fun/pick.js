@@ -1,4 +1,4 @@
-let handler = async (m, { text, args, participants, command }) => {
+const handler = async function (m, { text, args, participants, command }) {
   if ((args[0] < 0, args.length < 2)) throw "Example: #pick 15 gay";
   let users = participants.map((u) => u.jid);
   m.reply(`*🎉 Kamu Ter${command} sebagai ${text.replace(args, "").trimStart()}*
@@ -8,7 +8,9 @@ ${new Array(Math.min(users.length, args[0])).fill().map(() => {
   return `@${users.splice(index, 1)}`;
 }).join`\n`.replace(/@s.whatsapp.net/g, "")}`);
 };
-handler.help = ["pick <jumlah> <teks>"];
-handler.category = ["fun"];
-handler.command = /^pick/i;
-export default handler;
+export default {
+  command: /^pick/i,
+  category: ["fun"],
+  help: ["pick <jumlah> <teks>"],
+  handler,
+};

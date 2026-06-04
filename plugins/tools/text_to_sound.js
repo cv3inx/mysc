@@ -1,5 +1,5 @@
 import axios from "axios";
-let handler = async (m, { conn, text, usedPrefix, command }) => {
+const handler = async function (m, { conn, text, usedPrefix, command }) {
   if (!text) throw `Masukan Text!\n\ncontoh:\n${usedPrefix + command} YHAHAH WAHYU`;
   m.reply(Config.wait);
   if (command == "texttorusia") {
@@ -143,25 +143,39 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
   //     // caption: caption
   // }, { quoted: m });
 };
-handler.command = handler.help = [
-  "texttorusia",
-  "texttoindo",
-  "texttoeng",
-  "texttojp",
-  "texttofr",
-  "texttopny",
-  "texttomy",
-  "texttojrmn",
-  "texttoitly",
-  "texttokr",
-  "texttothai",
-  "texttoindia",
-];
-// handler.help = ['texttorusia'];
-// handler.command = /^(texttorusia)$/i
-handler.category = ["tools"];
-handler.limit = true;
-handler.group = true;
-handler.fail = null;
-handler.private = false;
-export default handler;
+export default {
+  command: [
+    "texttorusia",
+    "texttoindo",
+    "texttoeng",
+    "texttojp",
+    "texttofr",
+    "texttopny",
+    "texttomy",
+    "texttojrmn",
+    "texttoitly",
+    "texttokr",
+    "texttothai",
+    "texttoindia",
+  ],
+  category: ["tools"],
+  limit: true,
+  isGroup: true,
+  isPrivate: false,
+  fail: null,
+  help: [
+    "texttorusia",
+    "texttoindo",
+    "texttoeng",
+    "texttojp",
+    "texttofr",
+    "texttopny",
+    "texttomy",
+    "texttojrmn",
+    "texttoitly",
+    "texttokr",
+    "texttothai",
+    "texttoindia",
+  ],
+  handler,
+};

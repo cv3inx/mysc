@@ -1,12 +1,14 @@
 let linkRegex = /chat.whatsapp.com\/([0-9A-Za-z]{20,24})/i;
-let handler = async (m, { conn, text }) => {
+const handler = async function (m, { conn, text }) {
   let [_, code] = text.match(linkRegex) || [];
   if (!code) throw "Link invalid";
   let res = await conn.groupAcceptInvite(code);
   m.reply(`Berhasil join grup ${res.gid}`);
 };
-handler.help = ["join <chat.whatsapp.com>"];
-handler.category = ["tools"];
-handler.command = /^join$/i;
-handler.premium = true;
-export default handler;
+export default {
+  command: /^join$/i,
+  category: ["tools"],
+  isPremium: true,
+  help: ["join <chat.whatsapp.com>"],
+  handler,
+};

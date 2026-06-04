@@ -1,5 +1,5 @@
 // let pajak = 0.02
-let handler = async (m, { conn, text, usedPrefix, command }) => {
+const handler = async function (m, { conn, text, usedPrefix, command }) {
   let dapat = Math.floor(Math.random() * 100000);
   let healtu = Math.floor(Math.random() * 100);
   let nomors = m.sender;
@@ -31,13 +31,15 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
       m
     );
 };
-handler.help = ["membunuh *@user*"];
-handler.category = ["rpg"];
-handler.command = /^membunuh$/;
-handler.limit = true;
-handler.group = true;
-handler.rpg = true;
-export default handler;
+export default {
+  command: /^membunuh$/,
+  category: ["rpg"],
+  limit: true,
+  isGroup: true,
+  rpg: true,
+  help: ["membunuh *@user*"],
+  handler,
+};
 function pickRandom(list) {
   return list[Math.floor(Math.random() * list.length)];
 }

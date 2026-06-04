@@ -1,5 +1,5 @@
 import axios from "axios";
-let handler = async (m, { conn, text, usedPrefix, command }) => {
+const handler = async function (m, { conn, text, usedPrefix, command }) {
   let quoteText = text || (m.quoted ? m.quoted.text : "");
   if (!quoteText) {
     throw `Masukkan teks atau reply sebuah pesan.\n\n*Contoh:*\n${usedPrefix + command} Kata-kata mutiara`;
@@ -18,7 +18,9 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
     m.reply("Gagal membuat gambar quote. Silakan coba lagi nanti.");
   }
 };
-handler.help = ["iqc <teks>"];
-handler.category = ["maker", "tools"];
-handler.command = /^(iqc|imagequote)$/i;
-export default handler;
+export default {
+  command: /^(iqc|imagequote)$/i,
+  category: ["maker", "tools"],
+  help: ["iqc <teks>"],
+  handler,
+};

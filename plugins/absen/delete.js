@@ -1,4 +1,4 @@
-let handler = async (m, { conn, usedPrefix }) => {
+const handler = async function (m, { conn, usedPrefix }) {
   let id = m.chat;
   conn.absen = conn.absen ? conn.absen : {};
   if (!(id in conn.absen))
@@ -6,9 +6,11 @@ let handler = async (m, { conn, usedPrefix }) => {
   delete conn.absen[id];
   m.reply(`Done!`);
 };
-handler.help = ["hapusabsen"];
-handler.category = ["absen"];
-handler.command = /^(delete|hapus)absen$/i;
-handler.group = true;
-handler.admin = true;
-export default handler;
+export default {
+  command: /^(delete|hapus)absen$/i,
+  category: ["absen"],
+  isAdmin: true,
+  isGroup: true,
+  help: ["hapusabsen"],
+  handler,
+};

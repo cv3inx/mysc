@@ -1,5 +1,5 @@
 import __imp_crypto_57 from "crypto";
-let handler = async (m, { conn, text }) => {
+const handler = async function (m, { conn, text }) {
   let groups = Object.entries(conn.chats)
     .filter(
       ([jid, chat]) =>
@@ -28,11 +28,13 @@ let handler = async (m, { conn, text }) => {
       .catch((_) => _);
   m.reply("Selesai Broadcast All Group :)");
 };
-handler.help = ["broadcastgroup", "bcgc"].map((v) => v + " <teks>");
-handler.category = ["owner"];
-handler.command = /^(broadcast|bc)(group|grup|gc)$/i;
-handler.owner = true;
-export default handler;
+export default {
+  command: /^(broadcast|bc)(group|grup|gc)$/i,
+  category: ["owner"],
+  isOwner: true,
+  help: ["broadcastgroup", "bcgc"].map((v) => v + " <teks>"),
+  handler,
+};
 const more = String.fromCharCode(8206);
 const readMore = more.repeat(4001);
 const randomID = (length) =>

@@ -1,7 +1,7 @@
 import uploadFile from "../../lib/media/uploadFile.js";
 import uploadImage from "../../lib/media/uploadImage.js";
 import fetch from "node-fetch";
-let handler = async (m, { conn, text, usedPrefix, command }) => {
+const handler = async function (m, { conn, text, usedPrefix, command }) {
   let q = m.quoted ? m.quoted : m;
   let mime = (q.msg || q).mimetype || "";
   if (!text) throw `Example ${usedPrefix} ${command} lann`;
@@ -34,7 +34,9 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
     throw `Gagal! Balas gambar/video dengan caption *${usedPrefix} ${command}*`;
   }
 };
-handler.help = ["wm", "watermark"];
-handler.category = ["sticker"];
-handler.command = /^wm|watermark?$/i;
-export default handler;
+export default {
+  command: /^wm|watermark?$/i,
+  category: ["sticker"],
+  help: ["wm", "watermark"],
+  handler,
+};

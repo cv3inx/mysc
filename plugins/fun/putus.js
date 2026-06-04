@@ -1,4 +1,4 @@
-let handler = async (m, { conn }) => {
+const handler = async function (m, { conn }) {
   let user = global.db.data.users[m.sender];
   if (!user.pasangan || user.pasangan === "") {
     return conn.reply(m.chat, "Kamu sedang jomblo, gak ada yang perlu diputusin", m);
@@ -11,8 +11,10 @@ let handler = async (m, { conn }) => {
     mentions: [ex],
   });
 };
-handler.help = ["putus"];
-handler.category = ["fun"];
-handler.command = /^(putus)$/i;
-handler.group = true;
-export default handler;
+export default {
+  command: /^(putus)$/i,
+  category: ["fun"],
+  isGroup: true,
+  help: ["putus"],
+  handler,
+};

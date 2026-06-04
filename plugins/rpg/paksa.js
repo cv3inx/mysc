@@ -1,4 +1,4 @@
-let handler = async (m, { conn }) => {
+const handler = async function (m, { conn }) {
   let __timers = new Date() - (global.db.data.users[m.sender].lastngewe || 0);
   let _timers = 7200000 - __timers; // 2 jam dalam milidetik
   let timers = _timers >= 0 ? clockString(_timers) : "waktu sudah habis";
@@ -70,13 +70,15 @@ let handler = async (m, { conn }) => {
     user.lastngewe = new Date() * 1;
   } else m.reply(`Silakan Menunggu Selama ${timers} lagi untuk melakukan *Ewe-paksa* kembali`);
 };
-handler.help = ["ewe-paksa @tag"];
-handler.category = ["rpg"];
-handler.command = /^(ewe-paksa)$/i;
-handler.register = true;
-handler.group = true;
-handler.rpg = true;
-export default handler;
+export default {
+  command: /^(ewe-paksa)$/i,
+  category: ["rpg"],
+  isGroup: true,
+  register: true,
+  rpg: true,
+  help: ["ewe-paksa @tag"],
+  handler,
+};
 function clockString(ms) {
   let h = Math.floor(ms / 3600000);
   let m = Math.floor(ms / 60000) % 60;

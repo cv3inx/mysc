@@ -7,7 +7,7 @@ jangan lupa follow github admin = danaputra133
 
 let isAutoResetEnabled = false;
 let autoResetTimeout = null;
-let handler = async (m, { conn, args, command }) => {
+const handler = async function (m, { conn, args, command }) {
   let lim = 10;
   if (args.length === 0) {
     return conn.reply(
@@ -65,8 +65,10 @@ function cancelScheduledReset() {
     autoResetTimeout = null;
   }
 }
-handler.help = ["resetauto"].map((v) => "on/off" + v);
-handler.category = ["owner"];
-handler.command = /^(resetauto|rli)$/i;
-handler.owner = true;
-export default handler;
+export default {
+  command: /^(resetauto|rli)$/i,
+  category: ["owner"],
+  isOwner: true,
+  help: ["resetauto"].map((v) => "on/off" + v),
+  handler,
+};

@@ -1,4 +1,4 @@
-let handler = async (m, { conn, args, usedPrefix }) => {
+const handler = async function (m, { conn, args, usedPrefix }) {
   let info = `
 乂 List Pet:
 🐈 • kucing
@@ -208,12 +208,14 @@ let handler = async (m, { conn, args, usedPrefix }) => {
       return m.reply(info);
   }
 };
-handler.help = ["feed"];
-handler.category = ["rpg"];
-handler.command = /^(feed(ing)?)$/i;
-handler.register = true;
-handler.rpg = true;
-export default handler;
+export default {
+  command: /^(feed(ing)?)$/i,
+  category: ["rpg"],
+  register: true,
+  rpg: true,
+  help: ["feed"],
+  handler,
+};
 function clockString(ms) {
   let h = isNaN(ms) ? "--" : Math.floor(ms / 3600000);
   let m = isNaN(ms) ? "--" : Math.floor(ms / 60000) % 60;

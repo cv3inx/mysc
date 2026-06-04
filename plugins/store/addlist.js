@@ -20,7 +20,7 @@ const loadStoreDatabase = () => {
 const saveStoreDatabase = (data) => {
   fs.writeFileSync(storeDatabaseFilePath, JSON.stringify(data, null, 2));
 };
-const handler = async (message, { text, isOwner, usedPrefix }) => {
+const handler = async function (message, { text, isOwner, usedPrefix }) {
   if (!isOwner) throw `Hanya owner yang dapat menambahkan item ke store.`;
   if (!text.includes("|"))
     throw `Format tidak valid. Contoh: *${usedPrefix}addlist Starter 1 | RAM 1GB, DISK 1.5GB, CPU 50% — Rp7.000*`;
@@ -39,8 +39,10 @@ const handler = async (message, { text, isOwner, usedPrefix }) => {
   saveStoreDatabase(storeDatabase);
   return message.reply(`Berhasil menambahkan *${key}* ke daftar store!`);
 };
-handler.help = ["addlist"];
-handler.category = ["store"];
-handler.command = /^addlist$/i;
-handler.owner = false;
-export default handler;
+export default {
+  command: /^addlist$/i,
+  category: ["store"],
+  isOwner: false,
+  help: ["addlist"],
+  handler,
+};

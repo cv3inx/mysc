@@ -1,4 +1,4 @@
-let handler = async (m, { conn, text, isROwner, isOwner }) => {
+const handler = async function (m, { conn, text, isROwner, isOwner }) {
   if (text) {
     if (isROwner) global.conn.welcome = text;
     else if (isOwner) conn.welcome = text;
@@ -8,8 +8,10 @@ let handler = async (m, { conn, text, isROwner, isOwner }) => {
     );
   } else throw "Teksnya mana?";
 };
-handler.help = ["setwelcome <teks>"];
-handler.category = ["owner", "group"];
-handler.command = /^setwelcome$/i;
-handler.botAdmin = true;
-export default handler;
+export default {
+  command: /^setwelcome$/i,
+  category: ["owner", "group"],
+  isBotAdmin: true,
+  help: ["setwelcome <teks>"],
+  handler,
+};

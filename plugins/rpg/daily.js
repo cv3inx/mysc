@@ -2,7 +2,7 @@ import fs from "fs";
 const prem = 1000; // xp yang didapat untuk user prem
 const free = 100; // xp yang didapat untuk user free
 
-let handler = async (m, { conn, text, isPrems }) => {
+const handler = async function (m, { conn, text, isPrems }) {
   let lastClaimTime = global.db.data.users[m.sender].lastclaim || 0;
   let currentTime = new Date().getTime();
 
@@ -21,10 +21,13 @@ cek .balance jumlah xp mu!
   // Update waktu klaim terakhir
   global.db.data.users[m.sender].lastclaim = currentTime;
 };
-handler.help = handler.command = ["daily"];
-handler.category = ["rpg"];
-handler.rpg = true;
-export default handler;
+export default {
+  command: ["daily"],
+  category: ["rpg"],
+  rpg: true,
+  help: ["daily"],
+  handler,
+};
 function msToTime(duration) {
   var milliseconds = parseInt((duration % 1000) / 100),
     seconds = Math.floor((duration / 1000) % 60),

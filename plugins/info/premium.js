@@ -1,4 +1,4 @@
-let handler = async (m, { conn, usedPrefix }) => {
+const handler = async function (m, { conn, usedPrefix }) {
   let who;
   if (m.isGroup) {
     who = m.mentionedJid[0] || m.quoted?.sender || m.sender;
@@ -41,10 +41,12 @@ ${m.isGroup ? nama : "Kamu"} adalah user *Premium*
     mentions: [who],
   });
 };
-handler.help = ["cekprem", "cekpremium", "premium"];
-handler.category = ["info"];
-handler.command = /^(cekprem(ium)?|premium)$/i;
-export default handler;
+export default {
+  command: /^(cekprem(ium)?|premium)$/i,
+  category: ["info"],
+  help: ["cekprem", "cekpremium", "premium"],
+  handler,
+};
 function msToDate(ms) {
   if (ms <= 0) return "Sudah habis";
   let d = Math.floor(ms / 86400000);

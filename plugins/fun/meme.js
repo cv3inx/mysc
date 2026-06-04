@@ -1,5 +1,5 @@
 import fetch from "node-fetch";
-let handler = async (m, { conn, text }) => {
+const handler = async function (m, { conn, text }) {
   try {
     let img = await fetch(api.url("/wallpaper/meme")).then((result) => result.buffer());
     await conn.sendFile(m.chat, img, "file.jpg", Config.wm, m);
@@ -7,8 +7,10 @@ let handler = async (m, { conn, text }) => {
     throw `Error ${Config.eror}`;
   }
 };
-handler.command = /^(meme)$/i;
-handler.category = ["fun"];
-handler.help = ["meme"];
-handler.limit = true;
-export default handler;
+export default {
+  command: /^(meme)$/i,
+  category: ["fun"],
+  limit: true,
+  help: ["meme"],
+  handler,
+};

@@ -7,7 +7,7 @@ import { dirname as __dn } from "path";
 const __filename = __f2p(import.meta.url);
 const __dirname = __dn(__filename);
 const defaultLang = "id";
-let handler = async (m, { conn, args }) => {
+const handler = async function (m, { conn, args }) {
   try {
     let lang = args[0];
     let text = args.slice(1).join(" ");
@@ -22,10 +22,12 @@ let handler = async (m, { conn, args }) => {
     m.reply("*Contoh:* .tts hello world");
   }
 };
-handler.help = ["tts <teks>"];
-handler.category = ["tools"];
-handler.command = /^tts$/i;
-export default handler;
+export default {
+  command: /^tts$/i,
+  category: ["tools"],
+  help: ["tts <teks>"],
+  handler,
+};
 function tts(text, lang = "id") {
   console.log(lang, text);
   return new Promise((resolve, reject) => {

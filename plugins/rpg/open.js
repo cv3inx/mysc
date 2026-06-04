@@ -1,4 +1,4 @@
-let handler = async (m, { conn, command, args, text, usedPrefix }) => {
+const handler = async function (m, { conn, command, args, text, usedPrefix }) {
   try {
     let bruh = `${usedPrefix}open <crate name> <  10 | 100 | 1000 >\n\nContoh penggunaan: *${usedPrefix}open common 10*\n\nlist crate:\n*common*\n*uncommon*\n*mythic*\n*legendary*`;
     let _lmao = args[0];
@@ -504,13 +504,15 @@ Anda telah membuka *Legendary crate* dan mendapatkan:${lm3 > 0 ? `\nmoney: ${lm3
     }
   }
 };
-handler.help = ["open <crate>"];
-handler.category = ["rpg"];
-handler.command = /^(open|buka)$/i;
-handler.register = true;
-handler.rpg = true;
-handler.fail = null;
-export default handler;
+export default {
+  command: /^(open|buka)$/i,
+  category: ["rpg"],
+  register: true,
+  rpg: true,
+  fail: null,
+  help: ["open <crate>"],
+  handler,
+};
 function pickRandom(list) {
   return list[Math.floor(list.length * Math.random())];
 }

@@ -1,5 +1,5 @@
 import fetch from "node-fetch";
-let handler = async (m, { conn, text, usedPrefix, command }) => {
+const handler = async function (m, { conn, text, usedPrefix, command }) {
   if (!text)
     throw `*🚩 Example:* ${usedPrefix}${command} https://terabox.com/s/1aD9T7_Xe0oroBwlfzyWXUA`;
   await m.reply(Config.wait);
@@ -60,12 +60,14 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
     throw Config.eror;
   }
 };
-handler.help = ["teraboxdl"].map((v) => v + " <url>");
-handler.category = ["downloader"];
-handler.command = /^(teraboxdl|terabox)$/i;
-handler.limit = true;
-handler.premium = false;
-export default handler;
+export default {
+  command: /^(teraboxdl|terabox)$/i,
+  category: ["downloader"],
+  limit: true,
+  isPremium: false,
+  help: ["teraboxdl"].map((v) => v + " <url>"),
+  handler,
+};
 function formatSize(size) {
   const units = ["B", "KB", "MB", "GB", "TB"];
   let i = 0;

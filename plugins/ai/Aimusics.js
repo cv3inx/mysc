@@ -1,5 +1,5 @@
 import axios from "axios";
-let handler = async (m, { conn, text, args, usedPrefix, command }) => {
+const handler = async function (m, { conn, text, args, usedPrefix, command }) {
   let [title, style, ...lyricsArr] = text.split("|").map((s) => s.trim());
   let lyrics = lyricsArr.join("|");
   if (!title || !style || !lyrics)
@@ -43,10 +43,13 @@ let handler = async (m, { conn, text, args, usedPrefix, command }) => {
     m.reply("❌ Gagal membuat lagu");
   }
 };
-handler.command = handler.help = ["aimusic", "musicgen", "sunoai"];
-handler.category = ["ai"];
-handler.limit = true;
-export default handler;
+export default {
+  command: ["aimusic", "musicgen", "sunoai"],
+  category: ["ai"],
+  limit: true,
+  help: ["aimusic", "musicgen", "sunoai"],
+  handler,
+};
 async function generateMusic(title, style, lyrics) {
   const payload = {
     title,

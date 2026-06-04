@@ -1,5 +1,5 @@
 import fetch from "node-fetch";
-let handler = async (m, { conn, args, usedPrefix, command }) => {
+const handler = async function (m, { conn, args, usedPrefix, command }) {
   if (!args[0]) throw `🚩 *Example:* ${usedPrefix + command} anime`;
   try {
     const res = await fetch(
@@ -41,8 +41,10 @@ let handler = async (m, { conn, args, usedPrefix, command }) => {
     throw `🚩 *Video Tidak Ditemukan!*`;
   }
 };
-handler.help = ["ttsearch"].map((v) => v + " <username>");
-handler.category = ["internet"];
-handler.command = /^(tiktoksearch|ttsearch)$/i;
-handler.limit = true;
-export default handler;
+export default {
+  command: /^(tiktoksearch|ttsearch)$/i,
+  category: ["internet"],
+  limit: true,
+  help: ["ttsearch"].map((v) => v + " <username>"),
+  handler,
+};

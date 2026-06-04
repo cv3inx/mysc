@@ -1,6 +1,6 @@
 import os from "os";
 import fetch from "node-fetch";
-let handler = async (m, { conn }) => {
+const handler = async function (m, { conn }) {
   try {
     let response = await fetch("https://freeipapi.com/api/json");
     let json = await response.json();
@@ -38,10 +38,13 @@ let handler = async (m, { conn }) => {
     deleteMessage();
   }
 };
-handler.command = handler.help = ["server"];
-handler.category = ["info"];
-handler.owner = true;
-export default handler;
+export default {
+  command: ["server"],
+  category: ["info"],
+  isOwner: true,
+  help: ["server"],
+  handler,
+};
 function deleteMessage() {
   //chaunima😁
 }

@@ -3,7 +3,7 @@ import { exec } from "child_process";
 import cp from "child_process";
 import { promisify } from "util";
 let exec_ = promisify(exec).bind(cp);
-let handler = async (m, { conn, isROwner }) => {
+const handler = async function (m, { conn, isROwner }) {
   try {
     let zipFileName = `BackupScript.zip`;
     m.reply("Sedang memulai proses backup. Harap tunggu...");
@@ -45,8 +45,10 @@ let handler = async (m, { conn, isROwner }) => {
     console.error(error);
   }
 };
-handler.help = ["backupsc"];
-handler.category = ["owner"];
-handler.command = ["backupsc"];
-handler.owner = true;
-export default handler;
+export default {
+  command: ["backupsc"],
+  category: ["owner"],
+  isOwner: true,
+  help: ["backupsc"],
+  handler,
+};

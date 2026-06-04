@@ -1,7 +1,7 @@
 import { sticker5 } from "../../lib/media/sticker.js";
 import fs from "fs";
 import fetch from "node-fetch";
-let handler = async (m, { conn, args, text, usedPrefix, command }) => {
+const handler = async function (m, { conn, args, text, usedPrefix, command }) {
   const packname = Config.packname;
   const author = Config.author;
   text = text
@@ -67,8 +67,11 @@ let handler = async (m, { conn, args, text, usedPrefix, command }) => {
     await conn.sendFile(m.chat, error, "error.webp", "", m);
   }
 };
-handler.command = handler.help = ["attp", "ttp", "brat", "bratvideo"];
-handler.category = ["sticker"];
-handler.limit = true;
-handler.group = false;
-export default handler;
+export default {
+  command: ["attp", "ttp", "brat", "bratvideo"],
+  category: ["sticker"],
+  limit: true,
+  isGroup: false,
+  help: ["attp", "ttp", "brat", "bratvideo"],
+  handler,
+};

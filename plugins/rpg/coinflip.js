@@ -1,6 +1,6 @@
 import axios from "axios";
 import { Sticker, StickerTypes } from "wa-sticker-formatter";
-const handler = async (m, { conn, args, text }) => {
+const handler = async function (m, { conn, args, text }) {
   var arr = ["atas", "bawah"];
   if (!arr.includes(args[0])) throw "Pilih Atas Atau Bawah? format .putarkoin atas/bawah";
   var terbang = arr[Math.floor(Math.random() * arr.length)];
@@ -46,11 +46,13 @@ ${new Intl.NumberFormat("en-US").format(exp)} XP
     global.db.data.users[m.sender].tiketcoin -= 1;
   }
 };
-handler.help = ["coinflip"];
-handler.category = ["rpg"];
-handler.command = /^(coinflip|putarkoin)$/i;
-handler.rpg = true;
-export default handler;
+export default {
+  command: /^(coinflip|putarkoin)$/i,
+  category: ["rpg"],
+  rpg: true,
+  help: ["coinflip"],
+  handler,
+};
 async function createSticker(img, url, wm, author, quality) {
   let stickerMetadata = {
     type: "full",

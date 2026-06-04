@@ -1,4 +1,4 @@
-let handler = async (m, { conn, usedPrefix }) => {
+const handler = async function (m, { conn, usedPrefix }) {
   let id = m.chat;
   conn.giveway = conn.giveway ? conn.giveway : {};
   if (!(id in conn.giveway))
@@ -34,8 +34,10 @@ _${Config.wm}_`,
     }
   );
 };
-handler.help = ["cekgiveaway"];
-handler.category = ["adminry", "group"];
-handler.command = /^cekgiveaway$/i;
-handler.admin = true;
-export default handler;
+export default {
+  command: /^cekgiveaway$/i,
+  category: ["adminry", "group"],
+  isAdmin: true,
+  help: ["cekgiveaway"],
+  handler,
+};

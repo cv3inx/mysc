@@ -5,7 +5,7 @@ import { fileURLToPath as __f2p } from "url";
 import { dirname as __dn } from "path";
 const __filename = __f2p(import.meta.url);
 const __dirname = __dn(__filename);
-var handler = async (m, { conn, command, args }) => {
+const handler = async function (m, { conn, command, args }) {
   if (!args[0]) return conn.reply(m.chat, "Input URL!", m);
   if (args[0].match(/xnxx\.com|hamster\.com|nekopoi\.care/i)) {
     return conn.reply(m.chat, "Link tersebut dilarang!", m);
@@ -52,9 +52,11 @@ var handler = async (m, { conn, command, args }) => {
     conn.reply(m.chat, `Terjadi error!`, m);
   }
 };
-handler.help = ["sshp", "sshandphone", "sstablet"];
-handler.category = ["tools"];
-handler.command = ["sshp", "sshandphone", "sstablet"];
-handler.limit = true;
-handler.fail = null;
-export default handler;
+export default {
+  command: ["sshp", "sshandphone", "sstablet"],
+  category: ["tools"],
+  limit: true,
+  fail: null,
+  help: ["sshp", "sshandphone", "sstablet"],
+  handler,
+};

@@ -1,4 +1,4 @@
-let handler = async (m, { conn }) => {
+const handler = async function (m, { conn }) {
   let guilds = Object.values(global.db.data.guilds);
   if (guilds.length === 0) {
     return conn.reply(m.chat, "Belum ada guild yang terdaftar.", m);
@@ -8,8 +8,10 @@ let handler = async (m, { conn }) => {
     .join("\n");
   conn.reply(m.chat, `亗 PUBLIC GUILD 亗\n${guildList}`, m);
 };
-handler.help = ["guildlist"];
-handler.category = ["rpgG"];
-handler.command = /^(guildlist)$/i;
-handler.rpg = true;
-export default handler;
+export default {
+  command: /^(guildlist)$/i,
+  category: ["rpgG"],
+  rpg: true,
+  help: ["guildlist"],
+  handler,
+};

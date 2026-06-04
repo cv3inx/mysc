@@ -1,4 +1,4 @@
-let handler = async (m, { teks, conn, isOwner, isAdmin, args }) => {
+const handler = async function (m, { teks, conn, isOwner, isAdmin, args }) {
   if (m.isBaileys) return;
   if (!(isAdmin || isOwner)) {
     global.dfail("admin", m, conn);
@@ -17,9 +17,11 @@ let handler = async (m, { teks, conn, isOwner, isAdmin, args }) => {
     if (user.endsWith("@s.whatsapp.net"))
       await conn.groupParticipantsUpdate(m.chat, [user], "remove");
 };
-handler.help = ["kick @user"];
-handler.category = ["group"];
-handler.command = /^(kic?k|remove|tendang|\-)$/i;
-handler.group = true;
-handler.botAdmin = true;
-export default handler;
+export default {
+  command: /^(kic?k|remove|tendang|\-)$/i,
+  category: ["group"],
+  isBotAdmin: true,
+  isGroup: true,
+  help: ["kick @user"],
+  handler,
+};

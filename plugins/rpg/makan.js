@@ -1,4 +1,4 @@
-let handler = async (m, { command, usedPrefix, args }) => {
+const handler = async function (m, { command, usedPrefix, args }) {
   let user = global.db.data.users[m.sender];
   let author = Config.author;
   let upgrd = (args[0] || "").toLowerCase();
@@ -261,9 +261,11 @@ gunakan spasi
     }
   }
 };
-handler.help = ["eat", "makan"];
-handler.category = ["rpg"];
-handler.register = true;
-handler.command = /^(eat|makan)$/i;
-handler.rpg = true;
-export default handler;
+export default {
+  command: /^(eat|makan)$/i,
+  category: ["rpg"],
+  register: true,
+  rpg: true,
+  help: ["eat", "makan"],
+  handler,
+};

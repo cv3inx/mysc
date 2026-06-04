@@ -1,5 +1,5 @@
 import __imp_moment_timezone_42 from "moment-timezone";
-let handler = async (m, { conn, usedPrefix, command }) => {
+const handler = async function (m, { conn, usedPrefix, command }) {
   let _uptime = process.uptime() * 1000;
   let tio = clockString(_uptime);
   let time = __imp_moment_timezone_42.tz("Asia/Jakarta").format("HH:mm:ss");
@@ -10,10 +10,12 @@ Runtime : ${tio}
     `;
   m.reply(ct);
 };
-handler.help = ["runtime"];
-handler.category = ["info"];
-handler.command = /^(uptime|runtime)$/i;
-export default handler;
+export default {
+  command: /^(uptime|runtime)$/i,
+  category: ["info"],
+  help: ["runtime"],
+  handler,
+};
 function clockString(ms) {
   let days = Math.floor(ms / (24 * 60 * 60 * 1000));
   let daysms = ms % (24 * 60 * 60 * 1000);

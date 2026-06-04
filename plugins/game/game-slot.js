@@ -1,6 +1,6 @@
 //import db from '../../lib/database/database.js'
 let reg = 100;
-let handler = async (m, { conn, args, usedPrefix, command }) => {
+const handler = async function (m, { conn, args, usedPrefix, command }) {
   let fa = `
 Berapa banyak yang ingin Anda pertaruhkan? 
 
@@ -75,12 +75,14 @@ Berapa banyak yang ingin Anda pertaruhkan?
   });
   return await m.reply(end);
 };
-handler.help = ["slot <apuesta>"];
-handler.category = ["game"];
-handler.command = ["slot"];
-handler.group = true;
-handler.rpg = true;
-export default handler;
+export default {
+  command: ["slot"],
+  category: ["game"],
+  isGroup: true,
+  rpg: true,
+  help: ["slot <apuesta>"],
+  handler,
+};
 function msToTime(duration) {
   var milliseconds = parseInt((duration % 1000) / 100),
     seconds = Math.floor((duration / 1000) % 60),

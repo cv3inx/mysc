@@ -1,7 +1,7 @@
 import { loadBaileys } from "../../lib/core/baileys.js";
 let baileys;
 let wm = Config.wm;
-let handler = async (m, { conn, usedPrefix, owner }) => {
+const handler = async function (m, { conn, usedPrefix, owner }) {
   let lastFishingTime = global.db.data.users[m.sender].lastmancing || 0;
   let timeDiff = Date.now() - lastFishingTime;
   let remainingTime = 180000 - timeDiff;
@@ -58,11 +58,13 @@ let handler = async (m, { conn, usedPrefix, owner }) => {
     conn.reply(m.chat, "[❗] kamu gak punya pancingan' bikin dulu di craft 🎣", m);
   }
 };
-handler.help = ["mancing"];
-handler.category = ["rpg"];
-handler.command = /^(mancing|memancing)$/i;
-handler.rpg = true;
-export default handler;
+export default {
+  command: /^(mancing|memancing)$/i,
+  category: ["rpg"],
+  rpg: true,
+  help: ["mancing"],
+  handler,
+};
 function formatTime(ms) {
   let seconds = Math.floor(ms / 1000);
   let minutes = Math.floor(seconds / 60);

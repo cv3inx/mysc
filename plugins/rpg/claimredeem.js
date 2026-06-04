@@ -1,6 +1,6 @@
 import axios from "axios";
 import fs from "fs";
-let handler = async (m, { conn, text, usedPrefix, command }) => {
+const handler = async function (m, { conn, text, usedPrefix, command }) {
   const user = global.db.data.users[m.sender];
   const lastDeliveryTime = user.lastredeem || 0;
   const currentTime = new Date().getTime();
@@ -81,10 +81,12 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
     },
   });
 };
-handler.help = ["claimredeem *[code redeem]*"];
-handler.category = ["rpg"];
-handler.command = ["claimredeem"];
-export default handler;
+export default {
+  command: ["claimredeem"],
+  category: ["rpg"],
+  help: ["claimredeem *[code redeem]*"],
+  handler,
+};
 function clockString(ms) {
   let d = isNaN(ms) ? "--" : Math.floor(ms / 86400000);
   let h = isNaN(ms) ? "--" : Math.floor(ms / 3600000) % 24;

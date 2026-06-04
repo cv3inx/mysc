@@ -1,4 +1,4 @@
-let handler = async (m, { conn }) => {
+const handler = async function (m, { conn }) {
   const c = await conn.groupMetadata(m.chat);
   const online = Object.entries(conn.chats)
     .filter(
@@ -18,9 +18,11 @@ let handler = async (m, { conn }) => {
   text += online;
   conn.reply(m.chat, text, m);
 };
-handler.help = ["listonline"].map((a) => a + " *[get list online member]*");
-handler.category = ["group"];
-handler.command = ["listonline"];
-handler.group = true;
-handler.admin = true;
-export default handler;
+export default {
+  command: ["listonline"],
+  category: ["group"],
+  isAdmin: true,
+  isGroup: true,
+  help: ["listonline"].map((a) => a + " *[get list online member]*"),
+  handler,
+};

@@ -1,4 +1,4 @@
-let handler = async (m, { conn }) => {
+const handler = async function (m, { conn }) {
   let __timers = new Date() - global.db.data.users[m.sender].lastngojek;
   let _timers = 300000 - __timers;
   let order = global.db.data.users[m.sender].ojek;
@@ -30,12 +30,14 @@ let handler = async (m, { conn }) => {
     );
   } else m.reply(`Sepertinya anda sudah kecapekan silakan istirahat dulu sekitar\n*${timers}*`);
 };
-handler.help = ["ojek"];
-handler.category = ["rpg"];
-handler.command = /^(ojek|ngojek|gojek)$/i;
-handler.register = true;
-handler.rpg = true;
-export default handler;
+export default {
+  command: /^(ojek|ngojek|gojek)$/i,
+  category: ["rpg"],
+  register: true,
+  rpg: true,
+  help: ["ojek"],
+  handler,
+};
 function clockString(ms) {
   let h = Math.floor(ms / 3600000);
   let m = Math.floor(ms / 60000) % 60;

@@ -1,4 +1,4 @@
-let handler = async (m, { conn, text }) => {
+const handler = async function (m, { conn, text }) {
   let orang = (await conn.groupMetadata(m.chat)).participants.map((u) => u.jid);
   let tag = `@${m.sender.replace(/@.+/, "")}`;
   let mentionedJid = [m.sender];
@@ -8,8 +8,10 @@ let handler = async (m, { conn, text }) => {
     },
   });
 };
-handler.help = ["tagme"];
-handler.category = ["group"];
-handler.command = /^tagme$/i;
-handler.group = true;
-export default handler;
+export default {
+  command: /^tagme$/i,
+  category: ["group"],
+  isGroup: true,
+  help: ["tagme"],
+  handler,
+};

@@ -1,4 +1,4 @@
-let handler = async (m, { conn }) => {
+const handler = async function (m, { conn }) {
   let lastngaji = global.db.data.users[m.sender]?.lastngaji || 0;
   let timers = 300000 - (Date.now() - lastngaji);
   let name = await conn.getName(m.sender);
@@ -63,12 +63,14 @@ Ngasih tau, kalo qalqalah itu dipantulkan
     );
   }
 };
-handler.help = ["mengaji", "ngaji"];
-handler.category = ["rpg"];
-handler.command = /^(mengajikeliling|mengaji|ngaji|ustad|ustadz|ustaz)$/i;
-handler.register = true;
-handler.rpg = true;
-export default handler;
+export default {
+  command: /^(mengajikeliling|mengaji|ngaji|ustad|ustadz|ustaz)$/i,
+  category: ["rpg"],
+  register: true,
+  rpg: true,
+  help: ["mengaji", "ngaji"],
+  handler,
+};
 function clockString(ms) {
   let h = Math.floor(ms / 3600000);
   let m = Math.floor(ms / 60000) % 60;

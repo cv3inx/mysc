@@ -1,5 +1,5 @@
 import axios from "axios";
-var handler = async (m, { text, usedPrefix, command }) => {
+const handler = async function (m, { text, usedPrefix, command }) {
   if (!text) {
     throw `Contoh:\n${usedPrefix + command} boobs`;
   }
@@ -37,6 +37,8 @@ var handler = async (m, { text, usedPrefix, command }) => {
     throw `*Server error*`;
   }
 };
-handler.command = ["xvideossearch", "xsearch"];
-handler.category = ["internet"];
-export default handler;
+export default {
+  command: ["xvideossearch", "xsearch"],
+  category: ["internet"],
+  handler,
+};

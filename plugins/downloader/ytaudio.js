@@ -1,4 +1,4 @@
-let handler = async (m, { conn, text, usedPrefix }) => {
+const handler = async function (m, { conn, text, usedPrefix }) {
   if (!text) throw "Berikan URL dari YouTube!";
   try {
     var aud = `https://aemt.me/youtube?url=${text}&filter=audioonly&quality=highestaudio&contenttype=audio/mpeg`;
@@ -18,9 +18,12 @@ let handler = async (m, { conn, text, usedPrefix }) => {
     throw "Video/Audio Tidak Ditemukan";
   }
 };
-handler.command = handler.help = ["ytaudio"];
-handler.category = ["downloader"];
-handler.exp = 0;
-handler.limit = true;
-handler.premium = false;
-export default handler;
+export default {
+  command: ["ytaudio"],
+  category: ["downloader"],
+  limit: true,
+  isPremium: false,
+  exp: 0,
+  help: ["ytaudio"],
+  handler,
+};

@@ -1,4 +1,4 @@
-let handler = async (m, { conn }) => {
+const handler = async function (m, { conn }) {
   try {
     conn.reply(
       m.chat,
@@ -18,9 +18,11 @@ let handler = async (m, { conn }) => {
     );
   }
 };
-handler.help = ["linkgroup"];
-handler.category = ["group"];
-handler.command = /^link(g(c)?ro?up)?$/i;
-handler.group = true;
-handler.admin = true;
-export default handler;
+export default {
+  command: /^link(g(c)?ro?up)?$/i,
+  category: ["group"],
+  isAdmin: true,
+  isGroup: true,
+  help: ["linkgroup"],
+  handler,
+};

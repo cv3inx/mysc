@@ -1,5 +1,5 @@
 import fetch from "node-fetch";
-let handler = async (m, { text, usedPrefix, command }) => {
+const handler = async function (m, { text, usedPrefix, command }) {
   if (!text) throw `Masukkan pertanyaan!\n\n*Contoh:* Siapa presiden Indonesia? `;
   try {
     await m.reply(Config.wait);
@@ -16,8 +16,11 @@ let handler = async (m, { text, usedPrefix, command }) => {
     throw Config.eror;
   }
 };
-handler.command = handler.help = ["lepton"];
-handler.category = ["ai"];
-handler.premium = false;
-handler.limit = true;
-export default handler;
+export default {
+  command: ["lepton"],
+  category: ["ai"],
+  limit: true,
+  isPremium: false,
+  help: ["lepton"],
+  handler,
+};

@@ -1,4 +1,4 @@
-let handler = async (m) => {
+const handler = async function (m) {
   let krtu = `web`;
   m.reply(
     `
@@ -8,5 +8,7 @@ let handler = async (m) => {
 `.trim()
   );
 };
-handler.command = /^(web)$/i;
-export default handler;
+export default {
+  command: /^(web)$/i,
+  handler,
+};

@@ -1,4 +1,4 @@
-let handler = async (m, { conn, args }) => {
+const handler = async function (m, { conn, args }) {
   let userId = m.sender;
   let user = global.db.data.users[userId];
   let target = m.mentionedJid[0] || args[0];
@@ -32,8 +32,10 @@ Dibuat Pada: ${guild.createdAt}`;
     mentions: [guild.owner, ...guild.members],
   });
 };
-handler.help = ["guildinfoacc <@user>"];
-handler.category = ["rpgG"];
-handler.command = /^(guildinfoacc)$/i;
-handler.rpg = true;
-export default handler;
+export default {
+  command: /^(guildinfoacc)$/i,
+  category: ["rpgG"],
+  rpg: true,
+  help: ["guildinfoacc <@user>"],
+  handler,
+};

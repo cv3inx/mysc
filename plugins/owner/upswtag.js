@@ -1,7 +1,7 @@
 import crypto from "crypto";
 import { loadBaileys } from "../../lib/core/baileys.js";
 let baileys;
-const handler = async (m, { conn, text, command, prefix, isOwner, isSewa, isBotAdmin }) => {
+const handler = async function (m, { conn, text, command, prefix, isOwner, isSewa, isBotAdmin }) {
   if (!baileys) baileys = await loadBaileys();
   const { generateWAMessageContent, generateWAMessageFromContent } = baileys;
   async function groupStatus(jid, content) {
@@ -149,7 +149,9 @@ Kirim/Reply foto/video/audio dengan atau tanpa caption`);
     },
   });
 };
-handler.command = ["upswgc", "swgc"];
-handler.admin = true;
-handler.group = true;
-export default handler;
+export default {
+  command: ["upswgc", "swgc"],
+  isAdmin: true,
+  isGroup: true,
+  handler,
+};

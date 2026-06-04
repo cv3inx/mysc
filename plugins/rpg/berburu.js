@@ -1,4 +1,4 @@
-let handler = async (m, { conn }) => {
+const handler = async function (m, { conn }) {
   let __timers = new Date() - global.db.data.users[m.sender].lastberburu;
   let _timers = 3600000 - __timers;
   let timers = clockString(_timers);
@@ -79,11 +79,13 @@ let handler = async (m, { conn }) => {
     );
   }
 };
-handler.help = ["berburu"];
-handler.category = ["rpg"];
-handler.command = /^(berburu|hunt)$/i;
-handler.rpg = true;
-export default handler;
+export default {
+  command: /^(berburu|hunt)$/i,
+  category: ["rpg"],
+  rpg: true,
+  help: ["berburu"],
+  handler,
+};
 function clockString(ms) {
   let h = Math.floor(ms / 3600000);
   let m = Math.floor(ms / 60000) % 60;

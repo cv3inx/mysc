@@ -1,7 +1,7 @@
 import fetch from "node-fetch";
 let timeout = 100000;
 let poin = 10000;
-let handler = async (m, { conn, usedPrefix }) => {
+const handler = async function (m, { conn, usedPrefix }) {
   conn.fisika = conn.fisika ? conn.fisika : {};
   let id = m.chat;
   if (id in conn.fisika) {
@@ -38,9 +38,11 @@ ${options}
     }, timeout),
   ];
 };
-handler.help = ["fisika"];
-handler.category = ["game"];
-handler.command = /^fisika/i;
-handler.register = false;
-handler.group = true;
-export default handler;
+export default {
+  command: /^fisika/i,
+  category: ["game"],
+  isGroup: true,
+  register: false,
+  help: ["fisika"],
+  handler,
+};

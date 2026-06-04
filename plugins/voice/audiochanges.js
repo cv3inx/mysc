@@ -5,7 +5,7 @@ import { fileURLToPath as __f2p } from "url";
 import { dirname as __dn } from "path";
 const __filename = __f2p(import.meta.url);
 const __dirname = __dn(__filename);
-let handler = async (m, { conn, args, usedPrefix, command }) => {
+const handler = async function (m, { conn, args, usedPrefix, command }) {
   try {
     let q = m.quoted ? m.quoted : m;
     let mime = (q.msg || q).mimetype || "";
@@ -48,22 +48,24 @@ let handler = async (m, { conn, args, usedPrefix, command }) => {
     throw e;
   }
 };
-handler.help = [
-  "bass",
-  "blown",
-  "deep",
-  "earrape",
-  "fast",
-  "fat",
-  "nightcore",
-  "reverse",
-  "robot",
-  "slow",
-  "smooth",
-  "tupai",
-  "vibra",
-].map((v) => v + " [vn]");
-handler.category = ["voice"];
-handler.command =
-  /^(bass|blown|deep|earrape|fas?t|nightcore|reverse|robot|slow|smooth|tupai|squirrel|chipmunk|vibra)$/i;
-export default handler;
+export default {
+  command:
+    /^(bass|blown|deep|earrape|fas?t|nightcore|reverse|robot|slow|smooth|tupai|squirrel|chipmunk|vibra)$/i,
+  category: ["voice"],
+  help: [
+    "bass",
+    "blown",
+    "deep",
+    "earrape",
+    "fast",
+    "fat",
+    "nightcore",
+    "reverse",
+    "robot",
+    "slow",
+    "smooth",
+    "tupai",
+    "vibra",
+  ].map((v) => v + " [vn]"),
+  handler,
+};

@@ -1,6 +1,6 @@
 import { performance } from "perf_hooks";
 import osu from "node-os-utils";
-let handler = async (m, { conn, command, usedPrefix, DevMode }) => {
+const handler = async function (m, { conn, command, usedPrefix, DevMode }) {
   try {
     let NotDetect = "Not Detect";
     let old = performance.now();
@@ -101,10 +101,12 @@ Internet OUT : *${netsOut}*
     }
   }
 };
-handler.help = ["", "bot"].map((v) => "status" + v);
-handler.category = ["info"];
-handler.command = /^(bot)?stat(us)?(bot)?$/i;
-export default handler;
+export default {
+  command: /^(bot)?stat(us)?(bot)?$/i,
+  category: ["info"],
+  help: ["", "bot"].map((v) => "status" + v),
+  handler,
+};
 function clockString(ms) {
   let h = Math.floor(ms / 3600000);
   let m = Math.floor(ms / 60000) % 60;

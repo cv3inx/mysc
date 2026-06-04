@@ -1,5 +1,5 @@
 import fetch from "node-fetch";
-let handler = async (m, { conn, command }) => {
+const handler = async function (m, { conn, command }) {
   let res = await fetch(api.url("/wallpaper/couplepp"));
   if (res.status != 200) throw await res.text();
   let json = await res.json();
@@ -7,7 +7,9 @@ let handler = async (m, { conn, command }) => {
   conn.sendFile(m.chat, json.result.female, "pp.jpg", "PP Cewenya", m);
   conn.sendFile(m.chat, json.result.male, "pria.jpg", "PP Cowonya", m);
 };
-handler.help = ["ppcp"];
-handler.category = ["internet"];
-handler.command = /^ppcp$/i;
-export default handler;
+export default {
+  command: /^ppcp$/i,
+  category: ["internet"],
+  help: ["ppcp"],
+  handler,
+};

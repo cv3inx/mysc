@@ -1,4 +1,4 @@
-let handler = (m, { usedPrefix, command, text }) => {
+const handler = function (m, { usedPrefix, command, text }) {
   if (!text) throw `contoh:\n${usedPrefix + command} 2002 02 25`;
   const date = new Date(text);
   if (date == "Invalid Date") throw date;
@@ -22,10 +22,12 @@ Zodiak : ${zodiac}
 `.trim();
   m.reply(teks);
 };
-handler.help = ["zodiac *2002 02 25*"];
-handler.category = ["tools", "internet", "fun"];
-handler.command = /^zodia[kc]$/i;
-export default handler;
+export default {
+  command: /^zodia[kc]$/i,
+  category: ["tools", "internet", "fun"],
+  help: ["zodiac *2002 02 25*"],
+  handler,
+};
 const zodiak = [
   ["Capricorn", new Date(1970, 0, 1)],
   ["Aquarius", new Date(1970, 0, 20)],

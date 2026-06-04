@@ -1,5 +1,5 @@
 import fetch from "node-fetch";
-let handler = async (m, { conn, args, usedPrefix, command }) => {
+const handler = async function (m, { conn, args, usedPrefix, command }) {
   if (!args[0]) {
     throw `Masukan URL!\n\ncontoh:\n${usedPrefix + command} https://www.capcut.com/template-detail/7299286607478181121?template_id=7299286607478181121&share_token=80302b19-8026-4101-81df-2fd9a9cecb9c&enter_from=template_detail&region=ID&language=in&platform=copy_link&is_copy_link=1`;
   }
@@ -24,8 +24,11 @@ let handler = async (m, { conn, args, usedPrefix, command }) => {
     throw `Terjadi Kesalahan!`;
   }
 };
-handler.help = handler.command = ["capcut", "cc", "capcutdl", "ccdl"];
-handler.category = ["downloader"];
-handler.limit = true;
-handler.group = true;
-export default handler;
+export default {
+  command: ["capcut", "cc", "capcutdl", "ccdl"],
+  category: ["downloader"],
+  limit: true,
+  isGroup: true,
+  help: ["capcut", "cc", "capcutdl", "ccdl"],
+  handler,
+};

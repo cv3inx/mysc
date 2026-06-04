@@ -1,5 +1,5 @@
 const xpperdiamond = 1000000;
-let handler = async (m, { conn, command, args }) => {
+const handler = async function (m, { conn, command, args }) {
   let count = command.replace(/^buydm/i, "");
   count = count
     ? /all/i.test(count)
@@ -28,9 +28,11 @@ let handler = async (m, { conn, command, args }) => {
       m
     );
 };
-handler.help = ["buydm", "buyalldm"];
-handler.category = ["econ"];
-handler.command = ["buydm", "buyalldm"];
-handler.group = true;
-handler.rpg = true;
-export default handler;
+export default {
+  command: ["buydm", "buyalldm"],
+  category: ["econ"],
+  isGroup: true,
+  rpg: true,
+  help: ["buydm", "buyalldm"],
+  handler,
+};

@@ -1,5 +1,5 @@
 import fetch from "node-fetch";
-let handler = async (m, { text, usedPrefix, command }) => {
+const handler = async function (m, { text, usedPrefix, command }) {
   if (!text)
     throw `*Contoh:*\n${usedPrefix + command} https://www.slideshare.net/slideshow/advanced-machine-learning-introduction-to-machine-learning/273225055`;
   if (!text.includes("slideshare.net")) throw "Link harus dari Slideshare!";
@@ -60,8 +60,10 @@ let handler = async (m, { text, usedPrefix, command }) => {
     throw Config.eror;
   }
 };
-handler.help = ["slideshare"].map((v) => v + " <url>");
-handler.category = ["downloader"];
-handler.command = /^(slideshare|dlslideshare|slidesdl)$/i;
-handler.limit = true;
-export default handler;
+export default {
+  command: /^(slideshare|dlslideshare|slidesdl)$/i,
+  category: ["downloader"],
+  limit: true,
+  help: ["slideshare"].map((v) => v + " <url>"),
+  handler,
+};

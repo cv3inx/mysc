@@ -1,4 +1,4 @@
-let handler = async (m, { args }) => {
+const handler = async function (m, { args }) {
   if (args.length !== 1) {
     return conn.reply(m.chat, "• *Example :* .pointomoney 1000", m);
   }
@@ -22,10 +22,12 @@ let handler = async (m, { args }) => {
   global.db.write();
   m.reply(message);
 };
-handler.help = ["pointomoney"];
-handler.category = ["rpg"];
-handler.command = /^pointomoney$/i;
-handler.register = true;
-handler.limit = true;
-handler.rpg = true;
-export default handler;
+export default {
+  command: /^pointomoney$/i,
+  category: ["rpg"],
+  limit: true,
+  register: true,
+  rpg: true,
+  help: ["pointomoney"],
+  handler,
+};

@@ -1,4 +1,4 @@
-let handler = async (m, { conn, command, isAdmin, isOwner }) => {
+const handler = async function (m, { conn, command, isAdmin, isOwner }) {
   let chat =
     global.db.data.chats[m.chat] ||
     (global.db.data.chats[m.chat] = {
@@ -22,8 +22,10 @@ let handler = async (m, { conn, command, isAdmin, isOwner }) => {
     }
   }
 };
-handler.help = ["mute", "unmute"];
-handler.category = ["owner"];
-handler.command = ["mute", "unmute"];
-handler.owner = true;
-export default handler;
+export default {
+  command: ["mute", "unmute"],
+  category: ["owner"],
+  isOwner: true,
+  help: ["mute", "unmute"],
+  handler,
+};

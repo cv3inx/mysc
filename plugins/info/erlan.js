@@ -1,4 +1,4 @@
-let handler = async (m, { conn, command }) => {
+const handler = async function (m, { conn, command }) {
   global.anu = [
     `─────〔 *${command}* 〕─────
      "Admin selalu benar, karena kebenaran adalah milik yang berkuasa."`,
@@ -2003,10 +2003,12 @@ let handler = async (m, { conn, command }) => {
   ];
   conn.reply(m.chat, `${pickRandom(global.anu)}`);
 };
-handler.help = ["erlan"];
-handler.category = ["info"];
-handler.command = ["erlan"];
-export default handler;
+export default {
+  command: ["erlan"],
+  category: ["info"],
+  help: ["erlan"],
+  handler,
+};
 function pickRandom(list) {
   return list[Math.floor(list.length * Math.random())];
 }

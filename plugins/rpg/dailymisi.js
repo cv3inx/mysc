@@ -1,7 +1,7 @@
 import moment from "moment-timezone";
 /** !! THIS CODE GENERATE BY RODOTZBOT !! **/
 
-let handler = async (m, { conn }) => {
+const handler = async function (m, { conn }) {
   let user = global.db.data.users[m.sender];
   if (!user) throw "Anda belum terdaftar di database";
   if (user.kerjalima && user.kerjalima > Date.now()) {
@@ -31,12 +31,14 @@ let handler = async (m, { conn }) => {
   user.kerjalima = Date.now() + 86400000;
   global.db.data.users[m.sender] = user;
 };
-handler.help = ["dailymisi"];
-handler.category = ["rpg"];
-handler.limit = true;
-handler.command = /^dailymisi$/i;
-handler.rpg = true;
-export default handler;
+export default {
+  command: /^dailymisi$/i,
+  category: ["rpg"],
+  limit: true,
+  rpg: true,
+  help: ["dailymisi"],
+  handler,
+};
 function delay(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }

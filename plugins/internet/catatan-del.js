@@ -1,4 +1,4 @@
-let handler = async (m, { conn, command, usedPrefix, text }) => {
+const handler = async function (m, { conn, command, usedPrefix, text }) {
   global.db.data.users[m.sender].catatan = global.db.data.users[m.sender].catatan || [];
   let i = 0;
   if (global.db.data.users[m.sender].catatan.length == 0)
@@ -31,7 +31,9 @@ let handler = async (m, { conn, command, usedPrefix, text }) => {
     },
   });
 };
-handler.help = ["hapuscatatan title"];
-handler.category = ["internet"];
-handler.command = /^hapuscatatan$/i;
-export default handler;
+export default {
+  command: /^hapuscatatan$/i,
+  category: ["internet"],
+  help: ["hapuscatatan title"],
+  handler,
+};

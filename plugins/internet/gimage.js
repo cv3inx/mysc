@@ -1,5 +1,5 @@
 import fetch from "node-fetch";
-let handler = async (m, { conn, text, usedPrefix, command }) => {
+const handler = async function (m, { conn, text, usedPrefix, command }) {
   if (!text) throw `Use example ${usedPrefix}${command} Minecraft`;
   try {
     const res = await (
@@ -22,10 +22,12 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
     throw Config.eror;
   }
 };
-handler.help = ["gimage <query>", "image <query>"];
-handler.category = ["internet"];
-handler.command = /^(gimage|image)$/i;
-export default handler;
+export default {
+  command: /^(gimage|image)$/i,
+  category: ["internet"],
+  help: ["gimage <query>", "image <query>"],
+  handler,
+};
 function pickRandom(arr) {
   return arr[Math.floor(Math.random() * arr.length)];
 }

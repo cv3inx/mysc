@@ -1,6 +1,6 @@
 import { readdirSync, statSync, unlinkSync } from "fs";
 import { join } from "path";
-let handler = async (m, { conn, usedPrefix, args }) => {
+const handler = async function (m, { conn, usedPrefix, args }) {
   const tmp = ["./tmp"];
   const filenames = [];
   tmp.forEach((dirname) => {
@@ -27,8 +27,10 @@ let handler = async (m, { conn, usedPrefix, args }) => {
     conn.reply(m.chat, "tidak ada file yang tersisa di tmp", m);
   }
 };
-handler.help = ["cleartmp"];
-handler.category = ["owner"];
-handler.command = /^(cleartmp)$/i;
-handler.rowner = true;
-export default handler;
+export default {
+  command: /^(cleartmp)$/i,
+  category: ["owner"],
+  isROwner: true,
+  help: ["cleartmp"],
+  handler,
+};

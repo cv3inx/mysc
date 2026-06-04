@@ -1,6 +1,6 @@
 import uploadFile from "../../lib/media/uploadFile.js";
 import uploadImage from "../../lib/media/uploadImage.js";
-let handler = async (m) => {
+const handler = async function (m) {
   let q = m.quoted ? m.quoted : m;
   let mime = (q.msg || q).mimetype || "";
   if (!mime) throw "Tidak ada media yang ditemukan";
@@ -15,7 +15,9 @@ let handler = async (m) => {
 ${media.length} Byte(s)
 ${isTele ? "(Tidak Ada Tanggal Kedaluwarsa)" : "(Expired 24 hours)"}`);
 };
-handler.help = ["tourl <reply image>"];
-handler.category = ["sticker"];
-handler.command = /^(upload|tourl)$/i;
-export default handler;
+export default {
+  command: /^(upload|tourl)$/i,
+  category: ["sticker"],
+  help: ["tourl <reply image>"],
+  handler,
+};

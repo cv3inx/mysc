@@ -1,4 +1,4 @@
-let handler = async (m, { teks, conn, isOwner, isAdmin, args, command }) => {
+const handler = async function (m, { teks, conn, isOwner, isAdmin, args, command }) {
   if (m.isBaileys) return;
   if (!(isAdmin || isOwner)) {
     global.dfail("admin", m, conn);
@@ -26,11 +26,13 @@ let handler = async (m, { teks, conn, isOwner, isAdmin, args, command }) => {
     }
   }
 };
-handler.help = ["promote @user"];
-handler.category = ["group", "owner"];
-handler.command = /^(promo?te|admin|\^)$/i;
-handler.group = true;
-handler.botAdmin = true;
-handler.admin = true;
-handler.fail = null;
-export default handler;
+export default {
+  command: /^(promo?te|admin|\^)$/i,
+  category: ["group", "owner"],
+  isBotAdmin: true,
+  isAdmin: true,
+  isGroup: true,
+  fail: null,
+  help: ["promote @user"],
+  handler,
+};

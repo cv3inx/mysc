@@ -1,4 +1,4 @@
-let handler = async (m, { conn, args, usedPrefix, command }) => {
+const handler = async function (m, { conn, args, usedPrefix, command }) {
   if (!args[0] || isNaN(args[0]))
     throw `Masukkan angka mewakili jumlah hari !\n*Misal : ${usedPrefix + command} 30*`;
   let who;
@@ -12,11 +12,13 @@ let handler = async (m, { conn, args, usedPrefix, command }) => {
     `Berhasil menetapkan hari kadaluarsa untuk Grup ini selama ${args[0]} hari.\n\nHitung Mundur : ${msToDate(global.db.data.chats[who].expired - now)}`
   );
 };
-handler.help = ["addsewa <hari>"];
-handler.category = ["owner"];
-handler.command = /^(expired|addsewa)$/i;
-handler.owner = true;
-export default handler;
+export default {
+  command: /^(expired|addsewa)$/i,
+  category: ["owner"],
+  isOwner: true,
+  help: ["addsewa <hari>"],
+  handler,
+};
 function msToDate(ms) {
   temp = ms;
   days = Math.floor(ms / (24 * 60 * 60 * 1000));

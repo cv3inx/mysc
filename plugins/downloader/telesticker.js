@@ -1,5 +1,5 @@
 import fetch from "node-fetch";
-var handler = async (m, { conn, args, usedPrefix, command }) => {
+const handler = async function (m, { conn, args, usedPrefix, command }) {
   await conn.sendMessage(m.chat, {
     react: {
       text: `❌`,
@@ -36,9 +36,11 @@ var handler = async (m, { conn, args, usedPrefix, command }) => {
   }
   await conn.reply(m.chat, `Total ${totalStickers} stiker telah berhasil dikirim`, m);
 };
-handler.help = ["telesticker"];
-handler.command = /^(telestick|stele)$/i;
-handler.category = ["downloader"];
-handler.limit = 100;
-handler.fail = null;
-export default handler;
+export default {
+  command: /^(telestick|stele)$/i,
+  category: ["downloader"],
+  limit: 100,
+  fail: null,
+  help: ["telesticker"],
+  handler,
+};

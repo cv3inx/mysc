@@ -1,5 +1,5 @@
 import fetch from "node-fetch";
-let handler = async (m, { text, usedPrefix, command }) => {
+const handler = async function (m, { text, usedPrefix, command }) {
   if (!text) throw `*Example:* ${usedPrefix + command} 081324323543`;
   m.reply(Config.wait);
   try {
@@ -41,7 +41,10 @@ let handler = async (m, { text, usedPrefix, command }) => {
     console.error(error);
   }
 };
-handler.command = handler.help = ["getcontact", "getco"];
-handler.category = ["tools"];
-handler.limit = true;
-export default handler;
+export default {
+  command: ["getcontact", "getco"],
+  category: ["tools"],
+  limit: true,
+  help: ["getcontact", "getco"],
+  handler,
+};

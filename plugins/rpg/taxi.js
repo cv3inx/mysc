@@ -1,4 +1,4 @@
-let handler = async (m, { conn }) => {
+const handler = async function (m, { conn }) {
   let __timers = new Date() - global.db.data.users[m.sender].lasttaxi;
   let _timers = 3600000 - __timers;
   let order = global.db.data.users[m.sender].taxi;
@@ -82,13 +82,15 @@ let handler = async (m, { conn }) => {
     user.lasttaxi = new Date() * 1;
   } else m.reply(`kamu kecapean, istirahat dulu selama ${timers}, baru gas ngorder lagi`);
 };
-handler.help = ["taxi"];
-handler.category = ["rpg"];
-handler.command = /^(taxi)$/i;
-handler.register = true;
-handler.group = true;
-handler.rpg = true;
-export default handler;
+export default {
+  command: /^(taxi)$/i,
+  category: ["rpg"],
+  isGroup: true,
+  register: true,
+  rpg: true,
+  help: ["taxi"],
+  handler,
+};
 function clockString(ms) {
   let h = Math.floor(ms / 3600000);
   let m = Math.floor(ms / 60000) % 60;

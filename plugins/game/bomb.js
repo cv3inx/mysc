@@ -1,6 +1,6 @@
 // Thanks To Kasan
 
-let handler = async (m, { conn }) => {
+const handler = async function (m, { conn }) {
   conn.bomb = conn.bomb ? conn.bomb : {};
   let id = m.sender,
     timeout = 180000;
@@ -54,7 +54,9 @@ let handler = async (m, { conn }) => {
     key,
   ];
 };
-handler.help = ["bomb"];
-handler.category = ["game"];
-handler.command = /^(bomb)$/i;
-export default handler;
+export default {
+  command: /^(bomb)$/i,
+  category: ["game"],
+  help: ["bomb"],
+  handler,
+};

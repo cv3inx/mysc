@@ -1,4 +1,4 @@
-let handler = async (m, { conn, participants, groupMetadata }) => {
+const handler = async function (m, { conn, participants, groupMetadata }) {
   const getGroupAdmins = (participants) => {
     admins = [];
     for (let i of participants) {
@@ -35,8 +35,10 @@ ${listAdmin}
     });
   }
 };
-handler.help = ["tagadmin"];
-handler.category = ["group"];
-handler.command = /^(tagadmin)$/i;
-handler.group = true;
-export default handler;
+export default {
+  command: /^(tagadmin)$/i,
+  category: ["group"],
+  isGroup: true,
+  help: ["tagadmin"],
+  handler,
+};

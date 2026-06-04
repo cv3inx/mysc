@@ -1,4 +1,4 @@
-let handler = async (m, { conn, text }) => {
+const handler = async function (m, { conn, text }) {
   conn.reply(
     m.chat,
     `${pickRandom(["Yap", "Sepertinya Begitu", "Kayaknya", "Kayaknya nggak", "Nggak", "Nggak mungkin"])}
@@ -13,13 +13,15 @@ let handler = async (m, { conn, text }) => {
       : {}
   );
 };
-handler.help = ["apakah <teks>?"];
-handler.category = ["kerang"];
-handler.customPrefix = /(\?$)/;
-handler.command = /^apakah$/i;
-handler.owner = false;
-handler.fail = null;
-export default handler;
+export default {
+  command: /^apakah$/i,
+  category: ["kerang"],
+  isOwner: false,
+  fail: null,
+  customPrefix: /(\?$)/,
+  help: ["apakah <teks>?"],
+  handler,
+};
 function pickRandom(list) {
   return list[Math.floor(Math.random() * list.length)];
 }

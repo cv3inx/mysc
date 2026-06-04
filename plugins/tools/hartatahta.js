@@ -5,7 +5,7 @@ import { fileURLToPath as __f2p } from "url";
 import { dirname as __dn } from "path";
 const __filename = __f2p(import.meta.url);
 const __dirname = __dn(__filename);
-let handler = async (m, { conn, text }) => {
+const handler = async function (m, { conn, text }) {
   conn.hartatahta = conn.hartatahta ? conn.hartatahta : {};
   if (m.chat in conn.hartatahta)
     throw "Masih ada yang sedang membuat\nTeks Harta Tahta\ndi chat ini... tunggu sampai selesai";
@@ -21,11 +21,13 @@ let handler = async (m, { conn, text }) => {
     delete conn.hartatahta[m.chat];
   }
 };
-handler.help = ["tahta <teks>"];
-handler.category = ["tools"];
-handler.command = /^((harta)?tahta)$/i;
-handler.limit = false;
-export default handler;
+export default {
+  command: /^((harta)?tahta)$/i,
+  category: ["tools"],
+  limit: false,
+  help: ["tahta <teks>"],
+  handler,
+};
 let src = path.join(__dirname, "../../src/");
 let tmp = path.join(__dirname, "../tmp/");
 let _font = path.join(src, "font");

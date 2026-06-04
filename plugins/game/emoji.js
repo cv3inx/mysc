@@ -1,7 +1,7 @@
 import fetch from "node-fetch";
 let timeout = 100000;
 let poin = 1000;
-let handler = async (m, { conn, usedPrefix }) => {
+const handler = async function (m, { conn, usedPrefix }) {
   conn.tebakemoji = conn.tebakemoji ? conn.tebakemoji : {};
   let id = m.chat;
   if (id in conn.tebakemoji) {
@@ -39,9 +39,11 @@ Emoji nya: ${json.emoticon}
     }, timeout),
   ];
 };
-handler.help = ["tebakemoji"];
-handler.category = ["game"];
-handler.command = /^tebakemoji/i;
-handler.register = false;
-handler.group = true;
-export default handler;
+export default {
+  command: /^tebakemoji/i,
+  category: ["game"],
+  isGroup: true,
+  register: false,
+  help: ["tebakemoji"],
+  handler,
+};

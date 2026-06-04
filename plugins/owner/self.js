@@ -1,4 +1,4 @@
-let handler = async (m, { conn, command }) => {
+const handler = async function (m, { conn, command }) {
   const isPublic = command === "public";
   global.opts = global.opts || {};
   if (isPublic) {
@@ -11,8 +11,10 @@ let handler = async (m, { conn, command }) => {
     return m.reply("Berhasil mengubah ke mode Self!");
   }
 };
-handler.help = ["self", "public"];
-handler.category = ["owner"];
-handler.owner = true;
-handler.command = /^(self|public)/i;
-export default handler;
+export default {
+  command: /^(self|public)/i,
+  category: ["owner"],
+  isOwner: true,
+  help: ["self", "public"],
+  handler,
+};

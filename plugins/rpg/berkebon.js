@@ -1,5 +1,5 @@
 const timeout = 1800000;
-let handler = async (m, { conn, usedPrefix, text }) => {
+const handler = async function (m, { conn, usedPrefix, text }) {
   let apelu = global.db.data.users[m.sender].bibitapel;
   let angguru = global.db.data.users[m.sender].bibitanggur;
   let manggau = global.db.data.users[m.sender].bibitmangga;
@@ -54,22 +54,24 @@ let handler = async (m, { conn, usedPrefix, text }) => {
     } else conn.reply(m.chat, `Pastikan bibit apel kamu *500* untuk bisa berkebon`, m);
   } else conn.reply(m.chat, `Pastikan bibit mangga kamu *500* untuk bisa berkebon`, m);
 };
-handler.help = ["berkebon"];
-handler.category = ["rpg"];
-handler.command = /^(berkebon)/i;
-handler.owner = false;
-handler.mods = false;
-handler.premium = false;
-handler.group = true;
-handler.private = false;
-handler.admin = false;
-handler.botAdmin = false;
-handler.fail = null;
-handler.rpg = true;
-handler.limit = true;
-handler.exp = 0;
-handler.money = 0;
-export default handler;
+export default {
+  command: /^(berkebon)/i,
+  category: ["rpg"],
+  limit: true,
+  isPremium: false,
+  isOwner: false,
+  isMods: false,
+  isBotAdmin: false,
+  isAdmin: false,
+  isGroup: true,
+  isPrivate: false,
+  rpg: true,
+  exp: 0,
+  fail: null,
+  help: ["berkebon"],
+  money: 0,
+  handler,
+};
 function msToTime(duration) {
   var milliseconds = parseInt((duration % 1000) / 100),
     seconds = Math.floor((duration / 1000) % 60),

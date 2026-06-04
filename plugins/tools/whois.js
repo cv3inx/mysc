@@ -1,5 +1,5 @@
 import fetch from "node-fetch";
-let handler = async (m, { text, usedPrefix, command }) => {
+const handler = async function (m, { text, usedPrefix, command }) {
   if (!text) throw `Masukkan Domain!\n\n*Contoh:* betabotz.eu.org`;
   if (text.includes("https://") || text.includes("http://"))
     throw `Tolong masukkan tanpa domain *https/http!*. Contoh: betabotz.eu.org`;
@@ -24,9 +24,11 @@ let handler = async (m, { text, usedPrefix, command }) => {
     m.reply("Terjadi error saat mencari informasi WHOIS, silakan coba lagi nanti");
   }
 };
-handler.command = ["whois", "whoislookup"];
-handler.help = ["whois", "whoislookup"];
-handler.category = ["tools"];
-handler.premium = false;
-handler.limit = true;
-export default handler;
+export default {
+  command: ["whois", "whoislookup"],
+  category: ["tools"],
+  limit: true,
+  isPremium: false,
+  help: ["whois", "whoislookup"],
+  handler,
+};

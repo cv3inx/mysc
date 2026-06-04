@@ -2,7 +2,7 @@ import uploadImage from "../../lib/media/uploadImage.js";
 import { loadBaileys } from "../../lib/core/baileys.js";
 import { sticker } from "../../lib/media/sticker.js";
 let baileys;
-let handler = async (m, { conn, text, usedPrefix, command }) => {
+const handler = async function (m, { conn, text, usedPrefix, command }) {
   if (!baileys) baileys = await loadBaileys();
   const { MessageType } = baileys;
   let [atas, bawah] = text.split`|`;
@@ -30,8 +30,10 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
     );
   }
 };
-handler.help = ["smim <teks atas>|<teks bawah>"];
-handler.category = ["sticker"];
-handler.command = /^(smim)$/i;
-handler.limit = false;
-export default handler;
+export default {
+  command: /^(smim)$/i,
+  category: ["sticker"],
+  limit: false,
+  help: ["smim <teks atas>|<teks bawah>"],
+  handler,
+};

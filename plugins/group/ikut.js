@@ -1,4 +1,4 @@
-let handler = async (m, { usedPrefix }) => {
+const handler = async function (m, { usedPrefix }) {
   let id = m.chat;
   conn.giveway = conn.giveway ? conn.giveway : {};
   if (!(id in conn.giveway))
@@ -18,8 +18,10 @@ let handler = async (m, { usedPrefix }) => {
   });
   let list = absen.map((v, i) => `│ ${i + 1}. @${v.split`@`[0]}`).join("\n");
 };
-handler.help = ["ikutgiveaway"];
-handler.category = ["group"];
-handler.command = /^(ikut|ikutgiveaway)$/i;
-handler.group = true;
-export default handler;
+export default {
+  command: /^(ikut|ikutgiveaway)$/i,
+  category: ["group"],
+  isGroup: true,
+  help: ["ikutgiveaway"],
+  handler,
+};

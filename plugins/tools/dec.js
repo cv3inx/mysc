@@ -8,7 +8,7 @@ import { dirname as __dn } from "path";
 const __filename = __f2p(import.meta.url);
 const __dirname = __dn(__filename);
 let baileys;
-let handler = async (m, { conn, text, args }) => {
+const handler = async function (m, { conn, text, args }) {
   if (!baileys) baileys = await loadBaileys();
   const { downloadContentFromMessage } = baileys;
   let code;
@@ -67,8 +67,10 @@ let handler = async (m, { conn, text, args }) => {
     await conn.reply(m.chat, `Gagall:\n${e.message}`, m);
   }
 };
-handler.help = ["dec"];
-handler.category = ["tools"];
-handler.command = /^dec$/i;
-handler.premium = true;
-export default handler;
+export default {
+  command: /^dec$/i,
+  category: ["tools"],
+  isPremium: true,
+  help: ["dec"],
+  handler,
+};

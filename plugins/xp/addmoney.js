@@ -1,6 +1,6 @@
 import { loadBaileys } from "../../lib/core/baileys.js";
 let baileys;
-let handler = async (m, { conn, text }) => {
+const handler = async function (m, { conn, text }) {
   if (!baileys) baileys = await loadBaileys();
   const { MessageType } = baileys;
   if (!text) {
@@ -39,8 +39,10 @@ let handler = async (m, { conn, text }) => {
     }
   );
 };
-handler.help = ["addmoney @user <jumlah money>"];
-handler.category = ["xp"];
-handler.command = /^addmoney$/i;
-handler.owner = true;
-export default handler;
+export default {
+  command: /^addmoney$/i,
+  category: ["xp"],
+  isOwner: true,
+  help: ["addmoney @user <jumlah money>"],
+  handler,
+};

@@ -20,7 +20,7 @@ const loadStoreDatabase = () => {
 const saveStoreDatabase = (data) => {
   fs.writeFileSync(storeDatabaseFilePath, JSON.stringify(data, null, 2));
 };
-const handler = async (message, { text, isOwner, usedPrefix }) => {
+const handler = async function (message, { text, isOwner, usedPrefix }) {
   const storeDatabase = loadStoreDatabase();
   storeDatabase.setlist = storeDatabase.setlist || {};
   const chatId = message.chat;
@@ -66,8 +66,10 @@ Ketik nama kata kunci untuk melihat isi nya!`;
   saveStoreDatabase(storeDatabase);
   return message.reply(`Berhasil mengatur setlist untuk grup ini!`);
 };
-handler.help = ["setlist"];
-handler.category = ["store"];
-handler.command = /^setlist$/i;
-handler.owner = true;
-export default handler;
+export default {
+  command: /^setlist$/i,
+  category: ["store"],
+  isOwner: true,
+  help: ["setlist"],
+  handler,
+};

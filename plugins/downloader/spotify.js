@@ -1,5 +1,5 @@
 import fetch from "node-fetch";
-let handler = async (m, { conn, args, usedPrefix, command }) => {
+const handler = async function (m, { conn, args, usedPrefix, command }) {
   if (!args[0])
     throw `Masukkan URL!\n\nContoh:\n${usedPrefix + command} https://open.spotify.com/track/3zakx7RAwdkUQlOoQ7SJRt`;
   if (!args[0].match(/spotify/gi)) throw `URL Tidak Ditemukan!`;
@@ -32,15 +32,17 @@ let handler = async (m, { conn, args, usedPrefix, command }) => {
     throw `*Server down!*`;
   }
 };
-handler.help = ["spotify"];
-handler.command = /^(spotify)$/i;
-handler.category = ["downloader"];
-handler.limit = true;
-handler.group = false;
-handler.premium = false;
-handler.owner = false;
-handler.admin = false;
-handler.botAdmin = false;
-handler.fail = null;
-handler.private = false;
-export default handler;
+export default {
+  command: /^(spotify)$/i,
+  category: ["downloader"],
+  limit: true,
+  isPremium: false,
+  isOwner: false,
+  isBotAdmin: false,
+  isAdmin: false,
+  isGroup: false,
+  isPrivate: false,
+  fail: null,
+  help: ["spotify"],
+  handler,
+};

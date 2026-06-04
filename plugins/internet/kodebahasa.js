@@ -1,5 +1,5 @@
-let handler = async (m) =>
-  m.reply(
+const handler = async function (m) {
+  return m.reply(
     `
 ┏━━°❀❬ *Kode Bahasa* ❭❀°━━┓
 ┃
@@ -56,8 +56,11 @@ let handler = async (m) =>
 ┃• cy : Welsh
 ┗━━━━━━━━━━━━━━━━
 `.trim()
-  ); // Tambah sendiri kalo mau
-handler.help = ["kodebahasa"];
-handler.category = ["internet"];
-handler.command = /^kodebahasa$/i;
-export default handler;
+  );
+}; // Tambah sendiri kalo mau
+export default {
+  command: /^kodebahasa$/i,
+  category: ["internet"],
+  help: ["kodebahasa"],
+  handler,
+};

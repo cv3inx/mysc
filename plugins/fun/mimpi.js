@@ -1,5 +1,5 @@
 import moment from "moment-timezone";
-let handler = async (m, { text, conn, usedPrefix, command }) => {
+const handler = async function (m, { text, conn, usedPrefix, command }) {
   try {
     if (!text) {
       return m.reply(`╭═══❯ *DREAM EXPLORER* ❮═══
@@ -184,9 +184,11 @@ function interpretDream(dreamData) {
 }
 
 // Metadata command
-handler.help = ["dreamworld", "dream", "mimpi", "dreamexp"];
-handler.category = ["fun"];
-handler.command = /^dreamworld|dream|mimpi$/i;
-handler.group = true;
-handler.limit = 1;
-export default handler;
+export default {
+  command: /^dreamworld|dream|mimpi$/i,
+  category: ["fun"],
+  limit: 1,
+  isGroup: true,
+  help: ["dreamworld", "dream", "mimpi", "dreamexp"],
+  handler,
+};

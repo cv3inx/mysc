@@ -1,6 +1,6 @@
 import { translate } from "@vitalets/google-translate-api";
 const defaultLang = "id";
-let handler = async (m, { args, usedPrefix, command }) => {
+const handler = async function (m, { args, usedPrefix, command }) {
   if (!args[0] && !m.quoted) {
     throw `*• Example* :  ${usedPrefix}${command} id how are you`;
   }
@@ -18,7 +18,9 @@ let handler = async (m, { args, usedPrefix, command }) => {
   if (!result) throw "Terjemahan gagal.";
   m.reply(result.text.toString());
 };
-handler.help = ["tr <leng> <text>"];
-handler.category = ["tools"];
-handler.command = ["translate", "tl", "trid", "tr"];
-export default handler;
+export default {
+  command: ["translate", "tl", "trid", "tr"],
+  category: ["tools"],
+  help: ["tr <leng> <text>"],
+  handler,
+};

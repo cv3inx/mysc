@@ -1,4 +1,4 @@
-let handler = async (m, { conn, command }) => {
+const handler = async function (m, { conn, command }) {
   let user = global.db.data.users[m.sender];
   let randomaku = Math.floor(Math.random() * 150);
   let randomkamu = Math.floor(Math.random() * 75); //biar sering ke tangkap wkwk
@@ -36,13 +36,15 @@ let handler = async (m, { conn, command }) => {
     }
   } else m.reply(`Silakan Menunggu ${timers} Untuk ${command} Lagi`);
 };
-handler.help = ["korupsi"];
-handler.category = ["rpg"];
-handler.command = /^(bansos|korupsi)$/i;
-handler.register = true;
-handler.group = true;
-handler.rpg = true;
-export default handler;
+export default {
+  command: /^(bansos|korupsi)$/i,
+  category: ["rpg"],
+  isGroup: true,
+  register: true,
+  rpg: true,
+  help: ["korupsi"],
+  handler,
+};
 function pickRandom(list) {
   return list[Math.floor(Math.random() * list.length)];
 }

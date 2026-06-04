@@ -1,4 +1,4 @@
-let handler = async (m, { conn, text }) => {
+const handler = async function (m, { conn, text }) {
   let id = m.chat;
   conn.math = conn.math ? conn.math : {};
   if (id in conn.math) {
@@ -30,9 +30,11 @@ let handler = async (m, { conn, text }) => {
     throw "Format salah, hanya 0-9 dan Simbol -, +, *, /, ×, ÷, π, e, (, ) yang disupport";
   }
 };
-handler.help = ["kalkulator <soal>"];
-handler.category = ["tools"];
-handler.command = /^(calc(ulat(e|or))?|kalk(ulator)?)$/i;
-handler.exp = 5;
-handler.register = false;
-export default handler;
+export default {
+  command: /^(calc(ulat(e|or))?|kalk(ulator)?)$/i,
+  category: ["tools"],
+  register: false,
+  exp: 5,
+  help: ["kalkulator <soal>"],
+  handler,
+};

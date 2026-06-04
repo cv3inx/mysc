@@ -1,5 +1,5 @@
 import fetch from "node-fetch";
-let handler = async (m, { conn, args, usedPrefix, command }) => {
+const handler = async function (m, { conn, args, usedPrefix, command }) {
   const username = [
     "natajadeh",
     "aletaanovianda",
@@ -113,8 +113,10 @@ let handler = async (m, { conn, args, usedPrefix, command }) => {
     throw `🚩 *Username Tidak Ditemukan*`;
   }
 };
-handler.help = ["asupantiktok"].map((v) => v + " <username>");
-handler.category = ["downloader"];
-handler.command = /^(asupantiktok)$/i;
-handler.limit = true;
-export default handler;
+export default {
+  command: /^(asupantiktok)$/i,
+  category: ["downloader"],
+  limit: true,
+  help: ["asupantiktok"].map((v) => v + " <username>"),
+  handler,
+};

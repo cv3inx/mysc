@@ -8,7 +8,7 @@ const STATES = {
 function getRandomInt(min, max) {
   return Math.floor(Math.random() * (max - min + 1)) + min;
 }
-const handler = async (m, { conn, usedPrefix, command, args }) => {
+const handler = async function (m, { conn, usedPrefix, command, args }) {
   const sender = m.sender;
   const user = global.db.data.users[sender];
   conn.players = conn.players || {};
@@ -193,16 +193,18 @@ const handler = async (m, { conn, usedPrefix, command, args }) => {
     conn.reply(m.chat, "*ℹ️ Gunakan perintah 'polisi' untuk memulai game Polisi dan Pencuri.*", m);
   }
 };
-handler.help = [
-  "polisi",
-  "polisi cari",
-  "polisi status",
-  "polisi item <item>",
-  "polisi leaderboard",
-  "polisi stop",
-];
-handler.category = ["rpg"];
-handler.group = true;
-handler.command = ["polisi"];
-handler.rpg = true;
-export default handler;
+export default {
+  command: ["polisi"],
+  category: ["rpg"],
+  isGroup: true,
+  rpg: true,
+  help: [
+    "polisi",
+    "polisi cari",
+    "polisi status",
+    "polisi item <item>",
+    "polisi leaderboard",
+    "polisi stop",
+  ],
+  handler,
+};

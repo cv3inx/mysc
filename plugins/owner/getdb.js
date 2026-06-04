@@ -1,5 +1,5 @@
 import fs from "fs";
-let handler = async (m, { conn, text }) => {
+const handler = async function (m, { conn, text }) {
   m.reply("Tunggu Sebentar, Sedang mengambil file Database");
   let sesi = await fs.readFileSync("./database.json");
   return await conn.sendMessage(
@@ -14,8 +14,10 @@ let handler = async (m, { conn, text }) => {
     }
   );
 };
-handler.help = ["getdb"];
-handler.category = ["owner"];
-handler.command = /^(getdb)$/i;
-handler.rowner = true;
-export default handler;
+export default {
+  command: /^(getdb)$/i,
+  category: ["owner"],
+  isROwner: true,
+  help: ["getdb"],
+  handler,
+};

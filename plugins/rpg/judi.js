@@ -1,5 +1,5 @@
 let buatall = 1;
-let handler = async (m, { conn, args, usedPrefix, isOwner }) => {
+const handler = async function (m, { conn, args, usedPrefix, isOwner }) {
   conn.judi = conn.judi ? conn.judi : {};
   if (m.chat in conn.judi)
     return conn.reply(m.chat, "Masih ada yang melakukan judi disini, tunggu sampai selesai!!", m);
@@ -66,13 +66,15 @@ let handler = async (m, { conn, args, usedPrefix, isOwner }) => {
     delete conn.judi[m.chat];
   }
 };
-handler.help = ["judi"];
-handler.category = ["rpg"];
-handler.command = /^(judi)$/i;
-handler.group = true;
-handler.rpg = true;
-handler.fail = null;
-export default handler;
+export default {
+  command: /^(judi)$/i,
+  category: ["rpg"],
+  isGroup: true,
+  rpg: true,
+  fail: null,
+  help: ["judi"],
+  handler,
+};
 function pickRandom(list) {
   return list[Math.floor(Math.random() * list.length)];
 }

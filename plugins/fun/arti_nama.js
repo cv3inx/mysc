@@ -1,5 +1,5 @@
 import fetch from "node-fetch";
-let handler = async (m, { conn, text, usedPrefix, command }) => {
+const handler = async function (m, { conn, text, usedPrefix, command }) {
   // if (!text) throw `Masukkan Nama!\n\ncontoh: ${usedPrefix + command} "dana"`;
   if (!text) throw `Masukkan Nama!\n\ncontoh: ${usedPrefix + command} Budi `;
   try {
@@ -18,8 +18,10 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
     throw `Internal server eror!\n\nulangi lagi perintah`;
   }
 };
-handler.help = ["artinama"];
-handler.category = ["fun"];
-handler.command = /^(artinama)$/i;
-handler.group = true;
-export default handler;
+export default {
+  command: /^(artinama)$/i,
+  category: ["fun"],
+  isGroup: true,
+  help: ["artinama"],
+  handler,
+};

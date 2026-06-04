@@ -1,5 +1,5 @@
 import fetch from "node-fetch";
-let handler = async (m, { text }) => {
+const handler = async function (m, { text }) {
   if (!text) throw "Cari apa?";
   let res = await fetch(
     global.API("https://api.github.com", "/search/repositories", {
@@ -28,10 +28,12 @@ ${repo.open_issues} Issue${
     .join("\n\n");
   m.reply(str);
 };
-handler.help = ["githubsearch"].map((v) => v + " <pencarian>");
-handler.category = ["tools"];
-handler.command = /^g(ithub|h)search$/i;
-export default handler;
+export default {
+  command: /^g(ithub|h)search$/i,
+  category: ["tools"],
+  help: ["githubsearch"].map((v) => v + " <pencarian>"),
+  handler,
+};
 function formatDate(n, locale = "id") {
   let d = new Date(n);
   return d.toLocaleDateString(locale, {

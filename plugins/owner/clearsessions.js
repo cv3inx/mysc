@@ -1,6 +1,6 @@
 import { readdirSync, statSync, unlinkSync } from "fs";
 import { join } from "path";
-let handler = async (m, { conn, usedPrefix, args }) => {
+const handler = async function (m, { conn, usedPrefix, args }) {
   const sesi = ["./sessions"];
   const array = [];
   sesi.forEach((dirname) => {
@@ -29,8 +29,10 @@ let handler = async (m, { conn, usedPrefix, args }) => {
     conn.reply(m.chat, "tidak ada file yang tersisa di folder sessions", m);
   }
 };
-handler.help = ["clearsession"];
-handler.category = ["owner"];
-handler.command = /^(clearsession|clearsessions)$/i;
-handler.rowner = true;
-export default handler;
+export default {
+  command: /^(clearsession|clearsessions)$/i,
+  category: ["owner"],
+  isROwner: true,
+  help: ["clearsession"],
+  handler,
+};

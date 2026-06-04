@@ -137,7 +137,7 @@ const items = {
     },
   },
 };
-const handler = async (m, { conn, command, usedPrefix, args, text, isPrems }) => {
+const handler = async function (m, { conn, command, usedPrefix, args, text, isPrems }) {
   global.db.users = global.db.users || {}; // Ensure the users object is initialized
   let user = (global.db.users[m.sender] = global.db.users[m.sender] || {});
   if (user.jail === true) {
@@ -251,12 +251,14 @@ ${Object.keys(items[command.toLowerCase()])
   }
   return;
 };
-handler.help = ["gunshop"].map((v) => v + "");
-handler.category = ["rpg"];
-handler.command = /^(gunshop|buygun|sellgun)$/i;
-handler.cooldown = cooldown;
-handler.rpg = true;
-export default handler;
+export default {
+  command: /^(gunshop|buygun|sellgun)$/i,
+  category: ["rpg"],
+  rpg: true,
+  help: ["gunshop"].map((v) => v + ""),
+  cooldown: cooldown,
+  handler,
+};
 function isNumber(number) {
   if (!number) return number;
   number = parseInt(number);

@@ -1,4 +1,4 @@
-let handler = async (m, { conn, command, args, usedPrefix }) => {
+const handler = async function (m, { conn, command, args, usedPrefix }) {
   let type = (args[0] || "").toLowerCase();
   let users = global.db.data.users[m.sender];
   let time = users.lastkerja + 300000;
@@ -141,13 +141,15 @@ ${usedPrefix}kerja polisi`);
     }
   }
 };
-handler.help = ["kerja"];
-handler.category = ["rpg"];
-handler.command = /^kerja$/i;
-handler.register = true;
-handler.group = true;
-handler.rpg = true;
-export default handler;
+export default {
+  command: /^kerja$/i,
+  category: ["rpg"],
+  isGroup: true,
+  register: true,
+  rpg: true,
+  help: ["kerja"],
+  handler,
+};
 function pickRandom(list) {
   return list[Math.floor(Math.random() * list.length)];
 }

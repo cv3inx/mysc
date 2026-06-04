@@ -1,5 +1,5 @@
 import fetch from "node-fetch";
-let handler = async (m, { conn, text, usedPrefix, command }) => {
+const handler = async function (m, { conn, text, usedPrefix, command }) {
   if (command == "bing") {
     if (!text) throw `Example : ${usedPrefix + command} siapa presiden Indonesia?`;
     try {
@@ -45,10 +45,13 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
     }
   }
 };
-handler.command = handler.help = ["bing", "bingimg"];
-handler.category = ["tools"];
-handler.limit = true;
-export default handler;
+export default {
+  command: ["bing", "bingimg"],
+  category: ["tools"],
+  limit: true,
+  help: ["bing", "bingimg"],
+  handler,
+};
 function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }

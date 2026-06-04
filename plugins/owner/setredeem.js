@@ -1,4 +1,4 @@
-let handler = async (m, { conn, participants, text, usedPrefix, command }) => {
+const handler = async function (m, { conn, participants, text, usedPrefix, command }) {
   db.data.redeem = db.data.redeem || {
     code: "",
     expires: 0,
@@ -102,8 +102,10 @@ CLAIM DENGAN CARA:
     });
   }
 };
-handler.help = ["sredeem <kode>|<waktu>|<limit>|<exp>|<money>"];
-handler.category = ["owner"];
-handler.command = ["sredeem"];
-handler.owner = true;
-export default handler;
+export default {
+  command: ["sredeem"],
+  category: ["owner"],
+  isOwner: true,
+  help: ["sredeem <kode>|<waktu>|<limit>|<exp>|<money>"],
+  handler,
+};

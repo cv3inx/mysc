@@ -1,5 +1,5 @@
 import fetch from "node-fetch";
-let handler = async (m, { conn, command }) => {
+const handler = async function (m, { conn, command }) {
   let anu = `─────〔 *${command}* 〕─────\n`;
   if (command === "bucin") {
     const res = await (await fetch(api.url("/random/katabucin"))).json();
@@ -46,32 +46,34 @@ let handler = async (m, { conn, command }) => {
   }
   m.reply(anu);
 };
-handler.help = [
-  "bucin",
-  "katailham",
-  "katadilan",
-  "fiersa",
-  "fakta",
-  "nyindir",
-  "ngawur",
-  "jawa",
-  "quotes",
-  "sunda",
-  "batak",
-  "aceh",
-  "cina",
-  "minangkabau",
-];
-handler.category = ["quotes"];
-handler.command =
-  /^(bucin|katailham|katadilan|fiersa|fakta|nyindir|ngawur|jawa|quotes|sunda|batak|aceh|cina|minangkabau)$/i;
-handler.owner = false;
-handler.mods = false;
-handler.premium = false;
-handler.group = false;
-handler.private = false;
-handler.register = false;
-handler.admin = false;
-handler.botAdmin = false;
-handler.fail = null;
-export default handler;
+export default {
+  command:
+    /^(bucin|katailham|katadilan|fiersa|fakta|nyindir|ngawur|jawa|quotes|sunda|batak|aceh|cina|minangkabau)$/i,
+  category: ["quotes"],
+  isPremium: false,
+  isOwner: false,
+  isMods: false,
+  isBotAdmin: false,
+  isAdmin: false,
+  isGroup: false,
+  isPrivate: false,
+  register: false,
+  fail: null,
+  help: [
+    "bucin",
+    "katailham",
+    "katadilan",
+    "fiersa",
+    "fakta",
+    "nyindir",
+    "ngawur",
+    "jawa",
+    "quotes",
+    "sunda",
+    "batak",
+    "aceh",
+    "cina",
+    "minangkabau",
+  ],
+  handler,
+};

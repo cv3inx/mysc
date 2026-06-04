@@ -1,6 +1,6 @@
 import axios from "axios";
 import * as cheerio from "cheerio";
-let handler = async (m, { conn, command, usedPrefix }) => {
+const handler = async function (m, { conn, command, usedPrefix }) {
   conn.sessionsMail = conn.sessionsMail || {};
   for (let user in conn.sessionsMail) {
     let { lastCheckedAt } = conn.sessionsMail[user];
@@ -62,11 +62,13 @@ let handler = async (m, { conn, command, usedPrefix }) => {
     }
   }
 };
-handler.command = ["tempmail", "cekmail", "checkmail"];
-handler.category = ["tools"];
-handler.help = ["tempmail", "cekmail", "checkmail"];
-handler.limit = true;
-export default handler;
+export default {
+  command: ["tempmail", "cekmail", "checkmail"],
+  category: ["tools"],
+  limit: true,
+  help: ["tempmail", "cekmail", "checkmail"],
+  handler,
+};
 function extractText(html) {
   let $ = cheerio.load(html);
   return $.text().trim();

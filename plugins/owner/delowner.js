@@ -1,4 +1,4 @@
-let handler = async (m, { conn, text }) => {
+const handler = async function (m, { conn, text }) {
   let who;
   if (m.isGroup) who = m.mentionedJid[0] ? m.mentionedJid[0] : m.quoted ? m.quoted.sender : text;
   else who = m.chat;
@@ -12,8 +12,10 @@ let handler = async (m, { conn, text }) => {
     },
   });
 };
-handler.help = ["delowner [@user]"];
-handler.category = ["owner"];
-handler.command = /^(del|hapus|-)owner$/i;
-handler.owner = true;
-export default handler;
+export default {
+  command: /^(del|hapus|-)owner$/i,
+  category: ["owner"],
+  isOwner: true,
+  help: ["delowner [@user]"],
+  handler,
+};

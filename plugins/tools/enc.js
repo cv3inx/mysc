@@ -1,10 +1,12 @@
 import JavaScriptObfuscator from "javascript-obfuscator";
-let handler = async (m, { conn, text }) => {
+const handler = async function (m, { conn, text }) {
   if (!text) throw `[!] Masukan textnya`;
   let res = JavaScriptObfuscator.obfuscate(text);
   conn.reply(m.chat, res.getObfuscatedCode(), m);
 };
-handler.help = ["enc"];
-handler.category = ["tools"];
-handler.command = /^enc$/i;
-export default handler;
+export default {
+  command: /^enc$/i,
+  category: ["tools"],
+  help: ["enc"],
+  handler,
+};

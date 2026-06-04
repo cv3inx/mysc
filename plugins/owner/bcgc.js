@@ -1,4 +1,4 @@
-let handler = async (m, { conn, isROwner, text }) => {
+const handler = async function (m, { conn, isROwner, text }) {
   const delay = (time) => new Promise((res) => setTimeout(res, time));
   let getGroups = await conn.groupFetchAllParticipating();
   let groups = Object.entries(getGroups)
@@ -28,8 +28,10 @@ let handler = async (m, { conn, isROwner, text }) => {
   }
   m.reply(`Sukses Mengirim Broadcast Ke ${anu.length} Group`);
 };
-handler.help = ["bcgcbot <teks>"];
-handler.category = ["owner"];
-handler.command = /^((broadcastgc|bcgc)bot)$/i;
-handler.owner = true;
-export default handler;
+export default {
+  command: /^((broadcastgc|bcgc)bot)$/i,
+  category: ["owner"],
+  isOwner: true,
+  help: ["bcgcbot <teks>"],
+  handler,
+};

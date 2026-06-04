@@ -1,4 +1,4 @@
-let handler = async (m, { isPrems, args, conn, text, command, usedPrefix }) => {
+const handler = async function (m, { isPrems, args, conn, text, command, usedPrefix }) {
   let user = global.db.data.users[m.sender];
   const jobRequirements = {
     gojek: {
@@ -137,11 +137,13 @@ let handler = async (m, { isPrems, args, conn, text, command, usedPrefix }) => {
     user.job = job;
   }, 30000);
 };
-handler.help = ["lamarkerja"];
-handler.category = ["rpg"];
-handler.command = /^lamarkerja$/i;
-handler.rpg = true;
-export default handler;
+export default {
+  command: /^lamarkerja$/i,
+  category: ["rpg"],
+  rpg: true,
+  help: ["lamarkerja"],
+  handler,
+};
 function capitalizeFirstLetter(str) {
   let words = str.split(" ");
   for (let i = 0; i < words.length; i++) {

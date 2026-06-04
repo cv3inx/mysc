@@ -1,5 +1,5 @@
 import uploadImage from "../../lib/media/uploadImage.js";
-let handler = async (m, { conn, text, usedPrefix, command }) => {
+const handler = async function (m, { conn, text, usedPrefix, command }) {
   let [atas, bawah] = text.split`|`;
   let q = m.quoted ? m.quoted : m;
   let mime = (q.msg || q).mimetype || "";
@@ -14,8 +14,10 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
     author: Config.author,
   });
 };
-handler.help = ["stickermeme <teks>|<teks>"];
-handler.category = ["sticker"];
-handler.command = /^(s(tic?ker)?me(me)?)$/i;
-handler.limit = false;
-export default handler;
+export default {
+  command: /^(s(tic?ker)?me(me)?)$/i,
+  category: ["sticker"],
+  limit: false,
+  help: ["stickermeme <teks>|<teks>"],
+  handler,
+};

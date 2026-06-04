@@ -4,7 +4,7 @@
  © Betabotz
 */
 
-let handler = async (m, { conn, args, command, usedPrefix }) => {
+const handler = async function (m, { conn, args, command, usedPrefix }) {
   if (!args.length) {
     return conn.reply(m.chat, `✨ *Example Usage:* \n🔍 ${usedPrefix}${command} fitur`, m);
   }
@@ -31,7 +31,9 @@ let handler = async (m, { conn, args, command, usedPrefix }) => {
     .join("\n");
   conn.reply(m.chat, message, m);
 };
-handler.help = ["searchfitur"];
-handler.category = ["tools"];
-handler.command = ["searchfitur"];
-export default handler;
+export default {
+  command: ["searchfitur"],
+  category: ["tools"],
+  help: ["searchfitur"],
+  handler,
+};

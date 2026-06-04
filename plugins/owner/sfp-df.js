@@ -1,5 +1,5 @@
 import fs from "fs";
-let handler = async (m, { text, usedPrefix, command }) => {
+const handler = async function (m, { text, usedPrefix, command }) {
   if (!text)
     throw `uhm.. teksnya mana?\n\npenggunaan:\n${usedPrefix + command} <teks>\n\ncontoh:\n${usedPrefix + command} menu`;
   if (command === "sfp") {
@@ -14,8 +14,10 @@ let handler = async (m, { text, usedPrefix, command }) => {
     m.reply(`file plugin ${text}.js berhasil dihapus`);
   }
 };
-handler.help = ["sfp", "df"].map((v) => v + " <teks>");
-handler.category = ["owner"];
-handler.command = /^(sf|df)$/i;
-handler.rowner = true;
-export default handler;
+export default {
+  command: /^(sf|df)$/i,
+  category: ["owner"],
+  isROwner: true,
+  help: ["sfp", "df"].map((v) => v + " <teks>"),
+  handler,
+};

@@ -1,5 +1,5 @@
 import fetch from "node-fetch";
-const handler = async (m, { text, usedPrefix, command }) => {
+const handler = async function (m, { text, usedPrefix, command }) {
   if (!text) {
     throw `Masukkan Domain/Sub Domain!\n\n*Contoh:* botcahx.eu.org`;
   }
@@ -20,7 +20,9 @@ const handler = async (m, { text, usedPrefix, command }) => {
     console.error(error);
   }
 };
-handler.command = ["whois2"];
-handler.category = ["internet"];
-handler.premium = false;
-export default handler;
+export default {
+  command: ["whois2"],
+  category: ["internet"],
+  isPremium: false,
+  handler,
+};

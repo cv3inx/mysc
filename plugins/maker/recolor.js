@@ -1,6 +1,6 @@
 import uploadImage from "../../lib/media/uploadImage.js";
 import fetch from "node-fetch";
-let handler = async (m, { conn, usedPrefix, command }) => {
+const handler = async function (m, { conn, usedPrefix, command }) {
   var q = m.quoted ? m.quoted : m;
   var mime = (q.msg || q).mimetype || q.mediaType || "";
   if (/image/g.test(mime) && !/webp/g.test(mime)) {
@@ -36,9 +36,11 @@ let handler = async (m, { conn, usedPrefix, command }) => {
     );
   }
 };
-handler.help = ["recolor"];
-handler.command = ["recolor"];
-handler.category = ["maker"];
-handler.premium = false;
-handler.limit = 5;
-export default handler;
+export default {
+  command: ["recolor"],
+  category: ["maker"],
+  limit: 5,
+  isPremium: false,
+  help: ["recolor"],
+  handler,
+};

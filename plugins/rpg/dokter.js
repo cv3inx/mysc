@@ -6,7 +6,7 @@ const STATES = {
 function getRandomInt(min, max) {
   return Math.floor(Math.random() * (max - min + 1)) + min;
 }
-const handler = async (m, { conn, usedPrefix, command, args }) => {
+const handler = async function (m, { conn, usedPrefix, command, args }) {
   const sender = m.sender;
   const user = global.db.data.users[sender];
   conn.playerr = conn.playerr || {};
@@ -182,16 +182,18 @@ const handler = async (m, { conn, usedPrefix, command, args }) => {
     conn.reply(m.chat, "*ℹ️ Gunakan perintah '.dokter' untuk memulai game Dokter dan Pasien.*", m);
   }
 };
-handler.help = [
-  "dokter",
-  "dokter cari",
-  "dokter status",
-  "dokter item <item>",
-  "dokter leaderboard",
-  "dokter stop",
-];
-handler.category = ["rpg"];
-handler.group = true;
-handler.command = ["dokter"];
-handler.rpg = true;
-export default handler;
+export default {
+  command: ["dokter"],
+  category: ["rpg"],
+  isGroup: true,
+  rpg: true,
+  help: [
+    "dokter",
+    "dokter cari",
+    "dokter status",
+    "dokter item <item>",
+    "dokter leaderboard",
+    "dokter stop",
+  ],
+  handler,
+};

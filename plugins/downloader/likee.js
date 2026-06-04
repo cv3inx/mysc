@@ -1,5 +1,5 @@
 import axios from "axios";
-let handler = async (m, { conn, text, usedPrefix, command }) => {
+const handler = async function (m, { conn, text, usedPrefix, command }) {
   if (!text)
     throw `Masukan URL!\n\ncontoh:\n${usedPrefix + command} https://l.likee.video/v/tmj1oh`;
   try {
@@ -20,7 +20,10 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
     throw Config.eror;
   }
 };
-handler.command = handler.help = ["likee"];
-handler.category = ["downloader"];
-handler.limit = true;
-export default handler;
+export default {
+  command: ["likee"],
+  category: ["downloader"],
+  limit: true,
+  help: ["likee"],
+  handler,
+};

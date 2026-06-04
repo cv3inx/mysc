@@ -1,5 +1,5 @@
 import fetch from "node-fetch";
-let handler = async (m, { conn, args, usedPrefix, command }) => {
+const handler = async function (m, { conn, args, usedPrefix, command }) {
   if (!args[0]) {
     throw `Masukkan URL!\n\ncontoh:\n${usedPrefix + command} https://www.threads.net/@diiemofc/post/Cujx6ryoYx6?igshid=NTc4MTIwNjQ2YQ%3D%3D`;
   }
@@ -35,9 +35,12 @@ let handler = async (m, { conn, args, usedPrefix, command }) => {
     throw `✖️ *Server down*`;
   }
 };
-handler.command = handler.help = ["threads", "threadsdl"];
-handler.category = ["downloader"];
-handler.limit = true;
-handler.group = false;
-handler.premium = false;
-export default handler;
+export default {
+  command: ["threads", "threadsdl"],
+  category: ["downloader"],
+  limit: true,
+  isPremium: false,
+  isGroup: false,
+  help: ["threads", "threadsdl"],
+  handler,
+};

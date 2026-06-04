@@ -1,7 +1,7 @@
 import fetch from "node-fetch";
 let timeout = 100000;
 let poin = 10000;
-let handler = async (m, { conn, usedPrefix }) => {
+const handler = async function (m, { conn, usedPrefix }) {
   conn.tebakff = conn.tebakff ? conn.tebakff : {};
   let id = m.chat;
   if (id in conn.tebakff) {
@@ -49,9 +49,11 @@ let handler = async (m, { conn, usedPrefix }) => {
     }, timeout),
   ];
 };
-handler.help = ["tebakff"];
-handler.category = ["game"];
-handler.command = /^tebakff/i;
-handler.limit = false;
-handler.group = true;
-export default handler;
+export default {
+  command: /^tebakff/i,
+  category: ["game"],
+  limit: false,
+  isGroup: true,
+  help: ["tebakff"],
+  handler,
+};

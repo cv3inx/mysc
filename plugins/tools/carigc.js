@@ -1,5 +1,5 @@
 import fetch from "node-fetch";
-let handler = async (m, { text, usedPrefix, command }) => {
+const handler = async function (m, { text, usedPrefix, command }) {
   if (!text) throw `uhm.. cari apa?\n\ncontoh:\n${usedPrefix + command} mabar`;
   try {
     await m.reply(Config.wait);
@@ -17,8 +17,10 @@ let handler = async (m, { text, usedPrefix, command }) => {
     throw Config.eror;
   }
 };
-handler.help = ["carigrup <pencarian>"];
-handler.category = ["tools"];
-handler.command = /^carig(ro?up|c)/i;
-handler.limit = true;
-export default handler;
+export default {
+  command: /^carig(ro?up|c)/i,
+  category: ["tools"],
+  limit: true,
+  help: ["carigrup <pencarian>"],
+  handler,
+};

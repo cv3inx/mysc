@@ -1,4 +1,4 @@
-let handler = async (m, { conn, command, args, usedPrefix, DevMode }) => {
+const handler = async function (m, { conn, command, args, usedPrefix, DevMode }) {
   let type = (args[0] || "").toLowerCase();
   let _type = (args[0] || "").toLowerCase();
   let user = global.db.data.users[m.sender];
@@ -182,9 +182,11 @@ _Example_ :
     m.reply("Error\n\n\n" + err.stack);
   }
 };
-handler.help = ["repair", "perbaiki"];
-handler.category = ["rpg"];
-handler.group = true;
-handler.command = /^(repair|perbaiki)/i;
-handler.rpg = true;
-export default handler;
+export default {
+  command: /^(repair|perbaiki)/i,
+  category: ["rpg"],
+  isGroup: true,
+  rpg: true,
+  help: ["repair", "perbaiki"],
+  handler,
+};

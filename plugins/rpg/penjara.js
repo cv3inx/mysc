@@ -1,4 +1,4 @@
-let handler = async (m, { conn, args, text, usedPrefix, command }) => {
+const handler = async function (m, { conn, args, text, usedPrefix, command }) {
   const JAIL_TIME = 60 * 60 * 1000;
   let who =
     m.mentionedJid && m.mentionedJid[0]
@@ -37,9 +37,11 @@ let handler = async (m, { conn, args, text, usedPrefix, command }) => {
     m
   );
 };
-handler.help = ["penjara"];
-handler.category = ["rpg"];
-handler.command = /^penjara$/i;
-handler.register = true;
-handler.rpg = true;
-export default handler;
+export default {
+  command: /^penjara$/i,
+  category: ["rpg"],
+  register: true,
+  rpg: true,
+  help: ["penjara"],
+  handler,
+};

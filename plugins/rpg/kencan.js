@@ -1,4 +1,4 @@
-let handler = async (m, { conn, text }) => {
+const handler = async function (m, { conn, text }) {
   const userId = m.sender;
   const user = global.db.data.users[userId];
   const lastDate = user.lastdate || 0;
@@ -45,13 +45,15 @@ let handler = async (m, { conn, text }) => {
     );
   }
 };
-handler.help = ["kencan"];
-handler.category = ["rpg"];
-handler.command = /^kencan$/i;
-handler.register = true;
-handler.group = true;
-handler.rpg = true;
-export default handler;
+export default {
+  command: /^kencan$/i,
+  category: ["rpg"],
+  isGroup: true,
+  register: true,
+  rpg: true,
+  help: ["kencan"],
+  handler,
+};
 function getCharacterOptions() {
   return [
     "Sakura",

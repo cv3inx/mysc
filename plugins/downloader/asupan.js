@@ -1,4 +1,4 @@
-let handler = async (m, { conn }) => {
+const handler = async function (m, { conn }) {
   const asupan = [
     api.url("/asupan/rikagusriani"),
     api.url("/asupan/santuy"),
@@ -21,14 +21,16 @@ let handler = async (m, { conn }) => {
     m.reply("Maaf, video asupan tidak ditemukan");
   }
 };
-handler.help = ["asupan"];
-handler.category = ["downloader"];
-handler.command = /^asupan$/i;
-handler.owner = false;
-handler.premium = false;
-handler.group = false;
-handler.private = false;
 function pickRandom(list) {
   return list[Math.floor(list.length * Math.random())];
 }
-export default handler;
+export default {
+  command: /^asupan$/i,
+  category: ["downloader"],
+  isPremium: false,
+  isOwner: false,
+  isGroup: false,
+  isPrivate: false,
+  help: ["asupan"],
+  handler,
+};

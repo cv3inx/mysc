@@ -1,4 +1,4 @@
-let handler = async (m, { conn, text, args, groupMetadata }) => {
+const handler = async function (m, { conn, text, args, groupMetadata }) {
   await conn.sendPresenceUpdate("composing", m.chat);
   const lama = 86400000 * 7;
   const now = new Date().toLocaleString("en-US", {
@@ -66,10 +66,12 @@ let handler = async (m, { conn, text, args, groupMetadata }) => {
     m
   );
 };
-handler.help = ["sider"];
-handler.category = ["group"];
-handler.command = /^(sider|gcsider)$/i;
-handler.group = true;
-handler.admin = true;
-handler.botAdmin = true;
-export default handler;
+export default {
+  command: /^(sider|gcsider)$/i,
+  category: ["group"],
+  isBotAdmin: true,
+  isAdmin: true,
+  isGroup: true,
+  help: ["sider"],
+  handler,
+};

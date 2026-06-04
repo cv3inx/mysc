@@ -1,5 +1,5 @@
 import fetch from "node-fetch";
-let handler = async (m, { conn, text, usedPrefix, command }) => {
+const handler = async function (m, { conn, text, usedPrefix, command }) {
   if (!text) throw `Ex: ${usedPrefix}${command} Bawa dia kembali`;
   await m.reply(Config.wait);
   try {
@@ -60,7 +60,9 @@ ${data.result.lyrics}
     m.reply("Terjadi kesalahan, silakan coba lagi nanti");
   }
 };
-handler.help = ["lirik"].map((v) => v + " <Title>");
-handler.category = ["internet"];
-handler.command = /^(lirik|lyrics|lyric)$/i;
-export default handler;
+export default {
+  command: /^(lirik|lyrics|lyric)$/i,
+  category: ["internet"],
+  help: ["lirik"].map((v) => v + " <Title>"),
+  handler,
+};

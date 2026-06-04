@@ -1,4 +1,4 @@
-let handler = async (m, { conn, text, isAdmin, participants }) => {
+const handler = async function (m, { conn, text, isAdmin, participants }) {
   let users = participants.map((u) => u.id).filter((v) => v !== conn.user.jid);
   if (!m.quoted) throw `Reply pesan`;
   conn.sendMessage(m.chat, {
@@ -6,9 +6,11 @@ let handler = async (m, { conn, text, isAdmin, participants }) => {
     mentions: users,
   });
 };
-handler.help = ["totag"];
-handler.category = ["group"];
-handler.command = /^(totag|tag)$/i;
-handler.admin = true;
-handler.group = true;
-export default handler;
+export default {
+  command: /^(totag|tag)$/i,
+  category: ["group"],
+  isAdmin: true,
+  isGroup: true,
+  help: ["totag"],
+  handler,
+};

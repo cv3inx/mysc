@@ -1,5 +1,5 @@
 import axios from "axios";
-let handler = async (m, { conn, text, usedPrefix, command }) => {
+const handler = async function (m, { conn, text, usedPrefix, command }) {
   if (!text) throw `Masukan nama Hp!\n\nContoh:\n${usedPrefix + command} oppo`;
   m.reply(Config.wait);
   const response = await axios.get(
@@ -24,12 +24,14 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
   ];
   await conn.sendFile(m.chat, `${pickRandom(global.res)}`, null, m);
 };
-handler.help = ["ringtone"];
-handler.category = ["internet"];
-handler.command = /^(ringtone)$/i;
-handler.group = false;
-handler.limit = true;
-export default handler;
+export default {
+  command: /^(ringtone)$/i,
+  category: ["internet"],
+  limit: true,
+  isGroup: false,
+  help: ["ringtone"],
+  handler,
+};
 function pickRandom(list) {
   return list[Math.floor(list.length * Math.random())];
 }

@@ -12,7 +12,7 @@ var format = sizeFormatter({
   keepTrailingZeroes: false,
   render: (literal, symbol) => `${literal} ${symbol}B`,
 });
-var handler = async (m, { conn }) => {
+const handler = async function (m, { conn }) {
   const chats = Object.entries(conn.chats).filter(([id, data]) => id && data.isChats);
   const groupsIn = chats.filter(([id]) => id.endsWith("@g.us")); //groups.filter(v => !v.read_only)
   const used = process.memoryUsage();
@@ -154,10 +154,12 @@ ${cpus
     }
   );
 };
-handler.help = ["ping", "speed"];
-handler.category = ["info"];
-handler.command = /^(ping|speed|pong|ingfo)$/i;
-export default handler;
+export default {
+  command: /^(ping|speed|pong|ingfo)$/i,
+  category: ["info"],
+  help: ["ping", "speed"],
+  handler,
+};
 function clockString(ms) {
   var d = isNaN(ms) ? "--" : Math.floor(ms / 86400000);
   var h = isNaN(ms) ? "--" : Math.floor(ms / 3600000) % 24;

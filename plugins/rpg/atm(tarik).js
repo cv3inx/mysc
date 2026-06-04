@@ -1,5 +1,5 @@
 const moneymins = 1;
-let handler = async (m, { conn, command, args }) => {
+const handler = async function (m, { conn, command, args }) {
   let count = command.replace(/^pull/i, "");
   count = count
     ? /all/i.test(count)
@@ -15,18 +15,20 @@ let handler = async (m, { conn, command, args }) => {
     conn.reply(m.chat, `🚩 -${moneymins * count} ATM\n+ ${count} Money`, m);
   } else conn.reply(m.chat, `🚩 ATM you are left ${count} !!`, m);
 };
-handler.help = ["pull *<amount>*", "pullall"];
-handler.category = ["rpg"];
-handler.command = /^pull([0-9]+)|pull|pullall$/i;
-handler.owner = false;
-handler.mods = false;
-handler.premium = false;
-handler.group = false;
-handler.private = false;
-handler.limit = true;
-handler.admin = false;
-handler.botAdmin = false;
-handler.rpg = true;
-handler.fail = null;
-handler.exp = 0;
-export default handler;
+export default {
+  command: /^pull([0-9]+)|pull|pullall$/i,
+  category: ["rpg"],
+  limit: true,
+  isPremium: false,
+  isOwner: false,
+  isMods: false,
+  isBotAdmin: false,
+  isAdmin: false,
+  isGroup: false,
+  isPrivate: false,
+  rpg: true,
+  exp: 0,
+  fail: null,
+  help: ["pull *<amount>*", "pullall"],
+  handler,
+};

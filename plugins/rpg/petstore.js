@@ -1,4 +1,4 @@
-let handler = async (m, { conn, command, args, usedPrefix, DevMode }) => {
+const handler = async function (m, { conn, command, args, usedPrefix, DevMode }) {
   let type = (args[0] || "").toLowerCase();
   let _type = (args[0] || "").toLowerCase();
   let user = global.db.data.users[m.sender];
@@ -134,9 +134,11 @@ ${usedPrefix}adopt kucing`.trim();
     m.reply("Error\n\n\n" + err.stack);
   }
 };
-handler.help = ["petshop"];
-handler.category = ["rpg"];
-handler.command = /^(pet(shop|store)?|adopt)/i;
-handler.register = true;
-handler.rpg = true;
-export default handler;
+export default {
+  command: /^(pet(shop|store)?|adopt)/i,
+  category: ["rpg"],
+  register: true,
+  rpg: true,
+  help: ["petshop"],
+  handler,
+};

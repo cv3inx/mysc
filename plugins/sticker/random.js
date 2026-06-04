@@ -1,5 +1,5 @@
 import { sticker5 } from "../../lib/media/sticker.js";
-var handler = async (m, { conn, command }) => {
+const handler = async function (m, { conn, command }) {
   var error = `https://telegra.ph/file/12141dd462ecabeed1347.png`;
   try {
     if (command == "dinokuning" || command == "sdino") {
@@ -38,18 +38,32 @@ var handler = async (m, { conn, command }) => {
     await conn.sendFile(m.chat, error, "error.webp", "", m);
   }
 };
-handler.command = handler.help = [
-  "dinokuning",
-  "patrick",
-  "spongebob",
-  "doge",
-  "manusialidi",
-  "sdino",
-  "spatrick",
-  "sspongebob",
-  "sdoge",
-  "smanusialidi",
-];
-handler.category = ["sticker"];
-handler.limit = true;
-export default handler;
+export default {
+  command: [
+    "dinokuning",
+    "patrick",
+    "spongebob",
+    "doge",
+    "manusialidi",
+    "sdino",
+    "spatrick",
+    "sspongebob",
+    "sdoge",
+    "smanusialidi",
+  ],
+  category: ["sticker"],
+  limit: true,
+  help: [
+    "dinokuning",
+    "patrick",
+    "spongebob",
+    "doge",
+    "manusialidi",
+    "sdino",
+    "spatrick",
+    "sspongebob",
+    "sdoge",
+    "smanusialidi",
+  ],
+  handler,
+};

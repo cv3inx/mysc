@@ -1,5 +1,5 @@
 import fetch from "node-fetch";
-let handler = async (m, { text, conn, usedPrefix, command }) => {
+const handler = async function (m, { text, conn, usedPrefix, command }) {
   if (!text) throw `*🚩 Contoh:* ${usedPrefix + command} Infinix Hot 40 Pro`;
   let teks = "";
   try {
@@ -64,9 +64,12 @@ let handler = async (m, { text, conn, usedPrefix, command }) => {
     throw `🚩 *Gagal Memuat Data!*`;
   }
 };
-handler.command = handler.help = ["spek", "gsmarena", "spesifikasi"];
-handler.category = ["internet"];
-handler.premium = false;
-handler.group = false;
-handler.limit = true;
-export default handler;
+export default {
+  command: ["spek", "gsmarena", "spesifikasi"],
+  category: ["internet"],
+  limit: true,
+  isPremium: false,
+  isGroup: false,
+  help: ["spek", "gsmarena", "spesifikasi"],
+  handler,
+};

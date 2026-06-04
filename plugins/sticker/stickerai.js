@@ -1,6 +1,6 @@
 import fs from "fs";
 import fetch from "node-fetch";
-let handler = async (m, { conn, command, usedPrefix, text }) => {
+const handler = async function (m, { conn, command, usedPrefix, text }) {
   if (!text) throw `Kirim prompt dengan cara ${usedPrefix + command} <prompt>`;
   let apiUrl = api.url("/search/openai-image", {
     text: text,
@@ -18,11 +18,13 @@ let handler = async (m, { conn, command, usedPrefix, text }) => {
   await fs.unlinkSync(encmedia);
   await fs.unlinkSync(filePath);
 };
-handler.help = ["aistiker <prompt>"];
-handler.category = ["sticker"];
-handler.command = /^(aistiker|ai?s|aisticker|stickerai)$/i;
-handler.limit = true;
-export default handler;
+export default {
+  command: /^(aistiker|ai?s|aisticker|stickerai)$/i,
+  category: ["sticker"],
+  limit: true,
+  help: ["aistiker <prompt>"],
+  handler,
+};
 const isUrl = (text) => {
   return text.match(
     new RegExp(

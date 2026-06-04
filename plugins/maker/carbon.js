@@ -1,5 +1,5 @@
 import fetch from "node-fetch";
-let handler = async (m, { conn, args }) => {
+const handler = async function (m, { conn, args }) {
   let text;
   if (args.length >= 1) {
     text = args.slice(0).join(" ");
@@ -19,8 +19,10 @@ let handler = async (m, { conn, args }) => {
     throw `${Config.eror}`;
   }
 };
-handler.help = ["carbon"];
-handler.category = ["maker"];
-handler.command = /^(carbon|carbonara)$/i;
-handler.limit = true;
-export default handler;
+export default {
+  command: /^(carbon|carbonara)$/i,
+  category: ["maker"],
+  limit: true,
+  help: ["carbon"],
+  handler,
+};

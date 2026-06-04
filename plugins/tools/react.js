@@ -2,7 +2,7 @@ import { fileURLToPath as __f2p } from "url";
 import { dirname as __dn } from "path";
 const __filename = __f2p(import.meta.url);
 const __dirname = __dn(__filename);
-let handler = async (m, { conn, usedPrefix: _p, __dirname, args, text, usedPrefix }) => {
+const handler = async function (m, { conn, usedPrefix: _p, __dirname, args, text, usedPrefix }) {
   let notreply = "Balas Chatnya !";
   if (!m.quoted) throw notreply;
   let notemo = `📍 Contoh Penggunaan :\n${usedPrefix}react 🗿`;
@@ -24,7 +24,9 @@ let handler = async (m, { conn, usedPrefix: _p, __dirname, args, text, usedPrefi
     }
   );
 };
-handler.help = ["react <emoji>"];
-handler.category = ["tools"];
-handler.command = /^(react)$/i;
-export default handler;
+export default {
+  command: /^(react)$/i,
+  category: ["tools"],
+  help: ["react <emoji>"],
+  handler,
+};

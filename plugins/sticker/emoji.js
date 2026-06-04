@@ -1,5 +1,5 @@
 import { sticker5 } from "../../lib/media/sticker.js";
-let handler = async (m, { conn, command, text, usedPrefix }) => {
+const handler = async function (m, { conn, command, text, usedPrefix }) {
   if (!text) throw `🚩 *Contoh:* ${usedPrefix + command} 🗿`;
   await conn.reply(m.chat, Config.wait, m);
   try {
@@ -153,26 +153,48 @@ let handler = async (m, { conn, command, text, usedPrefix }) => {
     throw "*🚩 Stiker tidak di temukan!*";
   }
 };
-handler.command = handler.help = [
-  "stikapple",
-  "stikkddi",
-  "stikgoogle",
-  "stikdocomo",
-  "stiksoftbank",
-  "stikhtc",
-  "stikmozilla",
-  "stiklg",
-  "stikopenmoji",
-  "stikemojipedia",
-  "stikjoypixels",
-  "stikopenmoji",
-  "stikfacebook",
-  "stikskype",
-  "stikwhatsapp",
-  "stiktwitter",
-  "stiksamsung",
-  "stikmicrosoft",
-];
-handler.category = ["sticker"];
-handler.limit = true;
-export default handler;
+export default {
+  command: [
+    "stikapple",
+    "stikkddi",
+    "stikgoogle",
+    "stikdocomo",
+    "stiksoftbank",
+    "stikhtc",
+    "stikmozilla",
+    "stiklg",
+    "stikopenmoji",
+    "stikemojipedia",
+    "stikjoypixels",
+    "stikopenmoji",
+    "stikfacebook",
+    "stikskype",
+    "stikwhatsapp",
+    "stiktwitter",
+    "stiksamsung",
+    "stikmicrosoft",
+  ],
+  category: ["sticker"],
+  limit: true,
+  help: [
+    "stikapple",
+    "stikkddi",
+    "stikgoogle",
+    "stikdocomo",
+    "stiksoftbank",
+    "stikhtc",
+    "stikmozilla",
+    "stiklg",
+    "stikopenmoji",
+    "stikemojipedia",
+    "stikjoypixels",
+    "stikopenmoji",
+    "stikfacebook",
+    "stikskype",
+    "stikwhatsapp",
+    "stiktwitter",
+    "stiksamsung",
+    "stikmicrosoft",
+  ],
+  handler,
+};

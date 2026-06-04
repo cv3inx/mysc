@@ -1,5 +1,5 @@
 import fetch from "node-fetch";
-let handler = async (m, { conn, command }) => {
+const handler = async function (m, { conn, command }) {
   let buffer = await fetch(`https://telegra.ph/file/99d0a7706c94210faff75.jpg`).then((res) =>
     res.buffer()
   );
@@ -11,6 +11,9 @@ let handler = async (m, { conn, command }) => {
     m
   );
 };
-handler.help = handler.command = ["donasi", "donate", "sewa", "sewabot", "belibot"];
-handler.category = ["main"];
-export default handler;
+export default {
+  command: ["donasi", "donate", "sewa", "sewabot", "belibot"],
+  category: ["main"],
+  help: ["donasi", "donate", "sewa", "sewabot", "belibot"],
+  handler,
+};

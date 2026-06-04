@@ -45,7 +45,7 @@ const resize = async (image, width, height) => {
 };
 let thumb =
   "https://user-images.githubusercontent.com/72728486/235316834-f9f84ba0-8df3-4444-81d8-db5270995e6d.jpg";
-let handler = async (m, { conn, command, usedPrefix, args }) => {
+const handler = async function (m, { conn, command, usedPrefix, args }) {
   const { sender, chat } = m;
   conn.werewolf = conn.werewolf ? conn.werewolf : {};
   const ww = conn.werewolf ? conn.werewolf : {};
@@ -301,8 +301,10 @@ let handler = async (m, { conn, command, usedPrefix, args }) => {
     );
   }
 };
-handler.help = ["werewolf"];
-handler.category = ["game"];
-handler.command = ["ww", "werewolf"];
-handler.group = true;
-export default handler;
+export default {
+  command: ["ww", "werewolf"],
+  category: ["game"],
+  isGroup: true,
+  help: ["werewolf"],
+  handler,
+};

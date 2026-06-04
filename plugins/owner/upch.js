@@ -1,6 +1,6 @@
 import { loadBaileys } from "../../lib/core/baileys.js";
 let baileys;
-let handler = async (m, { conn, text }) => {
+const handler = async function (m, { conn, text }) {
   if (!baileys) baileys = await loadBaileys();
   const { proto } = baileys;
   try {
@@ -23,9 +23,11 @@ let handler = async (m, { conn, text }) => {
     m.reply("Gagal mengirim pesan");
   }
 };
-handler.command = /^(ch)$/i;
-handler.owner = true;
-export default handler;
+export default {
+  command: /^(ch)$/i,
+  isOwner: true,
+  handler,
+};
 function sendMessage(conn, teks) {
   const msg = {
     conversation: teks,

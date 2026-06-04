@@ -1,4 +1,4 @@
-let handler = async (m, { conn }) => {
+const handler = async function (m, { conn }) {
   let __timers = new Date() - global.db.data.users[m.sender].lastngewe;
   let _timers = 300000 - __timers;
   let order = global.db.data.users[m.sender].ngewe;
@@ -53,13 +53,15 @@ ${Config.wm}`,
   } else
     m.reply(`Kamu sudah ngewe dengan seseorang cewe\nHarap tunggu ${timers} untuk kembali ngewe`);
 };
-handler.help = ["ngewe"];
-handler.category = ["rpg"];
-handler.command = /^(ngewe|anu)$/i;
-handler.register = true;
-handler.premium = false;
-handler.rpg = true;
-export default handler;
+export default {
+  command: /^(ngewe|anu)$/i,
+  category: ["rpg"],
+  isPremium: false,
+  register: true,
+  rpg: true,
+  help: ["ngewe"],
+  handler,
+};
 function clockString(ms) {
   let h = Math.floor(ms / 3600000);
   let m = Math.floor(ms / 60000) % 60;

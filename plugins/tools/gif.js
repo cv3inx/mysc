@@ -1,6 +1,6 @@
 import fetch from "node-fetch";
 import uploader from "../../lib/media/uploadFile.js";
-let handler = async (m, { conn, usedPrefix, command }) => {
+const handler = async function (m, { conn, usedPrefix, command }) {
   let q = m.quoted ? m.quoted : m;
   let mime = (q.msg || q).mimetype || q.mediaType || "";
   if (/webp/.test(mime)) {
@@ -34,8 +34,10 @@ let handler = async (m, { conn, usedPrefix, command }) => {
     throw `Reply sticker with command ${usedPrefix + command}`;
   }
 };
-handler.help = ["toimg", "togif"];
-handler.category = ["tools"];
-handler.command = /^(toimg|togif)$/i;
-handler.limit = true;
-export default handler;
+export default {
+  command: /^(toimg|togif)$/i,
+  category: ["tools"],
+  limit: true,
+  help: ["toimg", "togif"],
+  handler,
+};

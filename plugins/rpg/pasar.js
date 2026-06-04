@@ -24,7 +24,7 @@ const Smonyet = 9000;
 const Sbabihutan = 9000;
 const Sbabi = 9000;
 const Sayam = 9000;
-let handler = async (m, { conn, command, args, usedPrefix, DevMode }) => {
+const handler = async function (m, { conn, command, args, usedPrefix, DevMode }) {
   if (!baileys) baileys = await loadBaileys();
   const { MessageType } = baileys;
   const _armor = global.db.data.users[m.sender].armor;
@@ -797,8 +797,10 @@ let handler = async (m, { conn, command, args, usedPrefix, DevMode }) => {
     }
   }
 };
-handler.help = ["pasar *<sell>|<args>*"];
-handler.category = ["rpg"];
-handler.command = /^(pasar|jual)$/i;
-handler.rpg = true;
-export default handler;
+export default {
+  command: /^(pasar|jual)$/i,
+  category: ["rpg"],
+  rpg: true,
+  help: ["pasar *<sell>|<args>*"],
+  handler,
+};

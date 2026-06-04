@@ -1,5 +1,5 @@
 import levelling from "../../lib/utils/levelling.js";
-let handler = (m) => {
+const handler = function (m) {
   let user = global.db.data.users[m.sender];
   if (!levelling.canLevelUp(user.level, user.exp, global.multiplier)) {
     let { min, xp, max } = levelling.xpRange(user.level, global.multiplier);
@@ -20,7 +20,9 @@ gunakan *.profile* untuk mengecek
     );
   }
 };
-handler.help = ["levelup"];
-handler.category = ["xp"];
-handler.command = /^level(|up)$/i;
-export default handler;
+export default {
+  command: /^level(|up)$/i,
+  category: ["xp"],
+  help: ["levelup"],
+  handler,
+};

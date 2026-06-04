@@ -1,5 +1,5 @@
 import fetch from "node-fetch";
-let handler = async (m, { conn, args, text, usedPrefix, command }) => {
+const handler = async function (m, { conn, args, text, usedPrefix, command }) {
   if (command == "ffstalk") {
     if (!text) throw `Example : ${usedPrefix + command} 919044185`;
     m.reply(Config.wait);
@@ -245,18 +245,32 @@ let handler = async (m, { conn, args, text, usedPrefix, command }) => {
     }
   }
 };
-handler.command = handler.help = [
-  "ffstalk",
-  "mlstalk",
-  "mlstalk2",
-  "supersusstalk",
-  "npmstalk",
-  "repostalk",
-  "genshinstalk",
-  "gistalk",
-  "stalkgenshin",
-  "hokstalk",
-];
-handler.category = ["stalk"];
-handler.limit = true;
-export default handler;
+export default {
+  command: [
+    "ffstalk",
+    "mlstalk",
+    "mlstalk2",
+    "supersusstalk",
+    "npmstalk",
+    "repostalk",
+    "genshinstalk",
+    "gistalk",
+    "stalkgenshin",
+    "hokstalk",
+  ],
+  category: ["stalk"],
+  limit: true,
+  help: [
+    "ffstalk",
+    "mlstalk",
+    "mlstalk2",
+    "supersusstalk",
+    "npmstalk",
+    "repostalk",
+    "genshinstalk",
+    "gistalk",
+    "stalkgenshin",
+    "hokstalk",
+  ],
+  handler,
+};

@@ -1,5 +1,5 @@
 import fetch from "node-fetch";
-let handler = async (m, { text, usedPrefix, command }) => {
+const handler = async function (m, { text, usedPrefix, command }) {
   if (command === "checksub") {
     if (!text) throw `*Contoh:* ${usedPrefix}checksub mydomain,idnet.my.id`;
     const [subdomain, domain] = text.split(",");
@@ -71,12 +71,14 @@ let handler = async (m, { text, usedPrefix, command }) => {
     }
   }
 };
-handler.command = ["createsub", "checksub", "createdomain", "createsubdomain"];
-handler.help = ["createsub", "checksub", "createdomain", "createsubdomain"];
-handler.category = ["tools"];
-handler.premium = false;
-handler.limit = true;
-export default handler;
+export default {
+  command: ["createsub", "checksub", "createdomain", "createsubdomain"],
+  category: ["tools"],
+  limit: true,
+  isPremium: false,
+  help: ["createsub", "checksub", "createdomain", "createsubdomain"],
+  handler,
+};
 async function whois(subdomain, domain) {
   const url = api.url("/tools/whois-subdo", {
     subdomain: subdomain,

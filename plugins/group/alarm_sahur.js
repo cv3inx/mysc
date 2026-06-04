@@ -1,7 +1,7 @@
 import moment from "moment-timezone";
 import schedule from "node-schedule";
 const timeZone = "Asia/Jakarta";
-let handler = async (m, { conn, command, args, isOwner, isAdmin }) => {
+const handler = async function (m, { conn, command, args, isOwner, isAdmin }) {
   let chat = global.db.data.chats[m.chat];
   if (!m.isGroup) throw "Perintah ini hanya bisa digunakan di grup!";
   if (!(isAdmin || isOwner)) throw "Perintah ini hanya bisa digunakan oleh admin grup!";
@@ -42,12 +42,14 @@ let handler = async (m, { conn, command, args, isOwner, isAdmin }) => {
     );
   }
 };
-handler.command = /^(alarmsahur|deletealarmsahur|editalarmsahur)$/i;
-handler.help = ["alarmsahur jam|menit|pesan", "deletealarmsahur", "editalarmsahur jam|menit|pesan"];
-handler.category = ["group"];
-handler.admin = true;
-handler.group = true;
-export default handler;
+export default {
+  command: /^(alarmsahur|deletealarmsahur|editalarmsahur)$/i,
+  category: ["group"],
+  isAdmin: true,
+  isGroup: true,
+  help: ["alarmsahur jam|menit|pesan", "deletealarmsahur", "editalarmsahur jam|menit|pesan"],
+  handler,
+};
 const checkAlarmStatus = async (conn) => {
   const now = moment().tz(timeZone);
   const currentTime = now.format("HH:mm");

@@ -1,5 +1,5 @@
 import fetch from "node-fetch";
-let handler = async (m, { text, usedPrefix, command }) => {
+const handler = async function (m, { text, usedPrefix, command }) {
   if (!text)
     throw `*Example:* ${usedPrefix + command} https://drive.google.com/file/d/1thDYWcS5p5FFhzTpTev7RUv0VFnNQyZ4/view?usp=drivesdk`;
   m.reply(Config.wait);
@@ -26,7 +26,10 @@ let handler = async (m, { text, usedPrefix, command }) => {
     throw `Error: ${Config.eror}`;
   }
 };
-handler.command = handler.help = ["gdrive", "gdrivedl"];
-handler.category = ["downloader"];
-handler.limit = true;
-export default handler;
+export default {
+  command: ["gdrive", "gdrivedl"],
+  category: ["downloader"],
+  limit: true,
+  help: ["gdrive", "gdrivedl"],
+  handler,
+};

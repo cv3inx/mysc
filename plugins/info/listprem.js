@@ -1,4 +1,4 @@
-let handler = async (m, { conn, text, usedPrefix }) => {
+const handler = async function (m, { conn, text, usedPrefix }) {
   function msToDate(ms) {
     temp = ms;
     days = Math.floor(ms / (24 * 60 * 60 * 1000));
@@ -32,8 +32,10 @@ let handler = async (m, { conn, text, usedPrefix }) => {
     }
   );
 };
-handler.help = ["listpremium"];
-handler.category = ["info"];
-handler.command = /^(listpremium|premiumlist|listprem|premlist)$/i;
-handler.limit = true;
-export default handler;
+export default {
+  command: /^(listpremium|premiumlist|listprem|premlist)$/i,
+  category: ["info"],
+  limit: true,
+  help: ["listpremium"],
+  handler,
+};

@@ -1,6 +1,6 @@
 import syntaxerror from "syntax-error";
 import util from "util";
-let handler = async (m, _2) => {
+const handler = async function (m, _2) {
   let { conn, usedPrefix, noPrefix, args, groupMetadata } = _2;
   let _return;
   let _syntax = "";
@@ -57,20 +57,22 @@ let handler = async (m, _2) => {
     m.exp = old;
   }
 };
-handler.help = ["> ", "=> "];
-handler.category = ["advanced"];
-handler.customPrefix = /^=?> /;
-handler.command = /(?:)/i;
-handler.owner = true;
-handler.rowner = true;
-handler.mods = false;
-handler.premium = false;
-handler.group = false;
-handler.private = false;
-handler.admin = false;
-handler.botAdmin = false;
-handler.fail = null;
-export default handler;
+export default {
+  command: /(?:)/i,
+  category: ["advanced"],
+  isPremium: false,
+  isOwner: true,
+  isROwner: true,
+  isMods: false,
+  isBotAdmin: false,
+  isAdmin: false,
+  isGroup: false,
+  isPrivate: false,
+  fail: null,
+  customPrefix: /^=?> /,
+  help: ["> ", "=> "],
+  handler,
+};
 class CustomArray extends Array {
   constructor(...args) {
     if (typeof args[0] == "number") return super(Math.min(args[0], 10000));

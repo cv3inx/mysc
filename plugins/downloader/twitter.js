@@ -1,5 +1,5 @@
 import fetch from "node-fetch";
-const handler = async (m, { conn, args, usedPrefix, command }) => {
+const handler = async function (m, { conn, args, usedPrefix, command }) {
   if (!args[0])
     throw `Masukkan URL!\n\ncontoh:\n${usedPrefix + command} https://twitter.com/gofoodindonesia/status/1229369819511709697`;
   if (!args[0].match(/https?:\/\/(www\.)?(twitter\.com|x\.com)/gi)) throw "URL Tidak Ditemukan!";
@@ -23,17 +23,20 @@ const handler = async (m, { conn, args, usedPrefix, command }) => {
     throw "*Server Down!*";
   }
 };
-handler.command = handler.help = ["twitter", "twitdl", "twitterdl"];
-handler.category = ["downloader"];
-handler.limit = true;
-handler.group = false;
-handler.premium = false;
-handler.owner = false;
-handler.admin = false;
-handler.botAdmin = false;
-handler.fail = null;
-handler.private = false;
-export default handler;
+export default {
+  command: ["twitter", "twitdl", "twitterdl"],
+  category: ["downloader"],
+  limit: true,
+  isPremium: false,
+  isOwner: false,
+  isBotAdmin: false,
+  isAdmin: false,
+  isGroup: false,
+  isPrivate: false,
+  fail: null,
+  help: ["twitter", "twitdl", "twitterdl"],
+  handler,
+};
 function delay(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }

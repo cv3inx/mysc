@@ -1,4 +1,4 @@
-let handler = async (m, { conn, text }) => {
+const handler = async function (m, { conn, text }) {
   if (isNaN(text)) {
     var number = text.split`@`[1];
   } else if (!isNaN(text)) {
@@ -53,12 +53,14 @@ let handler = async (m, { conn, text }) => {
     }
   }
 };
-handler.help = ["tolak *@tag*"];
-handler.category = ["fun"];
-handler.command = /^(tolak)$/i;
-handler.mods = false;
-handler.premium = false;
-handler.group = true;
-handler.limit = false;
-handler.fail = null;
-export default handler;
+export default {
+  command: /^(tolak)$/i,
+  category: ["fun"],
+  limit: false,
+  isPremium: false,
+  isMods: false,
+  isGroup: true,
+  fail: null,
+  help: ["tolak *@tag*"],
+  handler,
+};

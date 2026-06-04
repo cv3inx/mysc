@@ -1,4 +1,4 @@
-let handler = async (m, { conn, usedPrefix }) => {
+const handler = async function (m, { conn, usedPrefix }) {
   let paus = global.db.data.users[m.sender].paus;
   let kepiting = global.db.data.users[m.sender].kepiting;
   let gurita = global.db.data.users[m.sender].gurita;
@@ -30,9 +30,11 @@ Kepiting: ${kepiting}
 `.trim();
   conn.reply(m.chat, dann, m);
 };
-handler.help = ["kolam"];
-handler.category = ["rpg"];
-handler.command = /^(kolam)$/i;
-handler.group = true;
-handler.rpg = true;
-export default handler;
+export default {
+  command: /^(kolam)$/i,
+  category: ["rpg"],
+  isGroup: true,
+  rpg: true,
+  help: ["kolam"],
+  handler,
+};

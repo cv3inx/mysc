@@ -1,4 +1,4 @@
-let handler = async (m, { conn, text, participants }) => {
+const handler = async function (m, { conn, text, participants }) {
   const fkontak = {
     key: {
       participants: "0@s.whatsapp.net",
@@ -24,9 +24,11 @@ let handler = async (m, { conn, text, participants }) => {
     }
   );
 };
-handler.help = ["hidetag <pesan>"];
-handler.category = ["group"];
-handler.command = /^(hidetag)$/i;
-handler.group = true;
-handler.admin = true;
-export default handler;
+export default {
+  command: /^(hidetag)$/i,
+  category: ["group"],
+  isAdmin: true,
+  isGroup: true,
+  help: ["hidetag <pesan>"],
+  handler,
+};

@@ -1,4 +1,4 @@
-let handler = async (m, { conn, usedPrefix }) => {
+const handler = async function (m, { conn, usedPrefix }) {
   let who;
   if (m.quoted) who = m.quoted.sender;
   else if (m.mentionedJid?.[0]) who = m.mentionedJid[0];
@@ -24,8 +24,10 @@ let handler = async (m, { conn, usedPrefix }) => {
     }
   );
 };
-handler.help = ["terima @tag"];
-handler.category = ["fun"];
-handler.command = /^(terima)$/i;
-handler.group = true;
-export default handler;
+export default {
+  command: /^(terima)$/i,
+  category: ["fun"],
+  isGroup: true,
+  help: ["terima @tag"],
+  handler,
+};

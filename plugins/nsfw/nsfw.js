@@ -1,4 +1,4 @@
-let handler = async (m, { conn, command }) => {
+const handler = async function (m, { conn, command }) {
   await conn.reply(m.chat, Config.wait, m);
   try {
     if (command == "gay") {
@@ -110,35 +110,65 @@ let handler = async (m, { conn, command }) => {
     throw "🚩 Terjadi kesalahan";
   }
 };
-handler.command = handler.help = [
-  "gay",
-  "ahegao",
-  "ass",
-  "bdsm",
-  "blowjob",
-  "cuckold",
-  "cum",
-  "ero",
-  "femdom",
-  "foot",
-  "gangbang",
-  "glasses",
-  "hentai",
-  "gifs",
-  "jahy",
-  "manga",
-  "masturbation",
-  "neko",
-  "neko2",
-  "orgy",
-  "tentacles",
-  "pussy",
-  "panties",
-  "thighs",
-  "yuri",
-  "zettai",
-];
-handler.category = ["nsfw"];
-handler.limit = true;
-handler.nsfw = true;
-export default handler;
+export default {
+  command: [
+    "gay",
+    "ahegao",
+    "ass",
+    "bdsm",
+    "blowjob",
+    "cuckold",
+    "cum",
+    "ero",
+    "femdom",
+    "foot",
+    "gangbang",
+    "glasses",
+    "hentai",
+    "gifs",
+    "jahy",
+    "manga",
+    "masturbation",
+    "neko",
+    "neko2",
+    "orgy",
+    "tentacles",
+    "pussy",
+    "panties",
+    "thighs",
+    "yuri",
+    "zettai",
+  ],
+  category: ["nsfw"],
+  limit: true,
+  isNsfw: true,
+  help: [
+    "gay",
+    "ahegao",
+    "ass",
+    "bdsm",
+    "blowjob",
+    "cuckold",
+    "cum",
+    "ero",
+    "femdom",
+    "foot",
+    "gangbang",
+    "glasses",
+    "hentai",
+    "gifs",
+    "jahy",
+    "manga",
+    "masturbation",
+    "neko",
+    "neko2",
+    "orgy",
+    "tentacles",
+    "pussy",
+    "panties",
+    "thighs",
+    "yuri",
+    "zettai",
+  ],
+  handler,
+};

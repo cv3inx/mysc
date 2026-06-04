@@ -1,4 +1,4 @@
-let handler = async (m, { conn }) => {
+const handler = async function (m, { conn }) {
   conn.kimia = conn.kimia ? conn.kimia : {};
   let id = m.chat;
   if (!(id in conn.kimia)) throw false;
@@ -8,6 +8,8 @@ let handler = async (m, { conn }) => {
   let clue = ans.replace(/[BCDFGHJKLMNPQRSTVWXYZ]/g, "_");
   m.reply("```" + clue + "```");
 };
-handler.command = /^kmi/i;
-handler.limit = true;
-export default handler;
+export default {
+  command: /^kmi/i,
+  limit: true,
+  handler,
+};

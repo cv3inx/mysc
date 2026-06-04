@@ -1,4 +1,4 @@
-let handler = async (m) => {
+const handler = async function (m) {
   let intro = `╭─── *「 Kartu Intro 」*
 │       
 │ *Nama     :* 
@@ -12,5 +12,7 @@ let handler = async (m) => {
 ╰──────────────`;
   m.reply(intro);
 };
-handler.command = /^(intro)$/i;
-export default handler;
+export default {
+  command: /^(intro)$/i,
+  handler,
+};

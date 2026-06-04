@@ -1,5 +1,5 @@
 import fetch from "node-fetch";
-let handler = async (m, { text, command, usedPrefix }) => {
+const handler = async function (m, { text, command, usedPrefix }) {
   if (!text) throw `Example: ${usedPrefix + command} Janji Suci Yovie Nuno`;
   m.reply(Config.wait);
   try {
@@ -22,8 +22,10 @@ let handler = async (m, { text, command, usedPrefix }) => {
     throw Config.eror;
   }
 };
-handler.help = ["chord <judul lagu>"];
-handler.category = ["internet"];
-handler.command = /^(chord)$/i;
-handler.limit = true;
-export default handler;
+export default {
+  command: /^(chord)$/i,
+  category: ["internet"],
+  limit: true,
+  help: ["chord <judul lagu>"],
+  handler,
+};

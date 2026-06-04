@@ -1,4 +1,4 @@
-let handler = async (m, { conn, text, isROwner, isOwner }) => {
+const handler = async function (m, { conn, text, isROwner, isOwner }) {
   if (text) {
     if (isROwner) global.conn.bye = text;
     else if (isOwner) conn.bye = text;
@@ -6,8 +6,10 @@ let handler = async (m, { conn, text, isROwner, isOwner }) => {
     m.reply("Bye berhasil diatur\n@user (Mention)");
   } else throw "Teksnya mana?";
 };
-handler.help = ["setbye <teks>"];
-handler.category = ["owner", "group"];
-handler.command = /^setbye$/i;
-handler.botAdmin = true;
-export default handler;
+export default {
+  command: /^setbye$/i,
+  category: ["owner", "group"],
+  isBotAdmin: true,
+  help: ["setbye <teks>"],
+  handler,
+};

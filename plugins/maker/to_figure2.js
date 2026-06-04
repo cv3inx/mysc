@@ -1,6 +1,6 @@
 import uploadImage from "../../lib/media/uploadImage.js";
 import fetch from "node-fetch";
-let handler = async (m, { conn, usedPrefix, command }) => {
+const handler = async function (m, { conn, usedPrefix, command }) {
   let q = m.quoted ? m.quoted : m;
   let mime = (q.msg || q).mimetype || "";
   if (!/image\/(jpe?g|png)/.test(mime)) {
@@ -26,7 +26,9 @@ let handler = async (m, { conn, usedPrefix, command }) => {
     m.reply(`Terjadi kesalahan: ${e.message}`);
   }
 };
-handler.help = ["tofigure2"];
-handler.category = ["maker", "tools"];
-handler.command = /^(tofigure2)$/i;
-export default handler;
+export default {
+  command: /^(tofigure2)$/i,
+  category: ["maker", "tools"],
+  help: ["tofigure2"],
+  handler,
+};

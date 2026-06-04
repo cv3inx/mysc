@@ -1,7 +1,7 @@
 import cp from "child_process";
 import { promisify } from "util";
 let exec = promisify(cp.exec).bind(cp);
-let handler = async (m, { conn }) => {
+const handler = async function (m, { conn }) {
   await conn.reply(m.chat, `Please Wait`, m);
   let o;
   try {
@@ -27,8 +27,10 @@ let handler = async (m, { conn }) => {
     if (stderr.trim()) m.reply(stderr);
   }
 };
-handler.help = ["speedtest"];
-handler.category = ["info"];
-handler.command = /^(speedtest|ookla)$/i;
-handler.premium = false;
-export default handler;
+export default {
+  command: /^(speedtest|ookla)$/i,
+  category: ["info"],
+  isPremium: false,
+  help: ["speedtest"],
+  handler,
+};

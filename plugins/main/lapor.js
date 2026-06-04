@@ -1,4 +1,4 @@
-let handler = async (m, { conn, text, usedPrefix, command }) => {
+const handler = async function (m, { conn, text, usedPrefix, command }) {
   if (!text)
     return m.reply(
       `*CARA KIRIM BUKTI*\n\n- Screenshot error fitur nya, harus jelas!\n\n- Kirim/Reply gambar screenshotannya dengan caption *${usedPrefix}${command} error fitur nya minn*\n\n`
@@ -24,7 +24,9 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
     );
   }
 };
-handler.help = ["lapor", "laporowner"].map((v) => v + " <teks>");
-handler.category = ["main"];
-handler.command = /^(lapor|laporowner)$/i;
-export default handler;
+export default {
+  command: /^(lapor|laporowner)$/i,
+  category: ["main"],
+  help: ["lapor", "laporowner"].map((v) => v + " <teks>"),
+  handler,
+};

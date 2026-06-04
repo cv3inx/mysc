@@ -1,4 +1,4 @@
-let handler = async (m, { conn, text }) => {
+const handler = async function (m, { conn, text }) {
   let monsters = [
     {
       area: 1,
@@ -216,14 +216,16 @@ Berkurang -${healing} Health, Tersisa ${player.health} Health
     //     } else m.reply(`Minimal health mu 100 untuk bisa berburu monster`)
   } else return conn.reply(m.chat, `Tunggu *${timers}* Untuk Berburu Lagi`, m);
 };
-handler.help = ["hunter"];
-handler.category = ["rpg"];
-handler.command = /^hunter/i;
-handler.limit = true;
-handler.group = true;
-handler.rpg = true;
-handler.fail = null;
-export default handler;
+export default {
+  command: /^hunter/i,
+  category: ["rpg"],
+  limit: true,
+  isGroup: true,
+  rpg: true,
+  fail: null,
+  help: ["hunter"],
+  handler,
+};
 /*function MeNit(ms) {
   let m = isNaN(ms) ? '02' : Math.floor(ms / 1000) % 60
   return [m].map(v => v.toString().padStart(2, 0)).join(':')

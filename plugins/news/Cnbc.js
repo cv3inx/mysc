@@ -1,5 +1,5 @@
 import fetch from "node-fetch";
-let handler = async (m, { conn }) => {
+const handler = async function (m, { conn }) {
   try {
     let res = await fetch(`https://api.betabotz.eu.org/api/news/cnbc?&apikey=${Config.lann}`);
     let json = await res.json();
@@ -14,8 +14,10 @@ let handler = async (m, { conn }) => {
     throw `Internal server eror!`;
   }
 };
-handler.help = ["cnbc"];
-handler.category = ["news"];
-handler.command = /^(cnbc)$/i;
-handler.group = true;
-export default handler;
+export default {
+  command: /^(cnbc)$/i,
+  category: ["news"],
+  isGroup: true,
+  help: ["cnbc"],
+  handler,
+};

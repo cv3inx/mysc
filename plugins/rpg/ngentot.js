@@ -1,4 +1,4 @@
-let handler = async (m, { conn, usedPrefix }) => {
+const handler = async function (m, { conn, usedPrefix }) {
   let __timers = new Date() - global.db.data.users[m.sender].lastngewe;
   let _timers = 3600000 - __timers;
   let order = global.db.data.users[m.sender].ngewe;
@@ -90,14 +90,16 @@ Rahim mu terasa hangat
     user.lastngewe = new Date() * 1;
   } else m.reply(`Silakan Menunggu Selama ${timers}, Untuk Melakukan ngentot lagi`);
 };
-handler.help = ["ngentot"];
-handler.category = ["rpg"];
-handler.command = /^(ngentot)$/i;
-handler.register = true;
-handler.group = true;
-handler.level = 70;
-handler.rpg = true;
-export default handler;
+export default {
+  command: /^(ngentot)$/i,
+  category: ["rpg"],
+  isGroup: true,
+  register: true,
+  rpg: true,
+  level: 70,
+  help: ["ngentot"],
+  handler,
+};
 function clockString(ms) {
   let h = Math.floor(ms / 3600000);
   let m = Math.floor(ms / 60000) % 60;

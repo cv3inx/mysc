@@ -1,5 +1,5 @@
 import axios from "axios";
-let handler = async (m, { conn, text, usedPrefix, command }) => {
+const handler = async function (m, { conn, text, usedPrefix, command }) {
   let capt, urlApi;
   if (!text) {
     throw `Masukan URL!\n\ncontoh:\n${usedPrefix + command} https://vt.tiktok.com/ZSY8XguF2/`;
@@ -55,23 +55,17 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
     throw `🚩 Terjadi kesalahan, coba lagi nanti.`;
   }
 };
-handler.help = handler.command = [
-  "tiktok",
-  "tt",
-  "ttdl",
-  "ttnowm",
-  "tiktokdl",
-  "tiktoknowm",
-  "douyin",
-  "douyindl",
-];
-handler.category = ["downloader"];
-handler.limit = true;
-handler.group = false;
-handler.premium = false;
-handler.owner = false;
-handler.admin = false;
-handler.botAdmin = false;
-handler.fail = null;
-handler.private = false;
-export default handler;
+export default {
+  command: ["tiktok", "tt", "ttdl", "ttnowm", "tiktokdl", "tiktoknowm", "douyin", "douyindl"],
+  category: ["downloader"],
+  limit: true,
+  isPremium: false,
+  isOwner: false,
+  isBotAdmin: false,
+  isAdmin: false,
+  isGroup: false,
+  isPrivate: false,
+  fail: null,
+  help: ["tiktok", "tt", "ttdl", "ttnowm", "tiktokdl", "tiktoknowm", "douyin", "douyindl"],
+  handler,
+};

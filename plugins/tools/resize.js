@@ -1,7 +1,7 @@
 import jimp from "jimp";
 import uploadImage from "../../lib/media/uploadImage.js";
 import uploadFile from "../../lib/media/uploadFile.js";
-let handler = async (m, { conn, usedPrefix, args }) => {
+const handler = async function (m, { conn, usedPrefix, args }) {
   let toWidth = args[0];
   let toHeight = args[1];
   if (!toWidth) throw "Please provide the width.";
@@ -45,7 +45,9 @@ let handler = async (m, { conn, usedPrefix, args }) => {
     m
   );
 };
-handler.help = ["resize <width> <height> (reply|caption)"];
-handler.category = ["tools"];
-handler.command = /^(resize)$/i;
-export default handler;
+export default {
+  command: /^(resize)$/i,
+  category: ["tools"],
+  help: ["resize <width> <height> (reply|caption)"],
+  handler,
+};

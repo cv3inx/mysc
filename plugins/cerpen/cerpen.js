@@ -9,7 +9,7 @@ import fetch from "node-fetch";
 
 //mulai
 
-let handler = async (m, { conn, command }) => {
+const handler = async function (m, { conn, command }) {
   let anu = `----(*${command}*)----\n\n`;
   if (command === "remaja") {
     const res = await (
@@ -196,29 +196,53 @@ let handler = async (m, { conn, command }) => {
     });
   }
 };
-handler.help = handler.command = [
-  "remaja",
-  "anak",
-  "budaya",
-  "misteri",
-  "romantis",
-  "cinta",
-  "gokil",
-  "galau",
-  "Kehidupan",
-  "inspiratif",
-  "sastra",
-  "cerjapan",
-  "cerkorea",
-  "keluarga",
-  "persahabatan",
-  "kristen",
-  "ramadhan",
-  "liburan",
-  "lingkungan",
-  "mengharukan",
-];
-handler.category = ["cerpen"];
-handler.group = false;
-handler.limit = true;
-export default handler;
+export default {
+  command: [
+    "remaja",
+    "anak",
+    "budaya",
+    "misteri",
+    "romantis",
+    "cinta",
+    "gokil",
+    "galau",
+    "Kehidupan",
+    "inspiratif",
+    "sastra",
+    "cerjapan",
+    "cerkorea",
+    "keluarga",
+    "persahabatan",
+    "kristen",
+    "ramadhan",
+    "liburan",
+    "lingkungan",
+    "mengharukan",
+  ],
+  category: ["cerpen"],
+  limit: true,
+  isGroup: false,
+  help: [
+    "remaja",
+    "anak",
+    "budaya",
+    "misteri",
+    "romantis",
+    "cinta",
+    "gokil",
+    "galau",
+    "Kehidupan",
+    "inspiratif",
+    "sastra",
+    "cerjapan",
+    "cerkorea",
+    "keluarga",
+    "persahabatan",
+    "kristen",
+    "ramadhan",
+    "liburan",
+    "lingkungan",
+    "mengharukan",
+  ],
+  handler,
+};

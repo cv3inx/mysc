@@ -1,5 +1,5 @@
 import fetch from "node-fetch";
-let handler = async (m, { text }) => {
+const handler = async function (m, { text }) {
   if (!text) throw `Masukan Username Di Website Api!`;
   try {
     let api = await fetch(
@@ -14,9 +14,12 @@ let handler = async (m, { text }) => {
     m.reply("Username tidak terdaftar!");
   }
 };
-handler.command = handler.help = ["checkexp", "cekexp", "expapi"];
-handler.category = ["main"];
-handler.private = true;
-handler.owner = true;
-handler.rowner = true;
-export default handler;
+export default {
+  command: ["checkexp", "cekexp", "expapi"],
+  category: ["main"],
+  isOwner: true,
+  isROwner: true,
+  isPrivate: true,
+  help: ["checkexp", "cekexp", "expapi"],
+  handler,
+};

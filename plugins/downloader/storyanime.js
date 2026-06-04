@@ -1,5 +1,5 @@
 import fetch from "node-fetch";
-let handler = async (m, { conn }) => {
+const handler = async function (m, { conn }) {
   try {
     conn.reply(m.chat, Config.wait, m);
     let res = await fetch(api.url("/download/storyanime"));
@@ -9,8 +9,10 @@ let handler = async (m, { conn }) => {
     throw `*Error:* ${Config.eror}`;
   }
 };
-handler.help = ["storyanime"];
-handler.category = ["downloader"];
-handler.command = /^(storyanime)$/i;
-handler.limir = true;
-export default handler;
+export default {
+  command: /^(storyanime)$/i,
+  category: ["downloader"],
+  help: ["storyanime"],
+  limir: true,
+  handler,
+};

@@ -1,4 +1,4 @@
-let handler = async (m, { conn, usedPrefix: _p }) => {
+const handler = async function (m, { conn, usedPrefix: _p }) {
   conn.reply(
     m.chat,
     `
@@ -40,15 +40,17 @@ Juz 30 ⇨ http://j.mp/2bFREcc
     m
   );
 };
-handler.help = ["murothal"];
-handler.category = ["islam"];
-handler.command = /^(murothal)$/i;
-handler.owner = false;
-handler.mods = false;
-handler.premium = false;
-handler.group = false;
-handler.private = false;
-handler.admin = false;
-handler.botAdmin = false;
-handler.fail = null;
-export default handler;
+export default {
+  command: /^(murothal)$/i,
+  category: ["islam"],
+  isPremium: false,
+  isOwner: false,
+  isMods: false,
+  isBotAdmin: false,
+  isAdmin: false,
+  isGroup: false,
+  isPrivate: false,
+  fail: null,
+  help: ["murothal"],
+  handler,
+};

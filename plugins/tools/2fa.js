@@ -1,5 +1,5 @@
 import fetch from "node-fetch";
-let handler = async (m, { text, usedPrefix, command }) => {
+const handler = async function (m, { text, usedPrefix, command }) {
   if (!text) throw `*Example:* ${usedPrefix + command} <token>`;
   m.reply(Config.wait);
   try {
@@ -21,7 +21,10 @@ let handler = async (m, { text, usedPrefix, command }) => {
     throw Config.eror;
   }
 };
-handler.command = handler.help = ["2fa", "authenticator", "autentikator"];
-handler.category = ["tools"];
-handler.limit = true;
-export default handler;
+export default {
+  command: ["2fa", "authenticator", "autentikator"],
+  category: ["tools"],
+  limit: true,
+  help: ["2fa", "authenticator", "autentikator"],
+  handler,
+};

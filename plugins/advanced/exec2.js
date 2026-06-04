@@ -1,7 +1,7 @@
 import cp from "child_process";
 import { promisify } from "util";
 let exec = promisify(cp.exec).bind(cp);
-let handler = async (m, { conn, isOwner, command, text }) => {
+const handler = async function (m, { conn, isOwner, command, text }) {
   if (global.conn.user.jid != conn.user.jid) return;
   m.reply("Executing...");
   let o;
@@ -15,9 +15,11 @@ let handler = async (m, { conn, isOwner, command, text }) => {
     if (stderr.trim()) m.reply(stderr);
   }
 };
-handler.help = ["$"];
-handler.category = ["advanced"];
-handler.customPrefix = /^[$] /;
-handler.command = new RegExp();
-handler.rowner = true;
-export default handler;
+export default {
+  command: new RegExp(),
+  category: ["advanced"],
+  isROwner: true,
+  customPrefix: /^[$] /,
+  help: ["$"],
+  handler,
+};

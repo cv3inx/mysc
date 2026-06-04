@@ -1,4 +1,4 @@
-let handler = async (m, { usedPrefix, text, command, participants }) => {
+const handler = async function (m, { usedPrefix, text, command, participants }) {
   conn.giveway = conn.giveway ? conn.giveway : {};
   let id = m.chat;
   let q = m.quoted ? m.quoted : m;
@@ -26,9 +26,11 @@ let handler = async (m, { usedPrefix, text, command, participants }) => {
     text,
   ];
 };
-handler.help = ["mulaigiveaway"].map((v) => v + " <text>");
-handler.category = ["adminry", "group"];
-handler.command = /^(start|mulai)giveaway$/i;
-handler.group = true;
-handler.admin = true;
-export default handler;
+export default {
+  command: /^(start|mulai)giveaway$/i,
+  category: ["adminry", "group"],
+  isAdmin: true,
+  isGroup: true,
+  help: ["mulaigiveaway"].map((v) => v + " <text>"),
+  handler,
+};

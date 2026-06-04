@@ -2,7 +2,7 @@ import fetch from "node-fetch";
 import moment from "moment";
 // Menggunakan moment untuk membandingkan tanggal
 
-let handler = async (m, { text, usedPrefix, command }) => {
+const handler = async function (m, { text, usedPrefix, command }) {
   if (!text) {
     throw `Masukkan input yang benar!\n\nContoh:\n${usedPrefix + command} 8,desember,2027`;
   }
@@ -52,7 +52,9 @@ let handler = async (m, { text, usedPrefix, command }) => {
     throw `Terjadi kesalahan!\nGagal mendapatkan waktu countdown. Cek input tanggal atau coba lagi nanti.`;
   }
 };
-handler.help = ["hitungmundur"];
-handler.category = ["tools"];
-handler.command = /^(hitungmundur)$/i;
-export default handler;
+export default {
+  command: /^(hitungmundur)$/i,
+  category: ["tools"],
+  help: ["hitungmundur"],
+  handler,
+};

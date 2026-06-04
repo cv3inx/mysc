@@ -1,4 +1,4 @@
-let handler = async (m, { conn, text, usedPrefix, command }) => {
+const handler = async function (m, { conn, text, usedPrefix, command }) {
   let who;
   if (m.isGroup) {
     if (m.mentionedJid && m.mentionedJid[0]) {
@@ -28,7 +28,9 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
     m.reply("Terjadi kesalahan saat mencoba mendapatkan LID. Pastikan bot terhubung dan ID valid.");
   }
 };
-handler.help = ["getlid"];
-handler.category = ["tools"];
-handler.command = /^(getlid)$/i;
-export default handler;
+export default {
+  command: /^(getlid)$/i,
+  category: ["tools"],
+  help: ["getlid"],
+  handler,
+};

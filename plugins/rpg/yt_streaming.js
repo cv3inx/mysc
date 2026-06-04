@@ -1,4 +1,4 @@
-let handler = async (m, { conn, command, args }) => {
+const handler = async function (m, { conn, command, args }) {
   let user = global.db.data.users[m.sender];
   const tag = `@${m.sender.replace(/@.+/, "")}`;
   try {
@@ -133,12 +133,12 @@ function msToTime(duration) {
 }
 
 // Definisikan bantuan, tag, perintah, dan pendaftaran untuk handler perintah RPG
-handler.help = ["ytlive"];
-handler.category = ["rpg"];
-handler.command = /^(ytlive|ytstreaming)/i;
-handler.register = true;
-handler.rpg = true;
-handler.group = true;
-
-// Ekspor handler perintah RPG
-export default handler;
+export default {
+  command: /^(ytlive|ytstreaming)/i,
+  category: ["rpg"],
+  isGroup: true,
+  register: true,
+  rpg: true,
+  help: ["ytlive"],
+  handler,
+};

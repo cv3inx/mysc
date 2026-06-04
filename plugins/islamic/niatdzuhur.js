@@ -1,5 +1,5 @@
 import fetch from "node-fetch";
-let handler = async (m, { conn, usedPrefix, command }) => {
+const handler = async function (m, { conn, usedPrefix, command }) {
   try {
     let res = await fetch(
       `https://api.betabotz.eu.org/api/muslim/niatdzuhur?&apikey=${Config.lann}`
@@ -13,8 +13,10 @@ let handler = async (m, { conn, usedPrefix, command }) => {
     throw `Internal server eror!`;
   }
 };
-handler.help = ["niatdzuhur"];
-handler.category = ["islamic"];
-handler.command = /^(niatdzuhur)$/i;
-handler.group = true;
-export default handler;
+export default {
+  command: /^(niatdzuhur)$/i,
+  category: ["islamic"],
+  isGroup: true,
+  help: ["niatdzuhur"],
+  handler,
+};

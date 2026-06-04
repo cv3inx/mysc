@@ -1,4 +1,4 @@
-let handler = async (m, { conn, args, groupMetadata }) => {
+const handler = async function (m, { conn, args, groupMetadata }) {
   let who;
   if (m.isGroup) who = m.mentionedJid[0] ? m.mentionedJid[0] : m.quoted ? m.quoted.sender : false;
   else who = m.chat;
@@ -16,10 +16,12 @@ let handler = async (m, { conn, args, groupMetadata }) => {
     m.reply("✳️ Pengguna tidak memiliki peringatan");
   }
 };
-handler.help = ["delwarn @user"];
-handler.category = ["group"];
-handler.command = ["delwarn", "unwarn"];
-handler.group = true;
-handler.admin = true;
-handler.botAdmin = true;
-export default handler;
+export default {
+  command: ["delwarn", "unwarn"],
+  category: ["group"],
+  isBotAdmin: true,
+  isAdmin: true,
+  isGroup: true,
+  help: ["delwarn @user"],
+  handler,
+};

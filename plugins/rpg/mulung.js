@@ -1,5 +1,5 @@
 const timeout = 28800000;
-let handler = async (m, { conn, usedPrefix, text }) => {
+const handler = async function (m, { conn, usedPrefix, text }) {
   let time = global.db.data.users[m.sender].lastturu + 28800000;
   if (new Date() - global.db.data.users[m.sender].lastturu < 28800000)
     throw `Anda sudah memulung\nMohon tunggu selama ${msToTime(time - new Date())} untuk mulung lagi`;
@@ -16,16 +16,18 @@ let handler = async (m, { conn, usedPrefix, text }) => {
     m
   );
 };
-handler.help = ["mulung"];
-handler.category = ["rpg"];
-handler.command = /^(mulung)/i;
-handler.group = true;
-handler.fail = null;
-handler.limit = true;
-handler.exp = 0;
-handler.money = 0;
-handler.rpg = true;
-export default handler;
+export default {
+  command: /^(mulung)/i,
+  category: ["rpg"],
+  limit: true,
+  isGroup: true,
+  rpg: true,
+  exp: 0,
+  fail: null,
+  help: ["mulung"],
+  money: 0,
+  handler,
+};
 function msToTime(duration) {
   var milliseconds = parseInt((duration % 1000) / 100),
     seconds = Math.floor((duration / 1000) % 60),

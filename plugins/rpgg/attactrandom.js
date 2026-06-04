@@ -1,6 +1,6 @@
 import fs from "fs";
 const dbPath = "./database.json";
-let handler = async (m, { conn }) => {
+const handler = async function (m, { conn }) {
   let user = global.db.data.users[m.sender];
   let guildId = user.guild;
   if (!guildId) {
@@ -84,8 +84,10 @@ function getRandomInt(min, max) {
 function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
-handler.help = ["attackguild"];
-handler.category = ["rpgG"];
-handler.command = /^attackguild$/i;
-handler.rpg = true;
-export default handler;
+export default {
+  command: /^attackguild$/i,
+  category: ["rpgG"],
+  rpg: true,
+  help: ["attackguild"],
+  handler,
+};

@@ -46,7 +46,7 @@ const modes = {
     money: 100000,
   },
 };
-let handler = async (m, { conn, args, usedPrefix }) => {
+const handler = async function (m, { conn, args, usedPrefix }) {
   conn.math = conn.math ? conn.math : {};
   const modeList = Object.keys(modes);
   if (args.length < 1) {
@@ -119,7 +119,9 @@ ${options}
     m.reply("Error ambil soal.");
   }
 };
-handler.help = ["math <mode>"];
-handler.category = ["game"];
-handler.command = /^math/i;
-export default handler;
+export default {
+  command: /^math/i,
+  category: ["game"],
+  help: ["math <mode>"],
+  handler,
+};

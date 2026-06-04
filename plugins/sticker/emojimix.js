@@ -3,7 +3,7 @@ import fs from "fs";
 import { loadBaileys } from "../../lib/core/baileys.js";
 import { sticker5 } from "../../lib/media/sticker.js";
 let baileys;
-let handler = async (m, { conn, text, args }) => {
+const handler = async function (m, { conn, text, args }) {
   if (!baileys) baileys = await loadBaileys();
   const { MessageType } = baileys;
   if (!args[0]) throw "Contoh penggunaan:\n\n*.emojimix 🤨+😣*";
@@ -27,8 +27,10 @@ let handler = async (m, { conn, text, args }) => {
     m.reply("*🚩 Emoji tidak support!*");
   }
 };
-handler.help = ["emojimix"];
-handler.category = ["sticker"];
-handler.command = /^(emojimix)$/i;
-handler.limit = true;
-export default handler;
+export default {
+  command: /^(emojimix)$/i,
+  category: ["sticker"],
+  limit: true,
+  help: ["emojimix"],
+  handler,
+};

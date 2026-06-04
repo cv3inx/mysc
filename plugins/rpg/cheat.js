@@ -1,4 +1,4 @@
-let handler = async (m, { conn }) => {
+const handler = async function (m, { conn }) {
   let currentTime = new Date().getTime();
   let lastClaimTime = global.db.data.users[m.sender].lastclaim || 0;
   if (currentTime - lastClaimTime < 86400000)
@@ -15,11 +15,13 @@ let handler = async (m, { conn }) => {
     conn.reply(m.chat, "miskin money nge cheat yhahaha, minimal 2jt money bos!", m);
   }
 };
-handler.command = /^(cheat)$/i;
-handler.owner = false;
-handler.premium = false;
-handler.rpg = true;
-export default handler;
+export default {
+  command: /^(cheat)$/i,
+  isPremium: false,
+  isOwner: false,
+  rpg: true,
+  handler,
+};
 function msToTime(duration) {
   var milliseconds = parseInt((duration % 1000) / 100),
     seconds = Math.floor((duration / 1000) % 60),

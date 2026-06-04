@@ -1,5 +1,5 @@
 // Handler function
-let handler = async (m, { conn, command, args, usedPrefix }) => {
+const handler = async function (m, { conn, command, args, usedPrefix }) {
   let user = global.db.data.users[m.sender];
   try {
     if (command === "createakunyt") {
@@ -41,10 +41,12 @@ let handler = async (m, { conn, command, args, usedPrefix }) => {
 };
 
 // Metadata
-handler.help = ["createakunyt", "deleteakun"]; // Add 'deleteakun' to help commands
-handler.category = ["rpg"];
-handler.command = /^(createakunyt|deleteakun)$/i; // Modify to include deleteakun command
-handler.register = true;
-handler.group = true;
-handler.rpg = true;
-export default handler;
+export default {
+  command: /^(createakunyt|deleteakun)$/i,
+  category: ["rpg"],
+  isGroup: true,
+  register: true,
+  rpg: true,
+  help: ["createakunyt", "deleteakun"],
+  handler,
+};

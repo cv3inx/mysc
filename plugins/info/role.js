@@ -1,6 +1,6 @@
 //hapis skibidi
 
-let handler = async (m, { conn }) => {
+const handler = async function (m, { conn }) {
   let user = global.db.data.users[m.sender];
   let role =
     user.level <= 2
@@ -197,9 +197,11 @@ let handler = async (m, { conn }) => {
   user.role = role;
   await conn.reply(m.chat, "Kamu adalah: " + user.role, m);
 };
-handler.help = ["role"];
-handler.category = ["info"];
-handler.command = /^(role|levelrole)$/i;
-handler.register = true;
-handler.rpg = true;
-export default handler;
+export default {
+  command: /^(role|levelrole)$/i,
+  category: ["info"],
+  register: true,
+  rpg: true,
+  help: ["role"],
+  handler,
+};

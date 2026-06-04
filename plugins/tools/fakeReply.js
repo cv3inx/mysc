@@ -1,4 +1,4 @@
-let handler = async (m, { conn, text, usedPrefix, command }) => {
+const handler = async function (m, { conn, text, usedPrefix, command }) {
   if (!text)
     return m.reply(
       `Menggunakan perintah\n\n*${usedPrefix + command}* Halo apa? @${m.sender.split`@`[0]} tidak ada dan Anda`,
@@ -37,10 +37,12 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
     }
   );
 };
-handler.help = ["fake <text> @user <text2>"];
-handler.category = ["tools"];
-handler.command = /^(fitnah|fakereply|fake)$/;
-export default handler;
+export default {
+  command: /^(fitnah|fakereply|fake)$/,
+  category: ["tools"],
+  help: ["fake <text> @user <text2>"],
+  handler,
+};
 function copy(obj) {
   return JSON.parse(JSON.stringify(obj));
 }

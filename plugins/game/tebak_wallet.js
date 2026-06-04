@@ -1,7 +1,7 @@
 import fetch from "node-fetch";
 let timeout = 100000;
 let poin = 10000;
-let handler = async (m, { conn, usedPrefix }) => {
+const handler = async function (m, { conn, usedPrefix }) {
   conn.tebakwallet = conn.tebakwallet ? conn.tebakwallet : {};
   let id = m.chat;
   if (id in conn.tebakwallet) {
@@ -37,9 +37,11 @@ ${json.soal}
     }, timeout),
   ];
 };
-handler.help = ["tebakwallet"];
-handler.category = ["game"];
-handler.command = /^tebakwallet/i;
-handler.register = false;
-handler.group = true;
-export default handler;
+export default {
+  command: /^tebakwallet/i,
+  category: ["game"],
+  isGroup: true,
+  register: false,
+  help: ["tebakwallet"],
+  handler,
+};

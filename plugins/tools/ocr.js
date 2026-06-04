@@ -2,7 +2,7 @@ import uploadImage from "../../lib/media/uploadImage.js";
 import ocrapi from "ocr-space-api-wrapper";
 import { loadBaileys } from "../../lib/core/baileys.js";
 let baileys;
-let handler = async (m, { conn, text }) => {
+const handler = async function (m, { conn, text }) {
   if (!baileys) baileys = await loadBaileys();
   const { MessageType } = baileys;
   let q = m.quoted ? m.quoted : m;
@@ -14,8 +14,10 @@ let handler = async (m, { conn, text }) => {
   let hasil = await ocrapi.ocrSpace(url);
   await m.reply(hasil.ParsedResults[0].ParsedText);
 };
-handler.help = ["ocr", "totext"];
-handler.category = ["tools"];
-handler.command = /^(ocr|totext)$/i;
-handler.limit = true;
-export default handler;
+export default {
+  command: /^(ocr|totext)$/i,
+  category: ["tools"],
+  limit: true,
+  help: ["ocr", "totext"],
+  handler,
+};

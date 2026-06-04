@@ -1,5 +1,5 @@
 import axios from "axios";
-let handler = async (m, { conn, text, usedPrefix, command }) => {
+const handler = async function (m, { conn, text, usedPrefix, command }) {
   if (!text)
     throw `Masukan URL!\n\ncontoh:\n${usedPrefix + command} https://youtu.be/4rDOsvzTicY?si=3Ps-SJyRGzMa83QT`;
   if (!text) throw "masukan link youtube";
@@ -28,15 +28,17 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
     }
   );
 };
-handler.help = ["ytmp3"];
-handler.command = /^(ytmp3)$/i;
-handler.category = ["downloader"];
-handler.limit = true;
-handler.group = false;
-handler.premium = false;
-handler.owner = false;
-handler.admin = false;
-handler.botAdmin = false;
-handler.fail = null;
-handler.private = false;
-export default handler;
+export default {
+  command: /^(ytmp3)$/i,
+  category: ["downloader"],
+  limit: true,
+  isPremium: false,
+  isOwner: false,
+  isBotAdmin: false,
+  isAdmin: false,
+  isGroup: false,
+  isPrivate: false,
+  fail: null,
+  help: ["ytmp3"],
+  handler,
+};

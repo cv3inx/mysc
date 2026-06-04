@@ -1,4 +1,4 @@
-let handler = async (m, { conn, args: [event], text }) => {
+const handler = async function (m, { conn, args: [event], text }) {
   if (!event) throw `List Event: welcome, bye, delete, promote, demote`;
   let mentions = text.replace(event, "").trimStart();
   let who = mentions ? conn.parseMention(mentions) : [];
@@ -37,8 +37,10 @@ let handler = async (m, { conn, args: [event], text }) => {
     });
   return conn.onDelete(m);
 };
-handler.help = ["simulate <event> [@mention]"];
-handler.category = ["owner"];
-handler.command = /^(simulate|simulasi)$/i;
-handler.owner = false;
-export default handler;
+export default {
+  command: /^(simulate|simulasi)$/i,
+  category: ["owner"],
+  isOwner: false,
+  help: ["simulate <event> [@mention]"],
+  handler,
+};

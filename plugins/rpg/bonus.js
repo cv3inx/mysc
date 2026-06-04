@@ -1,4 +1,4 @@
-let handler = async (m, { conn, usedPrefix, text }) => {
+const handler = async function (m, { conn, usedPrefix, text }) {
   let user = global.db.data.users[m.sender];
   let time = user.lastclaimb1 + 86400000;
   if (new Date() - user.lastclaimb1 < 86400000)
@@ -8,13 +8,15 @@ let handler = async (m, { conn, usedPrefix, text }) => {
   user.lastclaimb1 = new Date() * 1;
   m.reply(`Selamat Kamu Mendapatkan Bonus : \n+${money} Money`);
 };
-handler.help = ["bonus"];
-handler.category = ["rpg", "prem"];
-handler.command = /^(bonus)/i;
-handler.register = true;
-handler.premium = true;
-handler.rpg = true;
-export default handler;
+export default {
+  command: /^(bonus)/i,
+  category: ["rpg", "prem"],
+  isPremium: true,
+  register: true,
+  rpg: true,
+  help: ["bonus"],
+  handler,
+};
 function msToTime(duration) {
   var milliseconds = parseInt((duration % 1000) / 100),
     seconds = Math.floor((duration / 1000) % 60),

@@ -1,5 +1,5 @@
 import fetch from "node-fetch";
-var handler = async (m, { text, usedPrefix, command }) => {
+const handler = async function (m, { text, usedPrefix, command }) {
   if (!text) {
     throw `Contoh:\n${usedPrefix + command} boobs`;
   }
@@ -37,6 +37,8 @@ var handler = async (m, { text, usedPrefix, command }) => {
     throw `Can't find data!`;
   }
 };
-handler.command = ["xnxxsearch"];
-handler.category = ["internet"];
-export default handler;
+export default {
+  command: ["xnxxsearch"],
+  category: ["internet"],
+  handler,
+};

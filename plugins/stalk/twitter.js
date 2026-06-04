@@ -1,5 +1,5 @@
 import fetch from "node-fetch";
-let handler = async (m, { text, usedPrefix, command }) => {
+const handler = async function (m, { text, usedPrefix, command }) {
   if (!text) throw `contoh:\n${usedPrefix + command} jokowi`;
   try {
     let api = await fetch(
@@ -42,8 +42,10 @@ let handler = async (m, { text, usedPrefix, command }) => {
     m.reply("Sistem Sedang Bermasalah!");
   }
 };
-handler.help = ["twitterstalk <username>"];
-handler.category = ["stalk"];
-handler.command = /^(twstalk|twitterstalk)$/i;
-handler.limit = true;
-export default handler;
+export default {
+  command: /^(twstalk|twitterstalk)$/i,
+  category: ["stalk"],
+  limit: true,
+  help: ["twitterstalk <username>"],
+  handler,
+};

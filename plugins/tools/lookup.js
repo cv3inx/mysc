@@ -1,5 +1,5 @@
 import fetch from "node-fetch";
-const handler = async (m, { text, usedPrefix, command }) => {
+const handler = async function (m, { text, usedPrefix, command }) {
   if (!text) throw `Masukkan Domain/Sub Domain!\n\n*Contoh:* botcahx.eu.org`;
   if (text.includes("https://") || text.includes("http://"))
     throw `Tolong masukkan domain/sub domain secara lengkap. Contoh: botcahx.eu.org`;
@@ -33,8 +33,10 @@ const handler = async (m, { text, usedPrefix, command }) => {
     m.reply("*Invalid data!*");
   }
 };
-handler.command = ["dnslookup", "hackertarget", "lookup", "dns"];
-handler.help = ["dnslookup", "hackertarget", "lookup", "dns"];
-handler.category = ["tools"];
-handler.premium = false;
-export default handler;
+export default {
+  command: ["dnslookup", "hackertarget", "lookup", "dns"],
+  category: ["tools"],
+  isPremium: false,
+  help: ["dnslookup", "hackertarget", "lookup", "dns"],
+  handler,
+};

@@ -1,6 +1,6 @@
 import fetch from "node-fetch";
 import uploadImage from "../../lib/media/uploadImage.js";
-let handler = async (m, { conn, usedPrefix, command }) => {
+const handler = async function (m, { conn, usedPrefix, command }) {
   var q = m.quoted ? m.quoted : m;
   var mime = (q.msg || q).mimetype || q.mediaType || "";
   if (/image/g.test(mime) && !/webp/g.test(mime)) {
@@ -25,9 +25,11 @@ let handler = async (m, { conn, usedPrefix, command }) => {
     );
   }
 };
-handler.help = ["ss2code"];
-handler.command = ["ss2code"];
-handler.category = ["tools"];
-handler.premium = false;
-handler.limit = true;
-export default handler;
+export default {
+  command: ["ss2code"],
+  category: ["tools"],
+  limit: true,
+  isPremium: false,
+  help: ["ss2code"],
+  handler,
+};

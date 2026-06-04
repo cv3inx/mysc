@@ -1,4 +1,4 @@
-let handler = async (m, { conn }) => {
+const handler = async function (m, { conn }) {
   let wm = Config.wm;
   let _uptime = process.uptime() * 1000;
   let uptimex = clockString(_uptime);
@@ -19,12 +19,14 @@ Mode: ${global.opts["self"] ? "Self" : "publik"}\nAktif: ${uptimex}\nPengguna: $
     }
   );
 };
-handler.help = ["mode"];
-handler.category = ["main"];
-handler.customPrefix = /^(mode)$/i;
-handler.command = new RegExp();
-handler.limit = false;
-export default handler;
+export default {
+  command: new RegExp(),
+  category: ["main"],
+  limit: false,
+  customPrefix: /^(mode)$/i,
+  help: ["mode"],
+  handler,
+};
 function clockString(ms) {
   let days = Math.floor(ms / (24 * 60 * 60 * 1000));
   let daysms = ms % (24 * 60 * 60 * 1000);

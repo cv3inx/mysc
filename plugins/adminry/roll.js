@@ -1,4 +1,4 @@
-let handler = async (m, { conn, usedPrefix }) => {
+const handler = async function (m, { conn, usedPrefix }) {
   let id = m.chat;
   conn.giveway = conn.giveway ? conn.giveway : {};
   if (!(id in conn.giveway))
@@ -39,11 +39,13 @@ _*Note:* Hapus giveaway setelah selesai dengan menulis *.hapusgiveaway*_`,
     }
   );
 };
-handler.help = ["rollgiveaway"];
-handler.category = ["adminry", "group"];
-handler.command = /^(rolling|rollgiveaway|rollinggiveaway)$/i;
-handler.admin = true;
-export default handler;
+export default {
+  command: /^(rolling|rollgiveaway|rollinggiveaway)$/i,
+  category: ["adminry", "group"],
+  isAdmin: true,
+  help: ["rollgiveaway"],
+  handler,
+};
 const sleep = (ms) => {
   return new Promise((resolve) => setTimeout(resolve, ms));
 };

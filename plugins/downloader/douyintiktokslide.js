@@ -1,5 +1,5 @@
 import fetch from "node-fetch";
-let handler = async (m, { conn, text, usedPrefix, command }) => {
+const handler = async function (m, { conn, text, usedPrefix, command }) {
   if (command == "tiktokslide" || command == "ttslide") {
     // Fixed the condition for 'tiktokslide' and 'ttslide' commands
     if (!text)
@@ -67,10 +67,13 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
     }
   }
 };
-handler.command = handler.help = ["douyinslide", "douyinfoto", "ttslide", "tiktokslide"];
-handler.category = ["downloader"];
-handler.limit = true;
-export default handler;
+export default {
+  command: ["douyinslide", "douyinfoto", "ttslide", "tiktokslide"],
+  category: ["downloader"],
+  limit: true,
+  help: ["douyinslide", "douyinfoto", "ttslide", "tiktokslide"],
+  handler,
+};
 function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }

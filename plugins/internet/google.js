@@ -1,5 +1,5 @@
 import fetch from "node-fetch";
-let handler = async (m, { conn, command, args }) => {
+const handler = async function (m, { conn, command, args }) {
   let text = args[0];
   if (!text) return conn.reply(m.chat, "Tidak ada teks untuk dicari", m);
   try {
@@ -32,8 +32,10 @@ let handler = async (m, { conn, command, args }) => {
     throw Config.eror;
   }
 };
-handler.help = ["google"].map((v) => v + " <pencarian>");
-handler.category = ["internet"];
-handler.command = /^google$/i;
-handler.limit = true;
-export default handler;
+export default {
+  command: /^google$/i,
+  category: ["internet"],
+  limit: true,
+  help: ["google"].map((v) => v + " <pencarian>"),
+  handler,
+};

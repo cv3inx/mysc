@@ -2,7 +2,7 @@ import axios from "axios";
 //boleh dicopy kak hehe:v
 // wm © BOTCAHX jangan di ilangin
 
-let handler = async (m, { text, args }) => {
+const handler = async function (m, { text, args }) {
   if (!/^https?:\/\//.test(text)) throw "Awali *URL* dengan http:// atau https://";
   try {
     const fetch = await axios.get(args[0], {
@@ -32,10 +32,12 @@ let handler = async (m, { text, args }) => {
     return conn.reply(m.chat, e.message, m);
   }
 };
-handler.help = ["fetch", "get"].map((v) => v + " <url>");
-handler.category = ["internet"];
-handler.command = /^(fetch|get)$/i;
-export default handler;
+export default {
+  command: /^(fetch|get)$/i,
+  category: ["internet"],
+  help: ["fetch", "get"].map((v) => v + " <url>"),
+  handler,
+};
 function formatSize(bytes) {
   if (bytes === 0) return "0 Bytes";
   const k = 1024;

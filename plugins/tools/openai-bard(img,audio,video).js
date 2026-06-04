@@ -1,7 +1,7 @@
 import fetch from "node-fetch";
 import uploader from "../../lib/media/uploadImage.js";
 import uploadFile from "../../lib/media/uploadFile.js";
-let handler = async (m, { conn, text, command, usedPrefix }) => {
+const handler = async function (m, { conn, text, command, usedPrefix }) {
   if (!text) throw `Reply media with text\nExample: ${usedPrefix + command} what is this?`;
   let q = m.quoted ? m.quoted : m;
   let mime = (q.msg || q).mimetype || q.mediaType || "";
@@ -52,8 +52,10 @@ let handler = async (m, { conn, text, command, usedPrefix }) => {
     throw `${Config.eror}\n\nDetails: ${err.message}`;
   }
 };
-handler.help = ["bardimg", "bardimage", "bardvideo", "bardaudio"];
-handler.category = ["tools"];
-handler.command = /^(bardimg|bardimage|bardvideo|bardaudio)$/i;
-handler.limit = true;
-export default handler;
+export default {
+  command: /^(bardimg|bardimage|bardvideo|bardaudio)$/i,
+  category: ["tools"],
+  limit: true,
+  help: ["bardimg", "bardimage", "bardvideo", "bardaudio"],
+  handler,
+};

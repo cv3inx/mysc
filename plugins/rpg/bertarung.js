@@ -1,4 +1,4 @@
-let handler = async (m, { conn, text }) => {
+const handler = async function (m, { conn, text }) {
   let user = global.db.data.users[m.sender];
   let opponent = m.mentionedJid[0];
   if (!user || !global.db.data.users[opponent]) {
@@ -66,12 +66,14 @@ let handler = async (m, { conn, text }) => {
     }, 2000);
   }, 2000);
 };
-handler.help = ["bertarung *@user*", "fight *@user*"];
-handler.category = ["rpg"];
-handler.command = /^(fight|bertarung)$/i;
-handler.group = true;
-handler.rpg = true;
-export default handler;
+export default {
+  command: /^(fight|bertarung)$/i,
+  category: ["rpg"],
+  isGroup: true,
+  rpg: true,
+  help: ["bertarung *@user*", "fight *@user*"],
+  handler,
+};
 function pickRandom(list) {
   return list[Math.floor(Math.random() * list.length)];
 }

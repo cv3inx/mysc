@@ -1,5 +1,5 @@
 import fetch from "node-fetch";
-let handler = async (m, { text, usedPrefix, command }) => {
+const handler = async function (m, { text, usedPrefix, command }) {
   if (!text)
     throw `Penggunaan:\n${usedPrefix + command} <teks>\n\nContoh:\n${usedPrefix + command} Jakarta`;
   try {
@@ -19,7 +19,9 @@ let handler = async (m, { text, usedPrefix, command }) => {
     m.reply("Terjadi error saat mencari informasi cuaca, silakan coba lagi nanti");
   }
 };
-handler.help = ["cuaca"];
-handler.category = ["internet"];
-handler.command = /^(cuaca|weather)$/i;
-export default handler;
+export default {
+  command: /^(cuaca|weather)$/i,
+  category: ["internet"],
+  help: ["cuaca"],
+  handler,
+};

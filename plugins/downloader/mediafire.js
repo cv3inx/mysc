@@ -1,5 +1,5 @@
 import fetch from "node-fetch";
-let handler = async (m, { conn, args, usedPrefix, command }) => {
+const handler = async function (m, { conn, args, usedPrefix, command }) {
   if (!args[0])
     throw `*Example:* ${usedPrefix}${command} https://www.mediafire.com/file/941xczxhn27qbby/GBWA_V12.25FF-By.SamMods-.apk/file`;
   const q = await encodeURIComponent(args[0]);
@@ -36,8 +36,10 @@ let handler = async (m, { conn, args, usedPrefix, command }) => {
     throw Config.eror;
   }
 };
-handler.help = ["mediafire"].map((v) => v + " <url>");
-handler.category = ["downloader"];
-handler.command = /^(mediafire|mf)$/i;
-handler.limit = true;
-export default handler;
+export default {
+  command: /^(mediafire|mf)$/i,
+  category: ["downloader"],
+  limit: true,
+  help: ["mediafire"].map((v) => v + " <url>"),
+  handler,
+};

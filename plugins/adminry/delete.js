@@ -1,4 +1,4 @@
-let handler = async (m, { conn, participants, usedPrefix }) => {
+const handler = async function (m, { conn, participants, usedPrefix }) {
   let id = m.chat;
   conn.giveway = conn.giveway ? conn.giveway : {};
   if (!(id in conn.giveway))
@@ -9,9 +9,11 @@ let handler = async (m, { conn, participants, usedPrefix }) => {
     mentions: participants.map((a) => a.id),
   });
 };
-handler.help = ["hapusgiveaway"];
-handler.category = ["adminry", "group"];
-handler.command = /^(delete|hapus)giveaway$/i;
-handler.group = true;
-handler.admin = true;
-export default handler;
+export default {
+  command: /^(delete|hapus)giveaway$/i,
+  category: ["adminry", "group"],
+  isAdmin: true,
+  isGroup: true,
+  help: ["hapusgiveaway"],
+  handler,
+};

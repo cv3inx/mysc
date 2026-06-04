@@ -1,6 +1,6 @@
 import fetch from "node-fetch";
 const API_URL = "https://api.betabotz.eu.org";
-let handler = async (m, { conn, text, usedPrefix, command }) => {
+const handler = async function (m, { conn, text, usedPrefix, command }) {
   let [action, ...args] = text.split(" ");
   let payload = args.join(" ");
   let jidgrub = m.chat;
@@ -141,8 +141,10 @@ _Contoh:_ ${usedPrefix}${command} noted 13:20|2026-04-30|Meeting project baru`);
     m.reply("Terjadi kesalahan pada sistem/API.");
   }
 };
-handler.help = ["reminder"];
-handler.category = ["group"];
-handler.command = /^reminder$/i;
-handler.group = true;
-export default handler;
+export default {
+  command: /^reminder$/i,
+  category: ["group"],
+  isGroup: true,
+  help: ["reminder"],
+  handler,
+};

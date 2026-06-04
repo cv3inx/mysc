@@ -112,7 +112,7 @@ const ObatStock = 500;
 const Beleksirb = 500;
 const BnStock = 9999;
 const WeapStock = 50;
-let handler = async (m, { conn, command, args, usedPrefix, owner }) => {
+const handler = async function (m, { conn, command, args, usedPrefix, owner }) {
   const _armor = global.db.data.users[m.sender].armor;
   const armor =
     _armor == 0
@@ -2472,10 +2472,12 @@ Contoh penggunaan: *${usedPrefix}shop buy potion 1*
     console.log(e);
   }
 };
-handler.help = ["shop <sell|buy> <args>"];
-handler.category = ["rpg"];
-handler.command = /^(shop|toko|buy|beli|sell|jual)$/i;
-handler.limit = true;
-handler.group = true;
-handler.rpg = true;
-export default handler;
+export default {
+  command: /^(shop|toko|buy|beli|sell|jual)$/i,
+  category: ["rpg"],
+  limit: true,
+  isGroup: true,
+  rpg: true,
+  help: ["shop <sell|buy> <args>"],
+  handler,
+};

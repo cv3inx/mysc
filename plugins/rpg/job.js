@@ -1,4 +1,4 @@
-let handler = async (m, { isPrems, conn, text, usedPrefix, command }) => {
+const handler = async function (m, { isPrems, conn, text, usedPrefix, command }) {
   const user = global.db.data.users[m.sender];
   const who =
     m.mentionedJid && m.mentionedJid[0]
@@ -99,11 +99,13 @@ Tingkat kerja keras akan meningkat setiap 1% melalui perintah *.jobkerja*. Dan c
     throw "Pekerjaan tidak ditemukan atau tidak valid!";
   }
 };
-handler.help = ["job"];
-handler.category = ["rpg"];
-handler.command = /^(job)$/i;
-handler.rpg = true;
-export default handler;
+export default {
+  command: /^(job)$/i,
+  category: ["rpg"],
+  rpg: true,
+  help: ["job"],
+  handler,
+};
 function capitalizeFirstLetter(str) {
   let words = str.split(" ");
   for (let i = 0; i < words.length; i++) {

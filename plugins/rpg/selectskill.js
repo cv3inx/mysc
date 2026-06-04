@@ -1,4 +1,4 @@
-let handler = async (m, { conn, usedPrefix, text, command }) => {
+const handler = async function (m, { conn, usedPrefix, text, command }) {
   let user = global.db.data.users[m.sender];
   let skill = {
     barbarian: {
@@ -102,10 +102,12 @@ let handler = async (m, { conn, usedPrefix, text, command }) => {
     `Anda telah memilih skill ${skil} dengan tingkat kesulitan ${difficulty} dan bintang ${stars}.`
   );
 };
-handler.help = ["selectskill <type>"];
-handler.category = ["rpg"];
-handler.command = /^(selectskill)$/i;
-handler.register = true;
-handler.group = true;
-handler.rpg = true;
-export default handler;
+export default {
+  command: /^(selectskill)$/i,
+  category: ["rpg"],
+  isGroup: true,
+  register: true,
+  rpg: true,
+  help: ["selectskill <type>"],
+  handler,
+};

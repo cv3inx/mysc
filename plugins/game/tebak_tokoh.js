@@ -2,7 +2,7 @@ import fs from "fs";
 let timeout = 100000;
 let poin = 10000;
 let src;
-let handler = async (m, { conn, usedPrefix }) => {
+const handler = async function (m, { conn, usedPrefix }) {
   conn.tebaktokoh = conn.tebaktokoh ? conn.tebaktokoh : {};
   let id = m.chat;
   if (id in conn.tebaktokoh) {
@@ -49,9 +49,11 @@ ${json.soal}
     }, timeout),
   ];
 };
-handler.help = ["tebaktokoh"];
-handler.category = ["game"];
-handler.command = /^tebaktokoh/i;
-handler.limit = false;
-handler.group = true;
-export default handler;
+export default {
+  command: /^tebaktokoh/i,
+  category: ["game"],
+  limit: false,
+  isGroup: true,
+  help: ["tebaktokoh"],
+  handler,
+};

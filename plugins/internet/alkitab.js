@@ -1,6 +1,6 @@
 import axios from "axios";
 import * as cheerio from "cheerio";
-let handler = async (m, { text, usedPrefix, command }) => {
+const handler = async function (m, { text, usedPrefix, command }) {
   if (!text) throw `uhm.. teksnya mana?\n\ncontoh:\n${usedPrefix + command} kejadian`;
   let res = await axios.get(`https://alkitab.me/search?q=${encodeURIComponent(text)}`, {
     headers: {
@@ -23,7 +23,9 @@ let handler = async (m, { text, usedPrefix, command }) => {
   let caption = result.map((v) => `${v.title}\n${v.teks}`).join("\n────────\n");
   m.reply(caption);
 };
-handler.help = ["alkitab"].map((v) => v + " <pencarian>");
-handler.category = ["internet"];
-handler.command = /^(alkitab)$/i;
-export default handler;
+export default {
+  command: /^(alkitab)$/i,
+  category: ["internet"],
+  help: ["alkitab"].map((v) => v + " <pencarian>"),
+  handler,
+};

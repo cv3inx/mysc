@@ -1,4 +1,4 @@
-let handler = async (m, { conn }) => {
+const handler = async function (m, { conn }) {
   conn.reply(
     m.chat,
     `
@@ -20,7 +20,9 @@ ${Object.entries(global.db.data.sticker)
     }
   );
 };
-handler.help = ["listcmd"];
-handler.category = ["database", "premium"];
-handler.command = ["listcmd", "infocmd"];
-export default handler;
+export default {
+  command: ["listcmd", "infocmd"],
+  category: ["database", "premium"],
+  help: ["listcmd"],
+  handler,
+};

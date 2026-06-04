@@ -1,5 +1,5 @@
 import fetch from "node-fetch";
-var handler = async (m, { conn, args, usedPrefix, command }) => {
+const handler = async function (m, { conn, args, usedPrefix, command }) {
   if (!args[0])
     throw `Masukan URL!\n\ncontoh:\n${usedPrefix + command} https://www.facebook.com/100084756252836/videos/3391018171153874/?idorvanity=2765173437119338&mibextid=rS40aB7S9Ucbxw6v`;
   try {
@@ -19,15 +19,17 @@ var handler = async (m, { conn, args, usedPrefix, command }) => {
     }
   }
 };
-handler.help = ["facebook"];
-handler.command = /^(fb|facebook|facebookdl|fbdl|fbdown|dlfb)$/i;
-handler.category = ["downloader"];
-handler.limit = true;
-handler.group = true;
-handler.premium = false;
-handler.owner = false;
-handler.admin = false;
-handler.botAdmin = false;
-handler.fail = null;
-handler.private = false;
-export default handler;
+export default {
+  command: /^(fb|facebook|facebookdl|fbdl|fbdown|dlfb)$/i,
+  category: ["downloader"],
+  limit: true,
+  isPremium: false,
+  isOwner: false,
+  isBotAdmin: false,
+  isAdmin: false,
+  isGroup: true,
+  isPrivate: false,
+  fail: null,
+  help: ["facebook"],
+  handler,
+};

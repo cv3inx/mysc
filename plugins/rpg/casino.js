@@ -1,5 +1,5 @@
 let buatall = 1;
-let handler = async (m, { conn, args, usedPrefix, DevMode }) => {
+const handler = async function (m, { conn, args, usedPrefix, DevMode }) {
   conn.casino = conn.casino ? conn.casino : {};
   if (m.chat in conn.casino)
     return m.reply("Masih ada yang melakukan casino disini, tunggu sampai selesai!!");
@@ -74,14 +74,16 @@ let handler = async (m, { conn, args, usedPrefix, DevMode }) => {
     delete conn.casino[m.chat];
   }
 };
-handler.help = ["casino <jumlah>"];
-handler.category = ["rpg"];
-handler.command = /^(casino)$/i;
-handler.register = true;
-handler.group = true;
-handler.rpg = true;
-handler.limit = 10;
-export default handler;
+export default {
+  command: /^(casino)$/i,
+  category: ["rpg"],
+  limit: 10,
+  isGroup: true,
+  register: true,
+  rpg: true,
+  help: ["casino <jumlah>"],
+  handler,
+};
 function pickRandom(list) {
   return list[Math.floor(Math.random() * list.length)];
 }

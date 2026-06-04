@@ -1,4 +1,4 @@
-const handler = async (m, { conn, command, args, usedPrefix }) => {
+const handler = async function (m, { conn, command, args, usedPrefix }) {
   try {
     let user = global.db.data.users[m.sender];
     let fishingrod = user.fishingrod * 1;
@@ -262,10 +262,12 @@ const handler = async (m, { conn, command, args, usedPrefix }) => {
     throw e;
   }
 };
-handler.help = ["uptool"];
-handler.category = ["rpg"];
-handler.command = /^(up(tool)?)$/i;
-handler.fail = null;
-handler.group = true;
-handler.rpg = true;
-export default handler;
+export default {
+  command: /^(up(tool)?)$/i,
+  category: ["rpg"],
+  isGroup: true,
+  rpg: true,
+  fail: null,
+  help: ["uptool"],
+  handler,
+};

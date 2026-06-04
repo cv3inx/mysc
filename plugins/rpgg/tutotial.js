@@ -1,4 +1,4 @@
-let handler = async (m, { conn, usedPrefix }) => {
+const handler = async function (m, { conn, usedPrefix }) {
   let tutorial = `
 🏰 *Tutorial Guild*
 
@@ -56,8 +56,10 @@ let handler = async (m, { conn, usedPrefix }) => {
     `;
   conn.reply(m.chat, tutorial, m);
 };
-handler.help = ["tutorguild"];
-handler.category = ["rpgG"];
-handler.command = /^tutorguild$/i;
-handler.rpg = true;
-export default handler;
+export default {
+  command: /^tutorguild$/i,
+  category: ["rpgG"],
+  rpg: true,
+  help: ["tutorguild"],
+  handler,
+};

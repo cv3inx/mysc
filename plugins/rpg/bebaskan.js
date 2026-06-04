@@ -1,4 +1,4 @@
-let handler = async (m, { conn, text }) => {
+const handler = async function (m, { conn, text }) {
   if (!text) throw "• *Contoh :* .bebaskan 62×××";
   let who;
   if (m.isGroup) who = m.mentionedJid[0];
@@ -17,10 +17,12 @@ let handler = async (m, { conn, text }) => {
     },
   });
 };
-handler.help = ["bebaskan"];
-handler.category = ["rpg"];
-handler.command = /^bebaskan$/i;
-handler.owner = false;
-handler.admin = false;
-handler.rpg = true;
-export default handler;
+export default {
+  command: /^bebaskan$/i,
+  category: ["rpg"],
+  isOwner: false,
+  isAdmin: false,
+  rpg: true,
+  help: ["bebaskan"],
+  handler,
+};

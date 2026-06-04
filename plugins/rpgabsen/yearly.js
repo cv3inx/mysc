@@ -4,7 +4,7 @@ const limitfree = 200;
 const limitprem = 400;
 const moneyfree = 200000;
 const moneyprem = 400000;
-let handler = async (m, { isPrems }) => {
+const handler = async function (m, { isPrems }) {
   let time = global.db.data.users[m.sender].lastyearly + 31536000000;
   if (new Date() - global.db.data.users[m.sender].lastyearly < 31536000000)
     throw `Anda sudah mengklaim, klaim tahunan ini\ntunggu selama ${msToTime(time - new Date())} lagi`;
@@ -20,13 +20,15 @@ let handler = async (m, { isPrems }) => {
   );
   global.db.data.users[m.sender].lastyearly = new Date() * 1;
 };
-handler.help = ["yearly"];
-handler.category = ["rpgabsen"];
-handler.command = /^(yearly)$/i;
-handler.limit = true;
-handler.rpg = true;
-handler.fail = null;
-export default handler;
+export default {
+  command: /^(yearly)$/i,
+  category: ["rpgabsen"],
+  limit: true,
+  rpg: true,
+  fail: null,
+  help: ["yearly"],
+  handler,
+};
 function msToTime(duration) {
   var milliseconds = parseInt((duration % 1000) / 100),
     seconds = Math.floor((duration / 1000) % 60),

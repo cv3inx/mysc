@@ -1,5 +1,5 @@
 import fetch from "node-fetch";
-let handler = async (m, { text, usedPrefix, command }) => {
+const handler = async function (m, { text, usedPrefix, command }) {
   if (!text) throw `*Example:* ${usedPrefix + command} ERLANRAHMAT`;
   try {
     let json = await fetch(
@@ -38,8 +38,10 @@ let handler = async (m, { text, usedPrefix, command }) => {
     throw `Error: ${Config.eror}`;
   }
 };
-handler.help = ["ghstalk <username>"];
-handler.category = ["stalk"];
-handler.command = /^(ghstalk|githubstalk)$/i;
-handler.limit = true;
-export default handler;
+export default {
+  command: /^(ghstalk|githubstalk)$/i,
+  category: ["stalk"],
+  limit: true,
+  help: ["ghstalk <username>"],
+  handler,
+};

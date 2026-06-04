@@ -1,7 +1,7 @@
 import fs from "fs";
 const dbPath = "./database.json"; // Path ke database file
 
-let handler = async (m, { conn, args }) => {
+const handler = async function (m, { conn, args }) {
   let userId = m.sender;
   let user = global.db.data.users[userId];
   if (!user.guild) return conn.reply(m.chat, "Kamu belum tergabung dalam guild mana pun.", m);
@@ -31,9 +31,11 @@ let handler = async (m, { conn, args }) => {
   fs.writeFileSync(dbPath, JSON.stringify(global.db.data, null, 2));
   conn.reply(m.chat, `Guild ${selectedGuild.name} berhasil dihapus.`, m);
 };
-handler.help = ["delguild <nomor_guild>"];
-handler.category = ["rpgG"];
-handler.command = /^(delguild)$/i;
-handler.owner = false;
-handler.rpg = true;
-export default handler;
+export default {
+  command: /^(delguild)$/i,
+  category: ["rpgG"],
+  isOwner: false,
+  rpg: true,
+  help: ["delguild <nomor_guild>"],
+  handler,
+};

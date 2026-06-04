@@ -3,7 +3,7 @@ var name = Config.nameowner;
 var numberowner = Config.numberowner;
 var gmail = Config.mail;
 let baileys;
-var handler = async (m, { conn }) => {
+const handler = async function (m, { conn }) {
   if (!baileys) baileys = await loadBaileys();
   const {
     default: makeWASocket,
@@ -47,7 +47,10 @@ END:VCARD`;
   });
   await conn.reply(m.chat, "Itu Adalah nomor owner Bot", sentMsg);
 };
-handler.command = handler.help = ["owner", "creator"];
-handler.category = ["info"];
-handler.limit = true;
-export default handler;
+export default {
+  command: ["owner", "creator"],
+  category: ["info"],
+  limit: true,
+  help: ["owner", "creator"],
+  handler,
+};

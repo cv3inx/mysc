@@ -1,7 +1,7 @@
 import { format } from "util";
 import __wpx from "node-webpmux";
 const { Image } = __wpx;
-var handler = async (m) => {
+const handler = async function (m) {
   if (!m.quoted) return m.reply("Tag stiker nya!");
   if (/sticker/.test(m.quoted.mtype)) {
     var gambar = new Image();
@@ -9,6 +9,9 @@ var handler = async (m) => {
     m.reply(format(JSON.parse(gambar.exif.slice(22).toString())));
   }
 };
-handler.command = handler.help = ["getexif"];
-handler.category = ["sticker"];
-export default handler;
+export default {
+  command: ["getexif"],
+  category: ["sticker"],
+  help: ["getexif"],
+  handler,
+};

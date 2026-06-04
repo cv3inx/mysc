@@ -1,7 +1,7 @@
 import fetch from "node-fetch";
 import { loadBaileys } from "../../lib/core/baileys.js";
 let baileys;
-let handler = async (m, { usedPrefix, command, conn, args }) => {
+const handler = async function (m, { usedPrefix, command, conn, args }) {
   if (!baileys) baileys = await loadBaileys();
   const { generateWAMessageContent, generateWAMessageFromContent, proto } = baileys;
   if (!args[0]) throw `*🚩 Example:* ${usedPrefix}${command} Zhao Lusi`;
@@ -124,10 +124,12 @@ let handler = async (m, { usedPrefix, command, conn, args }) => {
     throw `Error: ${e.message}`;
   }
 };
-handler.help = ["pinterest <keyword>"];
-handler.category = ["internet", "downloader"];
-handler.command = /^(pinterest|pin)$/i;
-export default handler;
+export default {
+  command: /^(pinterest|pin)$/i,
+  category: ["internet", "downloader"],
+  help: ["pinterest <keyword>"],
+  handler,
+};
 function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }

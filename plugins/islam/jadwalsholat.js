@@ -12,7 +12,7 @@ function getPrayerTimes(jsonData) {
   }
   return null;
 }
-let handler = async (m, { text, usedPrefix, command }) => {
+const handler = async function (m, { text, usedPrefix, command }) {
   if (!text) throw `Gunakan contoh: ${usedPrefix}${command} semarang`;
   try {
     const res = await (
@@ -43,8 +43,10 @@ ${jadwalSholat}
     m.reply("Terjadi kesalahan: " + error);
   }
 };
-handler.help = ["salat <daerah>"];
-handler.category = ["islam"];
-handler.command = /^(jadwal)?s(a|o|ha|ho)lat$/i;
-handler.limit = true;
-export default handler;
+export default {
+  command: /^(jadwal)?s(a|o|ha|ho)lat$/i,
+  category: ["islam"],
+  limit: true,
+  help: ["salat <daerah>"],
+  handler,
+};

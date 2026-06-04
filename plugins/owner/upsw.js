@@ -7,7 +7,7 @@ const commandList = ["upsw"];
 const mimeAudio = "audio/mpeg";
 const mimeVideo = "video/mp4";
 const mimeImage = "image/jpeg";
-let handler = async (m, { conn, command, args }) => {
+const handler = async function (m, { conn, command, args }) {
   let teks;
   if (args.length >= 1) {
     teks = args.slice(0).join(" ");
@@ -89,11 +89,13 @@ let handler = async (m, { conn, command, args }) => {
     throw "❌ Tidak ada media yang diberikan!";
   }
 };
-handler.help = commandList;
-handler.category = ["owner"];
-handler.rowner = true;
-handler.command = new RegExp(`^(${commandList.join("|")})$`, "i");
-export default handler;
+export default {
+  command: new RegExp(`^(${commandList.join("|")})$`, "i"),
+  category: ["owner"],
+  isROwner: true,
+  help: commandList,
+  handler,
+};
 async function generateVoice(Locale = "id-ID", Voice = "id-ID-ArdiNeural", Query) {
   const formData = new FormData();
   formData.append("locale", Locale);

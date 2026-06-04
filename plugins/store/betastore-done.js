@@ -21,7 +21,7 @@ const loadStoreDatabase = () => {
 const saveStoreDatabase = (data) => {
   fs.writeFileSync(storeDatabaseFilePath, JSON.stringify(data, null, 2));
 };
-const handler = async (message, { isOwner }) => {
+const handler = async function (message, { isOwner }) {
   const storeDatabase = loadStoreDatabase();
   storeDatabase.store = storeDatabase.store || {};
   storeDatabase.transactions = storeDatabase.transactions || {};
@@ -53,6 +53,8 @@ const handler = async (message, { isOwner }) => {
     saveStoreDatabase(storeDatabase);
   }
 };
-handler.customPrefix = /^done$/i;
-handler.command = new RegExp();
-export default handler;
+export default {
+  command: new RegExp(),
+  customPrefix: /^done$/i,
+  handler,
+};

@@ -1,5 +1,5 @@
 import fetch from "node-fetch";
-let handler = async (m, { conn }) => {
+const handler = async function (m, { conn }) {
   try {
     let res = await fetch(api.url("/random/quotesanime"));
     let json = await res.json();
@@ -20,7 +20,9 @@ let handler = async (m, { conn }) => {
     throw `Error: ${e.message || "Internal server error!"}`;
   }
 };
-handler.help = ["anime"];
-handler.category = ["quotes"];
-handler.command = /^(anime)$/i;
-export default handler;
+export default {
+  command: /^(anime)$/i,
+  category: ["quotes"],
+  help: ["anime"],
+  handler,
+};

@@ -1,5 +1,5 @@
 import fetch from "node-fetch";
-let handler = async (m, { conn, text, usedPrefix, command }) => {
+const handler = async function (m, { conn, text, usedPrefix, command }) {
   if (!text)
     throw `*🚩 Example:* ${usedPrefix}${command} https://krakenfiles.com/view/HG9WxZaL08/file.html`;
   let data = await (
@@ -40,10 +40,12 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
     }
   );
 };
-handler.help = ["krakendownload"].map((v) => v + " <url>");
-handler.category = ["downloader"];
-handler.command = /^(krakendl|krakendownload)$/i;
-handler.limit = true;
-handler.register = false;
-handler.premium = false;
-export default handler;
+export default {
+  command: /^(krakendl|krakendownload)$/i,
+  category: ["downloader"],
+  limit: true,
+  isPremium: false,
+  register: false,
+  help: ["krakendownload"].map((v) => v + " <url>"),
+  handler,
+};

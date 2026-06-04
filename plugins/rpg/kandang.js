@@ -1,4 +1,4 @@
-let handler = async (m, { conn, usedPrefix }) => {
+const handler = async function (m, { conn, usedPrefix }) {
   let user = global.db.data.users[m.sender];
   let cap = `*━━━ ❨ Kandang Buruan ❩ ━━┄┈*
 
@@ -22,8 +22,10 @@ Gunakan *${usedPrefix}pasar* untuk dijual atau *${usedPrefix}cook* untuk dijadik
     mentions: await conn.parseMention(cap),
   });
 };
-handler.help = ["kandang"];
-handler.category = ["rpg"];
-handler.command = /^(kandang)$/i;
-handler.rpg = true;
-export default handler;
+export default {
+  command: /^(kandang)$/i,
+  category: ["rpg"],
+  rpg: true,
+  help: ["kandang"],
+  handler,
+};

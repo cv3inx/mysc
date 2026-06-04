@@ -1,7 +1,7 @@
 import { loadBaileys } from "../../lib/core/baileys.js";
 let baileys;
 const qrisUrl = Config.qris || "https://cdn.filn.pp.ua/uploads/betabotzapi/41616.jpg";
-const handler = async (message, { conn }) => {
+const handler = async function (message, { conn }) {
   if (!baileys) baileys = await loadBaileys();
   const { generateWAMessageContent, generateWAMessageFromContent, proto } = baileys;
   const replyMessage = `Metode Pembayaran:\n\nDana: 081289694906\n\nSilakan lakukan pembayaran dan kirim bukti pembayaran dengan caption ID Transaksi.`;
@@ -32,6 +32,8 @@ const handler = async (message, { conn }) => {
     messageId: msg.key.id,
   });
 };
-handler.customPrefix = /^bayar$/i;
-handler.command = new RegExp();
-export default handler;
+export default {
+  command: new RegExp(),
+  customPrefix: /^bayar$/i,
+  handler,
+};

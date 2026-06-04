@@ -1,5 +1,5 @@
 import fetch from "node-fetch";
-let handler = async (m, { text, usedPrefix, command }) => {
+const handler = async function (m, { text, usedPrefix, command }) {
   if (!text) throw `*Example:* ${usedPrefix + command} 112.90.150.204`;
   try {
     await m.reply(Config.wait);
@@ -24,10 +24,13 @@ let handler = async (m, { text, usedPrefix, command }) => {
     };
   }
 };
-handler.command = handler.help = ["ip", "ipwho"];
-handler.category = ["tools"];
-handler.premium = false;
-export default handler;
+export default {
+  command: ["ip", "ipwho"],
+  category: ["tools"],
+  isPremium: false,
+  help: ["ip", "ipwho"],
+  handler,
+};
 function delay(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }

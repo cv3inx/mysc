@@ -1,5 +1,5 @@
 // let pajak = 0.02
-let handler = async (m, { conn, text }) => {
+const handler = async function (m, { conn, text }) {
   let dapat = Math.floor(Math.random() * 5000);
   let who;
   if (m.isGroup) who = m.mentionedJid[0];
@@ -80,13 +80,15 @@ let handler = async (m, { conn, text }) => {
     }, 28800000);
   } else conn.reply(m.chat, `Anda Sudah Berdagang , tunggu ${timers} lagi..`, m);
 };
-handler.help = ["berdagang *@tag*"];
-handler.category = ["rpg"];
-handler.command = /^berdagang$/;
-handler.register = true;
-handler.group = true;
-handler.rpg = true;
-export default handler;
+export default {
+  command: /^berdagang$/,
+  category: ["rpg"],
+  isGroup: true,
+  register: true,
+  rpg: true,
+  help: ["berdagang *@tag*"],
+  handler,
+};
 function pickRandom(list) {
   return list[Math.floor(Math.random() * list.length)];
 }

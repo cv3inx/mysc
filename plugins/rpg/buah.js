@@ -1,4 +1,4 @@
-let handler = async (m, { conn, usedPrefix }) => {
+const handler = async function (m, { conn, usedPrefix }) {
   let user = global.db.data.users[m.sender];
   let buah = `GUDANG BUAH
 
@@ -11,8 +11,10 @@ let handler = async (m, { conn, usedPrefix }) => {
 Gunakan Command ${usedPrefix}sell Untuk Menjual Buah !`;
   conn.reply(m.chat, buah, m);
 };
-handler.help = ["buah"];
-handler.category = ["rpg"];
-handler.command = /^(buah|listbuah)$/i;
-handler.rpg = true;
-export default handler;
+export default {
+  command: /^(buah|listbuah)$/i,
+  category: ["rpg"],
+  rpg: true,
+  help: ["buah"],
+  handler,
+};

@@ -1,5 +1,5 @@
 import fetch from "node-fetch";
-let handler = async (m, { conn }) => {
+const handler = async function (m, { conn }) {
   const res = await fetch(api.url("/random/katasenja")).then((result) => result.json());
   let anu = `─────〔 *Galau* 〕─────
 
@@ -7,16 +7,18 @@ ${res.senja}
 `;
   m.reply(anu);
 };
-handler.help = ["galau"];
-handler.category = ["quotes"];
-handler.command = /^(galau)$/i;
-handler.owner = false;
-handler.mods = false;
-handler.premium = false;
-handler.group = false;
-handler.private = false;
-handler.register = false;
-handler.admin = false;
-handler.botAdmin = false;
-handler.fail = null;
-export default handler;
+export default {
+  command: /^(galau)$/i,
+  category: ["quotes"],
+  isPremium: false,
+  isOwner: false,
+  isMods: false,
+  isBotAdmin: false,
+  isAdmin: false,
+  isGroup: false,
+  isPrivate: false,
+  register: false,
+  fail: null,
+  help: ["galau"],
+  handler,
+};

@@ -92,7 +92,7 @@ I am an automated system (WhatsApp Bot) that can help to do something, search an
   footer: "└  ",
   after: `*Note:* Ketik .menu <category> untuk melihat menu spesifik\nContoh: .menu tools`,
 };
-let handler = async (m, { conn, usedPrefix: _p, args = [], command }) => {
+const handler = async function (m, { conn, usedPrefix: _p, args = [], command }) {
   try {
     let _package = JSON.parse(
       await fs.promises.readFile(path.join(__dirname, "../../package.json")).catch((_) => "{}")
@@ -248,11 +248,13 @@ let handler = async (m, { conn, usedPrefix: _p, args = [], command }) => {
     console.error(e);
   }
 };
-handler.help = ["menu"];
-handler.category = ["main"];
-handler.command = /^(menu|help)$/i;
-handler.exp = 3;
-export default handler;
+export default {
+  command: /^(menu|help)$/i,
+  category: ["main"],
+  exp: 3,
+  help: ["menu"],
+  handler,
+};
 function clockString(ms) {
   if (isNaN(ms)) return "--";
   let h = Math.floor(ms / 3600000);

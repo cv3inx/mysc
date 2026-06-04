@@ -1,7 +1,7 @@
 import jimp from "jimp";
 import uploadImage from "../../lib/media/uploadImage.js";
 import uploadFile from "../../lib/media/uploadFile.js";
-let handler = async (m, { conn, usedPrefix }) => {
+const handler = async function (m, { conn, usedPrefix }) {
   let q = m.quoted ? m.quoted : m;
   let mime = (q.msg || q).mimetype || "";
   if (!mime) throw "where the media?";
@@ -18,7 +18,9 @@ let handler = async (m, { conn, usedPrefix }) => {
 
 *> Link :* ${link}`);
 };
-handler.help = ["cekresolution *<foto>*", "cekreso *<foto>*"];
-handler.category = ["tools"];
-handler.command = /^(cekreso(lution)?)$/i;
-export default handler;
+export default {
+  command: /^(cekreso(lution)?)$/i,
+  category: ["tools"],
+  help: ["cekresolution *<foto>*", "cekreso *<foto>*"],
+  handler,
+};

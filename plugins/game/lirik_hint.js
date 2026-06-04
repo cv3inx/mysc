@@ -1,4 +1,4 @@
-let handler = async (m, { conn }) => {
+const handler = async function (m, { conn }) {
   conn.tebaklirik = conn.tebaklirik ? conn.tebaklirik : {};
   let id = m.chat;
   if (!(id in conn.tebaklirik)) throw false;
@@ -8,6 +8,8 @@ let handler = async (m, { conn }) => {
   let clue = ans.replace(/[bcdfghjklmnpqrstvwxyz]/g, "_");
   m.reply("```" + clue + "```");
 };
-handler.command = /^liga/i;
-handler.limit = true;
-export default handler;
+export default {
+  command: /^liga/i,
+  limit: true,
+  handler,
+};

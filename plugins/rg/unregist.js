@@ -1,7 +1,7 @@
 import { createHash } from "crypto";
 //import db from '../../lib/database/database.js'
 
-let handler = async function (m, { conn, args, command, usedPrefix }) {
+const handler = async function (m, { conn, args, command, usedPrefix }) {
   if (!args[0])
     throw `✳️ *Masukkan nomor seri*\ncontoh! ${usedPrefix + command} nomorseri\n\nNomor seri dapat di lihat di\n\n*${usedPrefix}nomorseri*`;
   let user = global.db.data.users[m.sender];
@@ -10,8 +10,10 @@ let handler = async function (m, { conn, args, command, usedPrefix }) {
   user.registered = false;
   m.reply(`✅ Success`);
 };
-handler.help = ["unreg <Nomor Seri>"];
-handler.category = ["rg"];
-handler.command = ["unreg"];
-handler.register = true;
-export default handler;
+export default {
+  command: ["unreg"],
+  category: ["rg"],
+  register: true,
+  help: ["unreg <Nomor Seri>"],
+  handler,
+};

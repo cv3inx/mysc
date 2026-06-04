@@ -1,5 +1,5 @@
 import axios from "axios";
-let handler = async (m, { conn, text, usedPrefix, command }) => {
+const handler = async function (m, { conn, text, usedPrefix, command }) {
   if (!text)
     throw `Masukkan URL!\n\nContoh:\n${usedPrefix + command} http://xhslink.com/a/1N9OyfeL9EFab`;
   if (!text.match(/xhslink|xiaohongshu/gi)) throw `URL Tidak Valid!`;
@@ -52,12 +52,14 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
     throw `Terjadi kesalahan saat memproses permintaan!`;
   }
 };
-handler.help = ["xiaohongshu", "rednote"];
-handler.command = /^(xiaohongshu|xhs|xhsdl|rednote)$/i;
-handler.category = ["downloader"];
-handler.limit = true;
-handler.premium = false;
-export default handler;
+export default {
+  command: /^(xiaohongshu|xhs|xhsdl|rednote)$/i,
+  category: ["downloader"],
+  limit: true,
+  isPremium: false,
+  help: ["xiaohongshu", "rednote"],
+  handler,
+};
 function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }

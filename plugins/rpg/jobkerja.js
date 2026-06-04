@@ -1,7 +1,7 @@
 const cooldown = 300000; // Cooldown default (5 menit dalam milidetik)
 const cooldownAfterWork = 5 * 60 * 1000; // Cooldown setelah bekerja selama 5 menit (dalam milidetik)
 
-let handler = async (m, { isPrems, conn, text, usedPrefix, command }) => {
+const handler = async function (m, { isPrems, conn, text, usedPrefix, command }) {
   const user = global.db.data.users[m.sender];
   if (user.job === "Pengangguran") {
     throw `Kamu belum mempunyai pekerjaan. Ketik *${usedPrefix}lamarkerja* untuk melamar pekerjaan`;
@@ -62,8 +62,10 @@ let handler = async (m, { isPrems, conn, text, usedPrefix, command }) => {
     conn.reply(m.chat, message, m);
   }
 };
-handler.help = ["jobkerja"];
-handler.category = ["rpg"];
-handler.command = /^(jobkerja)$/i;
-handler.limit = true;
-export default handler;
+export default {
+  command: /^(jobkerja)$/i,
+  category: ["rpg"],
+  limit: true,
+  help: ["jobkerja"],
+  handler,
+};

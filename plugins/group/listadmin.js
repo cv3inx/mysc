@@ -1,4 +1,4 @@
-let handler = async (m, { conn, args, participants }) => {
+const handler = async function (m, { conn, args, participants }) {
   let grup = await conn.getName(m.key.remoteJid);
   let mimin = m.isGroup ? getAdmin(participants) : "";
   let txt = `List Admin Group *${grup}*\n*Total:* ${mimin.length}\n\n`;
@@ -9,12 +9,14 @@ let handler = async (m, { conn, args, participants }) => {
     mentions: await conn.parseMention(txt),
   });
 };
-handler.help = ["listadmin"];
-handler.category = ["group"];
-handler.command = /^(adminlist|listadmin)$/i;
-handler.group = true;
-handler.register = false;
-export default handler;
+export default {
+  command: /^(adminlist|listadmin)$/i,
+  category: ["group"],
+  isGroup: true,
+  register: false,
+  help: ["listadmin"],
+  handler,
+};
 const getAdmin = (participants) => {
   getAdminAll = [];
   for (let b of participants) {

@@ -1,4 +1,4 @@
-let handler = async (m, { conn, text, usedPrefix, command }) => {
+const handler = async function (m, { conn, text, usedPrefix, command }) {
   conn.menfess = conn.menfess ? conn.menfess : {};
   if (!text)
     throw `*Cara penggunaan :*\n\n${usedPrefix + command} nomor|nama pengirim|pesan\n\n*Note:* nama pengirim boleh nama samaran atau anonymous.\n\n*Contoh:* ${usedPrefix + command} ${m.sender.split`@`[0]}|Anonymous|Hai.`;
@@ -41,8 +41,10 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
       return !0;
     });
 };
-handler.category = ["fun"];
-handler.help = ["menfess"];
-handler.command = /^(menfess|menfes)$/i;
-handler.private = true;
-export default handler;
+export default {
+  command: /^(menfess|menfes)$/i,
+  category: ["fun"],
+  isPrivate: true,
+  help: ["menfess"],
+  handler,
+};

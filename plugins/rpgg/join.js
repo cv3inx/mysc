@@ -1,4 +1,4 @@
-let handler = async (m, { conn, args }) => {
+const handler = async function (m, { conn, args }) {
   let user = global.db.data.users[m.sender];
   let guildIndex = parseInt(args[0]) - 1; // Ambil nomor guild dari argumen
 
@@ -14,8 +14,10 @@ let handler = async (m, { conn, args }) => {
   user.guild = guildName;
   conn.reply(m.chat, `Anda berhasil bergabung dengan guild ${guild.name}.`, m);
 };
-handler.help = ["joinguild <nomor_guild>"];
-handler.category = ["rpgG"];
-handler.command = /^(joinguild)$/i;
-handler.rpg = true;
-export default handler;
+export default {
+  command: /^(joinguild)$/i,
+  category: ["rpgG"],
+  rpg: true,
+  help: ["joinguild <nomor_guild>"],
+  handler,
+};

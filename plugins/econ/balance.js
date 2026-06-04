@@ -1,4 +1,4 @@
-let handler = async (m, { conn, usedPrefix }) => {
+const handler = async function (m, { conn, usedPrefix }) {
   let who = m.quoted
     ? m.quoted.sender
     : m.mentionedJid && m.mentionedJid[0]
@@ -28,8 +28,10 @@ Anda dapat membeli 💎 berlian menggunakan perintah
     }
   );
 };
-handler.help = ["balance"];
-handler.category = ["econ"];
-handler.command = ["bal", "balance"];
-handler.rpg = true;
-export default handler;
+export default {
+  command: ["bal", "balance"],
+  category: ["econ"],
+  rpg: true,
+  help: ["balance"],
+  handler,
+};

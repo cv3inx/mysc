@@ -1,4 +1,4 @@
-let handler = async (m, { groupMetadata, command, conn, text, args, usedPrefix }) => {
+const handler = async function (m, { groupMetadata, command, conn, text, args, usedPrefix }) {
   //if (!Number(text)) throw 'Masukkan Angka';
   if (!args[0] || isNaN(args[0])) {
     throw "*Example*: .sawer 1000";
@@ -15,9 +15,11 @@ let handler = async (m, { groupMetadata, command, conn, text, args, usedPrefix }
   aa.money += count;
   conn.reply(m.chat, hsl, m);
 };
-handler.help = ["sawer"];
-handler.category = ["rpg"];
-handler.command = /^(sawer|nyawer)$/i;
-handler.group = true;
-handler.rpg = true;
-export default handler;
+export default {
+  command: /^(sawer|nyawer)$/i,
+  category: ["rpg"],
+  isGroup: true,
+  rpg: true,
+  help: ["sawer"],
+  handler,
+};

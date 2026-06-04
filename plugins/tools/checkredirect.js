@@ -1,5 +1,5 @@
 import fetch from "node-fetch";
-let handler = async (m, { text, usedPrefix, command }) => {
+const handler = async function (m, { text, usedPrefix, command }) {
   if (!text)
     throw `Masukkan URL yang ingin diperiksa!\n\n*Contoh:* ${usedPrefix + command} https://tinyurl.com/bdtf7se9`;
   try {
@@ -23,7 +23,10 @@ let handler = async (m, { text, usedPrefix, command }) => {
     throw "Terjadi kesalahan saat memproses permintaan!";
   }
 };
-handler.command = handler.help = ["checkredirect", "cekredirect"];
-handler.category = ["tools"];
-handler.limit = true;
-export default handler;
+export default {
+  command: ["checkredirect", "cekredirect"],
+  category: ["tools"],
+  limit: true,
+  help: ["checkredirect", "cekredirect"],
+  handler,
+};

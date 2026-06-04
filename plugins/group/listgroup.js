@@ -4,7 +4,7 @@ import { fileURLToPath as __f2p } from "url";
 import { dirname as __dn } from "path";
 const __filename = __f2p(import.meta.url);
 const __dirname = __dn(__filename);
-let handler = async (m, { conn, participants }) => {
+const handler = async function (m, { conn, participants }) {
   let now = new Date() * 1;
   let groups = Object.entries(conn.chats)
     .filter(
@@ -52,10 +52,12 @@ ${txt}
   );
   fs.writeFileSync(groupDataFile, JSON.stringify(groupData, null, 2));
 };
-handler.help = ["grouplist"];
-handler.category = ["group"];
-handler.command = /^(group(s|list)|(s|list)group)$/i;
-export default handler;
+export default {
+  command: /^(group(s|list)|(s|list)group)$/i,
+  category: ["group"],
+  help: ["grouplist"],
+  handler,
+};
 function msToDate(ms) {
   temp = ms;
   days = Math.floor(ms / (24 * 60 * 60 * 1000));

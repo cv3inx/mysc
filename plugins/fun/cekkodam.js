@@ -2,7 +2,7 @@
 //dana_putra13
 //ini wm
 
-let handler = async (m, { conn, command, text }) => {
+const handler = async function (m, { conn, command, text }) {
   let who =
     m.mentionedJid && m.mentionedJid[0] ? m.mentionedJid[0] : m.fromMe ? conn.user.jid : m.sender;
   let pp = "";
@@ -19,11 +19,14 @@ Khodam : *${result.name}*
 `;
   await conn.reply(m.chat, khodam, m);
 };
-handler.command = handler.help = ["cekkhodam", "cekhodam", "cekodam"];
-handler.category = ["fun"];
-handler.limit = true;
-handler.group = true;
-export default handler;
+export default {
+  command: ["cekkhodam", "cekhodam", "cekodam"],
+  category: ["fun"],
+  limit: true,
+  isGroup: true,
+  help: ["cekkhodam", "cekhodam", "cekodam"],
+  handler,
+};
 async function khodamnya() {
   const khodams = [
     {

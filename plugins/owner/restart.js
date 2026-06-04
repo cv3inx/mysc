@@ -1,5 +1,5 @@
 import __imp_child_process_56 from "child_process";
-let handler = async (m, { conn, isROwner, text }) => {
+const handler = async function (m, { conn, isROwner, text }) {
   let { spawn } = __imp_child_process_56;
   if (!process.send) throw "Dont: node main.js\nDo: node index.js";
   if (global.conn.user.jid == conn.user.jid) {
@@ -7,8 +7,10 @@ let handler = async (m, { conn, isROwner, text }) => {
     process.send("reset");
   } else throw "_eeeeeiiittsssss..._";
 };
-handler.help = ["restart"];
-handler.category = ["owner"];
-handler.command = /^(srvrestart|restart)$/i;
-handler.rowner = true;
-export default handler;
+export default {
+  command: /^(srvrestart|restart)$/i,
+  category: ["owner"],
+  isROwner: true,
+  help: ["restart"],
+  handler,
+};

@@ -1,4 +1,4 @@
-let handler = async (m, { conn, command }) => {
+const handler = async function (m, { conn, command }) {
   if (!m.quoted) throw "Reply pesan yang ingin dihapus";
   try {
     let res = m.message.extendedTextMessage.contextInfo;
@@ -21,8 +21,10 @@ let handler = async (m, { conn, command }) => {
     });
   }
 };
-handler.help = ["del", "delete"];
-handler.category = ["tools"];
-handler.botaadmin = true;
-handler.command = ["del", "delete", "unsend"];
-export default handler;
+export default {
+  command: ["del", "delete", "unsend"],
+  category: ["tools"],
+  help: ["del", "delete"],
+  botaadmin: true,
+  handler,
+};

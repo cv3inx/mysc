@@ -3,7 +3,7 @@ const prem = 10000;
 const moneyfree = 5000;
 const moneyprem = 10000;
 const timeout = 3600000;
-let handler = async (m, { conn, isPrems }) => {
+const handler = async function (m, { conn, isPrems }) {
   let time = global.db.data.users[m.sender].lasthourly + 3600000;
   if (new Date() - global.db.data.users[m.sender].lasthourly < 3600000)
     return conn.reply(
@@ -22,22 +22,24 @@ let handler = async (m, { conn, isPrems }) => {
   );
   global.db.data.users[m.sender].lasthourly = new Date() * 1;
 };
-handler.help = ["hourly"];
-handler.category = ["rpgabsen"];
-handler.command = /^(hourly)$/i;
-handler.owner = false;
-handler.mods = false;
-handler.premium = false;
-handler.group = false;
-handler.private = false;
-handler.rpg = true;
-handler.admin = false;
-handler.botAdmin = false;
-handler.fail = null;
-handler.money = 0;
-handler.exp = 0;
-handler.limit = true;
-export default handler;
+export default {
+  command: /^(hourly)$/i,
+  category: ["rpgabsen"],
+  limit: true,
+  isPremium: false,
+  isOwner: false,
+  isMods: false,
+  isBotAdmin: false,
+  isAdmin: false,
+  isGroup: false,
+  isPrivate: false,
+  rpg: true,
+  exp: 0,
+  fail: null,
+  help: ["hourly"],
+  money: 0,
+  handler,
+};
 function msToTime(duration) {
   var milliseconds = parseInt((duration % 1000) / 100),
     seconds = Math.floor((duration / 1000) % 60),

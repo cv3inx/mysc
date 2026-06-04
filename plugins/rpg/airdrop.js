@@ -2,7 +2,7 @@ import fetch from "node-fetch";
 import fs from "fs";
 let timeout = 3600000; // 1 jam dalam milidetik
 
-let handler = async (m, { conn, args, usedPrefix, DevMode }) => {
+const handler = async function (m, { conn, args, usedPrefix, DevMode }) {
   let u = global.db.data.users[m.sender];
   let time = u.lastclaim + 3600000; // 1 jam dalam milidetik
   if (new Date() - u.lastclaim < 3600000)
@@ -66,12 +66,14 @@ let handler = async (m, { conn, args, usedPrefix, DevMode }) => {
     conn.reply(m.chat, `Waktunya berburu *Airdrop!*`, m);
   }, timeout);*/
 };
-handler.help = ["airdrop"];
-handler.category = ["rpg"];
-handler.command = /^(airdrop)$/i;
-handler.group = true;
-handler.rpg = true;
-export default handler;
+export default {
+  command: /^(airdrop)$/i,
+  category: ["rpg"],
+  isGroup: true,
+  rpg: true,
+  help: ["airdrop"],
+  handler,
+};
 function pickRandom(list) {
   return list[Math.floor(Math.random() * list.length)];
 }

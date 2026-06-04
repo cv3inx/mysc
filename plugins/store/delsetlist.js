@@ -19,7 +19,7 @@ const loadStoreDatabase = () => {
 const saveStoreDatabase = (data) => {
   fs.writeFileSync(storeDatabaseFilePath, JSON.stringify(data, null, 2));
 };
-const handler = async (message, { isOwner, usedPrefix }) => {
+const handler = async function (message, { isOwner, usedPrefix }) {
   const storeDatabase = loadStoreDatabase();
   storeDatabase.setlist = storeDatabase.setlist || {};
   const chatId = message.chat;
@@ -32,8 +32,10 @@ const handler = async (message, { isOwner, usedPrefix }) => {
     return message.reply(`Setlist untuk grup ini belum diatur.`);
   }
 };
-handler.help = ["delsetlist"];
-handler.category = ["store"];
-handler.command = /^delsetlist$/i;
-handler.owner = true;
-export default handler;
+export default {
+  command: /^delsetlist$/i,
+  category: ["store"],
+  isOwner: true,
+  help: ["delsetlist"],
+  handler,
+};

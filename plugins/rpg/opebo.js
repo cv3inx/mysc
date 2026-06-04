@@ -1,4 +1,4 @@
-let handler = async (m, { conn }) => {
+const handler = async function (m, { conn }) {
   let __timers = new Date() - global.db.data.users[m.sender].lastngewe;
   let _timers = 500000 - __timers;
   let timers = clockString(_timers);
@@ -29,15 +29,16 @@ Dan Gratis Boba + Nasi Padang
       conn.reply(m.chat, `Sedang Mencari Pelanggan`, m);
     }, 0);
     user.lastngewe = new Date() * 1;
-  } else
-    conn.reply(m.chat, `*Kamu Sudah Kecapekan*\n*Silakan Istirahat Dulu Selama* ${timers}`, m);
+  } else conn.reply(m.chat, `*Kamu Sudah Kecapekan*\n*Silakan Istirahat Dulu Selama* ${timers}`, m);
 };
-handler.help = ["openbo"];
-handler.category = ["rpg"];
-handler.command = /^(openbo)$/i;
-handler.group = true;
-handler.rpg = true;
-export default handler;
+export default {
+  command: /^(openbo)$/i,
+  category: ["rpg"],
+  isGroup: true,
+  rpg: true,
+  help: ["openbo"],
+  handler,
+};
 function clockString(ms) {
   let d = isNaN(ms) ? "--" : Math.floor(ms / 86400000);
   let h = isNaN(ms) ? "--" : Math.floor(ms / 3600000) % 24;

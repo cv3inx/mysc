@@ -1,4 +1,4 @@
-let handler = async (m, { conn, text, participants }) => {
+const handler = async function (m, { conn, text, participants }) {
   let teks = `⋙ *PESAN DARI ADMIN GROUP* ⋘
 \n *${text ? text : "Nothing"}*\n\n`;
   for (let mem of participants) {
@@ -10,9 +10,11 @@ let handler = async (m, { conn, text, participants }) => {
     mentions: participants.map((a) => a.id),
   });
 };
-handler.help = ["tagall <pesan>"];
-handler.category = ["group"];
-handler.command = /^(tagall)$/i;
-handler.group = true;
-handler.admin = true;
-export default handler;
+export default {
+  command: /^(tagall)$/i,
+  category: ["group"],
+  isAdmin: true,
+  isGroup: true,
+  help: ["tagall <pesan>"],
+  handler,
+};

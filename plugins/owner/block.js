@@ -1,4 +1,4 @@
-let handler = async (m, { text, conn, usedPrefix, command }) => {
+const handler = async function (m, { text, conn, usedPrefix, command }) {
   let why = `*Contoh:*\n${usedPrefix + command} @${m.sender.split("@")[0]}`;
   let who = m.mentionedJid[0]
     ? m.mentionedJid[0]
@@ -47,8 +47,10 @@ let handler = async (m, { text, conn, usedPrefix, command }) => {
       }
     );
 };
-handler.help = ["block", "unblock"];
-handler.category = ["owner"];
-handler.command = /^(block|unblock)$/i;
-handler.owner = true;
-export default handler;
+export default {
+  command: /^(block|unblock)$/i,
+  category: ["owner"],
+  isOwner: true,
+  help: ["block", "unblock"],
+  handler,
+};

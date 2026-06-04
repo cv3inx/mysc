@@ -4,7 +4,7 @@ const limitfree = 10;
 const limitprem = 20;
 const moneyfree = 10000;
 const moneyprem = 20000;
-let handler = async (m, { isPrems }) => {
+const handler = async function (m, { isPrems }) {
   let time = global.db.data.users[m.sender].lastweekly + 604800000;
   if (new Date() - global.db.data.users[m.sender].lastweekly < 604800000)
     throw `Anda sudah mengklaim, klaim mingguan ini\ntunggu selama ${msToTime(time - new Date())} lagi`;
@@ -20,13 +20,15 @@ let handler = async (m, { isPrems }) => {
   );
   global.db.data.users[m.sender].lastweekly = new Date() * 1;
 };
-handler.help = ["weekly"];
-handler.category = ["rpgabsen"];
-handler.command = /^(weekly)$/i;
-handler.limit = true;
-handler.fail = null;
-handler.rpg = true;
-export default handler;
+export default {
+  command: /^(weekly)$/i,
+  category: ["rpgabsen"],
+  limit: true,
+  rpg: true,
+  fail: null,
+  help: ["weekly"],
+  handler,
+};
 function msToTime(duration) {
   var milliseconds = parseInt((duration % 1000) / 100),
     seconds = Math.floor((duration / 1000) % 60),

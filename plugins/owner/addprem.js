@@ -1,4 +1,4 @@
-let handler = async (m, { conn, text, usedPrefix }) => {
+const handler = async function (m, { conn, text, usedPrefix }) {
   let who;
   if (m.isGroup) {
     if (!m.mentionedJid[0] && !text.includes("|"))
@@ -65,11 +65,13 @@ Nikmati fitur tanpa batas!`,
     m
   );
 };
-handler.help = ["addprem @tag|hari", "addprem 628xxx|hari"];
-handler.category = ["owner"];
-handler.command = /^(addprem|prem|tambahprem)$/i;
-handler.owner = true;
-export default handler;
+export default {
+  command: /^(addprem|prem|tambahprem)$/i,
+  category: ["owner"],
+  isOwner: true,
+  help: ["addprem @tag|hari", "addprem 628xxx|hari"],
+  handler,
+};
 function msToDate(ms) {
   let d = isNaN(ms) ? "--" : Math.floor(ms / 86400000);
   let h = isNaN(ms) ? "--" : Math.floor(ms / 3600000) % 24;

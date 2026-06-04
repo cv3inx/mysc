@@ -1,7 +1,7 @@
 import uploadImage from "../../lib/media/uploadImage.js";
 import fetch from "node-fetch";
 import axios from "axios";
-let handler = async (m, { conn, usedPrefix, command, text }) => {
+const handler = async function (m, { conn, usedPrefix, command, text }) {
   if (["imageedit", "imgedit", "img2img", "editimg"].includes(command) && !text) {
     return m.reply("Tolong masukkan text prompt untuk mengedit gambar.");
   }
@@ -116,39 +116,70 @@ let handler = async (m, { conn, usedPrefix, command, text }) => {
     );
   }
 };
-handler.help = handler.command = [
-  "jadidisney",
-  "todisney",
-  "jadipixar",
-  "topixar",
-  "jadicartoon",
-  "tocartoon",
-  "jadicyberpunk",
-  "tocyberpunk",
-  "jadivangogh",
-  "tovangogh",
-  "jadipixelart",
-  "topixelart",
-  "jadicomicbook",
-  "tocomicbook",
-  "jadihijab",
-  "tohijab",
-  "jadihitam",
-  "hitamkan",
-  "tohitam",
-  "jadiputih",
-  "toputih",
-  "jadighibili",
-  "toghibili",
-  "imageedit",
-  "imgedit",
-  "img2img",
-  "editimg",
-];
-handler.category = ["maker"];
-handler.premium = false;
-handler.limit = true;
-export default handler;
+export default {
+  command: [
+    "jadidisney",
+    "todisney",
+    "jadipixar",
+    "topixar",
+    "jadicartoon",
+    "tocartoon",
+    "jadicyberpunk",
+    "tocyberpunk",
+    "jadivangogh",
+    "tovangogh",
+    "jadipixelart",
+    "topixelart",
+    "jadicomicbook",
+    "tocomicbook",
+    "jadihijab",
+    "tohijab",
+    "jadihitam",
+    "hitamkan",
+    "tohitam",
+    "jadiputih",
+    "toputih",
+    "jadighibili",
+    "toghibili",
+    "imageedit",
+    "imgedit",
+    "img2img",
+    "editimg",
+  ],
+  category: ["maker"],
+  limit: true,
+  isPremium: false,
+  help: [
+    "jadidisney",
+    "todisney",
+    "jadipixar",
+    "topixar",
+    "jadicartoon",
+    "tocartoon",
+    "jadicyberpunk",
+    "tocyberpunk",
+    "jadivangogh",
+    "tovangogh",
+    "jadipixelart",
+    "topixelart",
+    "jadicomicbook",
+    "tocomicbook",
+    "jadihijab",
+    "tohijab",
+    "jadihitam",
+    "hitamkan",
+    "tohitam",
+    "jadiputih",
+    "toputih",
+    "jadighibili",
+    "toghibili",
+    "imageedit",
+    "imgedit",
+    "img2img",
+    "editimg",
+  ],
+  handler,
+};
 /*
  * @ CJS Image Edit Ai Use BetaBotz Api
  * @ Param {string} text - The text prompt for the image generation.

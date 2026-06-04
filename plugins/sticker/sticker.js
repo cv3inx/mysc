@@ -1,6 +1,6 @@
 import fs from "fs";
 import sharp from "sharp";
-let handler = async (m, { conn, command, usedPrefix }) => {
+const handler = async function (m, { conn, command, usedPrefix }) {
   let q = m.quoted ? m.quoted : m;
   let mime = (q.msg || q).mimetype || "";
   if (/image/.test(mime)) {
@@ -34,8 +34,10 @@ let handler = async (m, { conn, command, usedPrefix }) => {
     throw `Kirim gambar/video dengan caption ${usedPrefix + command}\nDurasi video 1-6 detik.`;
   }
 };
-handler.help = ["sticker"];
-handler.category = ["sticker"];
-handler.command = /^(stiker|s|sticker)$/i;
-handler.limit = true;
-export default handler;
+export default {
+  command: /^(stiker|s|sticker)$/i,
+  category: ["sticker"],
+  limit: true,
+  help: ["sticker"],
+  handler,
+};

@@ -1,4 +1,4 @@
-let handler = async (m, { conn, args, usedPrefix, command }) => {
+const handler = async function (m, { conn, args, usedPrefix, command }) {
   if (!args.length) {
     return m.reply(`Mana nama grub nya? Contoh: *${usedPrefix + command}* grub himpunan ngawi`);
   }
@@ -10,15 +10,17 @@ let handler = async (m, { conn, args, usedPrefix, command }) => {
     console.error(err);
   }
 };
-handler.help = ["setnamagc"];
-handler.category = ["group"];
-handler.command = /^setnamagc$/i;
-handler.owner = false;
-handler.mods = false;
-handler.premium = false;
-handler.group = true;
-handler.private = false;
-handler.register = false;
-handler.admin = true;
-handler.botAdmin = true;
-export default handler;
+export default {
+  command: /^setnamagc$/i,
+  category: ["group"],
+  isPremium: false,
+  isOwner: false,
+  isMods: false,
+  isBotAdmin: true,
+  isAdmin: true,
+  isGroup: true,
+  isPrivate: false,
+  register: false,
+  help: ["setnamagc"],
+  handler,
+};

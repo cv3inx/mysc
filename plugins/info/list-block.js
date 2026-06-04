@@ -1,5 +1,5 @@
 import fetch from "node-fetch";
-var handler = async (m, { conn }) => {
+const handler = async function (m, { conn }) {
   var block = await conn.fetchBlocklist();
   conn.reply(
     m.chat,
@@ -12,8 +12,10 @@ var handler = async (m, { conn }) => {
     }
   );
 };
-handler.help = ["blocklist"];
-handler.category = ["info"];
-handler.command = /^listbloc?k|bloc?klist|daftarbloc?k|blocks$/i;
-handler.owner = false;
-export default handler;
+export default {
+  command: /^listbloc?k|bloc?klist|daftarbloc?k|blocks$/i,
+  category: ["info"],
+  isOwner: false,
+  help: ["blocklist"],
+  handler,
+};

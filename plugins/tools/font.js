@@ -1,5 +1,5 @@
 import fetch from "node-fetch";
-let handler = async (m, { text, usedPrefix, command }) => {
+const handler = async function (m, { text, usedPrefix, command }) {
   if (!text) throw `contoh:\n${usedPrefix + command} betabotz`;
   try {
     let json = await fetch(
@@ -19,16 +19,18 @@ ${x.result}\n`;
     throw `${Config.eror}`;
   }
 };
-handler.help = ["font", "styletext"].map((v) => v + " <text>");
-handler.category = ["tools"];
-handler.command = /^(font|styletext)$/i;
-handler.owner = false;
-handler.mods = false;
-handler.premium = false;
-handler.group = false;
-handler.private = false;
-handler.admin = false;
-handler.botAdmin = false;
-handler.fail = null;
-handler.limit = true;
-export default handler;
+export default {
+  command: /^(font|styletext)$/i,
+  category: ["tools"],
+  limit: true,
+  isPremium: false,
+  isOwner: false,
+  isMods: false,
+  isBotAdmin: false,
+  isAdmin: false,
+  isGroup: false,
+  isPrivate: false,
+  fail: null,
+  help: ["font", "styletext"].map((v) => v + " <text>"),
+  handler,
+};

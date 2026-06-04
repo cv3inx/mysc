@@ -1,4 +1,4 @@
-let handler = async (m, { conn, usedPrefix }) => {
+const handler = async function (m, { conn, usedPrefix }) {
   let id = m.chat;
   conn.absen = conn.absen ? conn.absen : {};
   if (!(id in conn.absen))
@@ -34,8 +34,10 @@ _${Config.wm}_`,
     }
   );
 };
-handler.help = ["cekabsen"];
-handler.category = ["absen"];
-handler.command = /^cekabsen$/i;
-handler.group = true;
-export default handler;
+export default {
+  command: /^cekabsen$/i,
+  category: ["absen"],
+  isGroup: true,
+  help: ["cekabsen"],
+  handler,
+};

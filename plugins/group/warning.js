@@ -1,5 +1,5 @@
 let war = Config.maxwarn;
-let handler = async (m, { conn, text, args, groupMetadata, usedPrefix, command }) => {
+const handler = async function (m, { conn, text, args, groupMetadata, usedPrefix, command }) {
   let who;
   if (m.isGroup) who = m.mentionedJid[0] ? m.mentionedJid[0] : m.quoted ? m.quoted.sender : false;
   else who = m.chat;
@@ -29,13 +29,15 @@ let handler = async (m, { conn, text, args, groupMetadata, usedPrefix, command }
     await conn.groupParticipantsUpdate(m.chat, [who], "remove");
   }
 };
-handler.help = ["warn @user"];
-handler.category = ["group"];
-handler.command = ["warn"];
-handler.group = true;
-handler.admin = true;
-handler.botAdmin = true;
-export default handler;
+export default {
+  command: ["warn"],
+  category: ["group"],
+  isBotAdmin: true,
+  isAdmin: true,
+  isGroup: true,
+  help: ["warn @user"],
+  handler,
+};
 const time = async (ms) => {
   return new Promise((resolve) => setTimeout(resolve, ms));
 };

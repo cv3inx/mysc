@@ -1,6 +1,6 @@
 import search from "yt-search";
 import axios from "axios";
-let handler = async (m, { conn, text, usedPrefix }) => {
+const handler = async function (m, { conn, text, usedPrefix }) {
   if (!text) throw "Enter Title / Link From YouTube!";
   try {
     const look = await search(text);
@@ -83,9 +83,12 @@ let handler = async (m, { conn, text, usedPrefix }) => {
     conn.reply(m.chat, `*Error:* ` + e.message, m);
   }
 };
-handler.help = handler.command = ["play"];
-handler.category = ["internet", "downloader"];
-export default handler;
+export default {
+  command: ["play"],
+  category: ["internet", "downloader"],
+  help: ["play"],
+  handler,
+};
 async function youtube(url) {
   try {
     const { data } = await axios.get(

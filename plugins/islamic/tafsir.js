@@ -1,5 +1,5 @@
 import fetch from "node-fetch";
-let handler = async (m, { conn, usedPrefix, command }) => {
+const handler = async function (m, { conn, usedPrefix, command }) {
   try {
     await m.reply(Config.wait);
     let res = await fetch(
@@ -25,11 +25,13 @@ let handler = async (m, { conn, usedPrefix, command }) => {
     throw `Internal server eror!`;
   }
 };
-handler.help = ["tafsir"];
-handler.category = ["islamic"];
-handler.command = /^(tafsir)$/i;
-handler.group = true;
-export default handler;
+export default {
+  command: /^(tafsir)$/i,
+  category: ["islamic"],
+  isGroup: true,
+  help: ["tafsir"],
+  handler,
+};
 function pickRandom(list) {
   return list[Math.floor(list.length * Math.random())];
 }

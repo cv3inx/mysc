@@ -1,5 +1,5 @@
 import fetch from "node-fetch";
-let handler = async (m, { conn, command }) => {
+const handler = async function (m, { conn, command }) {
   try {
     let who;
     if (m.isGroup) who = m.mentionedJid[0] ? m.mentionedJid[0] : m.quoted.sender;
@@ -20,8 +20,10 @@ let handler = async (m, { conn, command }) => {
     });
   }
 };
-handler.help = ["ava <@tag/reply>"];
-handler.category = ["group"];
-handler.command = /^(avatar|ava)$/i;
-handler.group = true;
-export default handler;
+export default {
+  command: /^(avatar|ava)$/i,
+  category: ["group"],
+  isGroup: true,
+  help: ["ava <@tag/reply>"],
+  handler,
+};

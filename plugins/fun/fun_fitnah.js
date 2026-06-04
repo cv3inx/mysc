@@ -1,6 +1,6 @@
 import PhoneNumber from "awesome-phonenumber";
 import { createHash } from "crypto";
-let handler = async (m, { conn, text }) => {
+const handler = async function (m, { conn, text }) {
   function getRandomElement(arr) {
     return arr[Math.floor(Math.random() * arr.length)];
   }
@@ -58,8 +58,10 @@ let handler = async (m, { conn, text }) => {
     mentions: [randomUser],
   });
 };
-handler.help = ["fitnah"];
-handler.category = ["fun"];
-handler.command = /^fitnah$/i;
-handler.group = true;
-export default handler;
+export default {
+  command: /^fitnah$/i,
+  category: ["fun"],
+  isGroup: true,
+  help: ["fitnah"],
+  handler,
+};

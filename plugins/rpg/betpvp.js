@@ -1,5 +1,5 @@
 const items = ["money", "diamond", "emas", "berlian"];
-let handler = async (m, { conn, args, usedPrefix, command }) => {
+const handler = async function (m, { conn, args, usedPrefix, command }) {
   conn.judipvp = conn.judipvp ? conn.judipvp : {};
   if (
     Object.values(conn.judipvp).find(
@@ -58,13 +58,15 @@ let handler = async (m, { conn, args, usedPrefix, command }) => {
     }, 60000),
   };
 };
-handler.help = ["judipvp <type> <count> <tag>"];
-handler.category = ["rpg"];
-handler.command = /^(judipvp)$/i;
-handler.register = true;
-handler.group = true;
-handler.rpg = true;
-export default handler;
+export default {
+  command: /^(judipvp)$/i,
+  category: ["rpg"],
+  isGroup: true,
+  register: true,
+  rpg: true,
+  help: ["judipvp <type> <count> <tag>"],
+  handler,
+};
 function number(x = 0) {
   x = parseInt(x);
   return !isNaN(x) && typeof x == "number";

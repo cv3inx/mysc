@@ -11,7 +11,7 @@ function msToDate(ms) {
   let sec = Math.floor(minutesms / 1000);
   return `${days} hari ${hours} jam ${minutes} menit`;
 }
-let handler = async (m, { conn, text, command, usedPrefix }) => {
+const handler = async function (m, { conn, text, command, usedPrefix }) {
   if (!baileys) baileys = await loadBaileys();
   const { proto } = baileys;
   let who = text;
@@ -60,7 +60,9 @@ let handler = async (m, { conn, text, command, usedPrefix }) => {
       break;
   }
 };
-handler.help = ["listsewa", "ceksewa <nomor urut>"];
-handler.category = ["info"];
-handler.command = /^(listsewa|ceksewa|csewa)$/i;
-export default handler;
+export default {
+  command: /^(listsewa|ceksewa|csewa)$/i,
+  category: ["info"],
+  help: ["listsewa", "ceksewa <nomor urut>"],
+  handler,
+};

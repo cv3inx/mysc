@@ -1,4 +1,4 @@
-let handler = async (m, { conn, args }) => {
+const handler = async function (m, { conn, args }) {
   let userId = m.sender;
   let user = global.db.data.users[userId];
   let upgradeType = args[0];
@@ -90,8 +90,10 @@ let handler = async (m, { conn, args }) => {
   }
   fs.writeFileSync(dbPath, JSON.stringify(global.db.data, null, 2));
 };
-handler.help = ["guildupgrade <level/eliksir/harta/guardian/attack>"];
-handler.category = ["rpgG"];
-handler.command = /^(guildupgrade)$/i;
-handler.rpg = true;
-export default handler;
+export default {
+  command: /^(guildupgrade)$/i,
+  category: ["rpgG"],
+  rpg: true,
+  help: ["guildupgrade <level/eliksir/harta/guardian/attack>"],
+  handler,
+};

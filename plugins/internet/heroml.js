@@ -1,5 +1,5 @@
 import fetch from "node-fetch";
-let handler = async (m, { conn, usedPrefix, text, command }) => {
+const handler = async function (m, { conn, usedPrefix, text, command }) {
   if (!text) throw `Example: \`${usedPrefix + command} kadita\``;
   try {
     m.reply(Config.wait);
@@ -104,8 +104,10 @@ let handler = async (m, { conn, usedPrefix, text, command }) => {
     throw Config.eror;
   }
 };
-handler.command = /^heroml$/i;
-handler.category = ["internet"];
-handler.help = ["heroml <hero_name>"];
-handler.limit = true;
-export default handler;
+export default {
+  command: /^heroml$/i,
+  category: ["internet"],
+  limit: true,
+  help: ["heroml <hero_name>"],
+  handler,
+};

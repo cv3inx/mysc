@@ -1,4 +1,4 @@
-let handler = async (m, { args, conn }) => {
+const handler = async function (m, { args, conn }) {
   if (!args.length)
     return conn.reply(
       m.chat,
@@ -15,10 +15,12 @@ let handler = async (m, { args, conn }) => {
   // Kirim balasan
   conn.reply(m.chat, text, m);
 };
-handler.help = ["rate"];
-handler.category = ["fun"];
-handler.command = /^(rate|seberapa|cocok|kece)$/i;
-handler.group = true;
-handler.limit = true;
-handler.fail = null;
-export default handler;
+export default {
+  command: /^(rate|seberapa|cocok|kece)$/i,
+  category: ["fun"],
+  limit: true,
+  isGroup: true,
+  fail: null,
+  help: ["rate"],
+  handler,
+};

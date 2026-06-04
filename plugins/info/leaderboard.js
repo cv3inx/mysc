@@ -1,4 +1,4 @@
-let handler = async (m, { conn, args, participants }) => {
+const handler = async function (m, { conn, args, participants }) {
   let users = Object.entries(global.db.data.users).map(([key, value]) => {
     return {
       ...value,
@@ -85,20 +85,22 @@ let handler = async (m, { conn, args, participants }) => {
     },
   });
 };
-handler.help = ["leaderboard <jumlah user>"];
-handler.category = ["info"];
-handler.command = /^(leaderboard|lb)$/i;
-handler.owner = false;
-handler.mods = false;
-handler.premium = false;
-handler.group = true;
-handler.private = false;
-handler.admin = false;
-handler.botAdmin = false;
-handler.rpg = true;
-handler.fail = null;
-handler.exp = 0;
-export default handler;
+export default {
+  command: /^(leaderboard|lb)$/i,
+  category: ["info"],
+  isPremium: false,
+  isOwner: false,
+  isMods: false,
+  isBotAdmin: false,
+  isAdmin: false,
+  isGroup: true,
+  isPrivate: false,
+  rpg: true,
+  exp: 0,
+  fail: null,
+  help: ["leaderboard <jumlah user>"],
+  handler,
+};
 function sort(property, ascending = true) {
   if (property) return (...args) => args[ascending & 1][property] - args[!ascending & 1][property];
   else return (...args) => args[ascending & 1] - args[!ascending & 1];

@@ -1,6 +1,9 @@
 import { loadBaileys } from "../../lib/core/baileys.js";
 let baileys;
-let handler = async (m, { isAdmin, isOwner, isBotAdmin, conn, args, usedPrefix, command }) => {
+const handler = async function (
+  m,
+  { isAdmin, isOwner, isBotAdmin, conn, args, usedPrefix, command }
+) {
   if (!baileys) baileys = await loadBaileys();
   const { groupsSettingUpdate } = baileys;
   if (!(isAdmin || isOwner)) {
@@ -51,9 +54,11 @@ ${usedPrefix + command} buka`;
     m.reply(te);
   }
 };
-handler.help = ["grup <open/close>"];
-handler.category = ["group"];
-handler.command = /^(g(ro?up|c?)?)$/i;
-handler.group = true;
-handler.botAdmin = false;
-export default handler;
+export default {
+  command: /^(g(ro?up|c?)?)$/i,
+  category: ["group"],
+  isBotAdmin: false,
+  isGroup: true,
+  help: ["grup <open/close>"],
+  handler,
+};

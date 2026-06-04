@@ -1,5 +1,5 @@
 import fetch from "node-fetch";
-let handler = async (m, { conn }) => {
+const handler = async function (m, { conn }) {
   try {
     let res = await fetch(`https://api.betabotz.eu.org/api/random/motivasi?&apikey=${Config.lann}`);
     let json = await res.json();
@@ -8,7 +8,9 @@ let handler = async (m, { conn }) => {
     throw `Internal server eror!`;
   }
 };
-handler.help = ["motivasi"];
-handler.category = ["quotes"];
-handler.command = /^(motivasi)$/i;
-export default handler;
+export default {
+  command: /^(motivasi)$/i,
+  category: ["quotes"],
+  help: ["motivasi"],
+  handler,
+};

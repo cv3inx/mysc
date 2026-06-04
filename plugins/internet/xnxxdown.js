@@ -1,5 +1,5 @@
 import fetch from "node-fetch";
-var handler = async (m, { text, usedPrefix, command }) => {
+const handler = async function (m, { text, usedPrefix, command }) {
   if (!text) throw "Masukkan Query Link!";
   try {
     let anu = await fetch(
@@ -25,6 +25,9 @@ var handler = async (m, { text, usedPrefix, command }) => {
     throw `*Server error!*`;
   }
 };
-handler.command = handler.help = ["xnxxdown"];
-handler.category = ["internet"];
-export default handler;
+export default {
+  command: ["xnxxdown"],
+  category: ["internet"],
+  help: ["xnxxdown"],
+  handler,
+};

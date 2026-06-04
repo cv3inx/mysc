@@ -1,4 +1,4 @@
-let handler = async (m, { conn, usedPrefix }) => {
+const handler = async function (m, { conn, usedPrefix }) {
   let id = m.chat;
   conn.absen = conn.absen ? conn.absen : {};
   if (!(id in conn.absen))
@@ -30,8 +30,10 @@ _Ketik ${usedPrefix}cekabsen Untuk Cek Absen_`.trim();
     },
   });
 };
-handler.help = ["absen"];
-handler.category = ["group"];
-handler.command = /^(absen|hadir)$/i;
-handler.group = true;
-export default handler;
+export default {
+  command: /^(absen|hadir)$/i,
+  category: ["group"],
+  isGroup: true,
+  help: ["absen"],
+  handler,
+};

@@ -1,4 +1,4 @@
-let handler = async (m, { conn }) => {
+const handler = async function (m, { conn }) {
   try {
     let apiUrl = api.url("/wallpaper/wallhp");
     await conn.sendMessage(
@@ -18,8 +18,10 @@ let handler = async (m, { conn }) => {
     throw `Terjadi kesalahan: ${error.message || error}`;
   }
 };
-handler.category = ["image", "internet"];
-handler.help = ["wallpaper"];
-handler.command = /^(wallpaper)$/i;
-handler.limit = true;
-export default handler;
+export default {
+  command: /^(wallpaper)$/i,
+  category: ["image", "internet"],
+  limit: true,
+  help: ["wallpaper"],
+  handler,
+};

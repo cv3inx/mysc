@@ -1,4 +1,4 @@
-let handler = async (m) => {
+const handler = async function (m) {
   let userId = m.sender;
   let user = global.db.data.users[userId];
   if (!user.guild)
@@ -31,8 +31,10 @@ let handler = async (m) => {
     mentions: [guild.owner, ...guild.members],
   });
 };
-handler.help = ["guild"];
-handler.category = ["rpgG"];
-handler.command = /^(guild)$/i;
-handler.rpg = true;
-export default handler;
+export default {
+  command: /^(guild)$/i,
+  category: ["rpgG"],
+  rpg: true,
+  help: ["guild"],
+  handler,
+};

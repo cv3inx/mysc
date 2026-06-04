@@ -1,4 +1,4 @@
-let handler = async (m, { conn, args }) => {
+const handler = async function (m, { conn, args }) {
   let target = m.mentionedJid[0] || m.sender;
   let user = global.db.data.users[target];
   let armor = user.armor;
@@ -80,8 +80,10 @@ let handler = async (m, { conn, args }) => {
 `;
   conn.fakeReply(m.chat, capt, "0@s.whatsapp.net", "Inventory", "status@broadcast");
 };
-handler.help = ["inventory *@user*"];
-handler.category = ["rpg"];
-handler.command = /^inv|inventory$/i;
-handler.rpg = true;
-export default handler;
+export default {
+  command: /^inv|inventory$/i,
+  category: ["rpg"],
+  rpg: true,
+  help: ["inventory *@user*"],
+  handler,
+};

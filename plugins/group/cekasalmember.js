@@ -1,4 +1,4 @@
-let handler = async (m, { conn, groupMetadata }) => {
+const handler = async function (m, { conn, groupMetadata }) {
   const participants = await conn.groupMetadata(m.chat).then((metadata) => metadata.participants);
   let countIndonesia = 0;
   let countMalaysia = 0;
@@ -31,8 +31,10 @@ Jumlah Anggota Grup Berdasarkan Negara:
 `;
   m.reply(replyMessage);
 };
-handler.category = ["group"];
-handler.help = ["cekasalmember"];
-handler.command = ["cekasalmember", "asalmember"];
-handler.group = true;
-export default handler;
+export default {
+  command: ["cekasalmember", "asalmember"],
+  category: ["group"],
+  isGroup: true,
+  help: ["cekasalmember"],
+  handler,
+};

@@ -1,4 +1,4 @@
-let handler = async (m, { conn }) => {
+const handler = async function (m, { conn }) {
   let __timers = new Date() - global.db.data.users[m.sender].kerjaempat;
   let _timers = 3600000 - __timers;
   let timers = clockString(_timers);
@@ -65,14 +65,16 @@ let handler = async (m, { conn }) => {
     user.kerjaempat = new Date() * 1;
   } else m.reply(`Silakan Menunggu Selama ${timers}, Untuk Menyelesaikan Misi Kembali`);
 };
-handler.help = ["hitman"];
-handler.category = ["rpg"];
-handler.command = /^(bunuh|hitman)$/i;
-handler.register = true;
-handler.group = true;
-handler.level = 10;
-handler.rpg = true;
-export default handler;
+export default {
+  command: /^(bunuh|hitman)$/i,
+  category: ["rpg"],
+  isGroup: true,
+  register: true,
+  rpg: true,
+  level: 10,
+  help: ["hitman"],
+  handler,
+};
 function clockString(ms) {
   let h = Math.floor(ms / 3600000);
   let m = Math.floor(ms / 60000) % 60;

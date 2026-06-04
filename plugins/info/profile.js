@@ -1,7 +1,7 @@
 import PhoneNumber from "awesome-phonenumber";
 import levelling from "../../lib/utils/levelling.js";
 import { createHash } from "crypto";
-let handler = async (m, { conn, usedPrefix, command, text }) => {
+const handler = async function (m, { conn, usedPrefix, command, text }) {
   let who = m.sender;
   if (m.quoted) {
     who = m.quoted.sender;
@@ -237,10 +237,12 @@ let handler = async (m, { conn, usedPrefix, command, text }) => {
     }
   );
 };
-handler.help = ["profile", "profil [@user]"];
-handler.category = ["info"];
-handler.command = /^profile?|profil$/i;
-export default handler;
+export default {
+  command: /^profile?|profil$/i,
+  category: ["info"],
+  help: ["profile", "profil [@user]"],
+  handler,
+};
 function msToDate(ms) {
   if (!ms || ms < 0) return "Permanent";
   let days = Math.floor(ms / 86400000);

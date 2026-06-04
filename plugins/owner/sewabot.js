@@ -1,4 +1,4 @@
-let handler = async (m, { conn, command, usedPrefix, text, participants }) => {
+const handler = async function (m, { conn, command, usedPrefix, text, participants }) {
   const groups = Object.keys(conn.chats)
     .filter((key) => key.endsWith("@g.us"))
     .map((key) => conn.chats[key]);
@@ -105,11 +105,13 @@ let handler = async (m, { conn, command, usedPrefix, text, participants }) => {
     conn.reply(m.chat, `${tekss}` + `${gcname}\n\n${info}`, m);
   }
 };
-handler.help = ["addsewa", "delsewa", "setsewa"];
-handler.category = ["owner"];
-handler.command = /^(addsewa|delsewa|setsewa)$/i;
-handler.owner = true;
-export default handler;
+export default {
+  command: /^(addsewa|delsewa|setsewa)$/i,
+  category: ["owner"],
+  isOwner: true,
+  help: ["addsewa", "delsewa", "setsewa"],
+  handler,
+};
 function msToDate(ms) {
   let temp = ms;
   let days = Math.floor(temp / (24 * 60 * 60 * 1000));

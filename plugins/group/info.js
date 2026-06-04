@@ -1,4 +1,4 @@
-let handler = async (m, { conn, participants, groupMetadata, text }) => {
+const handler = async function (m, { conn, participants, groupMetadata, text }) {
   const getGroupAdmins = (participants) => {
     admins = [];
     for (let i of participants) {
@@ -64,11 +64,13 @@ ${msToDate(expired - new Date() * 1)}
     });
   }
 };
-handler.help = ["infogrup"];
-handler.category = ["group"];
-handler.command = /^(gro?upinfo|info(gro?up|gc))$/i;
-handler.group = true;
-export default handler;
+export default {
+  command: /^(gro?upinfo|info(gro?up|gc))$/i,
+  category: ["group"],
+  isGroup: true,
+  help: ["infogrup"],
+  handler,
+};
 function msToDate(ms) {
   temp = ms;
   days = Math.floor(ms / (24 * 60 * 60 * 1000));

@@ -1,5 +1,5 @@
 import yts from "yt-search";
-let handler = async (m, { text }) => {
+const handler = async function (m, { text }) {
   if (!text) throw "Cari apa?";
   let results = await yts(text);
   let teks = results.all
@@ -24,7 +24,9 @@ ${v.videoCount} video
     .join("\n========================\n");
   m.reply(teks);
 };
-handler.help = ["", "earch"].map((v) => "yts" + v + " <pencarian>");
-handler.category = ["tools", "internet", "downloader"];
-handler.command = /^yts(earch)?$/i;
-export default handler;
+export default {
+  command: /^yts(earch)?$/i,
+  category: ["tools", "internet", "downloader"],
+  help: ["", "earch"].map((v) => "yts" + v + " <pencarian>"),
+  handler,
+};

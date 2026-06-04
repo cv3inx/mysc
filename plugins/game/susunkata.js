@@ -1,7 +1,7 @@
 import fetch from "node-fetch";
 let timeout = 100000;
 let poin = 10000;
-let handler = async (m, { conn, usedPrefix }) => {
+const handler = async function (m, { conn, usedPrefix }) {
   conn.susun = conn.susun ? conn.susun : {};
   let id = m.chat;
   if (id in conn.susun) {
@@ -34,9 +34,11 @@ ${json.soal}
     }, timeout),
   ];
 };
-handler.help = ["susunkata"];
-handler.category = ["game"];
-handler.command = /^susunkata/i;
-handler.register = false;
-handler.group = false;
-export default handler;
+export default {
+  command: /^susunkata/i,
+  category: ["game"],
+  isGroup: false,
+  register: false,
+  help: ["susunkata"],
+  handler,
+};

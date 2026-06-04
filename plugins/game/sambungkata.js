@@ -15,7 +15,7 @@ const rules = `• *R U L E S*
 - .skata start untuk memulai
 `.trim();
 let poin = 500;
-let handler = async (m, { conn, text, isPrems, isROwner, usedPrefix, command }) => {
+const handler = async function (m, { conn, text, isPrems, isROwner, usedPrefix, command }) {
   let isDebug = /debug/i.test(command) && isROwner;
   //if (!isPrems) throw `Game ini dalam tahap pengemmbangan.. cooming soon`
   conn.skata = conn.skata ? conn.skata : {};
@@ -154,11 +154,13 @@ Dan hanya bisa dimainkan oleh player yang terdaftar`.trim();
   //  throw e
   // }
 };
-handler.help = ["sambungkata"];
-handler.category = ["game"];
-handler.command = /^s(ambung)?kata(debug)?$/i;
-handler.group = true;
-export default handler;
+export default {
+  command: /^s(ambung)?kata(debug)?$/i,
+  category: ["game"],
+  isGroup: true,
+  help: ["sambungkata"],
+  handler,
+};
 async function genKata() {
   let json = await sKata();
   let result = json.kata;

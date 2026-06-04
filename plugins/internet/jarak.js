@@ -1,5 +1,5 @@
 import fetch from "node-fetch";
-let handler = async (m, { conn, text, usedPrefix, command }) => {
+const handler = async function (m, { conn, text, usedPrefix, command }) {
   var [from, to] = text.split`|`;
   if (!(from && to)) throw `Ex: ${usedPrefix + command} jakarta|bandung`;
   try {
@@ -31,7 +31,10 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
     throw `🚩 *Jarak Tidak Ditemukan*`;
   }
 };
-handler.command = handler.help = ["jarak"];
-handler.category = ["internet"];
-handler.limit = true;
-export default handler;
+export default {
+  command: ["jarak"],
+  category: ["internet"],
+  limit: true,
+  help: ["jarak"],
+  handler,
+};

@@ -1,6 +1,6 @@
 import { sticker5 } from "../../lib/media/sticker.js";
 import axios from "axios";
-let handler = async (m, { conn, args }) => {
+const handler = async function (m, { conn, args }) {
   let text;
   if (args.length >= 1) {
     text = args.slice(0).join(" ");
@@ -74,7 +74,9 @@ let handler = async (m, { conn, args }) => {
   let stiker = await sticker5(buffer, false, Config.packname, Config.author);
   if (stiker) return conn.sendFile(m.chat, stiker, "Quotly.webp", "", m);
 };
-handler.help = ["qc"];
-handler.category = ["sticker"];
-handler.command = /^(qc|quotely)$/i;
-export default handler;
+export default {
+  command: /^(qc|quotely)$/i,
+  category: ["sticker"],
+  help: ["qc"],
+  handler,
+};

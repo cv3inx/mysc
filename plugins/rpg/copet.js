@@ -1,4 +1,4 @@
-let handler = async (m, { conn, usedPrefix }) => {
+const handler = async function (m, { conn, usedPrefix }) {
   // let user = global.db.data.users[m.sender]
   // let timers1 = (new Date - user.kerjatiga)
   // let _timers = (10 - timers1)
@@ -77,12 +77,14 @@ Dan stamina anda berkurang -20
     user.kerjatiga = new Date() * 1;
   } else m.reply(`Sepertinya anda sudah kecapekan silakan istirahat dulu sekitar\n*${timers}*`);
 };
-handler.help = ["copet"];
-handler.category = ["rpg"];
-handler.command = /^(copet)$/i;
-handler.group = true;
-handler.rpg = true;
-export default handler;
+export default {
+  command: /^(copet)$/i,
+  category: ["rpg"],
+  isGroup: true,
+  rpg: true,
+  help: ["copet"],
+  handler,
+};
 function clockString(ms) {
   let d = isNaN(ms) ? "--" : Math.floor(ms / 86400000);
   let h = isNaN(ms) ? "--" : Math.floor(ms / 3600000) % 24;

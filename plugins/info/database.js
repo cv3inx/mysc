@@ -1,11 +1,13 @@
-let handler = async (m) => {
+const handler = async function (m) {
   let totalreg = Object.keys(global.db.data.users).length;
   let rtotalreg = Object.values(global.db.data.users).filter(
     (user) => user.registered == true
   ).length;
   m.reply(`*Jumlah database saat ini ${totalreg} user*`);
 };
-handler.help = ["database", "user"];
-handler.category = ["info"];
-handler.command = /^(database|jumlahdatabase|user)$/i;
-export default handler;
+export default {
+  command: /^(database|jumlahdatabase|user)$/i,
+  category: ["info"],
+  help: ["database", "user"],
+  handler,
+};

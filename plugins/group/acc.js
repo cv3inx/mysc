@@ -1,6 +1,6 @@
 // Thanks to Kasan
 
-let handler = async (m, { conn, args }) => {
+const handler = async function (m, { conn, args }) {
   const groupId = m.chat;
   const [subCommand, options] = args;
   const joinRequestList = await conn.groupRequestParticipantsList(groupId);
@@ -66,11 +66,13 @@ let handler = async (m, { conn, args }) => {
       );
   }
 };
-handler.help = ["acc *option*"];
-handler.category = ["group"];
-handler.command = /^(acc)$/i;
-handler.group = true;
-handler.admin = true;
-handler.botAdmin = true;
-handler.fail = null;
-export default handler;
+export default {
+  command: /^(acc)$/i,
+  category: ["group"],
+  isBotAdmin: true,
+  isAdmin: true,
+  isGroup: true,
+  fail: null,
+  help: ["acc *option*"],
+  handler,
+};

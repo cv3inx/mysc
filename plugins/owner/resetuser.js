@@ -1,4 +1,4 @@
-let handler = async (m, { conn, text }) => {
+const handler = async function (m, { conn, text }) {
   function no(number) {
     return number.replace(/\s/g, "").replace(/([@+-])/g, "");
   }
@@ -53,10 +53,12 @@ let handler = async (m, { conn, text }) => {
     },
   });
 };
-handler.help = ["reset"];
-handler.category = ["owner"];
-handler.command = /^reset$/i;
-handler.owner = true;
-handler.group = false;
-handler.botAdmin = false;
-export default handler;
+export default {
+  command: /^reset$/i,
+  category: ["owner"],
+  isOwner: true,
+  isBotAdmin: false,
+  isGroup: false,
+  help: ["reset"],
+  handler,
+};

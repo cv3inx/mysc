@@ -1,4 +1,4 @@
-let handler = async (m, { conn, usedPrefix, owner }) => {
+const handler = async function (m, { conn, usedPrefix, owner }) {
   try {
     let user = global.db.data.users[m.sender];
 
@@ -314,14 +314,16 @@ let handler = async (m, { conn, usedPrefix, owner }) => {
     conn.reply(m.chat, "Error", m);
   }
 };
-handler.help = ["attacktitan"];
-handler.category = ["rpg"];
-handler.command = /^(attacktitan)$/i;
-handler.limit = true;
-handler.group = true;
-handler.rpg = true;
-handler.fail = null;
-export default handler;
+export default {
+  command: /^(attacktitan)$/i,
+  category: ["rpg"],
+  limit: true,
+  isGroup: true,
+  rpg: true,
+  fail: null,
+  help: ["attacktitan"],
+  handler,
+};
 function pickRandom(list) {
   return list[Math.floor(Math.random() * list.length)];
 }

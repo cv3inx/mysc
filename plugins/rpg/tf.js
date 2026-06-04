@@ -1,6 +1,6 @@
 //tq: hafizdexe
 
-let handler = async (m, { conn, args, usedPrefix, DevMode }) => {
+const handler = async function (m, { conn, args, usedPrefix, DevMode }) {
   if (args.length < 3) {
     return conn.reply(
       m.chat,
@@ -543,17 +543,19 @@ let handler = async (m, { conn, args, usedPrefix, DevMode }) => {
       }
     }
 };
-handler.help = ["transfer <Args>"];
-handler.category = ["rpg"];
-handler.command = /^(transfer|tf)$/i;
-handler.owner = false;
-handler.mods = false;
-handler.premium = false;
-handler.group = true;
-handler.private = false;
-handler.rpg = true;
-handler.admin = false;
-handler.botAdmin = false;
-handler.fail = null;
-handler.money = 0;
-export default handler;
+export default {
+  command: /^(transfer|tf)$/i,
+  category: ["rpg"],
+  isPremium: false,
+  isOwner: false,
+  isMods: false,
+  isBotAdmin: false,
+  isAdmin: false,
+  isGroup: true,
+  isPrivate: false,
+  rpg: true,
+  fail: null,
+  help: ["transfer <Args>"],
+  money: 0,
+  handler,
+};

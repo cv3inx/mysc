@@ -1,5 +1,5 @@
 import fetch from "node-fetch";
-var handler = async (m, { text, usedPrefix, command }) => {
+const handler = async function (m, { text, usedPrefix, command }) {
   if (!text) throw `Masukkan pertanyaan!\n\n*Contoh:* Siapa Kamu? `;
   //Set Logic Disini
   let logic =
@@ -18,7 +18,10 @@ var handler = async (m, { text, usedPrefix, command }) => {
     m.reply(`${Config.eror}`);
   }
 };
-handler.command = handler.help = ["ai2", "openai2", "chatgpt2"];
-handler.category = ["info"];
-handler.premium = false;
-export default handler;
+export default {
+  command: ["ai2", "openai2", "chatgpt2"],
+  category: ["info"],
+  isPremium: false,
+  help: ["ai2", "openai2", "chatgpt2"],
+  handler,
+};

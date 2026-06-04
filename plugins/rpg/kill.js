@@ -1,5 +1,5 @@
 const timeout = 604800000;
-let handler = async (m, { conn, usedPrefix, text }) => {
+const handler = async function (m, { conn, usedPrefix, text }) {
   let time = global.db.data.users[m.sender].lastkill + 604800000;
   if (new Date() - global.db.data.users[m.sender].lastkill < 604800000)
     return conn.reply(
@@ -22,22 +22,24 @@ let handler = async (m, { conn, usedPrefix, text }) => {
     m
   );
 };
-handler.help = ["kill"];
-handler.category = ["rpg"];
-handler.command = /^(kill)/i;
-handler.owner = false;
-handler.mods = false;
-handler.premium = false;
-handler.group = false;
-handler.private = false;
-handler.admin = false;
-handler.botAdmin = false;
-handler.rpg = true;
-handler.fail = null;
-handler.limit = false;
-handler.exp = 0;
-handler.money = 0;
-export default handler;
+export default {
+  command: /^(kill)/i,
+  category: ["rpg"],
+  limit: false,
+  isPremium: false,
+  isOwner: false,
+  isMods: false,
+  isBotAdmin: false,
+  isAdmin: false,
+  isGroup: false,
+  isPrivate: false,
+  rpg: true,
+  exp: 0,
+  fail: null,
+  help: ["kill"],
+  money: 0,
+  handler,
+};
 function msToTime(duration) {
   var milliseconds = parseInt((duration % 1000) / 100),
     seconds = Math.floor((duration / 1000) % 60),

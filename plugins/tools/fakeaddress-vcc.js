@@ -1,5 +1,5 @@
 import fetch from "node-fetch";
-let handler = async (m, { conn, args, text, usedPrefix, command }) => {
+const handler = async function (m, { conn, args, text, usedPrefix, command }) {
   if (command == "vccgenerator" || command == "vccgen") {
     let jumlah = args[0] ? args[0] : "10";
     m.reply(Config.wait);
@@ -61,7 +61,10 @@ let handler = async (m, { conn, args, text, usedPrefix, command }) => {
     }
   }
 };
-handler.command = handler.help = ["vccgenerator", "vccgen", "fakeaddress", "addressgenerator"];
-handler.category = ["tools"];
-handler.limit = true;
-export default handler;
+export default {
+  command: ["vccgenerator", "vccgen", "fakeaddress", "addressgenerator"],
+  category: ["tools"],
+  limit: true,
+  help: ["vccgenerator", "vccgen", "fakeaddress", "addressgenerator"],
+  handler,
+};

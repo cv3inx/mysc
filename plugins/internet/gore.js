@@ -1,5 +1,5 @@
 import fetch from "node-fetch";
-let handler = async (m, { conn }) => {
+const handler = async function (m, { conn }) {
   let res = await fetch(api.url("/webzone/gore")).then((result) => result.json());
   let anu = `
 ─────> *GORE* <─────
@@ -31,15 +31,17 @@ ${res.result.title}\n
     {}
   );
 };
-handler.help = ["gore"];
-handler.category = ["internet", "downloader"];
-handler.command = /^(gore)$/i;
-handler.owner = false;
-handler.mods = false;
-handler.premium = false;
-handler.group = true;
-handler.private = false;
-handler.admin = false;
-handler.botAdmin = false;
-handler.fail = null;
-export default handler;
+export default {
+  command: /^(gore)$/i,
+  category: ["internet", "downloader"],
+  isPremium: false,
+  isOwner: false,
+  isMods: false,
+  isBotAdmin: false,
+  isAdmin: false,
+  isGroup: true,
+  isPrivate: false,
+  fail: null,
+  help: ["gore"],
+  handler,
+};

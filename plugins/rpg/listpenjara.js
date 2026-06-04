@@ -1,4 +1,4 @@
-let handler = async (m, { conn, usedPrefix }) => {
+const handler = async function (m, { conn, usedPrefix }) {
   let user = global.db.data.users[m.sender];
   if (user.job !== "polisi") throw "Anda harus menjadi polisi untuk melakukan tindakan ini.";
   let penjaraList = Object.entries(global.db.data.users).filter((user) => user[1].jail);
@@ -23,8 +23,10 @@ let handler = async (m, { conn, usedPrefix }) => {
     m
   );
 };
-handler.help = ["listpenjara"];
-handler.category = ["rpg"];
-handler.command = /^penjaralist|listpenjara$/i;
-handler.rpg = true;
-export default handler;
+export default {
+  command: /^penjaralist|listpenjara$/i,
+  category: ["rpg"],
+  rpg: true,
+  help: ["listpenjara"],
+  handler,
+};

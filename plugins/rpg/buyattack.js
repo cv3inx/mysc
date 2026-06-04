@@ -1,4 +1,4 @@
-let handler = async (m, { conn, args }) => {
+const handler = async function (m, { conn, args }) {
   if (!args[0] || isNaN(args[0])) {
     throw "*Example*: .buyattack 100";
   }
@@ -22,9 +22,11 @@ let handler = async (m, { conn, args }) => {
   user.attack += count;
   conn.reply(m.chat, `Berhasil membeli ${count} attack dengan harga ${price} money.`, m);
 };
-handler.help = ["buyattack <jumlah>"];
-handler.category = ["rpg"];
-handler.command = /^buyattack$/i;
-handler.rpg = true;
-handler.register = true;
-export default handler;
+export default {
+  command: /^buyattack$/i,
+  category: ["rpg"],
+  register: true,
+  rpg: true,
+  help: ["buyattack <jumlah>"],
+  handler,
+};

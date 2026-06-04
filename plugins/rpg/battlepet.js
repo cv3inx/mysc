@@ -1,5 +1,5 @@
 const pets = ["kucing", "anjing", "serigala", "phonix", "rubah"];
-let handler = async (m, { conn, text: txt, usedPrefix, participants }) => {
+const handler = async function (m, { conn, text: txt, usedPrefix, participants }) {
   conn.battlepet = conn.battlepet ? conn.battlepet : {};
   let text = (txt || "").toLowerCase();
   let id = "battle-" + m.sender;
@@ -58,13 +58,15 @@ let handler = async (m, { conn, text: txt, usedPrefix, participants }) => {
   }
   delete conn.battlepet[id];
 };
-handler.help = ["battlepet"];
-handler.category = ["rpg"];
-handler.command = /^(battlepet)$/i;
-handler.register = true;
-handler.group = true;
-handler.rpg = true;
-export default handler;
+export default {
+  command: /^(battlepet)$/i,
+  category: ["rpg"],
+  isGroup: true,
+  register: true,
+  rpg: true,
+  help: ["battlepet"],
+  handler,
+};
 function getRandom(min, max) {
   min = Math.ceil(min);
   max = Math.floor(max);

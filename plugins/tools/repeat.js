@@ -1,4 +1,4 @@
-let handler = async (m, { conn, text }) => {
+const handler = async function (m, { conn, text }) {
   if (!text) return conn.reply(m.chat, "Harap Masukan Teks yang akan direpeat!", m);
   conn.reply(
     m.chat,
@@ -1007,16 +1007,18 @@ ${text}
     m
   );
 };
-handler.help = ["repeat <teks>"];
-handler.category = ["tools"];
-handler.command = /^(repeat)$/i;
-handler.owner = false;
-handler.mods = false;
-handler.premium = false;
-handler.group = false;
-handler.private = false;
-handler.admin = false;
-handler.botAdmin = false;
-handler.fail = null;
-handler.limit = true;
-export default handler;
+export default {
+  command: /^(repeat)$/i,
+  category: ["tools"],
+  limit: true,
+  isPremium: false,
+  isOwner: false,
+  isMods: false,
+  isBotAdmin: false,
+  isAdmin: false,
+  isGroup: false,
+  isPrivate: false,
+  fail: null,
+  help: ["repeat <teks>"],
+  handler,
+};

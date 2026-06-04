@@ -1,4 +1,4 @@
-const handler = async (m, { conn, args }) => {
+const handler = async function (m, { conn, args }) {
   const command = args[0];
   const user = global.db.data.users[m.sender];
 
@@ -171,10 +171,12 @@ const handler = async (m, { conn, args }) => {
       );
   }
 };
-handler.help = ["pelabuhan <command>"];
-handler.category = ["game"];
-handler.command = /^pelabuhan$/i;
-handler.limit = true;
-handler.rpg = true;
-handler.group = true;
-export default handler;
+export default {
+  command: /^pelabuhan$/i,
+  category: ["game"],
+  limit: true,
+  isGroup: true,
+  rpg: true,
+  help: ["pelabuhan <command>"],
+  handler,
+};

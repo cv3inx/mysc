@@ -1,18 +1,20 @@
-let handler = async (m, { conn }) => {
+const handler = async function (m, { conn }) {
   conn.reply(m.chat, `${pickRandom(global.iq)}`, m);
 };
-handler.help = ["iqtest"];
-handler.category = ["game"];
-handler.command = /^(iqtest)$/i;
-handler.owner = false;
-handler.mods = false;
-handler.premium = false;
-handler.group = false;
-handler.private = false;
-handler.admin = false;
-handler.botAdmin = false;
-handler.fail = null;
-export default handler;
+export default {
+  command: /^(iqtest)$/i,
+  category: ["game"],
+  isPremium: false,
+  isOwner: false,
+  isMods: false,
+  isBotAdmin: false,
+  isAdmin: false,
+  isGroup: false,
+  isPrivate: false,
+  fail: null,
+  help: ["iqtest"],
+  handler,
+};
 function pickRandom(list) {
   return list[Math.floor(list.length * Math.random())];
 }

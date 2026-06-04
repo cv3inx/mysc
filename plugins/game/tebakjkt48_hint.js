@@ -1,4 +1,4 @@
-let handler = async (m, { conn }) => {
+const handler = async function (m, { conn }) {
   conn.tebakjkt = conn.tebakjkt ? conn.tebakjkt : {};
   let id = m.chat;
   if (!(id in conn.tebakjkt)) throw false;
@@ -9,6 +9,8 @@ let handler = async (m, { conn }) => {
       "```\n*BALAS SOALNYA, BUKAN PESAN INI!*"
   );
 };
-handler.command = /^jkcu$/i;
-handler.limit = true;
-export default handler;
+export default {
+  command: /^jkcu$/i,
+  limit: true,
+  handler,
+};

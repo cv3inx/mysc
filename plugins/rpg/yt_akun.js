@@ -1,4 +1,4 @@
-let handler = async (m, { conn, command, args, usedPrefix }) => {
+const handler = async function (m, { conn, command, args, usedPrefix }) {
   try {
     const user = global.db.data.users[m.sender];
     const tag = "@" + m.sender.split("@")[0];
@@ -72,10 +72,12 @@ let handler = async (m, { conn, command, args, usedPrefix }) => {
     return m.reply("Terjadi kesalahan dalam memproses perintah.");
   }
 };
-handler.help = ["akunyt [nomor]"];
-handler.category = ["rpg"];
-handler.command = /^(akunyt)$/i;
-handler.register = true;
-handler.group = true;
-handler.rpg = true;
-export default handler;
+export default {
+  command: /^(akunyt)$/i,
+  category: ["rpg"],
+  isGroup: true,
+  register: true,
+  rpg: true,
+  help: ["akunyt [nomor]"],
+  handler,
+};
