@@ -223,5 +223,457 @@
       "deskripsi": "Organisasi yang menjadi wadah berhimpun bagi organisasi kepemudaan (OKP).",
       "soal": "KNPI",
       "jawaban": "Komite Nasional Pemuda Indonesia"
+   },
+   {
+      "soal": "SD",
+      "jawaban": "Sekolah Dasar"
+   },
+   {
+      "soal": "SMP",
+      "jawaban": "Sekolah Menengah Pertama"
+   },
+   {
+      "soal": "SMA",
+      "jawaban": "Sekolah Menengah Atas"
+   },
+   {
+      "soal": "MI",
+      "jawaban": "Madrasah Ibtidaiyah"
+   },
+   {
+      "soal": "MTs",
+      "jawaban": "Madrasah Tsanawiyah"
+   },
+   {
+      "soal": "MA",
+      "jawaban": "Madrasah Aliyah"
+   },
+   {
+      "soal": "PT",
+      "jawaban": "Perseroan Terbatas"
+   },
+   {
+      "soal": "CV",
+      "jawaban": "Commanditaire Vennootschap"
+   },
+   {
+      "soal": "UD",
+      "jawaban": "Usaha Dagang"
+   },
+   {
+      "soal": "KTP",
+      "jawaban": "Kartu Tanda Penduduk"
+   },
+   {
+      "soal": "KK",
+      "jawaban": "Kartu Keluarga"
+   },
+   {
+      "soal": "SIM",
+      "jawaban": "Surat Izin Mengemudi"
+   },
+   {
+      "soal": "STNK",
+      "jawaban": "Surat Tanda Nomor Kendaraan"
+   },
+   {
+      "soal": "BPJS",
+      "jawaban": "Badan Penyelenggara Jaminan Sosial"
+   },
+   {
+      "soal": "SPBU",
+      "jawaban": "Stasiun Pengisian Bahan Bakar Umum"
+   },
+   {
+      "soal": "PLN",
+      "jawaban": "Perusahaan Listrik Negara"
+   },
+   {
+      "soal": "PDAM",
+      "jawaban": "Perusahaan Daerah Air Minum"
+   },
+   {
+      "soal": "BUMD",
+      "jawaban": "Badan Usaha Milik Daerah"
+   },
+   {
+      "soal": "BUMDes",
+      "jawaban": "Badan Usaha Milik Desa"
+   },
+   {
+      "soal": "LSM",
+      "jawaban": "Lembaga Swadaya Masyarakat"
+   },
+   {
+      "soal": "DPRD",
+      "jawaban": "Dewan Perwakilan Rakyat Daerah"
+   },
+   {
+      "soal": "MPR",
+      "jawaban": "Majelis Permusyawaratan Rakyat"
+   },
+   {
+      "soal": "DPD",
+      "jawaban": "Dewan Perwakilan Daerah"
+   },
+   {
+      "soal": "KPU",
+      "jawaban": "Komisi Pemilihan Umum"
+   },
+   {
+      "soal": "MK",
+      "jawaban": "Mahkamah Konstitusi"
+   },
+   {
+      "soal": "BPN",
+      "jawaban": "Badan Pertanahan Nasional"
+   },
+   {
+      "soal": "BNPB",
+      "jawaban": "Badan Nasional Penanggulangan Bencana"
+   },
+   {
+      "soal": "BPBD",
+      "jawaban": "Badan Penanggulangan Bencana Daerah"
+   },
+   {
+      "soal": "BASARNAS",
+      "jawaban": "Badan Nasional Pencarian dan Pertolongan"
+   },
+   {
+      "soal": "BMKG",
+      "jawaban": "Badan Meteorologi Klimatologi dan Geofisika"
+   },
+   {
+      "soal": "BIG",
+      "jawaban": "Badan Informasi Geospasial"
+   },
+   {
+      "soal": "LIPI",
+      "jawaban": "Lembaga Ilmu Pengetahuan Indonesia"
+   },
+   {
+      "soal": "BRIN",
+      "jawaban": "Badan Riset dan Inovasi Nasional"
+   },
+   {
+      "soal": "BKKBN",
+      "jawaban": "Badan Kependudukan dan Keluarga Berencana Nasional"
+   },
+   {
+      "soal": "BPOM",
+      "jawaban": "Badan Pengawas Obat dan Makanan"
+   },
+   {
+      "soal": "KPK",
+      "jawaban": "Komisi Pemberantasan Korupsi"
+   },
+   {
+      "soal": "Komnas HAM",
+      "jawaban": "Komisi Nasional Hak Asasi Manusia"
+   },
+   {
+      "soal": "KPI",
+      "jawaban": "Komisi Penyiaran Indonesia"
+   },
+   {
+      "soal": "OJK",
+      "jawaban": "Otoritas Jasa Keuangan"
+   },
+   {
+      "soal": "BI",
+      "jawaban": "Bank Indonesia"
+   },
+   {
+      "soal": "LPS",
+      "jawaban": "Lembaga Penjamin Simpanan"
+   },
+   {
+      "soal": "BPR",
+      "jawaban": "Bank Perkreditan Rakyat"
+   },
+   {
+      "soal": "BPRS",
+      "jawaban": "Bank Pembiayaan Rakyat Syariah"
+   },
+   {
+      "soal": "ATM",
+      "jawaban": "Anjungan Tunai Mandiri"
+   },
+   {
+      "soal": "QRIS",
+      "jawaban": "Quick Response Code Indonesian Standard"
+   },
+   {
+      "soal": "OTP",
+      "jawaban": "One Time Password"
+   },
+   {
+      "soal": "SMS",
+      "jawaban": "Short Message Service"
+   },
+   {
+      "soal": "MMS",
+      "jawaban": "Multimedia Messaging Service"
+   },
+   {
+      "soal": "APK",
+      "jawaban": "Application Package Kit"
+   },
+   {
+      "soal": "RAM",
+      "jawaban": "Random Access Memory"
+   },
+   {
+      "soal": "ROM",
+      "jawaban": "Read Only Memory"
+   },
+   {
+      "soal": "CPU",
+      "jawaban": "Central Processing Unit"
+   },
+   {
+      "soal": "GPU",
+      "jawaban": "Graphics Processing Unit"
+   },
+   {
+      "soal": "SSD",
+      "jawaban": "Solid State Drive"
+   },
+   {
+      "soal": "HDD",
+      "jawaban": "Hard Disk Drive"
+   },
+   {
+      "soal": "OS",
+      "jawaban": "Operating System"
+   },
+   {
+      "soal": "UX",
+      "jawaban": "User Experience"
+   },
+   {
+      "soal": "AI",
+      "jawaban": "Artificial Intelligence"
+   },
+   {
+      "soal": "ML",
+      "jawaban": "Machine Learning"
+   },
+   {
+      "soal": "DL",
+      "jawaban": "Deep Learning"
+   },
+   {
+      "soal": "NLP",
+      "jawaban": "Natural Language Processing"
+   },
+   {
+      "soal": "OCR",
+      "jawaban": "Optical Character Recognition"
+   },
+   {
+      "soal": "GPS",
+      "jawaban": "Global Positioning System"
+   },
+   {
+      "soal": "CCTV",
+      "jawaban": "Closed Circuit Television"
+   },
+   {
+      "soal": "LED",
+      "jawaban": "Light Emitting Diode"
+   },
+   {
+      "soal": "LCD",
+      "jawaban": "Liquid Crystal Display"
+   },
+   {
+      "soal": "OLED",
+      "jawaban": "Organic Light Emitting Diode"
+   },
+   {
+      "soal": "USB",
+      "jawaban": "Universal Serial Bus"
+   },
+   {
+      "soal": "HDMI",
+      "jawaban": "High Definition Multimedia Interface"
+   },
+   {
+      "soal": "LAN",
+      "jawaban": "Local Area Network"
+   },
+   {
+      "soal": "WAN",
+      "jawaban": "Wide Area Network"
+   },
+   {
+      "soal": "IP",
+      "jawaban": "Internet Protocol"
+   },
+   {
+      "soal": "DNS",
+      "jawaban": "Domain Name System"
+   },
+   {
+      "soal": "URL",
+      "jawaban": "Uniform Resource Locator"
+   },
+   {
+      "soal": "HTTP",
+      "jawaban": "Hypertext Transfer Protocol"
+   },
+   {
+      "soal": "HTTPS",
+      "jawaban": "Hypertext Transfer Protocol Secure"
+   },
+   {
+      "soal": "HTML",
+      "jawaban": "Hypertext Markup Language"
+   },
+   {
+      "soal": "CSS",
+      "jawaban": "Cascading Style Sheets"
+   },
+   {
+      "soal": "JS",
+      "jawaban": "JavaScript"
+   },
+   {
+      "soal": "JSON",
+      "jawaban": "JavaScript Object Notation"
+   },
+   {
+      "soal": "API",
+      "jawaban": "Application Programming Interface"
+   },
+   {
+      "soal": "SDK",
+      "jawaban": "Software Development Kit"
+   },
+   {
+      "soal": "PDF",
+      "jawaban": "Portable Document Format"
+   },
+   {
+      "soal": "JPG",
+      "jawaban": "Joint Photographic Experts Group"
+   },
+   {
+      "soal": "PNG",
+      "jawaban": "Portable Network Graphics"
+   },
+   {
+      "soal": "GIF",
+      "jawaban": "Graphics Interchange Format"
+   },
+   {
+      "soal": "MP3",
+      "jawaban": "MPEG Audio Layer III"
+   },
+   {
+      "soal": "MP4",
+      "jawaban": "MPEG-4 Part 14"
+   },
+   {
+      "soal": "WiFi",
+      "jawaban": "Wireless Fidelity"
+   },
+   {
+      "soal": "SIM card",
+      "jawaban": "Subscriber Identity Module"
+   },
+   {
+      "soal": "Puskesmas",
+      "jawaban": "Pusat Kesehatan Masyarakat"
+   },
+   {
+      "soal": "Posyandu",
+      "jawaban": "Pos Pelayanan Terpadu"
+   },
+   {
+      "soal": "Poliklinik",
+      "jawaban": "Poliklinik"
+   },
+   {
+      "soal": "IGD",
+      "jawaban": "Instalasi Gawat Darurat"
+   },
+   {
+      "soal": "ICU",
+      "jawaban": "Intensive Care Unit"
+   },
+   {
+      "soal": "RSU",
+      "jawaban": "Rumah Sakit Umum"
+   },
+   {
+      "soal": "P3K",
+      "jawaban": "Pertolongan Pertama Pada Kecelakaan"
+   },
+   {
+      "soal": "PMI",
+      "jawaban": "Palang Merah Indonesia"
+   },
+   {
+      "soal": "PMR",
+      "jawaban": "Palang Merah Remaja"
+   },
+   {
+      "soal": "UKS",
+      "jawaban": "Usaha Kesehatan Sekolah"
+   },
+   {
+      "soal": "KRS",
+      "jawaban": "Kartu Rencana Studi"
+   },
+   {
+      "soal": "KHS",
+      "jawaban": "Kartu Hasil Studi"
+   },
+   {
+      "soal": "IPK",
+      "jawaban": "Indeks Prestasi Kumulatif"
+   },
+   {
+      "soal": "SKS",
+      "jawaban": "Satuan Kredit Semester"
+   },
+   {
+      "soal": "Dosen",
+      "jawaban": "Dosen"
+   },
+   {
+      "soal": "Rektor",
+      "jawaban": "Rektor"
+   },
+   {
+      "soal": "Dekan",
+      "jawaban": "Dekan"
+   },
+   {
+      "soal": "Kaprodi",
+      "jawaban": "Ketua Program Studi"
+   },
+   {
+      "soal": "BEM",
+      "jawaban": "Badan Eksekutif Mahasiswa"
+   },
+   {
+      "soal": "DPM",
+      "jawaban": "Dewan Perwakilan Mahasiswa"
+   },
+   {
+      "soal": "UKM",
+      "jawaban": "Unit Kegiatan Mahasiswa"
+   },
+   {
+      "soal": "KKN",
+      "jawaban": "Kuliah Kerja Nyata"
+   },
+   {
+      "soal": "KTM",
+      "jawaban": "Kartu Tanda Mahasiswa"
    }
 ]

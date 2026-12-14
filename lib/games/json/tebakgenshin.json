@@ -223,5 +223,365 @@
       "deskripsi": "element: Electro, region: Inazuma",
       "img": "https://files.catbox.moe/5hra8v.jpg",
       "jawaban": "Raiden Shogun"
+   },
+   {
+      "deskripsi": "Karakter Genshin Impact dengan elemen Ice.",
+      "img": "https://enka.network/ui/UI_AvatarIcon_Side_Ayaka.png",
+      "jawaban": "Kamisato Ayaka"
+   },
+   {
+      "deskripsi": "Karakter Genshin Impact dengan elemen Wind.",
+      "img": "https://enka.network/ui/UI_AvatarIcon_Side_Qin.png",
+      "jawaban": "Jean"
+   },
+   {
+      "deskripsi": "Karakter Genshin Impact dengan elemen Wind.",
+      "img": "https://enka.network/ui/UI_AvatarIcon_Side_PlayerBoy.png",
+      "jawaban": "Traveler"
+   },
+   {
+      "deskripsi": "Karakter Genshin Impact dengan elemen Ice.",
+      "img": "https://enka.network/ui/UI_AvatarIcon_Side_Kaeya.png",
+      "jawaban": "Kaeya"
+   },
+   {
+      "deskripsi": "Karakter Genshin Impact dengan elemen Fire.",
+      "img": "https://enka.network/ui/UI_AvatarIcon_Side_Diluc.png",
+      "jawaban": "Diluc"
+   },
+   {
+      "deskripsi": "Karakter Genshin Impact dengan elemen Electric.",
+      "img": "https://enka.network/ui/UI_AvatarIcon_Side_Razor.png",
+      "jawaban": "Razor"
+   },
+   {
+      "deskripsi": "Karakter Genshin Impact dengan elemen Wind.",
+      "img": "https://enka.network/ui/UI_AvatarIcon_Side_Venti.png",
+      "jawaban": "Venti"
+   },
+   {
+      "deskripsi": "Karakter Genshin Impact dengan elemen Electric.",
+      "img": "https://enka.network/ui/UI_AvatarIcon_Side_Beidou.png",
+      "jawaban": "Beidou"
+   },
+   {
+      "deskripsi": "Karakter Genshin Impact dengan elemen Rock.",
+      "img": "https://enka.network/ui/UI_AvatarIcon_Side_Zhongli.png",
+      "jawaban": "Zhongli"
+   },
+   {
+      "deskripsi": "Karakter Genshin Impact dengan elemen Electric.",
+      "img": "https://enka.network/ui/UI_AvatarIcon_Side_Fischl.png",
+      "jawaban": "Fischl"
+   },
+   {
+      "deskripsi": "Karakter Genshin Impact dengan elemen Water.",
+      "img": "https://enka.network/ui/UI_AvatarIcon_Side_Tartaglia.png",
+      "jawaban": "Tartaglia"
+   },
+   {
+      "deskripsi": "Karakter Genshin Impact dengan elemen Ice.",
+      "img": "https://enka.network/ui/UI_AvatarIcon_Side_Qiqi.png",
+      "jawaban": "Qiqi"
+   },
+   {
+      "deskripsi": "Karakter Genshin Impact dengan elemen Ice.",
+      "img": "https://enka.network/ui/UI_AvatarIcon_Side_Chongyun.png",
+      "jawaban": "Chongyun"
+   },
+   {
+      "deskripsi": "Karakter Genshin Impact dengan elemen Ice.",
+      "img": "https://enka.network/ui/UI_AvatarIcon_Side_Ganyu.png",
+      "jawaban": "Ganyu"
+   },
+   {
+      "deskripsi": "Karakter Genshin Impact dengan elemen Rock.",
+      "img": "https://enka.network/ui/UI_AvatarIcon_Side_Albedo.png",
+      "jawaban": "Albedo"
+   },
+   {
+      "deskripsi": "Karakter Genshin Impact dengan elemen Ice.",
+      "img": "https://enka.network/ui/UI_AvatarIcon_Side_Diona.png",
+      "jawaban": "Diona"
+   },
+   {
+      "deskripsi": "Karakter Genshin Impact dengan elemen Water.",
+      "img": "https://enka.network/ui/UI_AvatarIcon_Side_Mona.png",
+      "jawaban": "Mona"
+   },
+   {
+      "deskripsi": "Karakter Genshin Impact dengan elemen Fire.",
+      "img": "https://enka.network/ui/UI_AvatarIcon_Side_Hutao.png",
+      "jawaban": "Hu Tao"
+   },
+   {
+      "deskripsi": "Karakter Genshin Impact dengan elemen Wind.",
+      "img": "https://enka.network/ui/UI_AvatarIcon_Side_Kazuha.png",
+      "jawaban": "Kaedehara Kazuha"
+   },
+   {
+      "deskripsi": "Karakter Genshin Impact dengan elemen Fire.",
+      "img": "https://enka.network/ui/UI_AvatarIcon_Side_Feiyan.png",
+      "jawaban": "Yanfei"
+   },
+   {
+      "deskripsi": "Karakter Genshin Impact dengan elemen Fire.",
+      "img": "https://enka.network/ui/UI_AvatarIcon_Side_Yoimiya.png",
+      "jawaban": "Yoimiya"
+   },
+   {
+      "deskripsi": "Karakter Genshin Impact dengan elemen Ice.",
+      "img": "https://enka.network/ui/UI_AvatarIcon_Side_Eula.png",
+      "jawaban": "Eula"
+   },
+   {
+      "deskripsi": "Karakter Genshin Impact dengan elemen Rock.",
+      "img": "https://enka.network/ui/UI_AvatarIcon_Side_Gorou.png",
+      "jawaban": "Gorou"
+   },
+   {
+      "deskripsi": "Karakter Genshin Impact dengan elemen Rock.",
+      "img": "https://enka.network/ui/UI_AvatarIcon_Side_Itto.png",
+      "jawaban": "Arataki Itto"
+   },
+   {
+      "deskripsi": "Karakter Genshin Impact dengan elemen Electric.",
+      "img": "https://enka.network/ui/UI_AvatarIcon_Side_Yae.png",
+      "jawaban": "Yae Miko"
+   },
+   {
+      "deskripsi": "Karakter Genshin Impact dengan elemen Wind.",
+      "img": "https://enka.network/ui/UI_AvatarIcon_Side_Heizo.png",
+      "jawaban": "Shikanoin Heizou"
+   },
+   {
+      "deskripsi": "Karakter Genshin Impact dengan elemen Water.",
+      "img": "https://enka.network/ui/UI_AvatarIcon_Side_Yelan.png",
+      "jawaban": "Yelan"
+   },
+   {
+      "deskripsi": "Karakter Genshin Impact dengan elemen Grass.",
+      "img": "https://enka.network/ui/UI_AvatarIcon_Side_Momoka.png",
+      "jawaban": "Kirara"
+   },
+   {
+      "deskripsi": "Karakter Genshin Impact dengan elemen Ice.",
+      "img": "https://enka.network/ui/UI_AvatarIcon_Side_Aloy.png",
+      "jawaban": "Aloy"
+   },
+   {
+      "deskripsi": "Karakter Genshin Impact dengan elemen Ice.",
+      "img": "https://enka.network/ui/UI_AvatarIcon_Side_Shenhe.png",
+      "jawaban": "Shenhe"
+   },
+   {
+      "deskripsi": "Karakter Genshin Impact dengan elemen Electric.",
+      "img": "https://enka.network/ui/UI_AvatarIcon_Side_Shinobu.png",
+      "jawaban": "Kuki Shinobu"
+   },
+   {
+      "deskripsi": "Karakter Genshin Impact dengan elemen Water.",
+      "img": "https://enka.network/ui/UI_AvatarIcon_Side_Ayato.png",
+      "jawaban": "Kamisato Ayato"
+   },
+   {
+      "deskripsi": "Karakter Genshin Impact dengan elemen Electric.",
+      "img": "https://enka.network/ui/UI_AvatarIcon_Side_Dori.png",
+      "jawaban": "Dori"
+   },
+   {
+      "deskripsi": "Karakter Genshin Impact dengan elemen Grass.",
+      "img": "https://enka.network/ui/UI_AvatarIcon_Side_Tighnari.png",
+      "jawaban": "Tighnari"
+   },
+   {
+      "deskripsi": "Karakter Genshin Impact dengan elemen Water.",
+      "img": "https://enka.network/ui/UI_AvatarIcon_Side_Candace.png",
+      "jawaban": "Candace"
+   },
+   {
+      "deskripsi": "Karakter Genshin Impact dengan elemen Wind.",
+      "img": "https://enka.network/ui/UI_AvatarIcon_Side_Wanderer.png",
+      "jawaban": "Wanderer"
+   },
+   {
+      "deskripsi": "Karakter Genshin Impact dengan elemen Wind.",
+      "img": "https://enka.network/ui/UI_AvatarIcon_Side_Faruzan.png",
+      "jawaban": "Faruzan"
+   },
+   {
+      "deskripsi": "Karakter Genshin Impact dengan elemen Ice.",
+      "img": "https://enka.network/ui/UI_AvatarIcon_Side_Mika.png",
+      "jawaban": "Mika"
+   },
+   {
+      "deskripsi": "Karakter Genshin Impact dengan elemen Grass.",
+      "img": "https://enka.network/ui/UI_AvatarIcon_Side_Kaveh.png",
+      "jawaban": "Kaveh"
+   },
+   {
+      "deskripsi": "Karakter Genshin Impact dengan elemen Grass.",
+      "img": "https://enka.network/ui/UI_AvatarIcon_Side_Baizhuer.png",
+      "jawaban": "Baizhu"
+   },
+   {
+      "deskripsi": "Karakter Genshin Impact dengan elemen Ice.",
+      "img": "https://enka.network/ui/UI_AvatarIcon_Side_Freminet.png",
+      "jawaban": "Freminet"
+   },
+   {
+      "deskripsi": "Karakter Genshin Impact dengan elemen Water.",
+      "img": "https://enka.network/ui/UI_AvatarIcon_Side_Furina.png",
+      "jawaban": "Furina"
+   },
+   {
+      "deskripsi": "Karakter Genshin Impact dengan elemen Fire.",
+      "img": "https://enka.network/ui/UI_AvatarIcon_Side_Chevreuse.png",
+      "jawaban": "Chevreuse"
+   },
+   {
+      "deskripsi": "Karakter Genshin Impact dengan elemen Fire.",
+      "img": "https://enka.network/ui/UI_AvatarIcon_Side_Gaming.png",
+      "jawaban": "Gaming"
+   },
+   {
+      "deskripsi": "Karakter Genshin Impact dengan elemen Wind.",
+      "img": "https://enka.network/ui/UI_AvatarIcon_Side_Liuyun.png",
+      "jawaban": "Xianyun"
+   },
+   {
+      "deskripsi": "Karakter Genshin Impact dengan elemen Rock.",
+      "img": "https://enka.network/ui/UI_AvatarIcon_Side_Chiori.png",
+      "jawaban": "Chiori"
+   },
+   {
+      "deskripsi": "Karakter Genshin Impact dengan elemen Water.",
+      "img": "https://enka.network/ui/UI_AvatarIcon_Side_Sigewinne.png",
+      "jawaban": "Sigewinne"
+   },
+   {
+      "deskripsi": "Karakter Genshin Impact dengan elemen Electric.",
+      "img": "https://enka.network/ui/UI_AvatarIcon_Side_Sethos.png",
+      "jawaban": "Sethos"
+   },
+   {
+      "deskripsi": "Karakter Genshin Impact dengan elemen Grass.",
+      "img": "https://enka.network/ui/UI_AvatarIcon_Side_Emilie.png",
+      "jawaban": "Emilie"
+   },
+   {
+      "deskripsi": "Karakter Genshin Impact dengan elemen Rock.",
+      "img": "https://enka.network/ui/UI_AvatarIcon_Side_Kachina.png",
+      "jawaban": "Kachina"
+   },
+   {
+      "deskripsi": "Karakter Genshin Impact dengan elemen Grass.",
+      "img": "https://enka.network/ui/UI_AvatarIcon_Side_Kinich.png",
+      "jawaban": "Kinich"
+   },
+   {
+      "deskripsi": "Karakter Genshin Impact dengan elemen Water.",
+      "img": "https://enka.network/ui/UI_AvatarIcon_Side_Mualani.png",
+      "jawaban": "Mualani"
+   },
+   {
+      "deskripsi": "Karakter Genshin Impact dengan elemen Rock.",
+      "img": "https://enka.network/ui/UI_AvatarIcon_Side_Xilonen.png",
+      "jawaban": "Xilonen"
+   },
+   {
+      "deskripsi": "Karakter Genshin Impact dengan elemen Wind.",
+      "img": "https://enka.network/ui/UI_AvatarIcon_Side_Chasca.png",
+      "jawaban": "Chasca"
+   },
+   {
+      "deskripsi": "Karakter Genshin Impact dengan elemen Electric.",
+      "img": "https://enka.network/ui/UI_AvatarIcon_Side_Olorun.png",
+      "jawaban": "Ororon"
+   },
+   {
+      "deskripsi": "Karakter Genshin Impact dengan elemen Fire.",
+      "img": "https://enka.network/ui/UI_AvatarIcon_Side_Mavuika.png",
+      "jawaban": "Mavuika"
+   },
+   {
+      "deskripsi": "Karakter Genshin Impact dengan elemen Ice.",
+      "img": "https://enka.network/ui/UI_AvatarIcon_Side_Citlali.png",
+      "jawaban": "Citlali"
+   },
+   {
+      "deskripsi": "Karakter Genshin Impact dengan elemen Wind.",
+      "img": "https://enka.network/ui/UI_AvatarIcon_Side_Lanyan.png",
+      "jawaban": "Lan Yan"
+   },
+   {
+      "deskripsi": "Karakter Genshin Impact dengan elemen Wind.",
+      "img": "https://enka.network/ui/UI_AvatarIcon_Side_Mizuki.png",
+      "jawaban": "Yumemizuki Mizuki"
+   },
+   {
+      "deskripsi": "Karakter Genshin Impact dengan elemen Electric.",
+      "img": "https://enka.network/ui/UI_AvatarIcon_Side_Varesa.png",
+      "jawaban": "Varesa"
+   },
+   {
+      "deskripsi": "Karakter Genshin Impact dengan elemen Ice.",
+      "img": "https://enka.network/ui/UI_AvatarIcon_Side_Escoffier.png",
+      "jawaban": "Escoffier"
+   },
+   {
+      "deskripsi": "Karakter Genshin Impact dengan elemen Wind.",
+      "img": "https://enka.network/ui/UI_AvatarIcon_Side_Ifa.png",
+      "jawaban": "Ifa"
+   },
+   {
+      "deskripsi": "Karakter Genshin Impact dengan elemen Ice.",
+      "img": "https://enka.network/ui/UI_AvatarIcon_Side_SkirkNew.png",
+      "jawaban": "Skirk"
+   },
+   {
+      "deskripsi": "Karakter Genshin Impact dengan elemen Water.",
+      "img": "https://enka.network/ui/UI_AvatarIcon_Side_Dahlia.png",
+      "jawaban": "Dahlia"
+   },
+   {
+      "deskripsi": "Karakter Genshin Impact dengan elemen Electric.",
+      "img": "https://enka.network/ui/UI_AvatarIcon_Side_Ineffa.png",
+      "jawaban": "Ineffa"
+   },
+   {
+      "deskripsi": "Karakter Genshin Impact dengan elemen Grass.",
+      "img": "https://enka.network/ui/UI_AvatarIcon_Side_Lauma.png",
+      "jawaban": "Lauma"
+   },
+   {
+      "deskripsi": "Karakter Genshin Impact dengan elemen Electric.",
+      "img": "https://enka.network/ui/UI_AvatarIcon_Side_Flins.png",
+      "jawaban": "Flins"
+   },
+   {
+      "deskripsi": "Karakter Genshin Impact dengan elemen Water.",
+      "img": "https://enka.network/ui/UI_AvatarIcon_Side_Aino.png",
+      "jawaban": "Aino"
+   },
+   {
+      "deskripsi": "Karakter Genshin Impact dengan elemen Grass.",
+      "img": "https://enka.network/ui/UI_AvatarIcon_Side_Nefer.png",
+      "jawaban": "Nefer"
+   },
+   {
+      "deskripsi": "Karakter Genshin Impact dengan elemen Fire.",
+      "img": "https://enka.network/ui/UI_AvatarIcon_Side_Durin.png",
+      "jawaban": "Durin"
+   },
+   {
+      "deskripsi": "Karakter Genshin Impact dengan elemen Wind.",
+      "img": "https://enka.network/ui/UI_AvatarIcon_Side_Jahoda.png",
+      "jawaban": "Jahoda"
+   },
+   {
+      "deskripsi": "Karakter Genshin Impact dengan elemen Fire.",
+      "img": "https://enka.network/ui/UI_AvatarIcon_Side_Columbina.png",
+      "jawaban": "Columbina"
    }
 ]

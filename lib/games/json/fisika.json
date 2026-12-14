@@ -278,5 +278,413 @@
    {
       "soal": "Daerah di sekitar muatan listrik yang masih merasakan gaya listrik disebut medan...",
       "jawaban": "listrik"
+   },
+   {
+      "soal": "Apa bunyi hukum Pascal?",
+      "jawaban": "tekanan yang diberikan pada fluida tertutup diteruskan ke segala arah"
+   },
+   {
+      "soal": "Satuan usaha adalah...",
+      "jawaban": "joule"
+   },
+   {
+      "soal": "Satuan momentum adalah...",
+      "jawaban": "kg meter per sekon"
+   },
+   {
+      "soal": "Satuan impuls adalah...",
+      "jawaban": "newton sekon"
+   },
+   {
+      "soal": "Satuan massa jenis adalah...",
+      "jawaban": "kilogram per meter kubik"
+   },
+   {
+      "soal": "Satuan tekanan adalah...",
+      "jawaban": "pascal"
+   },
+   {
+      "soal": "Satuan tegangan permukaan adalah...",
+      "jawaban": "newton per meter"
+   },
+   {
+      "soal": "Satuan viskositas adalah...",
+      "jawaban": "pascal sekon"
+   },
+   {
+      "soal": "Satuan kalor jenis adalah...",
+      "jawaban": "joule per kilogram kelvin"
+   },
+   {
+      "soal": "Satuan kuat medan listrik adalah...",
+      "jawaban": "newton per coulomb"
+   },
+   {
+      "soal": "Satuan potensial listrik adalah...",
+      "jawaban": "volt"
+   },
+   {
+      "soal": "Satuan energi potensial listrik adalah...",
+      "jawaban": "joule"
+   },
+   {
+      "soal": "Satuan induktansi adalah...",
+      "jawaban": "henry"
+   },
+   {
+      "soal": "Satuan fluks magnet adalah...",
+      "jawaban": "weber"
+   },
+   {
+      "soal": "Satuan panjang gelombang adalah...",
+      "jawaban": "meter"
+   },
+   {
+      "soal": "Satuan periode adalah...",
+      "jawaban": "sekon"
+   },
+   {
+      "soal": "Satuan cepat rambat gelombang adalah...",
+      "jawaban": "meter per sekon"
+   },
+   {
+      "soal": "Satuan intensitas bunyi adalah...",
+      "jawaban": "desibel"
+   },
+   {
+      "soal": "Satuan aktivitas zat radioaktif adalah...",
+      "jawaban": "becquerel"
+   },
+   {
+      "soal": "Satuan dosis radiasi adalah...",
+      "jawaban": "gray"
+   },
+   {
+      "soal": "Satuan energi pada skala atom adalah...",
+      "jawaban": "elektronvolt"
+   },
+   {
+      "soal": "Alat untuk mengukur kuat arus listrik adalah...",
+      "jawaban": "amperemeter"
+   },
+   {
+      "soal": "Alat untuk mengukur tegangan listrik adalah...",
+      "jawaban": "voltmeter"
+   },
+   {
+      "soal": "Alat untuk mengukur hambatan listrik adalah...",
+      "jawaban": "ohmmeter"
+   },
+   {
+      "soal": "Alat untuk mengukur suhu adalah...",
+      "jawaban": "termometer"
+   },
+   {
+      "soal": "Alat untuk mengukur tekanan udara adalah...",
+      "jawaban": "barometer"
+   },
+   {
+      "soal": "Alat untuk mengukur tekanan darah adalah...",
+      "jawaban": "tensimeter"
+   },
+   {
+      "soal": "Alat untuk mengukur massa adalah...",
+      "jawaban": "neraca"
+   },
+   {
+      "soal": "Alat untuk mengukur waktu adalah...",
+      "jawaban": "stopwatch"
+   },
+   {
+      "soal": "Alat untuk melihat benda sangat kecil adalah...",
+      "jawaban": "mikroskop"
+   },
+   {
+      "soal": "Alat untuk melihat benda sangat jauh adalah...",
+      "jawaban": "teleskop"
+   },
+   {
+      "soal": "Alat untuk mengubah arus bolak-balik menjadi searah adalah...",
+      "jawaban": "penyearah"
+   },
+   {
+      "soal": "Alat untuk menaikkan atau menurunkan tegangan AC adalah...",
+      "jawaban": "transformator"
+   },
+   {
+      "soal": "Bahan yang mudah dilalui arus listrik disebut...",
+      "jawaban": "konduktor"
+   },
+   {
+      "soal": "Bahan yang sulit dilalui arus listrik disebut...",
+      "jawaban": "isolator"
+   },
+   {
+      "soal": "Bahan yang menghantarkan listrik hanya pada kondisi tertentu disebut...",
+      "jawaban": "semikonduktor"
+   },
+   {
+      "soal": "Muatan listrik terkecil yang bebas adalah muatan...",
+      "jawaban": "elektron"
+   },
+   {
+      "soal": "Partikel penyusun inti atom bermuatan positif adalah...",
+      "jawaban": "proton"
+   },
+   {
+      "soal": "Partikel penyusun inti atom tanpa muatan adalah...",
+      "jawaban": "neutron"
+   },
+   {
+      "soal": "Partikel yang mengelilingi inti atom adalah...",
+      "jawaban": "elektron"
+   },
+   {
+      "soal": "Gaya yang bekerja pada benda bermuatan di medan listrik disebut gaya...",
+      "jawaban": "coulomb"
+   },
+   {
+      "soal": "Gaya yang membuat planet tetap mengorbit matahari adalah gaya...",
+      "jawaban": "gravitasi"
+   },
+   {
+      "soal": "Gaya yang melawan gerak relatif antara dua bidang sentuh adalah gaya...",
+      "jawaban": "gesek"
+   },
+   {
+      "soal": "Gaya yang muncul saat benda ditarik atau didorong disebut gaya...",
+      "jawaban": "otot"
+   },
+   {
+      "soal": "Gaya yang bekerja pada benda yang berada dalam fluida disebut gaya...",
+      "jawaban": "apung"
+   },
+   {
+      "soal": "Gaya yang menarik benda ke pusat bumi disebut gaya...",
+      "jawaban": "gravitasi"
+   },
+   {
+      "soal": "Gaya yang menyebabkan benda jatuh ke bawah disebut gaya...",
+      "jawaban": "berat"
+   },
+   {
+      "soal": "Gaya normal adalah gaya yang bekerja tegak lurus terhadap...",
+      "jawaban": "permukaan"
+   },
+   {
+      "soal": "Kesetimbangan benda terjadi jika resultan gaya dan resultan...",
+      "jawaban": "momen sama dengan nol"
+   },
+   {
+      "soal": "Titik berat benda homogen selalu berada di...",
+      "jawaban": "pusat geometri"
+   },
+   {
+      "soal": "Momen gaya adalah hasil kali gaya dengan...",
+      "jawaban": "lengan momen"
+   },
+   {
+      "soal": "Momen inersia adalah ukuran kelembaman benda terhadap...",
+      "jawaban": "gerak rotasi"
+   },
+   {
+      "soal": "Energi yang dimiliki benda karena geraknya disebut energi...",
+      "jawaban": "kinetik"
+   },
+   {
+      "soal": "Energi yang dimiliki benda karena posisinya disebut energi...",
+      "jawaban": "potensial"
+   },
+   {
+      "soal": "Energi yang tersimpan dalam ikatan kimia disebut energi...",
+      "jawaban": "kimia"
+   },
+   {
+      "soal": "Energi yang berasal dari inti atom disebut energi...",
+      "jawaban": "nuklir"
+   },
+   {
+      "soal": "Energi yang berasal dari panas bumi disebut energi...",
+      "jawaban": "geotermal"
+   },
+   {
+      "soal": "Energi yang berasal dari aliran air disebut energi...",
+      "jawaban": "air"
+   },
+   {
+      "soal": "Energi yang berasal dari angin disebut energi...",
+      "jawaban": "angin"
+   },
+   {
+      "soal": "Energi yang berasal dari matahari disebut energi...",
+      "jawaban": "surya"
+   },
+   {
+      "soal": "Energi yang berasal dari biomassa disebut energi...",
+      "jawaban": "biomassa"
+   },
+   {
+      "soal": "Energi yang tidak habis dalam waktu singkat disebut energi...",
+      "jawaban": "terbarukan"
+   },
+   {
+      "soal": "Sumber energi terbesar bagi bumi adalah...",
+      "jawaban": "matahari"
+   },
+   {
+      "soal": "Proses perubahan energi kimia menjadi energi listrik terjadi pada...",
+      "jawaban": "baterai"
+   },
+   {
+      "soal": "Proses perubahan energi listrik menjadi cahaya terjadi pada...",
+      "jawaban": "lampu"
+   },
+   {
+      "soal": "Proses perubahan energi listrik menjadi panas terjadi pada...",
+      "jawaban": "setrika"
+   },
+   {
+      "soal": "Proses perubahan energi kimia menjadi energi gerak terjadi pada...",
+      "jawaban": "otot"
+   },
+   {
+      "soal": "Proses perubahan energi bunyi menjadi energi listrik terjadi pada...",
+      "jawaban": "mikrofon"
+   },
+   {
+      "soal": "Proses perubahan energi listrik menjadi energi bunyi terjadi pada...",
+      "jawaban": "pengeras suara"
+   },
+   {
+      "soal": "Proses perubahan energi cahaya menjadi energi listrik terjadi pada...",
+      "jawaban": "sel surya"
+   },
+   {
+      "soal": "Proses perubahan energi listrik menjadi energi kimia terjadi pada...",
+      "jawaban": "pengisian aki"
+   },
+   {
+      "soal": "Proses perubahan energi potensial menjadi energi kinetik terjadi pada benda yang...",
+      "jawaban": "jatuh"
+   },
+   {
+      "soal": "Perpindahan kalor yang disertai perpindahan zat terjadi pada...",
+      "jawaban": "konveksi"
+   },
+   {
+      "soal": "Perpindahan kalor yang tidak memerlukan zat perantara adalah...",
+      "jawaban": "radiasi"
+   },
+   {
+      "soal": "Benda hitam sempurna merupakan penyerap dan pemancar kalor yang...",
+      "jawaban": "ideal"
+   },
+   {
+      "soal": "Pemanasan global terutama disebabkan oleh gas...",
+      "jawaban": "karbon dioksida"
+   },
+   {
+      "soal": "Efek rumah kaca terjadi karena atmosfer menahan...",
+      "jawaban": "radiasi inframerah"
+   },
+   {
+      "soal": "Lapisan atmosfer yang melindungi bumi dari sinar ultraviolet adalah lapisan...",
+      "jawaban": "ozon"
+   },
+   {
+      "soal": "Perubahan suhu tanpa perubahan wujud disebut kalor...",
+      "jawaban": "sensibel"
+   },
+   {
+      "soal": "Kalor yang menyebabkan perubahan wujud tanpa mengubah suhu disebut kalor...",
+      "jawaban": "laten"
+   },
+   {
+      "soal": "Es pada suhu 0 derajat Celcius yang melebur sedang mengalami perubahan...",
+      "jawaban": "wujud"
+   },
+   {
+      "soal": "Air mendidih pada tekanan satu atmosfer memiliki suhu...",
+      "jawaban": "100 derajat celcius"
+   },
+   {
+      "soal": "Titik beku air pada tekanan satu atmosfer adalah...",
+      "jawaban": "0 derajat celcius"
+   },
+   {
+      "soal": "Alat yang memanfaatkan pemuaian zat untuk mengukur suhu adalah...",
+      "jawaban": "termometer"
+   },
+   {
+      "soal": "Zat cair yang paling sering digunakan dalam termometer adalah...",
+      "jawaban": "raksa"
+   },
+   {
+      "soal": "Perpindahan muatan listrik dari satu benda ke benda lain disebut...",
+      "jawaban": "listrik statis"
+   },
+   {
+      "soal": "Muatan listrik yang diam dipelajari dalam ilmu listrik...",
+      "jawaban": "statis"
+   },
+   {
+      "soal": "Muatan listrik yang bergerak membentuk arus listrik dipelajari dalam ilmu listrik...",
+      "jawaban": "dinamis"
+   },
+   {
+      "soal": "Arus listrik searah disebut arus...",
+      "jawaban": "dc"
+   },
+   {
+      "soal": "Arus listrik bolak-balik disebut arus...",
+      "jawaban": "ac"
+   },
+   {
+      "soal": "Frekuensi listrik PLN di Indonesia adalah...",
+      "jawaban": "50 hertz"
+   },
+   {
+      "soal": "Tegangan listrik rumah tangga di Indonesia umumnya...",
+      "jawaban": "220 volt"
+   },
+   {
+      "soal": "Sekring berfungsi untuk...",
+      "jawaban": "pengaman arus berlebih"
+   },
+   {
+      "soal": "Sakelar berfungsi untuk...",
+      "jawaban": "memutus dan menghubungkan arus"
+   },
+   {
+      "soal": "Kapasitor berfungsi untuk...",
+      "jawaban": "menyimpan muatan listrik"
+   },
+   {
+      "soal": "Resistor berfungsi untuk...",
+      "jawaban": "menghambat arus listrik"
+   },
+   {
+      "soal": "Induktor menyimpan energi dalam bentuk medan...",
+      "jawaban": "magnet"
+   },
+   {
+      "soal": "Dioda berfungsi untuk...",
+      "jawaban": "melewatkan arus satu arah"
+   },
+   {
+      "soal": "Transistor berfungsi sebagai...",
+      "jawaban": "penguat atau sakelar"
+   },
+   {
+      "soal": "Sensor cahaya memanfaatkan perubahan...",
+      "jawaban": "hambatan listrik"
+   },
+   {
+      "soal": "Lampu LED adalah singkatan dari...",
+      "jawaban": "light emitting diode"
+   },
+   {
+      "soal": "Sel surya mengubah energi cahaya menjadi energi...",
+      "jawaban": "listrik"
    }
 ]

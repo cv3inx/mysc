@@ -88,5 +88,361 @@
       "deskripsi": "Great Wall of China terletak di Beijing, China. Tembok raksasa yang dibangun untuk melindungi Tiongkok dari serangan musuh.",
       "img": "https://files.catbox.moe/qirtgu.jpeg",
       "jawaban": "Great Wall of China"
+   },
+   {
+      "soal": "Monumen Nasional atau Monas berada di kota...",
+      "jawaban": "jakarta"
+   },
+   {
+      "soal": "Candi Borobudur berada di provinsi...",
+      "jawaban": "jawa tengah"
+   },
+   {
+      "soal": "Candi Prambanan berada di provinsi...",
+      "jawaban": "jawa tengah"
+   },
+   {
+      "soal": "Candi Mendut berada di dekat candi...",
+      "jawaban": "borobudur"
+   },
+   {
+      "soal": "Taman Mini Indonesia Indah berada di kota...",
+      "jawaban": "jakarta"
+   },
+   {
+      "soal": "Kebun Binatang Ragunan berada di kota...",
+      "jawaban": "jakarta"
+   },
+   {
+      "soal": "Pantai Kuta berada di pulau...",
+      "jawaban": "bali"
+   },
+   {
+      "soal": "Pantai Sanur berada di pulau...",
+      "jawaban": "bali"
+   },
+   {
+      "soal": "Pantai Parangtritis berada di provinsi...",
+      "jawaban": "di yogyakarta"
+   },
+   {
+      "soal": "Pantai Pangandaran berada di provinsi...",
+      "jawaban": "jawa barat"
+   },
+   {
+      "soal": "Pantai Anyer berada di provinsi...",
+      "jawaban": "banten"
+   },
+   {
+      "soal": "Pantai Carita berada di provinsi...",
+      "jawaban": "banten"
+   },
+   {
+      "soal": "Pantai Tanjung Lesung berada di provinsi...",
+      "jawaban": "banten"
+   },
+   {
+      "soal": "Danau Toba berada di provinsi...",
+      "jawaban": "sumatera utara"
+   },
+   {
+      "soal": "Danau Singkarak berada di provinsi...",
+      "jawaban": "sumatera barat"
+   },
+   {
+      "soal": "Danau Kelimutu berada di provinsi...",
+      "jawaban": "nusa tenggara timur"
+   },
+   {
+      "soal": "Danau Sentani berada di provinsi...",
+      "jawaban": "papua"
+   },
+   {
+      "soal": "Gunung Bromo berada di provinsi...",
+      "jawaban": "jawa timur"
+   },
+   {
+      "soal": "Gunung Semeru berada di provinsi...",
+      "jawaban": "jawa timur"
+   },
+   {
+      "soal": "Gunung Merapi berada di provinsi...",
+      "jawaban": "jawa tengah"
+   },
+   {
+      "soal": "Gunung Rinjani berada di pulau...",
+      "jawaban": "lombok"
+   },
+   {
+      "soal": "Gunung Kerinci berada di provinsi...",
+      "jawaban": "jambi"
+   },
+   {
+      "soal": "Gunung Leuser berada di provinsi...",
+      "jawaban": "aceh"
+   },
+   {
+      "soal": "Gunung Jayawijaya berada di...",
+      "jawaban": "papua"
+   },
+   {
+      "soal": "Gunung Krakatau berada di selat...",
+      "jawaban": "sunda"
+   },
+   {
+      "soal": "Gunung Tambora berada di pulau...",
+      "jawaban": "sumbawa"
+   },
+   {
+      "soal": "Gunung Agung berada di pulau...",
+      "jawaban": "bali"
+   },
+   {
+      "soal": "Gunung Batur berada di pulau...",
+      "jawaban": "bali"
+   },
+   {
+      "soal": "Gunung Sinabung berada di provinsi...",
+      "jawaban": "sumatera utara"
+   },
+   {
+      "soal": "Gunung Merbabu berada di provinsi...",
+      "jawaban": "jawa tengah"
+   },
+   {
+      "soal": "Gunung Slamet berada di provinsi...",
+      "jawaban": "jawa tengah"
+   },
+   {
+      "soal": "Gunung Gede berada di provinsi...",
+      "jawaban": "jawa barat"
+   },
+   {
+      "soal": "Gunung Pangrango berada di provinsi...",
+      "jawaban": "jawa barat"
+   },
+   {
+      "soal": "Gunung Salak berada di provinsi...",
+      "jawaban": "jawa barat"
+   },
+   {
+      "soal": "Gunung Lawu berada di perbatasan Jawa Tengah dan...",
+      "jawaban": "jawa timur"
+   },
+   {
+      "soal": "Gunung Ijen berada di provinsi...",
+      "jawaban": "jawa timur"
+   },
+   {
+      "soal": "Gunung Kelud berada di provinsi...",
+      "jawaban": "jawa timur"
+   },
+   {
+      "soal": "Gunung Raung berada di provinsi...",
+      "jawaban": "jawa timur"
+   },
+   {
+      "soal": "Gunung Argopuro berada di provinsi...",
+      "jawaban": "jawa timur"
+   },
+   {
+      "soal": "Gunung Latimojong berada di provinsi...",
+      "jawaban": "sulawesi selatan"
+   },
+   {
+      "soal": "Gunung Latimojong berada di pulau...",
+      "jawaban": "sulawesi"
+   },
+   {
+      "soal": "Gunung Rantemario berada di provinsi...",
+      "jawaban": "sulawesi selatan"
+   },
+   {
+      "soal": "Gunung Binaiya berada di...",
+      "jawaban": "maluku"
+   },
+   {
+      "soal": "Gunung Trikora berada di...",
+      "jawaban": "papua"
+   },
+   {
+      "soal": "Gunung Mandala berada di...",
+      "jawaban": "papua"
+   },
+   {
+      "soal": "Gunung Carstensz berada di...",
+      "jawaban": "papua"
+   },
+   {
+      "soal": "Pulau Komodo terkenal dengan hewan...",
+      "jawaban": "komodo"
+   },
+   {
+      "soal": "Pulau Bali terkenal dengan sebutan pulau...",
+      "jawaban": "dewata"
+   },
+   {
+      "soal": "Pulau Lombok terkenal dengan suku...",
+      "jawaban": "sasak"
+   },
+   {
+      "soal": "Pulau Sumba terkenal dengan tradisi...",
+      "jawaban": "pasola"
+   },
+   {
+      "soal": "Pulau Flores terkenal dengan danau tiga warna bernama...",
+      "jawaban": "kelimutu"
+   },
+   {
+      "soal": "Pulau Timor terkenal dengan kain...",
+      "jawaban": "tenun"
+   },
+   {
+      "soal": "Pulau Rote terkenal dengan alat musik...",
+      "jawaban": "sasando"
+   },
+   {
+      "soal": "Pulau Samosir berada di tengah danau...",
+      "jawaban": "toba"
+   },
+   {
+      "soal": "Pulau Weh berada di provinsi...",
+      "jawaban": "aceh"
+   },
+   {
+      "soal": "Pulau Derawan berada di provinsi...",
+      "jawaban": "kalimantan timur"
+   },
+   {
+      "soal": "Pulau Maratua berada di provinsi...",
+      "jawaban": "kalimantan timur"
+   },
+   {
+      "soal": "Pulau Kakaban berada di provinsi...",
+      "jawaban": "kalimantan timur"
+   },
+   {
+      "soal": "Pulau Bunaken berada di provinsi...",
+      "jawaban": "sulawesi utara"
+   },
+   {
+      "soal": "Pulau Wakatobi berada di provinsi...",
+      "jawaban": "sulawesi tenggara"
+   },
+   {
+      "soal": "Pulau Raja Ampat berada di provinsi...",
+      "jawaban": "papua barat daya"
+   },
+   {
+      "soal": "Pulau Morotai berada di provinsi...",
+      "jawaban": "maluku utara"
+   },
+   {
+      "soal": "Pulau Ternate berada di provinsi...",
+      "jawaban": "maluku utara"
+   },
+   {
+      "soal": "Pulau Tidore berada di provinsi...",
+      "jawaban": "maluku utara"
+   },
+   {
+      "soal": "Pulau Ambon merupakan ibu kota provinsi...",
+      "jawaban": "maluku"
+   },
+   {
+      "soal": "Pulau Biak berada di provinsi...",
+      "jawaban": "papua"
+   },
+   {
+      "soal": "Pulau Yapen berada di provinsi...",
+      "jawaban": "papua"
+   },
+   {
+      "soal": "Pulau Madura berada di dekat provinsi...",
+      "jawaban": "jawa timur"
+   },
+   {
+      "soal": "Pulau Bawean berada di laut...",
+      "jawaban": "jawa"
+   },
+   {
+      "soal": "Pulau Belitung terkenal dengan pantai dan...",
+      "jawaban": "granit"
+   },
+   {
+      "soal": "Pulau Bangka terkenal sebagai penghasil...",
+      "jawaban": "timah"
+   },
+   {
+      "soal": "Pulau Bintan berada di provinsi...",
+      "jawaban": "kepulauan riau"
+   },
+   {
+      "soal": "Pulau Batam merupakan pusat industri di provinsi...",
+      "jawaban": "kepulauan riau"
+   },
+   {
+      "soal": "Pulau Natuna berada di...",
+      "jawaban": "kepulauan riau"
+   },
+   {
+      "soal": "Pulau Simeulue berada di provinsi...",
+      "jawaban": "aceh"
+   },
+   {
+      "soal": "Pulau Nias terkenal dengan tradisi...",
+      "jawaban": "lompat batu"
+   },
+   {
+      "soal": "Pulau Siberut berada di...",
+      "jawaban": "mentawai"
+   },
+   {
+      "soal": "Pulau Enggano berada di provinsi...",
+      "jawaban": "bengkulu"
+   },
+   {
+      "soal": "Pulau Sebesi berada di...",
+      "jawaban": "selat sunda"
+   },
+   {
+      "soal": "Pulau Rakata merupakan sisa letusan gunung...",
+      "jawaban": "krakatau"
+   },
+   {
+      "soal": "Pulau Anak Krakatau muncul akibat letusan...",
+      "jawaban": "krakatau"
+   },
+   {
+      "soal": "Pulau Ujung Kulon merupakan taman nasional di provinsi...",
+      "jawaban": "banten"
+   },
+   {
+      "soal": "Taman Nasional Komodo berada di provinsi...",
+      "jawaban": "nusa tenggara timur"
+   },
+   {
+      "soal": "Taman Nasional Lorentz berada di...",
+      "jawaban": "papua"
+   },
+   {
+      "soal": "Taman Nasional Tanjung Puting berada di...",
+      "jawaban": "kalimantan tengah"
+   },
+   {
+      "soal": "Taman Nasional Way Kambas berada di...",
+      "jawaban": "lampung"
+   },
+   {
+      "soal": "Taman Nasional Gunung Leuser berada di...",
+      "jawaban": "aceh"
+   },
+   {
+      "soal": "Taman Nasional Kerinci Seblat berada di...",
+      "jawaban": "jambi"
+   },
+   {
+      "soal": "Taman Nasional Bromo Tengger Semeru berada di...",
+      "jawaban": "jawa timur"
    }
 ]
