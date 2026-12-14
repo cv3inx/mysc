@@ -1,0 +1,227 @@
+[
+   {
+      "deskripsi": "Salah satu perguruan tinggi negeri terkemuka di Indonesia, berlokasi di Depok dan Salemba.",
+      "soal": "UI",
+      "jawaban": "Universitas Indonesia"
+   },
+   {
+      "deskripsi": "Nomor identifikasi yang diberikan kepada Wajib Pajak sebagai administrasi perpajakan.",
+      "soal": "NPWP",
+      "jawaban": "Nomor Pokok Wajib Pajak"
+   },
+   {
+      "deskripsi": "Sebutan atau gelar profesi untuk seseorang yang telah lulus pendidikan kedokteran.",
+      "soal": "dr.",
+      "jawaban": "Dokter"
+   },
+   {
+      "deskripsi": "Kementerian pemerintah yang membidangi urusan ketenagakerjaan.",
+      "soal": "Kemnaker",
+      "jawaban": "Kementerian Ketenagakerjaan"
+   },
+   {
+      "deskripsi": "Buku yang dikeluarkan oleh Satlantas Polri sebagai bukti kepemilikan kendaraan bermotor.",
+      "soal": "BPKB",
+      "jawaban": "Buku Pemilik Kendaraan Bermotor"
+   },
+   {
+      "deskripsi": "Kawasan metropolitan yang mengelilingi Jakarta.",
+      "soal": "Jabodetabek",
+      "jawaban": "Jakarta, Bogor, Depok, Tangerang, Bekasi"
+   },
+   {
+      "deskripsi": "Pimpinan pemerintahan di tingkat kelurahan (seorang PNS).",
+      "soal": "Lurah",
+      "jawaban": "Kepala Kelurahan"
+   },
+   {
+      "deskripsi": "Gelar akademik magister di bidang manajemen.",
+      "soal": "M.M.",
+      "jawaban": "Magister Manajemen"
+   },
+   {
+      "deskripsi": "Kitab undang-undang yang mengatur tentang tata cara pelaksanaan hukum pidana.",
+      "soal": "KUHAP",
+      "jawaban": "Kitab Undang-Undang Hukum Acara Pidana"
+   },
+   {
+      "deskripsi": "Sebutan resmi untuk negara Indonesia.",
+      "soal": "RI",
+      "jawaban": "Republik Indonesia"
+   },
+   {
+      "deskripsi": "Salah satu zona waktu di Indonesia (GMT+7).",
+      "soal": "WIB",
+      "jawaban": "Waktu Indonesia Barat"
+   },
+   {
+      "deskripsi": "Kementerian pemerintah yang membidangi urusan dalam negeri.",
+      "soal": "Kemendagri",
+      "jawaban": "Kementerian Dalam Negeri"
+   },
+   {
+      "deskripsi": "Harga jual tertinggi yang diizinkan oleh pemerintah untuk produk tertentu.",
+      "soal": "HET",
+      "jawaban": "Harga Eceran Tertinggi"
+   },
+   {
+      "deskripsi": "Sebutan untuk penyelenggara pemerintahan di tingkat provinsi.",
+      "soal": "Pemprov",
+      "jawaban": "Pemerintah Provinsi"
+   },
+   {
+      "deskripsi": "Gelar akademik untuk lulusan sarjana di bidang teknik.",
+      "soal": "S.T.",
+      "jawaban": "Sarjana Teknik"
+   },
+   {
+      "deskripsi": "Rumah sakit yang dimiliki dan dikelola oleh pemerintah daerah (provinsi/kabupaten/kota).",
+      "soal": "RSUD",
+      "jawaban": "Rumah Sakit Umum Daerah"
+   },
+   {
+      "deskripsi": "Organisasi yang memberikan layanan bantuan hukum, seringkali gratis, kepada masyarakat.",
+      "soal": "LBH",
+      "jawaban": "Lembaga Bantuan Hukum"
+   },
+   {
+      "deskripsi": "Pajak yang dikenakan atas penghasilan seseorang atau badan usaha.",
+      "soal": "PPh",
+      "jawaban": "Pajak Penghasilan"
+   },
+   {
+      "deskripsi": "Kementerian pemerintah yang membidangi urusan sosial.",
+      "soal": "Kemsos",
+      "jawaban": "Kementerian Sosial"
+   },
+   {
+      "deskripsi": "Pihak yang menyelenggarakan dan menyediakan sistem sarana perdagangan efek di Indonesia.",
+      "soal": "BEI",
+      "jawaban": "Bursa Efek Indonesia"
+   },
+   {
+      "deskripsi": "Kementerian pemerintah yang membidangi urusan pariwisata dan ekonomi kreatif.",
+      "soal": "Kemenparekraf",
+      "jawaban": "Kementerian Pariwisata dan Ekonomi Kreatif"
+   },
+   {
+      "deskripsi": "Lembaga pemerintah nonkementerian yang bertanggung jawab atas statistik nasional.",
+      "soal": "BPS",
+      "jawaban": "Badan Pusat Statistik"
+   },
+   {
+      "deskripsi": "Pajak yang dikenakan atas konsumsi barang dan jasa.",
+      "soal": "PPN",
+      "jawaban": "Pajak Pertambahan Nilai"
+   },
+   {
+      "deskripsi": "Pimpinan pemerintahan di tingkat provinsi.",
+      "soal": "Gubernur",
+      "jawaban": "Kepala Provinsi"
+   },
+   {
+      "deskripsi": "Pajak yang dikenakan atas kepemilikan tanah dan bangunan.",
+      "soal": "PBB",
+      "jawaban": "Pajak Bumi dan Bangunan"
+   },
+   {
+      "deskripsi": "Departemen sumber daya manusia di perusahaan (Bagian Personalia).",
+      "soal": "HRD",
+      "jawaban": "Human Resource Department"
+   },
+   {
+      "deskripsi": "Sistem seleksi masuk PTN berdasarkan nilai rapor dan prestasi (pengganti SNMPTN).",
+      "soal": "SNBP",
+      "jawaban": "Seleksi Nasional Berdasarkan Prestasi"
+   },
+   {
+      "deskripsi": "Organisasi siswa yang sah di sekolah menengah (SMP/SMA) di Indonesia.",
+      "soal": "OSIS",
+      "jawaban": "Organisasi Siswa Intra Sekolah"
+   },
+   {
+      "deskripsi": "Jenjang pendidikan menengah atas 3 tahun dengan fokus kejuruan atau keterampilan.",
+      "soal": "SMK",
+      "jawaban": "Sekolah Menengah Kejuruan"
+   },
+   {
+      "deskripsi": "Gerakan kepanduan (scouting) resmi di Indonesia.",
+      "soal": "Pramuka",
+      "jawaban": "Praja Muda Karana"
+   },
+   {
+      "deskripsi": "Lembaga pemerintah nonkementerian yang bertugas memberantas peredaran narkotika.",
+      "soal": "BNN",
+      "jawaban": "Badan Narkotika Nasional"
+   },
+   {
+      "deskripsi": "Gelar akademik untuk lulusan sarjana di bidang hukum.",
+      "soal": "S.H.",
+      "jawaban": "Sarjana Hukum"
+   },
+   {
+      "deskripsi": "Sebutan untuk sembilan jenis kebutuhan pokok masyarakat.",
+      "soal": "Sembako",
+      "jawaban": "Sembilan Bahan Pokok"
+   },
+   {
+      "deskripsi": "Pemilihan umum untuk memilih kepala daerah (Gubernur, Bupati, Walikota).",
+      "soal": "Pilkada",
+      "jawaban": "Pemilihan Kepala Daerah"
+   },
+   {
+      "deskripsi": "Perusahaan yang dimiliki oleh negara, baik seluruhnya maupun sebagian besar modalnya.",
+      "soal": "BUMN",
+      "jawaban": "Badan Usaha Milik Negara"
+   },
+   {
+      "deskripsi": "Matra laut dari Tentara Nasional Indonesia.",
+      "soal": "TNI AL",
+      "jawaban": "Tentara Nasional Indonesia Angkatan Laut"
+   },
+   {
+      "deskripsi": "Unit pasukan paramiliter khusus dalam struktur Polri.",
+      "soal": "Brimob",
+      "jawaban": "Brigade Mobil"
+   },
+   {
+      "deskripsi": "Hukum dasar tertulis yang menjadi konstitusi negara Indonesia.",
+      "soal": "UUD",
+      "jawaban": "Undang-Undang Dasar"
+   },
+   {
+      "deskripsi": "Pegawai pemerintah dengan perjanjian kerja dalam jangka waktu tertentu.",
+      "soal": "PPPK",
+      "jawaban": "Pegawai Pemerintah dengan Perjanjian Kerja"
+   },
+   {
+      "deskripsi": "Pembagian wilayah administratif di Indonesia di bawah Rukun Warga.",
+      "soal": "RT",
+      "jawaban": "Rukun Tetangga"
+   },
+   {
+      "deskripsi": "Lembaga legislatif di Indonesia yang memiliki fungsi legislasi, anggaran, dan pengawasan.",
+      "soal": "DPR",
+      "jawaban": "Dewan Perwakilan Rakyat"
+   },
+   {
+      "deskripsi": "Peringatan hari jadi atau hari lahir.",
+      "soal": "HUT",
+      "jawaban": "Hari Ulang Tahun"
+   },
+   {
+      "deskripsi": "Peraturan yang dikeluarkan Presiden dalam hal kegentingan yang memaksa.",
+      "soal": "Perppu",
+      "jawaban": "Peraturan Pemerintah Pengganti Undang-Undang"
+   },
+   {
+      "deskripsi": "Digunakan untuk menandakan perwakilan atas nama orang lain atau instansi.",
+      "soal": "a.n.",
+      "jawaban": "atas nama"
+   },
+   {
+      "deskripsi": "Organisasi yang menjadi wadah berhimpun bagi organisasi kepemudaan (OKP).",
+      "soal": "KNPI",
+      "jawaban": "Komite Nasional Pemuda Indonesia"
+   }
+]

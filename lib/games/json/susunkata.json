@@ -1,0 +1,3141 @@
+[
+   {
+      "tipe": "Profesi",
+      "soal": "P-L-A-N-Y-E-A",
+      "jawaban": "PELAYAN"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "L-I-M-B-O",
+      "jawaban": "MOBIL"
+   },
+   {
+      "tipe": "Profesi",
+      "soal": "A-K-H-I-M",
+      "jawaban": "HAKIM"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "T-R-A-G-I",
+      "jawaban": "GITAR"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "A-P-S-U-I",
+      "jawaban": "PISAU"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "A-P-I-P",
+      "jawaban": "PIPA"
+   },
+   {
+      "tipe": "Hewan",
+      "soal": "M-A-Y-A",
+      "jawaban": "AYAM"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "A-K-P-L-E-A",
+      "jawaban": "KEPALA"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "E-O-N-K-A-R-Y",
+      "jawaban": "KERAYON"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "G-U-N-A",
+      "jawaban": "UANG"
+   },
+   {
+      "tipe": "Hewan",
+      "soal": "D-A-K-U",
+      "jawaban": "KUDA"
+   },
+   {
+      "tipe": "Makanan",
+      "soal": "A-T-D-O-N",
+      "jawaban": "DONAT"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "E-P-I-C",
+      "jawaban": "PECI"
+   },
+   {
+      "tipe": "Kota",
+      "soal": "G-N-U-L-A-M-P",
+      "jawaban": "LAMPUNG"
+   },
+   {
+      "tipe": "Tempat",
+      "soal": "B-U-N-R-A-K-U",
+      "jawaban": "KUBURAN"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "S-A-M-U-K",
+      "jawaban": "KAMUS"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "B-A-R-D-E-E-N",
+      "jawaban": "BENDERA"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "A-N-I-P-O",
+      "jawaban": "PIANO"
+   },
+   {
+      "tipe": "Buah",
+      "soal": "A-B-R-A-N-T-U-M",
+      "jawaban": "RAMBUTAN"
+   },
+   {
+      "tipe": "Hewan",
+      "soal": "A-N-G-E-R-U-B",
+      "jawaban": "BERUANG"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "J-A-M-E",
+      "jawaban": "MEJA"
+   },
+   {
+      "tipe": "Hewan",
+      "soal": "B-U-R-N-G-U",
+      "jawaban": "BURUNG"
+   },
+   {
+      "tipe": "Hewan",
+      "soal": "B-E-N-G-N-A-T",
+      "jawaban": "BANTENG"
+   },
+   {
+      "tipe": "Buah",
+      "soal": "A-N-S-A-N",
+      "jawaban": "NANAS"
+   },
+   {
+      "tipe": "Buah",
+      "soal": "A-I-R-D-U-N",
+      "jawaban": "DURIAN"
+   },
+   {
+      "tipe": "Hewan",
+      "soal": "K-A-I-N",
+      "jawaban": "IKAN"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "I-N-P-U-T",
+      "jawaban": "PINTU"
+   },
+   {
+      "tipe": "Hewan",
+      "soal": "A-N-U-M-K-Y",
+      "jawaban": "NYAMUK"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "A-D-L-A-N-S",
+      "jawaban": "SANDAL"
+   },
+   {
+      "tipe": "Hewan",
+      "soal": "A-K-E-B-U-R",
+      "jawaban": "KERBAU"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "S-T-R-E-A-K",
+      "jawaban": "KERTAS"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "G-E-N-P-O-T",
+      "jawaban": "TOPENG"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "A-S-B-U-N",
+      "jawaban": "SABUN"
+   },
+   {
+      "tipe": "Hewan",
+      "soal": "A-U-N-T",
+      "jawaban": "UNTA"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "I-L-N-I-L",
+      "jawaban": "LILIN"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "M-A-J",
+      "jawaban": "JAM"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "A-K-U-P",
+      "jawaban": "PAKU"
+   },
+   {
+      "tipe": "Buah",
+      "soal": "A-P-I-N-G-S",
+      "jawaban": "PISANG"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "A-T-S",
+      "jawaban": "TAS"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "I-R-K-U-S",
+      "jawaban": "KURSI"
+   },
+   {
+      "tipe": "Hewan",
+      "soal": "I-P-S-A",
+      "jawaban": "SAPI"
+   },
+   {
+      "tipe": "Hewan",
+      "soal": "B-A-N-G-K-I-M",
+      "jawaban": "KAMBING"
+   },
+   {
+      "tipe": "Hewan",
+      "soal": "R-A-U-L",
+      "jawaban": "ULAR"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "A-L-B-T-A-N",
+      "jawaban": "BANTAL"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "E-L-M-I-R-A",
+      "jawaban": "LEMARI"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "S-U-I-T",
+      "jawaban": "TISU"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "G-I-N-R-I-P",
+      "jawaban": "PIRING"
+   },
+   {
+      "tipe": "Tempat",
+      "soal": "A-L-B-I",
+      "jawaban": "BALI"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "S-P-I-N-E-L",
+      "jawaban": "PENSIL"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "T-U-B-A",
+      "jawaban": "BATU"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "A-T-A-B",
+      "jawaban": "BATA"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "A-P-U-S",
+      "jawaban": "SAPU"
+   },
+   {
+      "tipe": "Kota",
+      "soal": "B-R-O-G-O",
+      "jawaban": "BOGOR"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "A-N-I-S-U-L-K",
+      "jawaban": "LUKISAN"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "K-U-S-A-L-K",
+      "jawaban": "KULKAS"
+   },
+   {
+      "tipe": "Hewan",
+      "soal": "A-K-D-A-B",
+      "jawaban": "BADAK"
+   },
+   {
+      "tipe": "Hewan",
+      "soal": "A-H-J-A-G",
+      "jawaban": "GAJAH"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "A-N-Y-P-U-G",
+      "jawaban": "PAYUNG"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "A-D-H-U-N-K",
+      "jawaban": "HANDUK"
+   },
+   {
+      "tipe": "Buah",
+      "soal": "A-S-M-A-N-G-E",
+      "jawaban": "SEMANGKA"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "A-S-E-T-U-P",
+      "jawaban": "SEPATU"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "G-U-R-A-P",
+      "jawaban": "GARPU"
+   },
+   {
+      "tipe": "Hewan",
+      "soal": "C-U-K-I-N-G",
+      "jawaban": "KUCING"
+   },
+   {
+      "tipe": "Hewan",
+      "soal": "B-A-M-O-D",
+      "jawaban": "DOMBA"
+   },
+   {
+      "tipe": "Tempat",
+      "soal": "T-H-O-L-E",
+      "jawaban": "HOTEL"
+   },
+   {
+      "tipe": "Hewan",
+      "soal": "H-E-A-P-J-A-R",
+      "jawaban": "JERAPAH"
+   },
+   {
+      "tipe": "Tempat",
+      "soal": "L-A-T-H-E",
+      "jawaban": "HALTE"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "E-R-I-C-M-N",
+      "jawaban": "CERMIN"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "M-O-P-E-T-U-R-K",
+      "jawaban": "KOMPUTER"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "M-E-T-R-O-S",
+      "jawaban": "TERMOS"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "A-C-L-E-A-N",
+      "jawaban": "CELANA"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "A-I-R-I-T",
+      "jawaban": "TIRAI"
+   },
+   {
+      "tipe": "Tempat",
+      "soal": "A-N-D-R-A-B-A",
+      "jawaban": "BANDARA"
+   },
+   {
+      "tipe": "Organ",
+      "soal": "S-U-U-S",
+      "jawaban": "USUS"
+   },
+   {
+      "tipe": "Hewan",
+      "soal": "A-G-E-N-T-N-B",
+      "jawaban": "BANTENG"
+   },
+   {
+      "tipe": "Hewan",
+      "soal": "A-K-A-D-B",
+      "jawaban": "BADAK"
+   },
+   {
+      "tipe": "Buah",
+      "soal": "E-M-N-O-L",
+      "jawaban": "LEMON"
+   },
+   {
+      "tipe": "Tempat",
+      "soal": "D-A-N-N-A-K-G",
+      "jawaban": "KANDANG"
+   },
+   {
+      "tipe": "Buah",
+      "soal": "A-P-S-I-N-G",
+      "jawaban": "PISANG"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "L-I-S-E-T-T-A",
+      "jawaban": "SATELIT"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "A-K-E-B-C",
+      "jawaban": "BECAK"
+   },
+   {
+      "tipe": "Hewan",
+      "soal": "A-N-A-B-U-G",
+      "jawaban": "BANGAU"
+   },
+   {
+      "tipe": "Tumbuhan",
+      "soal": "A-N-B-U-G",
+      "jawaban": "BUNGA"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "I-P-T-U-N",
+      "jawaban": "PINTU"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "I-P-K-O",
+      "jawaban": "KOPI"
+   },
+   {
+      "tipe": "Hewan",
+      "soal": "A-K-R-U-B-E",
+      "jawaban": "KERBAU"
+   },
+   {
+      "tipe": "Bagian Tubuh",
+      "soal": "D-I-N-G-U-H",
+      "jawaban": "HIDUNG"
+   },
+   {
+      "tipe": "Pekerjaan",
+      "soal": "L-I-P-T-O",
+      "jawaban": "PILOT"
+   },
+   {
+      "tipe": "BENDA",
+      "soal": "H-A-N-A-L-A-M",
+      "jawaban": "HALAMAN"
+   },
+   {
+      "tipe": "Tumbuhan",
+      "soal": "G-A-B-W-A-N",
+      "jawaban": "BAWANG"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "U-C-T-A-R",
+      "jawaban": "CATUR"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "M-R-T-O-O",
+      "jawaban": "MOTOR"
+   },
+   {
+      "tipe": "Tempat",
+      "soal": "L-E-A-K-S",
+      "jawaban": "KELAS"
+   },
+   {
+      "tipe": "Tempat",
+      "soal": "A-K-E-H-O-L-S",
+      "jawaban": "SEKOLAH"
+   },
+   {
+      "tipe": "Hewan",
+      "soal": "J-I-G-N-A-N",
+      "jawaban": "ANJING"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "S-A-B-E-R",
+      "jawaban": "BERAS"
+   },
+   {
+      "tipe": "Hewan",
+      "soal": "M-U-T-E-S",
+      "jawaban": "SEMUT"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "D-A-K-U-H-N",
+      "jawaban": "HANDUK"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "A-L-E-N-E-D-J",
+      "jawaban": "JENDELA"
+   },
+   {
+      "tipe": "Tempat",
+      "soal": "A-U-G-I-N-S",
+      "jawaban": "SUNGAI"
+   },
+   {
+      "tipe": "Buah",
+      "soal": "A-K-P-E-A-L",
+      "jawaban": "KELAPA"
+   },
+   {
+      "tipe": "Hewan",
+      "soal": "G-L-U-O-N-N-B",
+      "jawaban": "BUNGLON"
+   },
+   {
+      "tipe": "Makanan",
+      "soal": "A-A-R-C",
+      "jawaban": "ACAR"
+   },
+   {
+      "tipe": "Tempst",
+      "soal": "E-L-H-A-T",
+      "jawaban": "HALTE"
+   },
+   {
+      "tipe": "Tempat",
+      "soal": "A-H-A-W-S",
+      "jawaban": "SAWAH"
+   },
+   {
+      "tipe": "Tempat",
+      "soal": "D-A-R-A-B-A-N",
+      "jawaban": "BANDARA"
+   },
+   {
+      "tipe": "Hewan",
+      "soal": "U-H-I",
+      "jawaban": "HIU"
+   },
+   {
+      "tipe": "Sayuran",
+      "soal": "L-O-K",
+      "jawaban": "KOL"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "N-A-B",
+      "jawaban": "BAN"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "B-R-O",
+      "jawaban": "BOR"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "E-R-P",
+      "jawaban": "PER"
+   },
+   {
+      "tipe": "Tempat",
+      "soal": "A-U-J-B",
+      "jawaban": "BAJU"
+   },
+   {
+      "tipe": "Buah",
+      "soal": "P-E-A-L",
+      "jawaban": "APEL"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "K-U-B-U",
+      "jawaban": "BUKU"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "B-A-L-O",
+      "jawaban": "BOLA"
+   },
+   {
+      "tipe": "Sayuran",
+      "soal": "A-C-B-E",
+      "jawaban": "CABE"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "F-I-R-E",
+      "jawaban": "FERI"
+   },
+   {
+      "tipe": "Hewan",
+      "soal": "R-U-I-N",
+      "jawaban": "NURI"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "Y-O-O-Y",
+      "jawaban": "YOYO"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "F-A-S-O",
+      "jawaban": "SOFA"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "I-L-T-A",
+      "jawaban": "TALI"
+   },
+   {
+      "tipe": "Hewan",
+      "soal": "S-U-R-A",
+      "jawaban": "RUSA"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "P-A-U-L",
+      "jawaban": "PALU"
+   },
+   {
+      "tipe": "Hewan",
+      "soal": "E-L-E-L",
+      "jawaban": "LELE"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "P-I-T-O",
+      "jawaban": "TOPI"
+   },
+   {
+      "tipe": "Sayuran",
+      "soal": "A-B-U-L",
+      "jawaban": "LABU"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "A-Y-U-K",
+      "jawaban": "KAYU"
+   },
+   {
+      "tipe": "Buah",
+      "soal": "L-I-C-E",
+      "jawaban": "LECI"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "L-A-J-A",
+      "jawaban": "JALA"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "S-A-U-K",
+      "jawaban": "KUAS"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "D-I-A-S",
+      "jawaban": "DASI"
+   },
+   {
+      "tipe": "Hewan",
+      "soal": "L-A-U-T",
+      "jawaban": "ULAT"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "G-A-N-T",
+      "jawaban": "TANG"
+   },
+   {
+      "tipe": "Hewan",
+      "soal": "U-U-Y-Y",
+      "jawaban": "YUYU"
+   },
+   {
+      "tipe": "Sayuran",
+      "soal": "A-W-I-S",
+      "jawaban": "SAWI"
+   },
+   {
+      "tipe": "Sayuran",
+      "soal": "E-T-G-O",
+      "jawaban": "TOGE"
+   },
+   {
+      "tipe": "Buah",
+      "soal": "A-S-O-W",
+      "jawaban": "SAWO"
+   },
+   {
+      "tipe": "Buah",
+      "soal": "R-I-C-E",
+      "jawaban": "CERI"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "I-K-A-L",
+      "jawaban": "KAIL"
+   },
+   {
+      "tipe": "Sayuran",
+      "soal": "A-R-E-P",
+      "jawaban": "PARE"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "D-A-R-O",
+      "jawaban": "RODA"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "L-E-M-H",
+      "jawaban": "HELM"
+   },
+   {
+      "tipe": "Buah",
+      "soal": "P-A-L-E",
+      "jawaban": "APEL"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "R-U-M-D",
+      "jawaban": "DRUM"
+   },
+   {
+      "tipe": "Hewan",
+      "soal": "A-R-E-K",
+      "jawaban": "KERA"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "K-A-N-T",
+      "jawaban": "TANK"
+   },
+   {
+      "tipe": "Pekerjaan",
+      "soal": "U-R-U-G",
+      "jawaban": "GURU"
+   },
+   {
+      "tipe": "Pekerjaan",
+      "soal": "K-O-I-K",
+      "jawaban": "KOKI"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "A-M-P-U-L",
+      "jawaban": "LAMPU"
+   },
+   {
+      "tipe": "Buah",
+      "soal": "J-R-U-K-E",
+      "jawaban": "JERUK"
+   },
+   {
+      "tipe": "Hewan",
+      "soal": "G-A-L-E-N",
+      "jawaban": "ELANG"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "B-E-R-E-M",
+      "jawaban": "EMBER"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "B-E-G-O-N",
+      "jawaban": "OBENG"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "A-A-L-I-P",
+      "jawaban": "PIALA"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "H-A-R-U-M",
+      "jawaban": "RUMAH"
+   },
+   {
+      "tipe": "Hewan",
+      "soal": "G-A-I-N-S",
+      "jawaban": "SINGA"
+   },
+   {
+      "tipe": "Hewan",
+      "soal": "K-U-S-I-T",
+      "jawaban": "TIKUS"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "J-A-W-N-A",
+      "jawaban": "WAJAN"
+   },
+   {
+      "tipe": "Hewan",
+      "soal": "B-R-A-Z-E",
+      "jawaban": "ZEBRA"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "L-I-T-O-R",
+      "jawaban": "TROLI"
+   },
+   {
+      "tipe": "Hewan",
+      "soal": "A-C-M-A-N",
+      "jawaban": "MACAN"
+   },
+   {
+      "tipe": "Sayuran",
+      "soal": "M-I-N-U-T",
+      "jawaban": "TIMUN"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "B-A-N-O-L",
+      "jawaban": "BALON"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "P-A-N-I-C",
+      "jawaban": "PANCI"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "C-U-I-N-K",
+      "jawaban": "KUNCI"
+   },
+   {
+      "tipe": "Hewan",
+      "soal": "A-P-A-N-D",
+      "jawaban": "PANDA"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "A-D-N-E-T",
+      "jawaban": "TENDA"
+   },
+   {
+      "tipe": "Hewan",
+      "soal": "N-O-B-I-S",
+      "jawaban": "BISON"
+   },
+   {
+      "tipe": "Buah",
+      "soal": "E-L-M-O-N",
+      "jawaban": "MELON"
+   },
+   {
+      "tipe": "Hewan",
+      "soal": "A-T-R-I-P",
+      "jawaban": "TAPIR"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "S-I-R-S-I",
+      "jawaban": "SISIR"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "R-U-S-A-K",
+      "jawaban": "KASUR"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "P-O-K-E-R",
+      "jawaban": "KOPER"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "A-L-E-G-S",
+      "jawaban": "GELAS"
+   },
+   {
+      "tipe": "Hewan",
+      "soal": "A-D-G-U-N",
+      "jawaban": "UDANG"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "S-P-I-N-O",
+      "jawaban": "SPION"
+   },
+   {
+      "tipe": "Hewan",
+      "soal": "A-T-A-L-L",
+      "jawaban": "LALAT"
+   },
+   {
+      "tipe": "Buah",
+      "soal": "J-A-B-M-U",
+      "jawaban": "JAMBU"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "A-P-O-M-P",
+      "jawaban": "POMPA"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "A-M-U-J-R",
+      "jawaban": "JARUM"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "S-K-E-E-T",
+      "jawaban": "KESET"
+   },
+   {
+      "tipe": "Hewan",
+      "soal": "A-U-B-A-Y",
+      "jawaban": "BUAYA"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "I-T-A-S-K",
+      "jawaban": "SIKAT"
+   },
+   {
+      "tipe": "Buah",
+      "soal": "M-O-T-A-T",
+      "jawaban": "TOMAT"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "K-E-R-T-O",
+      "jawaban": "ROKET"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "T-A-K-E-R",
+      "jawaban": "RAKET"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "M-E-T-R-O",
+      "jawaban": "REMOT"
+   },
+   {
+      "tipe": "Hewan",
+      "soal": "B-E-L-A-H",
+      "jawaban": "LEBAH"
+   },
+   {
+      "tipe": "Hewan",
+      "soal": "C-I-A-K-C",
+      "jawaban": "CICAK"
+   },
+   {
+      "tipe": "Hewan",
+      "soal": "A-K-G-A-G",
+      "jawaban": "GAGAK"
+   },
+   {
+      "tipe": "Buah",
+      "soal": "L-A-S-K-A",
+      "jawaban": "SALAK"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "B-A-S-K-A",
+      "jawaban": "ASBAK"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "L-O-B-T-O",
+      "jawaban": "BOTOL"
+   },
+   {
+      "tipe": "Hewan",
+      "soal": "G-A-B-O-N",
+      "jawaban": "BANGO"
+   },
+   {
+      "tipe": "Hewan",
+      "soal": "C-O-K-E-A",
+      "jawaban": "KECOA"
+   },
+   {
+      "tipe": "Hewan",
+      "soal": "P-U-T-I-A",
+      "jawaban": "TUPAI"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "B-A-O-I-L",
+      "jawaban": "BIOLA"
+   },
+   {
+      "tipe": "Hewan",
+      "soal": "A-K-A-L-O",
+      "jawaban": "KOALA"
+   },
+   {
+      "tipe": "Sayuran",
+      "soal": "S-I-B-U-K",
+      "jawaban": "KUBIS"
+   },
+   {
+      "tipe": "Sayuran",
+      "soal": "A-B-A-M-Y",
+      "jawaban": "BAYAM"
+   },
+   {
+      "tipe": "Sayuran",
+      "soal": "M-U-R-A-J",
+      "jawaban": "JAMUR"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "L-I-U-K-A",
+      "jawaban": "KUALI"
+   },
+   {
+      "tipe": "Hewan",
+      "soal": "S-A-G-A-N",
+      "jawaban": "ANGSA"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "N-A-B-O-D",
+      "jawaban": "BANDO"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "S-T-A-K-E",
+      "jawaban": "KASET"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "G-A-P-A-R",
+      "jawaban": "PAGAR"
+   },
+   {
+      "tipe": "Hewan",
+      "soal": "K-U-R-A-N",
+      "jawaban": "RAKUN"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "B-L-A-K-E",
+      "jawaban": "KABEL"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "B-R-O-T-O",
+      "jawaban": "ROBOT"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "G-A-E-L-S",
+      "jawaban": "GELAS"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "P-I-S-K-A",
+      "jawaban": "KIPAS"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "K-E-R-O-K",
+      "jawaban": "KOREK"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "A-L-O-N-G",
+      "jawaban": "GALON"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "A-C-I-N-D",
+      "jawaban": "CANDI"
+   },
+   {
+      "tipe": "Hewan",
+      "soal": "E-N-Y-U-P",
+      "jawaban": "PENYU"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "A-P-I-O-N",
+      "jawaban": "PIANO"
+   },
+   {
+      "tipe": "Pekerjaan",
+      "soal": "R-U-R-I-K",
+      "jawaban": "KURIR"
+   },
+   {
+      "tipe": "Pekerjaan",
+      "soal": "P-U-S-R-I",
+      "jawaban": "SUPIR"
+   },
+   {
+      "tipe": "Pekerjaan",
+      "soal": "A-K-R-I-S",
+      "jawaban": "KASIR"
+   },
+   {
+      "tipe": "Profesi",
+      "soal": "L-A-T-T-E",
+      "jawaban": "ATLET"
+   },
+   {
+      "tipe": "Profesi",
+      "soal": "P-I-K-E-R",
+      "jawaban": "KIPER"
+   },
+   {
+      "tipe": "Profesi",
+      "soal": "W-A-I-T-S",
+      "jawaban": "WASIT"
+   },
+   {
+      "tipe": "Pekerjaan",
+      "soal": "B-I-B-A-T",
+      "jawaban": "TABIB"
+   },
+   {
+      "tipe": "Pekerjaan",
+      "soal": "R-I-K-U-S",
+      "jawaban": "KUSIR"
+   },
+   {
+      "tipe": "Tempat",
+      "soal": "H-A-N-T-U",
+      "jawaban": "HUTAN"
+   },
+   {
+      "tipe": "Tempat",
+      "soal": "D-R-A-U-P",
+      "jawaban": "DAPUR"
+   },
+   {
+      "tipe": "Tempat",
+      "soal": "M-A-N-T-A",
+      "jawaban": "TAMAN"
+   },
+   {
+      "tipe": "Tempat",
+      "soal": "P-A-R-A-S",
+      "jawaban": "PASAR"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "B-A-K-E-O-N",
+      "jawaban": "BONEKA"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "J-A-K-E-M-E",
+      "jawaban": "KEMEJA"
+   },
+   {
+      "tipe": "Hewan",
+      "soal": "G-I-A-N-U-A",
+      "jawaban": "IGUANA"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "H-A-R-E-U-P",
+      "jawaban": "PERAHU"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "A-M-A-K-E-R",
+      "jawaban": "KAMERA"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "D-A-P-E-S-E",
+      "jawaban": "SEPEDA"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "R-E-T-A-K-E",
+      "jawaban": "KERETA"
+   },
+   {
+      "tipe": "Hewan",
+      "soal": "G-U-I-T-A-R",
+      "jawaban": "GURITA"
+   },
+   {
+      "tipe": "Buah",
+      "soal": "A-P-E-P-A-Y",
+      "jawaban": "PEPAYA"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "A-K-L-U-N-G",
+      "jawaban": "KALUNG"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "N-A-T-A-N-E",
+      "jawaban": "ANTENA"
+   },
+   {
+      "tipe": "Buah",
+      "soal": "G-R-A-N-G-U",
+      "jawaban": "ANGGUR"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "C-R-A-S-K-I",
+      "jawaban": "KARCIS"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "P-E-G-S-E-R",
+      "jawaban": "GESPER"
+   },
+   {
+      "tipe": "Sayuran",
+      "soal": "A-G-N-A-K-C",
+      "jawaban": "KACANG"
+   },
+   {
+      "tipe": "Hewan",
+      "soal": "J-I-G-K-A-N",
+      "jawaban": "KIJANG"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "N-A-G-W-A-G",
+      "jawaban": "GAWANG"
+   },
+   {
+      "tipe": "Hewan",
+      "soal": "K-O-D-O-M-O",
+      "jawaban": "KOMODO"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "G-L-U-I-N-G",
+      "jawaban": "GULING"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "A-N-G-Y-G-U",
+      "jawaban": "GAYUNG"
+   },
+   {
+      "tipe": "Sayuran",
+      "soal": "G-E-R-N-O-T",
+      "jawaban": "TERONG"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "N-A-T-I-N-G",
+      "jawaban": "ANTING"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "K-R-O-O-M-P",
+      "jawaban": "KOMPOR"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "M-U-S-P-I-T",
+      "jawaban": "SUMPIT"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "D-E-M-O-P-T",
+      "jawaban": "DOMPET"
+   },
+   {
+      "tipe": "Hewan",
+      "soal": "A-G-N-I-C-C",
+      "jawaban": "CACING"
+   },
+   {
+      "tipe": "Hewan",
+      "soal": "C-U-P-A-N-G",
+      "jawaban": "CAPUNG"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "G-M-K-O-B-E",
+      "jawaban": "GEMBOK"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "G-A-N-B-U-K",
+      "jawaban": "BANGKU"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "C-C-I-I-N-N",
+      "jawaban": "CINCIN"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "D-O-S-K-E-N",
+      "jawaban": "SENDOK"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "G-R-O-L-O-B",
+      "jawaban": "BORGOL"
+   },
+   {
+      "tipe": "Hewan",
+      "soal": "C-A-L-K-I-N",
+      "jawaban": "KANCIL"
+   },
+   {
+      "tipe": "Sayuran",
+      "soal": "L-O-W-E-R-T",
+      "jawaban": "WORTEL"
+   },
+   {
+      "tipe": "Hewan",
+      "soal": "E-T-O-N-M-Y",
+      "jawaban": "MONYET"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "A-N-I-T-R-A",
+      "jawaban": "RANTAI"
+   },
+   {
+      "tipe": "Sayuran",
+      "soal": "J-U-G-N-A-G",
+      "jawaban": "JAGUNG"
+   },
+   {
+      "tipe": "Hewan",
+      "soal": "A-R-I-P-K-T",
+      "jawaban": "PARKIT"
+   },
+   {
+      "tipe": "Hewan",
+      "soal": "G-U-S-M-A-N",
+      "jawaban": "MUSANG"
+   },
+   {
+      "tipe": "Hewan",
+      "soal": "A-N-D-A-K-L",
+      "jawaban": "LANDAK"
+   },
+   {
+      "tipe": "Sayuran",
+      "soal": "B-I-C-N-U-S",
+      "jawaban": "BUNCIS"
+   },
+   {
+      "tipe": "Buah",
+      "soal": "M-E-D-I-A-L",
+      "jawaban": "DELIMA"
+   },
+   {
+      "tipe": "Buah",
+      "soal": "M-A-R-C-I-E",
+      "jawaban": "CERMAI"
+   },
+   {
+      "tipe": "Buah",
+      "soal": "G-A-N-G-M-A",
+      "jawaban": "MANGGA"
+   },
+   {
+      "tipe": "Hewan",
+      "soal": "A-K-B-A-W-I",
+      "jawaban": "BIAWAK"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "C-A-K-E-P-I",
+      "jawaban": "KECAPI"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "E-L-G-A-N-G",
+      "jawaban": "GELANG"
+   },
+   {
+      "tipe": "Buah",
+      "soal": "A-N-N-A-K-G",
+      "jawaban": "NANGKA"
+   },
+   {
+      "tipe": "Buah",
+      "soal": "S-K-A-S-R-I",
+      "jawaban": "SIRSAK"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "R-E-S-E-N-T",
+      "jawaban": "SENTER"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "P-A-N-G-E-D",
+      "jawaban": "PEDANG"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "G-A-T-A-N-G",
+      "jawaban": "TANGGA"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "H-E-A-R-U-P",
+      "jawaban": "PERAHU"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "A-K-A-K-P-M",
+      "jawaban": "KAMPAK"
+   },
+   {
+      "tipe": "Profesi",
+      "soal": "I-S-P-O-I-L",
+      "jawaban": "POLISI"
+   },
+   {
+      "tipe": "Profesi",
+      "soal": "L-E-T-A-P-U",
+      "jawaban": "PELAUT"
+   },
+   {
+      "tipe": "Profesi",
+      "soal": "A-W-L-P-O-N",
+      "jawaban": "POLWAN"
+   },
+   {
+      "tipe": "Profesi",
+      "soal": "R-U-S-S-E-T",
+      "jawaban": "SUSTER"
+   },
+   {
+      "tipe": "Tempat",
+      "soal": "I-L-K-I-N-K",
+      "jawaban": "KLINIK"
+   },
+   {
+      "tipe": "Tempat",
+      "soal": "T-O-P-E-K-A",
+      "jawaban": "APOTEK"
+   },
+   {
+      "tipe": "Tempat",
+      "soal": "K-A-R-T-O-N",
+      "jawaban": "KANTOR"
+   },
+   {
+      "tipe": "Tempat",
+      "soal": "G-U-N-W-A-R",
+      "jawaban": "WARUNG"
+   },
+   {
+      "tipe": "Tempat",
+      "soal": "G-U-N-G-U-N",
+      "jawaban": "GUNUNG"
+   },
+   {
+      "tipe": "Tempat",
+      "soal": "B-A-R-K-I-P",
+      "jawaban": "PABRIK"
+   },
+   {
+      "tipe": "Hewan",
+      "soal": "I-C-E-L-I-N-K",
+      "jawaban": "KELINCI"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "K-I-R-A-S-E-T",
+      "jawaban": "SETRIKA"
+   },
+   {
+      "tipe": "Sayuran",
+      "soal": "G-A-N-T-K-E-N",
+      "jawaban": "KENTANG"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "G-I-N-G-U-T-N",
+      "jawaban": "GUNTING"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "G-A-N-G-N-E-D",
+      "jawaban": "GENDANG"
+   },
+   {
+      "tipe": "Hewan",
+      "soal": "B-U-N-G-K-A-M",
+      "jawaban": "KUMBANG"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "C-A-N-K-I-N-G",
+      "jawaban": "KANCING"
+   },
+   {
+      "tipe": "Buah",
+      "soal": "G-A-S-M-I-N-G",
+      "jawaban": "MANGGIS"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "R-A-C-K-I-N-G",
+      "jawaban": "CANGKIR"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "G-L-E-N-N-C-O",
+      "jawaban": "LONCENG"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "A-S-A-W-E-P-T",
+      "jawaban": "PESAWAT"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "B-R-O-K-A-G-E",
+      "jawaban": "GEROBAK"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "L-U-C-K-N-A-G",
+      "jawaban": "CANGKUL"
+   },
+   {
+      "tipe": "Hewan",
+      "soal": "D-E-I-A-L-E-K",
+      "jawaban": "KELEDAI"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "A-L-P-O-M-I-N",
+      "jawaban": "LAMPION"
+   },
+   {
+      "tipe": "Sayuran",
+      "soal": "K-A-R-A-P-I-P",
+      "jawaban": "PAPRIKA"
+   },
+   {
+      "tipe": "Sayuran",
+      "soal": "K-O-L-O-R-I-B",
+      "jawaban": "BROKOLI"
+   },
+   {
+      "tipe": "Hewan",
+      "soal": "A-I-A-R-H-U-M",
+      "jawaban": "HARIMAU"
+   },
+   {
+      "tipe": "Sayuran",
+      "soal": "J-O-I-N-M-E-L",
+      "jawaban": "MELINJO"
+   },
+   {
+      "tipe": "Buah",
+      "soal": "M-A-R-I-S-K-A",
+      "jawaban": "MARKISA"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "J-A-G-K-N-A-R",
+      "jawaban": "JANGKAR"
+   },
+   {
+      "tipe": "Buah",
+      "soal": "E-K-E-K-M-S-E",
+      "jawaban": "KESEMEK"
+   },
+   {
+      "tipe": "Buah",
+      "soal": "R-I-S-A-Y-A-K",
+      "jawaban": "SRIKAYA"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "N-O-M-I-T-O-R",
+      "jawaban": "MONITOR"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "G-A-N-K-M-U-K",
+      "jawaban": "MANGKUK"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "T-A-N-A-G-E-R",
+      "jawaban": "GERANAT"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "A-J-I-G-G-E-R",
+      "jawaban": "GERGAJI"
+   },
+   {
+      "tipe": "Profesi",
+      "soal": "L-E-A-N-A-N-Y",
+      "jawaban": "NELAYAN"
+   },
+   {
+      "tipe": "Profesi",
+      "soal": "L-U-K-E-P-I-S",
+      "jawaban": "PELUKIS"
+   },
+   {
+      "tipe": "Profesi",
+      "soal": "S-I-M-I-A-N-S",
+      "jawaban": "MASINIS"
+   },
+   {
+      "tipe": "Profesi",
+      "soal": "I-N-K-I-E-S-T",
+      "jawaban": "TEKNISI"
+   },
+   {
+      "tipe": "Profesi",
+      "soal": "E-T-A-T-R-A-N",
+      "jawaban": "TENTARA"
+   },
+   {
+      "tipe": "Profesi",
+      "soal": "P-E-T-A-W-A-R",
+      "jawaban": "PERAWAT"
+   },
+   {
+      "tipe": "Pekerjaan",
+      "soal": "A-L-A-N-Y-E-P",
+      "jawaban": "PELAYAN"
+   },
+   {
+      "tipe": "Pekerjaan",
+      "soal": "A-D-A-H-K-O-N",
+      "jawaban": "NAHKODA"
+   },
+   {
+      "tipe": "Profesi",
+      "soal": "J-E-N-I-P-U-T",
+      "jawaban": "PETINJU"
+   },
+   {
+      "tipe": "Tempat",
+      "soal": "A-D-I-T-N-O-S",
+      "jawaban": "STADION"
+   },
+   {
+      "tipe": "Hewan",
+      "soal": "A-K-A-K-A-T-K-U",
+      "jawaban": "KAKAKTUA"
+   },
+   {
+      "tipe": "Buah",
+      "soal": "O-R-B-I-T-E-R-S",
+      "jawaban": "STROBERI"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "A-C-T-A-K-A-M-A",
+      "jawaban": "KACAMATA"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "L-E-V-I-T-I-E-S",
+      "jawaban": "TELEVISI"
+   },
+   {
+      "tipe": "SayuraN",
+      "soal": "G-U-N-K-K-N-A-G",
+      "jawaban": "KANGKUNG"
+   },
+   {
+      "tipe": "Hewan",
+      "soal": "L-A-B-E-L-N-A-G",
+      "jawaban": "BELALANG"
+   },
+   {
+      "tipe": "Hewan",
+      "soal": "A-J-A-W-L-I-A-R",
+      "jawaban": "RAJAWALI"
+   },
+   {
+      "tipe": "Hewan",
+      "soal": "G-I-T-I-N-P-E-K",
+      "jawaban": "KEPITING"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "G-R-U-S-L-I-N-E",
+      "jawaban": "SERULING"
+   },
+   {
+      "tipe": "Hewan",
+      "soal": "N-A-B-T-A-K-E-N",
+      "jawaban": "BEKANTAN"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "C-O-N-G-M-E-E-K",
+      "jawaban": "KEMOCENG"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "M-E-T-P-E-R-O-T",
+      "jawaban": "TEROMPET"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "G-U-N-K-L-A-N-G",
+      "jawaban": "ANGKLUNG"
+   },
+   {
+      "tipe": "Profesi",
+      "soal": "A-N-N-Y-Y-I-P-E",
+      "jawaban": "PENYANYI"
+   },
+   {
+      "tipe": "Pekerjaan",
+      "soal": "D-A-N-G-P-A-G-E",
+      "jawaban": "PEDAGANG"
+   },
+   {
+      "tipe": "Profesi",
+      "soal": "D-R-U-K-I-T-E-R",
+      "jawaban": "DIREKTUR"
+   },
+   {
+      "tipe": "Profesi",
+      "soal": "D-E-N-E-P-R-I-S",
+      "jawaban": "PRESIDEN"
+   },
+   {
+      "tipe": "Profesi",
+      "soal": "S-I-N-N-Y-U-R-I",
+      "jawaban": "INSINYUR"
+   },
+   {
+      "tipe": "Tempat",
+      "soal": "A-R-E-L-M-I-N-T",
+      "jawaban": "TERMINAL"
+   },
+   {
+      "tipe": "Tempat",
+      "soal": "A-R-N-I-P-A-R-K",
+      "jawaban": "PARKIRAN"
+   },
+   {
+      "tipe": "Tempat",
+      "soal": "A-N-T-R-O-R-S-E",
+      "jawaban": "RESTORAN"
+   },
+   {
+      "tipe": "Tempat",
+      "soal": "R-B-A",
+      "jawaban": "BAR"
+   },
+   {
+      "tipe": "Monster",
+      "soal": "G-D-Z-I-L-L-A-O",
+      "jawaban": "GODZILLA"
+   },
+   {
+      "tipe": "Profesi",
+      "soal": "O-D-T-R-E-K",
+      "jawaban": "DOKTER"
+   },
+   {
+      "soal": "Profesi : O-D-T-R-E-K",
+      "jawaban": "DOKTER"
+   },
+   {
+      "soal": "Kendaraan : L-I-M-B-O",
+      "jawaban": "MOBIL"
+   },
+   {
+      "soal": "Profesi : A-K-H-I-M",
+      "jawaban": "HAKIM"
+   },
+   {
+      "soal": "Benda : T-R-A-G-I",
+      "jawaban": "GITAR"
+   },
+   {
+      "soal": "Benda : A-P-S-U-I",
+      "jawaban": "PISAU"
+   },
+   {
+      "soal": "Benda : A-P-I-P",
+      "jawaban": "PIPA"
+   },
+   {
+      "soal": "Hewan : M-A-Y-A",
+      "jawaban": "AYAM"
+   },
+   {
+      "soal": "Tubuh : A-K-P-L-E-A",
+      "jawaban": "KEPALA"
+   },
+   {
+      "soal": "Benda : E-O-N-K-A-R-Y",
+      "jawaban": "KERAYON"
+   },
+   {
+      "soal": "Benda : G-U-N-A",
+      "jawaban": "UANG"
+   },
+   {
+      "soal": "Hewan : D-A-K-U",
+      "jawaban": "KUDA"
+   },
+   {
+      "soal": "Makanan : A-T-D-O-N",
+      "jawaban": "DONAT"
+   },
+   {
+      "soal": "Benda : E-P-I-C",
+      "jawaban": "PECI"
+   },
+   {
+      "soal": "Kota : G-N-U-L-A-M-P",
+      "jawaban": "LAMPUNG"
+   },
+   {
+      "soal": "Benda : S-A-M-U-K",
+      "jawaban": "KAMUS"
+   },
+   {
+      "soal": "Benda : B-A-R-D-E-E-N",
+      "jawaban": "BENDERA"
+   },
+   {
+      "soal": "Benda : A-N-I-P-O",
+      "jawaban": "PIANO"
+   },
+   {
+      "soal": "Buah : A-B-R-A-N-T-U-M",
+      "jawaban": "RAMBUTAN"
+   },
+   {
+      "soal": "Hewan : A-N-G-E-R-U-B",
+      "jawaban": "BERUANG"
+   },
+   {
+      "soal": "Benda : J-A-M-E",
+      "jawaban": "MEJA"
+   },
+   {
+      "soal": "Hewan : B-U-R-N-G-U",
+      "jawaban": "BURUNG"
+   },
+   {
+      "soal": "Hewan : B-E-N-G-N-A-T",
+      "jawaban": "BANTENG"
+   },
+   {
+      "soal": "Buah : A-N-S-A-N",
+      "jawaban": "NANAS"
+   },
+   {
+      "soal": "Buah : A-I-R-D-U-N",
+      "jawaban": "DURIAN"
+   },
+   {
+      "soal": "Hewan : K-A-I-N",
+      "jawaban": "IKAN"
+   },
+   {
+      "soal": "Benda : I-N-P-U-T",
+      "jawaban": "PINTU"
+   },
+   {
+      "soal": "Hewan : A-N-U-M-K-Y",
+      "jawaban": "NYAMUK"
+   },
+   {
+      "soal": "Benda : A-D-L-A-N-S",
+      "jawaban": "SANDAL"
+   },
+   {
+      "soal": "Hewan : A-K-E-B-U-R",
+      "jawaban": "KERBAU"
+   },
+   {
+      "soal": "Benda : S-T-R-E-A-K",
+      "jawaban": "KERTAS"
+   },
+   {
+      "soal": "Benda : G-E-N-P-O-T",
+      "jawaban": "TOPENG"
+   },
+   {
+      "soal": "Benda : A-S-B-U-N",
+      "jawaban": "SABUN"
+   },
+   {
+      "soal": "Hewan : A-U-N-T",
+      "jawaban": "UNTA"
+   },
+   {
+      "soal": "Benda : I-L-N-I-L",
+      "jawaban": "LILIN"
+   },
+   {
+      "soal": "Benda : M-A-J",
+      "jawaban": "JAM"
+   },
+   {
+      "soal": "Benda : A-K-U-P",
+      "jawaban": "PAKU"
+   },
+   {
+      "soal": "Buah : A-P-I-N-G-S",
+      "jawaban": "PISANG"
+   },
+   {
+      "soal": "Benda : A-T-S",
+      "jawaban": "TAS"
+   },
+   {
+      "soal": "Benda : I-R-K-U-S",
+      "jawaban": "KURSI"
+   },
+   {
+      "soal": "Hewan : I-P-S-A",
+      "jawaban": "SAPI"
+   },
+   {
+      "soal": "Hewan : B-A-N-G-K-I-M",
+      "jawaban": "KAMBING"
+   },
+   {
+      "soal": "Hewan : R-A-U-L",
+      "jawaban": "ULAR"
+   },
+   {
+      "soal": "Benda : A-L-B-T-A-N",
+      "jawaban": "BANTAL"
+   },
+   {
+      "soal": "Benda : E-L-M-I-R-A",
+      "jawaban": "LEMARI"
+   },
+   {
+      "soal": "Benda : S-U-I-T",
+      "jawaban": "TISU"
+   },
+   {
+      "soal": "Benda :G-I-N-R-I-P",
+      "jawaban": "PIRING"
+   },
+   {
+      "soal": "Tempat : A-L-B-I",
+      "jawaban": "BALI"
+   },
+   {
+      "soal": "Benda : S-P-I-N-E-L",
+      "jawaban": "PENSIL"
+   },
+   {
+      "soal": "Benda : T-U-B-A",
+      "jawaban": "BATU"
+   },
+   {
+      "soal": "Benda : A-T-A-B",
+      "jawaban": "BATA"
+   },
+   {
+      "soal": "Benda : A-P-U-S",
+      "jawaban": "SAPU"
+   },
+   {
+      "soal": "Kota : B-R-O-G-O",
+      "jawaban": "BOGOR"
+   },
+   {
+      "soal": "Benda : A-N-I-S-U-L-K",
+      "jawaban": "LUKISAN"
+   },
+   {
+      "soal": "Benda : K-U-S-A-L-K",
+      "jawaban": "KULKAS"
+   },
+   {
+      "soal": "Hewan : A-K-D-A-B",
+      "jawaban": "BADAK"
+   },
+   {
+      "soal": "Hewan : A-H-J-A-G",
+      "jawaban": "GAJAH"
+   },
+   {
+      "soal": "Benda : A-N-Y-P-U-G",
+      "jawaban": "PAYUNG"
+   },
+   {
+      "soal": "Benda : A-D-H-U-N-K",
+      "jawaban": "HANDUK"
+   },
+   {
+      "soal": "Buah : A-S-M-A-N-G-E",
+      "jawaban": "SEMANGKA"
+   },
+   {
+      "soal": "Benda : A-S-E-T-U-P",
+      "jawaban": "SEPATU"
+   },
+   {
+      "soal": "Benda : G-U-R-A-P",
+      "jawaban": "GARPU"
+   },
+   {
+      "soal": "Hewan : C-U-K-I-N-G",
+      "jawaban": "KUCING"
+   },
+   {
+      "soal": "Hewan : B-A-M-O-D",
+      "jawaban": "DOMBA"
+   },
+   {
+      "soal": "Tempat : T-H-O-L-E",
+      "jawaban": "HOTEL"
+   },
+   {
+      "soal": "Hewan : H-E-A-P-J-A-R",
+      "jawaban": "JERAPAH"
+   },
+   {
+      "soal": "Tempat : L-A-T-H-E",
+      "jawaban": "HALTE"
+   },
+   {
+      "soal": "Benda : E-R-I-C-M-N",
+      "jawaban": "CERMIN"
+   },
+   {
+      "soal": "Benda : M-O-P-E-T-U-R-K",
+      "jawaban": "KOMPUTER"
+   },
+   {
+      "soal": "Benda : M-E-T-R-O-S",
+      "jawaban": "TERMOS"
+   },
+   {
+      "soal": "Benda : A-C-L-E-A-N",
+      "jawaban": "CELANA"
+   },
+   {
+      "soal": "Benda : A-I-R-I-T",
+      "jawaban": "TIRAI"
+   },
+   {
+      "soal": "Tempat : A-N-D-R-A-B-A",
+      "jawaban": "BANDARA"
+   },
+   {
+      "soal": "Organ : S-U-U-S",
+      "jawaban": "USUS"
+   },
+   {
+      "soal": "Hewan : A-K-A-D-B",
+      "jawaban": "BADAK"
+   },
+   {
+      "soal": "Buah : E-M-N-O-L",
+      "jawaban": "LEMON"
+   },
+   {
+      "soal": "Tempat : D-A-N-N-A-K-G",
+      "jawaban": "KANDANG"
+   },
+   {
+      "soal": "Buah : A-P-S-I-N-G",
+      "jawaban": "PISANG"
+   },
+   {
+      "soal": "Benda : L-I-S-E-T-T-A",
+      "jawaban": "SATELIT"
+   },
+   {
+      "soal": "Kendaraan : A-K-E-B-C",
+      "jawaban": "BECAK"
+   },
+   {
+      "soal": "Hewan : A-N-A-B-U-G",
+      "jawaban": "BANGAU"
+   },
+   {
+      "soal": "Tumbuhan : A-N-B-U-G",
+      "jawaban": "BUNGA"
+   },
+   {
+      "soal": "Benda : I-P-T-U-N",
+      "jawaban": "PINTU"
+   },
+   {
+      "soal": "Minuman : I-P-K-O",
+      "jawaban": "KOPI"
+   },
+   {
+      "soal": "Hewan : A-K-R-U-B-E",
+      "jawaban": "KERBAU"
+   },
+   {
+      "soal": "Bagian Tubuh : D-I-N-G-U-H",
+      "jawaban": "HIDUNG"
+   },
+   {
+      "soal": "Pekerjaan : L-I-P-T-O",
+      "jawaban": "PILOT"
+   },
+   {
+      "soal": "Benda : H-A-N-A-L-A-M",
+      "jawaban": "HALAMAN"
+   },
+   {
+      "soal": "Tumbuhan : G-A-B-W-A-N",
+      "jawaban": "BAWANG"
+   },
+   {
+      "soal": "Benda : U-C-T-A-R",
+      "jawaban": "CATUR"
+   },
+   {
+      "soal": "Benda : M-R-T-O-O",
+      "jawaban": "MOTOR"
+   },
+   {
+      "soal": "Tempat : L-E-A-K-S",
+      "jawaban": "KELAS"
+   },
+   {
+      "soal": "Tempat : A-K-E-H-O-L-S",
+      "jawaban": "SEKOLAH"
+   },
+   {
+      "soal": "Hewan : J-I-G-N-A-N",
+      "jawaban": "ANJING"
+   },
+   {
+      "soal": "Benda : S-A-B-E-R",
+      "jawaban": "BERAS"
+   },
+   {
+      "soal": "Hewan : M-U-T-E-S",
+      "jawaban": "SEMUT"
+   },
+   {
+      "soal": "Benda : D-A-K-U-H-N",
+      "jawaban": "HANDUK"
+   },
+   {
+      "soal": "Benda : A-L-E-N-E-D-J",
+      "jawaban": "JENDELA"
+   },
+   {
+      "soal": "Tempat : A-U-G-I-N-S",
+      "jawaban": "SUNGAI"
+   },
+   {
+      "soal": "Buah : A-K-P-E-A-L",
+      "jawaban": "KELAPA"
+   },
+   {
+      "soal": "Hewan : G-L-U-O-N-N-B",
+      "jawaban": "BUNGLON"
+   },
+   {
+      "soal": "Makanan : A-A-R-C",
+      "jawaban": "ACAR"
+   },
+   {
+      "soal": "Tempat : E-L-H-A-T",
+      "jawaban": "HALTE"
+   },
+   {
+      "soal": "Tempat : A-H-A-W-S",
+      "jawaban": "SAWAH"
+   },
+   {
+      "soal": "Tempat : D-A-R-A-B-A-N",
+      "jawaban": "BANDARA"
+   },
+   {
+      "soal": "Hewan : U-H-I",
+      "jawaban": "HIU"
+   },
+   {
+      "soal": "Sayuran : L-O-K",
+      "jawaban": "KOL"
+   },
+   {
+      "soal": "Benda : N-A-B",
+      "jawaban": "BAN"
+   },
+   {
+      "soal": "Benda : B-R-O",
+      "jawaban": "BOR"
+   },
+   {
+      "soal": "Benda : E-R-P",
+      "jawaban": "PER"
+   },
+   {
+      "soal": "Tempat : A-U-J-B",
+      "jawaban": "BAJU"
+   },
+   {
+      "soal": "Buah : P-E-A-L",
+      "jawaban": "APEL"
+   },
+   {
+      "soal": "Benda : K-U-B-U",
+      "jawaban": "BUKU"
+   },
+   {
+      "soal": "Benda : B-A-L-O",
+      "jawaban": "BOLA"
+   },
+   {
+      "soal": "Sayuran : A-C-B-E",
+      "jawaban": "CABE"
+   },
+   {
+      "soal": "Benda : Y-O-O-Y",
+      "jawaban": "YOYO"
+   },
+   {
+      "soal": "Benda : F-A-S-O",
+      "jawaban": "SOFA"
+   },
+   {
+      "soal": "Benda : I-L-T-A",
+      "jawaban": "TALI"
+   },
+   {
+      "soal": "Hewan : S-U-R-A",
+      "jawaban": "RUSA"
+   },
+   {
+      "soal": "Benda : P-A-U-L",
+      "jawaban": "PALU"
+   },
+   {
+      "soal": "Hewan : E-L-E-L",
+      "jawaban": "LELE"
+   },
+   {
+      "soal": "Benda : P-I-T-O",
+      "jawaban": "TOPI"
+   },
+   {
+      "soal": "Sayuran : A-B-U-L",
+      "jawaban": "LABU"
+   },
+   {
+      "soal": "Benda : A-Y-U-K",
+      "jawaban": "KAYU"
+   },
+   {
+      "soal": "Buah : L-I-C-E",
+      "jawaban": "LECI"
+   },
+   {
+      "soal": "Benda : L-A-J-A",
+      "jawaban": "JALA"
+   },
+   {
+      "soal": "Benda : S-A-U-K",
+      "jawaban": "KUAS"
+   },
+   {
+      "soal": "Benda : D-I-A-S",
+      "jawaban": "DASI"
+   },
+   {
+      "soal": "Hewan : L-A-U-T",
+      "jawaban": "ULAT"
+   },
+   {
+      "soal": "Benda : G-A-N-T",
+      "jawaban": "TANG"
+   },
+   {
+      "soal": "Hewan : A-P-U-S",
+      "jawaban": "PAUS"
+   },
+   {
+      "soal": "Hewan : U-U-Y-Y",
+      "jawaban": "YUYU"
+   },
+   {
+      "soal": "Sayuran : A-W-I-S",
+      "jawaban": "SAWI"
+   },
+   {
+      "soal": "Sayuran : E-T-G-O",
+      "jawaban": "TOGE"
+   },
+   {
+      "soal": "Buah : A-S-O-W",
+      "jawaban": "SAWO"
+   },
+   {
+      "soal": "Buah : R-I-C-E",
+      "jawaban": "CERI"
+   },
+   {
+      "soal": "Benda : I-K-A-L",
+      "jawaban": "KAIL"
+   },
+   {
+      "soal": "Sayuran : A-R-E-P",
+      "jawaban": "PARE"
+   },
+   {
+      "soal": "Benda : D-A-R-O",
+      "jawaban": "RODA"
+   },
+   {
+      "soal": "Benda : L-E-M-H",
+      "jawaban": "HELM"
+   },
+   {
+      "soal": "Buah : P-A-L-E",
+      "jawaban": "APEL"
+   },
+   {
+      "soal": "Benda : R-U-M-D",
+      "jawaban": "DRUM"
+   },
+   {
+      "soal": "Hewan : A-R-E-K",
+      "jawaban": "KERA"
+   },
+   {
+      "soal": "Kendaraan : K-A-N-T",
+      "jawaban": "TANK"
+   },
+   {
+      "soal": "Pekerjaan : U-R-U-G",
+      "jawaban": "GURU"
+   },
+   {
+      "soal": "Pekerjaan : K-O-I-K",
+      "jawaban": "KOKI"
+   },
+   {
+      "soal": "Benda : A-M-P-U-L",
+      "jawaban": "LAMPU"
+   },
+   {
+      "soal": "Buah : J-R-U-K-E",
+      "jawaban": "JERUK"
+   },
+   {
+      "soal": "Hewan : G-A-L-E-N",
+      "jawaban": "ELANG"
+   },
+   {
+      "soal": "Benda : B-E-R-E-M",
+      "jawaban": "EMBER"
+   },
+   {
+      "soal": "Benda : B-E-G-O-N",
+      "jawaban": "OBENG"
+   },
+   {
+      "soal": "Benda : A-A-L-I-P",
+      "jawaban": "PIALA"
+   },
+   {
+      "soal": "Benda : H-A-R-U-M",
+      "jawaban": "RUMAH"
+   },
+   {
+      "soal": "Hewan : G-A-I-N-S",
+      "jawaban": "SINGA"
+   },
+   {
+      "soal": "Hewan : K-U-S-I-T",
+      "jawaban": "TIKUS"
+   },
+   {
+      "soal": "Benda : J-A-W-N-A",
+      "jawaban": "WAJAN"
+   },
+   {
+      "soal": "Hewan : B-R-A-Z-E",
+      "jawaban": "ZEBRA"
+   },
+   {
+      "soal": "Benda : L-I-T-O-R",
+      "jawaban": "TROLI"
+   },
+   {
+      "soal": "Hewan : A-C-M-A-N",
+      "jawaban": "MACAN"
+   },
+   {
+      "soal": "Sayuran : M-I-N-U-T",
+      "jawaban": "TIMUN"
+   },
+   {
+      "soal": "Benda : B-A-N-O-L",
+      "jawaban": "BALON"
+   },
+   {
+      "soal": "Benda : P-A-N-I-C",
+      "jawaban": "PANCI"
+   },
+   {
+      "soal": "Benda : C-U-I-N-K",
+      "jawaban": "KUNCI"
+   },
+   {
+      "soal": "Hewan : A-P-A-N-D",
+      "jawaban": "PANDA"
+   },
+   {
+      "soal": "Benda : A-D-N-E-T",
+      "jawaban": "TENDA"
+   },
+   {
+      "soal": "Hewan : N-O-B-I-S",
+      "jawaban": "BISON"
+   },
+   {
+      "soal": "Buah : E-L-M-O-N",
+      "jawaban": "MELON"
+   },
+   {
+      "soal": "Hewan : A-T-R-I-P",
+      "jawaban": "TAPIR"
+   },
+   {
+      "soal": "Benda : S-I-R-S-I",
+      "jawaban": "SISIR"
+   },
+   {
+      "soal": "Benda : R-U-S-A-K",
+      "jawaban": "KASUR"
+   },
+   {
+      "soal": "Benda : P-O-K-E-R",
+      "jawaban": "KOPER"
+   },
+   {
+      "soal": "Benda : A-L-E-G-S",
+      "jawaban": "GELAS"
+   },
+   {
+      "soal": "Hewan : A-D-G-U-N",
+      "jawaban": "UDANG"
+   },
+   {
+      "soal": "Benda : S-P-I-N-O",
+      "jawaban": "SPION"
+   },
+   {
+      "soal": "Hewan : A-T-A-L-L",
+      "jawaban": "LALAT"
+   },
+   {
+      "soal": "Buah : J-A-B-M-U",
+      "jawaban": "JAMBU"
+   },
+   {
+      "soal": "Benda : A-P-O-M-P",
+      "jawaban": "POMPA"
+   },
+   {
+      "soal": "Benda : A-M-U-J-R",
+      "jawaban": "JARUM"
+   },
+   {
+      "soal": "Benda : S-K-E-E-T",
+      "jawaban": "KESET"
+   },
+   {
+      "soal": "Hewan : A-U-B-A-Y",
+      "jawaban": "BUAYA"
+   },
+   {
+      "soal": "Benda : I-T-A-S-K",
+      "jawaban": "SIKAT"
+   },
+   {
+      "soal": "Buah : M-O-T-A-T",
+      "jawaban": "TOMAT"
+   },
+   {
+      "soal": "Benda : K-E-R-T-O",
+      "jawaban": "ROKET"
+   },
+   {
+      "soal": "Benda :T-A-K-E-R",
+      "jawaban": "RAKET"
+   },
+   {
+      "soal": "Benda : M-E-T-R-O",
+      "jawaban": "REMOT"
+   },
+   {
+      "soal": "Hewan : B-E-L-A-H",
+      "jawaban": "LEBAH"
+   },
+   {
+      "soal": "Hewan : C-I-A-K-C",
+      "jawaban": "CICAK"
+   },
+   {
+      "soal": "Hewan : A-K-G-A-G",
+      "jawaban": "GAGAK"
+   },
+   {
+      "soal": "Buah : L-A-S-K-A",
+      "jawaban": "SALAK"
+   },
+   {
+      "soal": "Benda : B-A-S-K-A",
+      "jawaban": "ASBAK"
+   },
+   {
+      "soal": "Benda : L-O-B-T-O",
+      "jawaban": "BOTOL"
+   },
+   {
+      "soal": "Hewan : G-A-B-O-N",
+      "jawaban": "BANGO"
+   },
+   {
+      "soal": "Hewan : C-O-K-E-A",
+      "jawaban": "KECOA"
+   },
+   {
+      "soal": "Hewan : P-U-T-I-A",
+      "jawaban": "TUPAI"
+   },
+   {
+      "soal": "Benda : B-A-O-I-L",
+      "jawaban": "BIOLA"
+   },
+   {
+      "soal": "Hewan : A-K-A-L-O",
+      "jawaban": "KOALA"
+   },
+   {
+      "soal": "Sayuran : S-I-B-U-K",
+      "jawaban": "KUBIS"
+   },
+   {
+      "soal": "Sayuran : A-B-A-M-Y",
+      "jawaban": "BAYAM"
+   },
+   {
+      "soal": "Sayuran : M-U-R-A-J",
+      "jawaban": "JAMUR"
+   },
+   {
+      "soal": "Hewan : S-A-G-A-N",
+      "jawaban": "ANGSA"
+   },
+   {
+      "soal": "Benda : N-A-B-O-D",
+      "jawaban": "BANDO"
+   },
+   {
+      "soal": "Benda : S-T-A-K-E",
+      "jawaban": "KASET"
+   },
+   {
+      "soal": "Benda : G-A-P-A-R",
+      "jawaban": "PAGAR"
+   },
+   {
+      "soal": "Hewan : K-U-R-A-N",
+      "jawaban": "RAKUN"
+   },
+   {
+      "soal": "Benda : B-L-A-K-E",
+      "jawaban": "KABEL"
+   },
+   {
+      "soal": "Benda : B-R-O-T-O",
+      "jawaban": "ROBOT"
+   },
+   {
+      "soal": "Benda : G-A-E-L-S",
+      "jawaban": "GELAS"
+   },
+   {
+      "soal": "Benda : P-I-S-K-A",
+      "jawaban": "KIPAS"
+   },
+   {
+      "soal": "Benda : K-E-R-O-K",
+      "jawaban": "KOREK"
+   },
+   {
+      "soal": "Benda : A-L-O-N-G",
+      "jawaban": "GALON"
+   },
+   {
+      "soal": "Benda : A-C-I-N-D",
+      "jawaban": "CANDI"
+   },
+   {
+      "soal": "Hewan : E-N-Y-U-P",
+      "jawaban": "PENYU"
+   },
+   {
+      "soal": "Pekerjaan : R-U-R-I-K",
+      "jawaban": "KURIR"
+   },
+   {
+      "soal": "Pekerjaan : P-U-S-R-I",
+      "jawaban": "SUPIR"
+   },
+   {
+      "soal": "Pekerjaan : A-K-R-I-S",
+      "jawaban": "KASIR"
+   },
+   {
+      "soal": "Profesi : L-A-T-T-E",
+      "jawaban": "ATLET"
+   },
+   {
+      "soal": "Profesi : P-I-K-E-R",
+      "jawaban": "KIPER"
+   },
+   {
+      "soal": "Profesi : W-A-I-T-S",
+      "jawaban": "WASIT"
+   },
+   {
+      "soal": "Tempat : H-A-N-T-U",
+      "jawaban": "HUTAN"
+   },
+   {
+      "soal": "Tempat : D-R-A-U-P",
+      "jawaban": "DAPUR"
+   },
+   {
+      "soal": "Tempat : M-A-N-T-A",
+      "jawaban": "TAMAN"
+   },
+   {
+      "soal": "Tempat : P-A-R-A-S",
+      "jawaban": "PASAR"
+   },
+   {
+      "soal": "Benda : B-A-K-E-O-N",
+      "jawaban": "BONEKA"
+   },
+   {
+      "soal": "Benda : J-A-K-E-M-E",
+      "jawaban": "KEMEJA"
+   },
+   {
+      "soal": "Hewan : G-I-A-N-U-A",
+      "jawaban": "IGUANA"
+   },
+   {
+      "soal": "Benda : H-A-R-E-U-P",
+      "jawaban": "PERAHU"
+   },
+   {
+      "soal": "Benda : A-M-A-K-E-R",
+      "jawaban": "KAMERA"
+   },
+   {
+      "soal": "Benda : D-A-P-E-S-E",
+      "jawaban": "SEPEDA"
+   },
+   {
+      "soal": "Benda : R-E-T-A-K-E",
+      "jawaban": "KERETA"
+   },
+   {
+      "soal": "Hewan : G-U-I-T-A-R",
+      "jawaban": "GURITA"
+   },
+   {
+      "soal": "Buah : A-P-E-P-A-Y",
+      "jawaban": "PEPAYA"
+   },
+   {
+      "soal": "Benda : A-K-L-U-N-G",
+      "jawaban": "ANGKLUNG"
+   },
+   {
+      "soal": "Benda : N-A-T-A-N-E",
+      "jawaban": "ANTENA"
+   },
+   {
+      "soal": "Buah : G-R-A-N-G-U",
+      "jawaban": "ANGGUR"
+   },
+   {
+      "soal": "Benda : C-R-A-S-K-I",
+      "jawaban": "KARCIS"
+   },
+   {
+      "soal": "Benda : P-E-G-S-E-R",
+      "jawaban": "GESPER"
+   },
+   {
+      "soal": "Makanan : A-G-N-A-K-C",
+      "jawaban": "KACANG"
+   },
+   {
+      "soal": "Hewan : J-I-G-K-A-N",
+      "jawaban": "KIJANG"
+   },
+   {
+      "soal": "Benda : N-A-G-W-A-G",
+      "jawaban": "GAWANG"
+   },
+   {
+      "soal": "Hewan : K-O-D-O-M-O",
+      "jawaban": "KOMODO"
+   },
+   {
+      "soal": "Benda : G-L-U-I-N-G",
+      "jawaban": "GULING"
+   },
+   {
+      "soal": "Benda : A-N-G-Y-G-U",
+      "jawaban": "GAYUNG"
+   },
+   {
+      "soal": "Sayuran : G-E-R-N-O-T",
+      "jawaban": "TERONG"
+   },
+   {
+      "soal": "Benda : N-A-T-I-N-G",
+      "jawaban": "ANTING"
+   },
+   {
+      "soal": "Benda : K-R-O-O-M-P",
+      "jawaban": "KOMPOR"
+   },
+   {
+      "soal": "Benda : M-U-S-P-I-T",
+      "jawaban": "SUMPIT"
+   },
+   {
+      "soal": "Benda : D-E-M-O-P-T",
+      "jawaban": "DOMPET"
+   },
+   {
+      "soal": "Hewan : A-G-N-I-C-C",
+      "jawaban": "CACING"
+   },
+   {
+      "soal": "Hewan : C-U-P-A-N-G",
+      "jawaban": "CAPUNG"
+   },
+   {
+      "soal": "Benda : G-M-K-O-B-E",
+      "jawaban": "GEMBOK"
+   },
+   {
+      "soal": "Benda : G-A-N-B-U-K",
+      "jawaban": "BANGKU"
+   },
+   {
+      "soal": "Benda : C-C-I-I-N-N",
+      "jawaban": "CINCIN"
+   },
+   {
+      "soal": "Benda : D-O-S-K-E-N",
+      "jawaban": "SENDOK"
+   },
+   {
+      "soal": "Benda : G-R-O-LO-B",
+      "jawaban": "BORGOL"
+   },
+   {
+      "soal": "Hewan : C-A-L-K-I-N",
+      "jawaban": "KANCIL"
+   },
+   {
+      "soal": "Sayuran : L-O-W-E-R-T",
+      "jawaban": "WORTEL"
+   },
+   {
+      "soal": "Hewan : E-T-O-N-M-Y",
+      "jawaban": "MONYET"
+   },
+   {
+      "soal": "Benda : A-N-I-T-R-A",
+      "jawaban": "RANTAI"
+   },
+   {
+      "soal": "Sayuran : J-U-G-N-A-G",
+      "jawaban": "JAGUNG"
+   },
+   {
+      "soal": "Hewan : A-R-I-P-K-T",
+      "jawaban": "PARKIT"
+   },
+   {
+      "soal": "Hewan : G-U-S-M-A-N",
+      "jawaban": "MUSANG"
+   },
+   {
+      "soal": "Hewan : A-N-D-A-K-L",
+      "jawaban": "LANDAK"
+   },
+   {
+      "soal": "Sayuran : B-I-C-N-U-S",
+      "jawaban": "BUNCIS"
+   },
+   {
+      "soal": "Buah : M-E-D-I-A-L",
+      "jawaban": "DELIMA"
+   },
+   {
+      "soal": "Buah : M-A-R-C-I-E",
+      "jawaban": "CERMAI"
+   },
+   {
+      "soal": "Buah : G-A-N-G-M-A",
+      "jawaban": "MANGGA"
+   },
+   {
+      "soal": "Hewan : A-K-B-A-W-I",
+      "jawaban": "BIAWAK"
+   },
+   {
+      "soal": "Benda : C-A-K-E-P-I",
+      "jawaban": "KECAP"
+   },
+   {
+      "soal": "Benda : E-L-G-A-N-G",
+      "jawaban": "GELANG"
+   },
+   {
+      "soal": "Buah : A-N-N-A-K-G",
+      "jawaban": "NANGKA"
+   },
+   {
+      "soal": "Buah : S-K-A-S-R-I",
+      "jawaban": "SIRSAK"
+   },
+   {
+      "soal": "Benda : R-E-S-E-N-T",
+      "jawaban": "SENTER"
+   },
+   {
+      "soal": "Benda : P-A-N-G-E-D",
+      "jawaban": "PEDANG"
+   },
+   {
+      "soal": "Benda : G-A-T-A-N-G",
+      "jawaban": "TANGGA"
+   },
+   {
+      "soal": "Benda : H-E-A-R-U-P",
+      "jawaban": "PERAHU"
+   },
+   {
+      "soal": "Benda : A-K-A-K-P-M",
+      "jawaban": "KAMPAK"
+   },
+   {
+      "soal": "Profesi : I-S-P-O-I-L",
+      "jawaban": "POLISI"
+   },
+   {
+      "soal": "Profesi : A-W-L-P-O-N",
+      "jawaban": "POLWAN"
+   },
+   {
+      "soal": "Profesi : R-U-S-S-E-T",
+      "jawaban": "SUSTER"
+   },
+   {
+      "soal": "Tempat : I-L-K-I-N-K",
+      "jawaban": "KLINIK"
+   },
+   {
+      "soal": "Tempat : T-O-P-E-K-A",
+      "jawaban": "APOTEK"
+   },
+   {
+      "soal": "Tempat : K-A-R-T-O-N",
+      "jawaban": "KANTOR"
+   },
+   {
+      "soal": "Tempat : G-U-N-W-A-R",
+      "jawaban": "WARUNG"
+   },
+   {
+      "soal": "Tempat : G-U-N-G-U-N",
+      "jawaban": "GUNUNG"
+   },
+   {
+      "soal": "Tempat : B-A-R-K-I-P",
+      "jawaban": "BAPRIK"
+   },
+   {
+      "soal": "Hewan : I-C-E-L-I-N-K",
+      "jawaban": "KELINCI"
+   },
+   {
+      "soal": "Benda : K-I-R-A-S-E-T",
+      "jawaban": "SETRIKA"
+   },
+   {
+      "soal": "Sayuran : G-A-N-T-K-E-N",
+      "jawaban": "KENTANG"
+   },
+   {
+      "soal": "Benda : G-I-N-G-U-T-N",
+      "jawaban": "GUNTING"
+   },
+   {
+      "soal": "Benda : G-A-N-G-N-E-D",
+      "jawaban": "GENDANG"
+   },
+   {
+      "soal": "Hewan : B-U-N-G-K-A-M",
+      "jawaban": "KUMBANG"
+   },
+   {
+      "soal": "Benda : CANGKING",
+      "jawaban": "KANCING"
+   },
+   {
+      "soal": "Buah : G-A-S-M-I-N-G",
+      "jawaban": "MANGGIS"
+   },
+   {
+      "soal": "Benda : R-A-C-K-I-N-G",
+      "jawaban": "CANGKIR"
+   },
+   {
+      "soal": "Benda : G-L-E-N-N-C-O",
+      "jawaban": "LONCENG"
+   },
+   {
+      "soal": "Benda : A-S-A-W-E-P-T",
+      "jawaban": "PESAWAT"
+   },
+   {
+      "soal": "Benda : B-R-O-K-A-G-E",
+      "jawaban": "GEROBAK"
+   },
+   {
+      "soal": "Benda : L-U-C-K-N-A-G",
+      "jawaban": "CANGKUL"
+   },
+   {
+      "soal": "Hewan : D-E-I-A-L-E-K",
+      "jawaban": "KELEDAI"
+   },
+   {
+      "soal": "Benda : A-L-P-O-M-I-N",
+      "jawaban": "LAMPION"
+   },
+   {
+      "soal": "Sayuran : K-A-R-A-P-I-P",
+      "jawaban": "PAPRIKA"
+   },
+   {
+      "soal": "Sayuran : K-O-L-O-R-I-B",
+      "jawaban": "BROKOLI"
+   },
+   {
+      "soal": "Hewan : A-I-A-R-H-U-M",
+      "jawaban": "HARIMAU"
+   },
+   {
+      "soal": "Sayuran : J-O-I-N-M-E-L",
+      "jawaban": "MELINJO"
+   },
+   {
+      "soal": "Buah : M-A-R-I-S-K-A",
+      "jawaban": "MARKISA"
+   },
+   {
+      "soal": "Benda : J-A-G-K-N-A-R",
+      "jawaban": "JANGKAR"
+   },
+   {
+      "soal": "Buah : E-K-E-K-M-S-E",
+      "jawaban": "KESEMEK"
+   },
+   {
+      "soal": "Buah : R-I-S-A-Y-A-K",
+      "jawaban": "SRIKAYA"
+   },
+   {
+      "soal": "Benda : N-O-M-I-T-O-R",
+      "jawaban": "MONITOR"
+   },
+   {
+      "soal": "Benda : G-A-N-K-M-U-K",
+      "jawaban": "MANGKUK"
+   },
+   {
+      "soal": "Benda : T-A-N-A-G-E-R",
+      "jawaban": "GERANAT"
+   },
+   {
+      "soal": "Benda : A-J-I-G-G-E-R",
+      "jawaban": "GERGAJI"
+   },
+   {
+      "soal": "Profesi : L-E-A-N-A-N-Y",
+      "jawaban": "NELAYAN"
+   },
+   {
+      "soal": "Profesi : L-U-K-E-P-I-S",
+      "jawaban": "PELUKIS"
+   },
+   {
+      "soal": "Profesi : S-I-M-I-A-N-S",
+      "jawaban": "MASINIS"
+   },
+   {
+      "soal": "Profesi : I-N-K-I-E-S-T",
+      "jawaban": "TEKNISI"
+   },
+   {
+      "soal": "Profesi : E-T-A-T-R-A-N",
+      "jawaban": "TENTARA"
+   },
+   {
+      "soal": "Profesi : P-E-T-A-W-A-R",
+      "jawaban": "PERAWAT"
+   },
+   {
+      "soal": "Pekerjaan : A-L-A-N-Y-EP",
+      "jawaban": "PELAYAN"
+   },
+   {
+      "soal": "Pekerjaan : A-D-A-H-K-O-N",
+      "jawaban": "NAHKODA"
+   },
+   {
+      "soal": "Profesi : J-E-N-I-P-U-T",
+      "jawaban": "PETINJU"
+   },
+   {
+      "soal": "Tempat : A-D-I-T-N-O-S",
+      "jawaban": "STADION"
+   },
+   {
+      "soal": "Hewan : A-K-A-K-A-T-K-U",
+      "jawaban": "KAKATUA"
+   },
+   {
+      "soal": "Buah : O-R-B-I-T-E-R-S",
+      "jawaban": "STROBERI"
+   },
+   {
+      "soal": "Benda : A-C-T-A-K-A-M-A",
+      "jawaban": "KACAMATA"
+   },
+   {
+      "soal": "Benda : L-E-V-I-T-I-E-S",
+      "jawaban": "TELEVISI"
+   },
+   {
+      "soal": "Sayuran : G-U-N-K-K-N-A-G",
+      "jawaban": "KANGKUNG"
+   },
+   {
+      "soal": "Hewan : L-A-B-E-L-N-A-G",
+      "jawaban": "BELALANG"
+   },
+   {
+      "soal": "Hewan : A-J-A-W-L-I-A-R",
+      "jawaban": "RAJAWALI"
+   },
+   {
+      "soal": "Hewan : G-I-T-I-N-P-E-K",
+      "jawaban": "KEPITING"
+   },
+   {
+      "soal": "Benda : G-R-U-S-L-I-N-E",
+      "jawaban": "SERULING"
+   },
+   {
+      "soal": "Benda : C-O-N-G-M-E-E-K",
+      "jawaban": "KEMOCENG"
+   },
+   {
+      "soal": "Benda : M-E-T-P-E-R-O-T",
+      "jawaban": "TEROMPET"
+   },
+   {
+      "soal": "Benda : G-U-N-K-L-A-N-G",
+      "jawaban": "ANGKLUNG"
+   },
+   {
+      "soal": "Profesi : A-N-N-Y-Y-I-P-E",
+      "jawaban": "PENYANYI"
+   },
+   {
+      "soal": "Pekerjaan : D-A-N-G-P-A-G-E",
+      "jawaban": "PEDAGANG"
+   },
+   {
+      "soal": "Profesi : D-R-U-K-I-T-E-R",
+      "jawaban": "DIREKTUR"
+   },
+   {
+      "soal": "Profesi : D-E-N-E-P-R-I-S",
+      "jawaban": "PRESIDEN"
+   },
+   {
+      "soal": "Profesi : S-I-N-N-Y-U-R-I",
+      "jawaban": "INSINYUR"
+   },
+   {
+      "soal": "Tempat : A-R-E-L-M-I-N-T",
+      "jawaban": "TERMINAL"
+   },
+   {
+      "soal": "Tempat : A-R-N-I-P-A-R-K",
+      "jawaban": "PARKIRAN"
+   },
+   {
+      "soal": "Tempat : A-N-T-R-O-R-S-E",
+      "jawaban": "RESTORAN"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "K-E-N-T",
+      "jawaban": "TENK"
+   },
+   {
+      "tipe": "Benda",
+      "soal": "CANGKING",
+      "jawaban": "KANCING"
+   }
+]

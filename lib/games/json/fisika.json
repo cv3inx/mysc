@@ -1,0 +1,282 @@
+[
+   {
+      "soal": "Besaran SI untuk gaya adalah...",
+      "jawaban": "newton"
+   },
+   {
+      "soal": "Satuan energi dalam SI adalah...",
+      "jawaban": "joule"
+   },
+   {
+      "soal": "Satuan daya dalam SI adalah...",
+      "jawaban": "watt"
+   },
+   {
+      "soal": "Satuan tekanan dalam SI adalah...",
+      "jawaban": "pascal"
+   },
+   {
+      "soal": "Satuan kuat arus listrik adalah...",
+      "jawaban": "ampere"
+   },
+   {
+      "soal": "Satuan tegangan listrik adalah...",
+      "jawaban": "volt"
+   },
+   {
+      "soal": "Satuan hambatan listrik adalah...",
+      "jawaban": "ohm"
+   },
+   {
+      "soal": "Satuan frekuensi adalah...",
+      "jawaban": "hertz"
+   },
+   {
+      "soal": "Satuan muatan listrik adalah...",
+      "jawaban": "coulomb"
+   },
+   {
+      "soal": "Satuan kapasitansi adalah...",
+      "jawaban": "farad"
+   },
+   {
+      "soal": "Satuan medan magnet adalah...",
+      "jawaban": "tesla"
+   },
+   {
+      "soal": "Rumus kelajuan adalah jarak dibagi...",
+      "jawaban": "waktu"
+   },
+   {
+      "soal": "Gerak dengan kecepatan yang selalu berubah secara beraturan disebut gerak...",
+      "jawaban": "dipercepat"
+   },
+   {
+      "soal": "Hukum I Newton menyatakan benda mempertahankan keadaan diam atau gerak lurus beraturan jika resultan gayanya...",
+      "jawaban": "nol"
+   },
+   {
+      "soal": "Rumus Hukum II Newton adalah F = ...",
+      "jawaban": "massa kali percepatan"
+   },
+   {
+      "soal": "Hukum III Newton menyatakan setiap aksi memiliki...",
+      "jawaban": "reaksi"
+   },
+   {
+      "soal": "Rumus energi kinetik adalah...",
+      "jawaban": "setengah massa kali kuadrat kecepatan"
+   },
+   {
+      "soal": "Rumus energi potensial gravitasi di dekat permukaan bumi adalah...",
+      "jawaban": "massa kali gravitasi kali ketinggian"
+   },
+   {
+      "soal": "Rumus momentum adalah massa kali...",
+      "jawaban": "kecepatan"
+   },
+   {
+      "soal": "Impuls didefinisikan sebagai gaya dikali...",
+      "jawaban": "waktu"
+   },
+   {
+      "soal": "Percepatan gravitasi di dekat permukaan bumi kira-kira...",
+      "jawaban": "9,8 meter per sekon kuadrat"
+   },
+   {
+      "soal": "Massa jenis didefinisikan sebagai massa dibagi...",
+      "jawaban": "volume"
+   },
+   {
+      "soal": "Tekanan didefinisikan sebagai gaya dibagi...",
+      "jawaban": "luas"
+   },
+   {
+      "soal": "Tekanan hidrostatis dirumuskan rho g h, dengan h adalah...",
+      "jawaban": "kedalaman"
+   },
+   {
+      "soal": "Gaya apung pada benda sama dengan berat...",
+      "jawaban": "fluida yang dipindahkan"
+   },
+   {
+      "soal": "Hukum Ohm menyatakan V sama dengan I kali...",
+      "jawaban": "hambatan"
+   },
+   {
+      "soal": "Pada rangkaian seri, hambatan total sama dengan jumlah seluruh...",
+      "jawaban": "hambatan"
+   },
+   {
+      "soal": "Hambatan pengganti rangkaian paralel selalu lebih kecil daripada hambatan...",
+      "jawaban": "terkecil"
+   },
+   {
+      "soal": "Daya listrik dirumuskan P = V kali...",
+      "jawaban": "arus"
+   },
+   {
+      "soal": "Satuan energi listrik yang sering dipakai PLN adalah...",
+      "jawaban": "kwh"
+   },
+   {
+      "soal": "Pada pemantulan, besar sudut datang sama dengan sudut...",
+      "jawaban": "pantul"
+   },
+   {
+      "soal": "Cermin cekung dapat bersifat mengumpulkan atau...",
+      "jawaban": "memfokuskan cahaya"
+   },
+   {
+      "soal": "Lensa cembung bersifat...",
+      "jawaban": "konvergen"
+   },
+   {
+      "soal": "Lensa cekung bersifat...",
+      "jawaban": "divergen"
+   },
+   {
+      "soal": "Indeks bias suatu medium adalah perbandingan kelajuan cahaya di vakum dengan kelajuan cahaya di...",
+      "jawaban": "medium"
+   },
+   {
+      "soal": "Frekuensi adalah kebalikan dari...",
+      "jawaban": "periode"
+   },
+   {
+      "soal": "Kelajuan gelombang sama dengan panjang gelombang kali...",
+      "jawaban": "frekuensi"
+   },
+   {
+      "soal": "Gelombang bunyi memerlukan...",
+      "jawaban": "medium"
+   },
+   {
+      "soal": "Gelombang yang dapat merambat di ruang hampa adalah gelombang...",
+      "jawaban": "cahaya"
+   },
+   {
+      "soal": "Perubahan frekuensi akibat gerak relatif sumber dan pengamat disebut efek...",
+      "jawaban": "doppler"
+   },
+   {
+      "soal": "Perpindahan kalor melalui sentuhan langsung disebut...",
+      "jawaban": "konduksi"
+   },
+   {
+      "soal": "Perpindahan kalor melalui aliran fluida disebut...",
+      "jawaban": "konveksi"
+   },
+   {
+      "soal": "Perpindahan kalor tanpa medium disebut...",
+      "jawaban": "radiasi"
+   },
+   {
+      "soal": "Suhu dalam Kelvin sama dengan suhu Celcius ditambah...",
+      "jawaban": "273"
+   },
+   {
+      "soal": "Kalor yang dibutuhkan untuk menaikkan suhu dirumuskan Q = m c ...",
+      "jawaban": "delta suhu"
+   },
+   {
+      "soal": "Perubahan wujud dari padat menjadi cair disebut...",
+      "jawaban": "mencair"
+   },
+   {
+      "soal": "Perubahan wujud dari cair menjadi gas disebut...",
+      "jawaban": "menguap"
+   },
+   {
+      "soal": "Perubahan wujud dari gas menjadi cair disebut...",
+      "jawaban": "mengembun"
+   },
+   {
+      "soal": "Perubahan wujud dari padat langsung menjadi gas disebut...",
+      "jawaban": "menyublim"
+   },
+   {
+      "soal": "Pembelahan inti atom menjadi inti yang lebih kecil disebut fisi...",
+      "jawaban": "inti"
+   },
+   {
+      "soal": "Penggabungan dua inti ringan menjadi inti yang lebih berat disebut fusi...",
+      "jawaban": "inti"
+   },
+   {
+      "soal": "Transformator bekerja berdasarkan induksi elektromagnetik dan memerlukan arus...",
+      "jawaban": "bolak-balik"
+   },
+   {
+      "soal": "Alat yang mengubah energi gerak menjadi energi listrik adalah...",
+      "jawaban": "generator"
+   },
+   {
+      "soal": "Alat yang mengubah energi listrik menjadi energi gerak adalah...",
+      "jawaban": "motor listrik"
+   },
+   {
+      "soal": "Gaya sentripetal dirumuskan massa kali kuadrat kelajuan dibagi...",
+      "jawaban": "jari-jari"
+   },
+   {
+      "soal": "Hukum Hooke menyatakan gaya pegas sebanding dengan...",
+      "jawaban": "simpangan"
+   },
+   {
+      "soal": "Usaha dirumuskan gaya kali...",
+      "jawaban": "perpindahan"
+   },
+   {
+      "soal": "Efisiensi adalah perbandingan energi berguna dengan energi...",
+      "jawaban": "masukan"
+   },
+   {
+      "soal": "Tinggi rendah nada bunyi ditentukan oleh...",
+      "jawaban": "frekuensi"
+   },
+   {
+      "soal": "Kuat lemah bunyi ditentukan oleh...",
+      "jawaban": "amplitudo"
+   },
+   {
+      "soal": "Gerak jatuh bebas adalah gerak yang hanya dipengaruhi...",
+      "jawaban": "gravitasi"
+   },
+   {
+      "soal": "Kecenderungan benda mempertahankan keadaan geraknya disebut...",
+      "jawaban": "inersia"
+   },
+   {
+      "soal": "Momentum kekal berlaku untuk sistem yang resultan gaya luarnya...",
+      "jawaban": "nol"
+   },
+   {
+      "soal": "Hukum kekekalan energi menyatakan energi tidak dapat diciptakan atau dimusnahkan, hanya dapat...",
+      "jawaban": "berubah bentuk"
+   },
+   {
+      "soal": "Titik tumpu pada tuas disebut...",
+      "jawaban": "fulcrum"
+   },
+   {
+      "soal": "Bayangan pada cermin datar bersifat maya, tegak, dan sama...",
+      "jawaban": "besar"
+   },
+   {
+      "soal": "Pemantulan internal total terjadi saat cahaya merambat dari medium rapat ke medium kurang rapat dengan sudut datang melebihi sudut...",
+      "jawaban": "kritis"
+   },
+   {
+      "soal": "Kaca pembesar menggunakan lensa...",
+      "jawaban": "cembung"
+   },
+   {
+      "soal": "Kamera lubang jarum memanfaatkan perambatan cahaya secara...",
+      "jawaban": "lurus"
+   },
+   {
+      "soal": "Daerah di sekitar muatan listrik yang masih merasakan gaya listrik disebut medan...",
+      "jawaban": "listrik"
+   }
+]

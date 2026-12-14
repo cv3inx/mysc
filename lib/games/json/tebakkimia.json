@@ -1,0 +1,466 @@
+[
+   {
+      "soal": "Ac",
+      "jawaban": "Aktinium"
+   },
+   {
+      "soal": "Al",
+      "jawaban": "Aluminium"
+   },
+   {
+      "soal": "Sb",
+      "jawaban": "Antimon"
+   },
+   {
+      "soal": "Ag",
+      "jawaban": "Perak"
+   },
+   {
+      "soal": "Ar",
+      "jawaban": "Argon"
+   },
+   {
+      "soal": "As",
+      "jawaban": "Arsenik"
+   },
+   {
+      "soal": "At",
+      "jawaban": "Astatin"
+   },
+   {
+      "soal": "Au",
+      "jawaban": "Emas"
+   },
+   {
+      "soal": "Ba",
+      "jawaban": "Barium"
+   },
+   {
+      "soal": "S",
+      "jawaban": "Belerang"
+   },
+   {
+      "soal": "Bk",
+      "jawaban": "Berkelium"
+   },
+   {
+      "soal": "Be",
+      "jawaban": "Berilium"
+   },
+   {
+      "soal": "Fe",
+      "jawaban": "Besi"
+   },
+   {
+      "soal": "Bi",
+      "jawaban": "Bismut"
+   },
+   {
+      "soal": "Bh",
+      "jawaban": "Bohrium"
+   },
+   {
+      "soal": "B",
+      "jawaban": "Boron"
+   },
+   {
+      "soal": "Br",
+      "jawaban": "Brom"
+   },
+   {
+      "soal": "Cu",
+      "jawaban": "Tembaga"
+   },
+   {
+      "soal": "Ds",
+      "jawaban": "Darmstadtium"
+   },
+   {
+      "soal": "Db",
+      "jawaban": "Dubnium"
+   },
+   {
+      "soal": "Dy",
+      "jawaban": "Disprosium"
+   },
+   {
+      "soal": "Es",
+      "jawaban": "Einsteinium"
+   },
+   {
+      "soal": "Er",
+      "jawaban": "Erbium"
+   },
+   {
+      "soal": "Eu",
+      "jawaban": "Europium"
+   },
+   {
+      "soal": "Fm",
+      "jawaban": "Fermium"
+   },
+   {
+      "soal": "Fl",
+      "jawaban": "Flerovium"
+   },
+   {
+      "soal": "F",
+      "jawaban": "Fluor"
+   },
+   {
+      "soal": "P",
+      "jawaban": "Fosfor"
+   },
+   {
+      "soal": "Fr",
+      "jawaban": "Fransium"
+   },
+   {
+      "soal": "Gd",
+      "jawaban": "Gadolinium"
+   },
+   {
+      "soal": "Ga",
+      "jawaban": "Galium"
+   },
+   {
+      "soal": "Ge",
+      "jawaban": "Germanium"
+   },
+   {
+      "soal": "Hf",
+      "jawaban": "Hafnium"
+   },
+   {
+      "soal": "Hs",
+      "jawaban": "Hassium"
+   },
+   {
+      "soal": "He",
+      "jawaban": "Helium"
+   },
+   {
+      "soal": "H",
+      "jawaban": "Hidrogen"
+   },
+   {
+      "soal": "Ho",
+      "jawaban": "Holmium"
+   },
+   {
+      "soal": "Hg",
+      "jawaban": "Raksa"
+   },
+   {
+      "soal": "In",
+      "jawaban": "Indium"
+   },
+   {
+      "soal": "I",
+      "jawaban": "Yodium"
+   },
+   {
+      "soal": "Ir",
+      "jawaban": "Iridium"
+   },
+   {
+      "soal": "Yb",
+      "jawaban": "Iterbium"
+   },
+   {
+      "soal": "Y",
+      "jawaban": "Itrium"
+   },
+   {
+      "soal": "Cd",
+      "jawaban": "Kadmium"
+   },
+   {
+      "soal": "K",
+      "jawaban": "Kalium"
+   },
+   {
+      "soal": "Ca",
+      "jawaban": "Kalsium"
+   },
+   {
+      "soal": "Cf",
+      "jawaban": "Kalifornium"
+   },
+   {
+      "soal": "C",
+      "jawaban": "Karbon"
+   },
+   {
+      "soal": "Cl",
+      "jawaban": "Klor"
+   },
+   {
+      "soal": "Cr",
+      "jawaban": "Krom"
+   },
+   {
+      "soal": "Co",
+      "jawaban": "Kobalt"
+   },
+   {
+      "soal": "Cn",
+      "jawaban": "Kopernisium"
+   },
+   {
+      "soal": "Cm",
+      "jawaban": "Kurium"
+   },
+   {
+      "soal": "Kr",
+      "jawaban": "Kripton"
+   },
+   {
+      "soal": "La",
+      "jawaban": "Lantanum"
+   },
+   {
+      "soal": "Lr",
+      "jawaban": "Lawrensium"
+   },
+   {
+      "soal": "Li",
+      "jawaban": "Litium"
+   },
+   {
+      "soal": "Lv",
+      "jawaban": "Livermorium"
+   },
+   {
+      "soal": "Lu",
+      "jawaban": "Lutetium"
+   },
+   {
+      "soal": "Mg",
+      "jawaban": "Magnesium"
+   },
+   {
+      "soal": "Mn",
+      "jawaban": "Mangan"
+   },
+   {
+      "soal": "Mt",
+      "jawaban": "Meitnerium"
+   },
+   {
+      "soal": "Md",
+      "jawaban": "Mendelevium"
+   },
+   {
+      "soal": "Mo",
+      "jawaban": "Molibden"
+   },
+   {
+      "soal": "Na",
+      "jawaban": "Natrium"
+   },
+   {
+      "soal": "Nd",
+      "jawaban": "Neodimium"
+   },
+   {
+      "soal": "Ne",
+      "jawaban": "Neon"
+   },
+   {
+      "soal": "Np",
+      "jawaban": "Neptunium"
+   },
+   {
+      "soal": "Ni",
+      "jawaban": "Nikel"
+   },
+   {
+      "soal": "Nb",
+      "jawaban": "Niobium"
+   },
+   {
+      "soal": "N",
+      "jawaban": "Nitrogen"
+   },
+   {
+      "soal": "No",
+      "jawaban": "Nobelium"
+   },
+   {
+      "soal": "Os",
+      "jawaban": "Osmium"
+   },
+   {
+      "soal": "O",
+      "jawaban": "Oksigen"
+   },
+   {
+      "soal": "Pd",
+      "jawaban": "Paladium"
+   },
+   {
+      "soal": "Pb",
+      "jawaban": "Timbal"
+   },
+   {
+      "soal": "Pt",
+      "jawaban": "Platina"
+   },
+   {
+      "soal": "Pu",
+      "jawaban": "Plutonium"
+   },
+   {
+      "soal": "Po",
+      "jawaban": "Polonium"
+   },
+   {
+      "soal": "Pr",
+      "jawaban": "Praseodimium"
+   },
+   {
+      "soal": "Pm",
+      "jawaban": "Prometium"
+   },
+   {
+      "soal": "Pa",
+      "jawaban": "Protaktinium"
+   },
+   {
+      "soal": "Ra",
+      "jawaban": "Radium"
+   },
+   {
+      "soal": "Rn",
+      "jawaban": "Radon"
+   },
+   {
+      "soal": "Re",
+      "jawaban": "Renium"
+   },
+   {
+      "soal": "Rh",
+      "jawaban": "Rodium"
+   },
+   {
+      "soal": "Rg",
+      "jawaban": "Roentgenium"
+   },
+   {
+      "soal": "Rb",
+      "jawaban": "Rubidium"
+   },
+   {
+      "soal": "Ru",
+      "jawaban": "Rutenium"
+   },
+   {
+      "soal": "Rf",
+      "jawaban": "Rutherfordium"
+   },
+   {
+      "soal": "Sm",
+      "jawaban": "Samarium"
+   },
+   {
+      "soal": "Sc",
+      "jawaban": "Skandium"
+   },
+   {
+      "soal": "Sg",
+      "jawaban": "Seaborgium"
+   },
+   {
+      "soal": "Se",
+      "jawaban": "Selenium"
+   },
+   {
+      "soal": "Ce",
+      "jawaban": "Serium"
+   },
+   {
+      "soal": "Cs",
+      "jawaban": "Sesium"
+   },
+   {
+      "soal": "Si",
+      "jawaban": "Silikon"
+   },
+   {
+      "soal": "Zn",
+      "jawaban": "Seng"
+   },
+   {
+      "soal": "Sn",
+      "jawaban": "Timah"
+   },
+   {
+      "soal": "Sr",
+      "jawaban": "Strontium"
+   },
+   {
+      "soal": "Tl",
+      "jawaban": "Talium"
+   },
+   {
+      "soal": "Ta",
+      "jawaban": "Tantalum"
+   },
+   {
+      "soal": "Tc",
+      "jawaban": "Teknetium"
+   },
+   {
+      "soal": "Te",
+      "jawaban": "Telurium"
+   },
+   {
+      "soal": "Tb",
+      "jawaban": "Terbium"
+   },
+   {
+      "soal": "Ti",
+      "jawaban": "Titanium"
+   },
+   {
+      "soal": "Th",
+      "jawaban": "Torium"
+   },
+   {
+      "soal": "Tm",
+      "jawaban": "Tulium"
+   },
+   {
+      "soal": "W",
+      "jawaban": "Wolfram"
+   },
+   {
+      "soal": "Og",
+      "jawaban": "Oganeson"
+   },
+   {
+      "soal": "Mc",
+      "jawaban": "Moscovium"
+   },
+   {
+      "soal": "Nh",
+      "jawaban": "Nihonium"
+   },
+   {
+      "soal": "U",
+      "jawaban": "Uranium"
+   },
+   {
+      "soal": "V",
+      "jawaban": "Vanadium"
+   },
+   {
+      "soal": "Xe",
+      "jawaban": "Xenon"
+   },
+   {
+      "soal": "Zr",
+      "jawaban": "Zirkonium"
+   }
+]

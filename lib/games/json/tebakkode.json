@@ -1,0 +1,1222 @@
+[
+   {
+      "deskripsi": "Kode ini membandingkan dua variabel integer a dan b, hasilnya adalah true karena 10 lebih kecil atau sama dengan 20.",
+      "soal": "Apa output dari kode berikut? ```go package main import \"fmt\" func main() { var a int = 10 var b int = 20 fmt.Println(a <= b) } ```",
+      "jawaban": "true"
+   },
+   {
+      "deskripsi": "Tipe data 'real' digunakan untuk menyimpan angka desimal (pecahan).",
+      "soal": "Tipe data untuk menyimpan nilai pecahan di Pascal?",
+      "jawaban": "real"
+   },
+   {
+      "deskripsi": "Di Python, metode 'endswith' memeriksa apakah string diakhiri dengan substring tertentu, sehingga 'Hello'.endswith('o') adalah True.",
+      "soal": "Apa output dari kode berikut? ```python print('Hello'.endswith('o')) ```",
+      "jawaban": "True"
+   },
+   {
+      "deskripsi": "Dalam JavaScript, properti 'length' dari array mengembalikan jumlah elemen dalam array, sehingga [1, 2, 3].length adalah 3.",
+      "soal": "Apa output dari kode berikut? ```js console.log([1, 2, 3].length); ```",
+      "jawaban": "3"
+   },
+   {
+      "deskripsi": "Operator == digunakan untuk membandingkan dua nilai.",
+      "soal": "Apa hasil dari: System.out.println(5 == 5);",
+      "jawaban": "true"
+   },
+   {
+      "deskripsi": "Dalam C, pembagian dua integer menghasilkan integer, sehingga 10 / 3 adalah 3.",
+      "soal": "Apa output dari kode berikut? ```c #include <stdio.h> int main() { int a = 10; int b = 3; printf(\"%d\", a / b); return 0; } ```",
+      "jawaban": "3"
+   },
+   {
+      "deskripsi": "writeln mencetak output dan langsung pindah ke baris baru, sementara write tidak.",
+      "soal": "Apa perbedaan writeln dan write?",
+      "jawaban": "writeln mencetak baris baru setelah output"
+   },
+   {
+      "deskripsi": "Swift mendukung perulangan dengan keyword for, while, dan repeat.",
+      "soal": "Apa keyword untuk perulangan di Swift?",
+      "jawaban": "for"
+   },
+   {
+      "deskripsi": "Tipe boolean dalam Pascal menyimpan nilai logika: true atau false.",
+      "soal": "Tipe data boolean memiliki nilai?",
+      "jawaban": "true dan false"
+   },
+   {
+      "deskripsi": "Di Python, operator '+' menggabungkan string, sehingga 'Hello' + ' ' + 'World' adalah 'Hello World'.",
+      "soal": "Apa output dari kode berikut? ```python print('Hello' + ' ' + 'World') ```",
+      "jawaban": "Hello World"
+   },
+   {
+      "deskripsi": "Dalam JavaScript, metode 'includes' memeriksa apakah array berisi elemen tertentu, sehingga [1, 2, 3].includes(2) adalah true.",
+      "soal": "Apa output dari kode berikut? ```js console.log([1, 2, 3].includes(2)); ```",
+      "jawaban": "true"
+   },
+   {
+      "deskripsi": "Dalam JavaScript, metode 'reverse' membalik urutan elemen dalam array, sehingga [1, 2, 3].reverse() adalah [3, 2, 1].",
+      "soal": "Apa output dari kode berikut? ```js console.log([1, 2, 3].reverse()); ```",
+      "jawaban": "[3, 2, 1]"
+   },
+   {
+      "deskripsi": "Statement import digunakan untuk mengakses class dari package tertentu.",
+      "soal": "Apa yang dilakukan perintah: import java.util.Scanner;",
+      "jawaban": "Mengimpor class Scanner"
+   },
+   {
+      "deskripsi": "Di Python, metode 'upper' mengubah semua huruf dalam string menjadi huruf besar, sehingga 'Hello'.upper() adalah 'HELLO'.",
+      "soal": "Apa output dari kode berikut? ```python print('Hello'.upper()) ```",
+      "jawaban": "HELLO"
+   },
+   {
+      "deskripsi": "Operasi perkalian memiliki prioritas lebih tinggi, jadi 3*4 = 12, lalu 2 + 12 = 14.",
+      "soal": "Apa output dari: System.out.println(2 + 3 * 4);",
+      "jawaban": "14"
+   },
+   {
+      "deskripsi": "'guard' digunakan untuk validasi dan keluar lebih awal jika kondisi tidak terpenuhi.",
+      "soal": "Apa fungsi dari guard dalam Swift?",
+      "jawaban": "Validasi awal kondisi"
+   },
+   {
+      "deskripsi": "'static' menjadikan variabel atau method dimiliki oleh class, bukan instance (objek).",
+      "soal": "Apa fungsi dari keyword 'static'?",
+      "jawaban": "Menjadikan anggota milik class, bukan objek"
+   },
+   {
+      "deskripsi": "Keyword 'class' digunakan untuk mendefinisikan kelas di Java.",
+      "soal": "Keyword untuk mendeklarasikan class baru?",
+      "jawaban": "class"
+   },
+   {
+      "deskripsi": "Dalam JavaScript, '5' - 3 akan mengkonversi string '5' menjadi angka 5, sehingga hasilnya adalah 2.",
+      "soal": "Apa output dari kode berikut? ```js console.log('5' - 3); ```",
+      "jawaban": "2"
+   },
+   {
+      "deskripsi": "Swift mendukung interpolasi string dengan \\().",
+      "soal": "Apa hasil dari: print(\"Hello \\(2 + 2)\")",
+      "jawaban": "Hello 4"
+   },
+   {
+      "deskripsi": "Dalam JavaScript, array kosong '[]' dikonversi ke string kosong '', yang kemudian dikonversi ke angka 0. Karena 'false' juga bernilai 0, perbandingan menjadi true.",
+      "soal": "Apa output dari kode berikut? ```js console.log([] == false); ```",
+      "jawaban": "true"
+   },
+   {
+      "deskripsi": "Method overloading memungkinkan dua method dengan nama sama tapi parameter berbeda.",
+      "soal": "Apa yang benar tentang overloading method di Java?",
+      "jawaban": "Boleh nama sama tapi beda parameter"
+   },
+   {
+      "deskripsi": "Tipe 'String?' berarti optional string, bisa bernilai nil.",
+      "soal": "Apa arti dari: let name: String? = nil",
+      "jawaban": "name bertipe optional string dan nil"
+   },
+   {
+      "deskripsi": "Dalam JavaScript, metode 'shift' menghapus elemen pertama dari array dan mengembalikannya, sehingga [1, 2, 3].shift() adalah 1.",
+      "soal": "Apa output dari kode berikut? ```js console.log([1, 2, 3].shift()); ```",
+      "jawaban": "1"
+   },
+   {
+      "pilihan": [
+         "string",
+         "number",
+         "boolean",
+         "undefined"
+      ],
+      "deskripsi": "Variabel 'a' adalah string, sehingga 'typeof a' akan menghasilkan 'string'.",
+      "soal": "Apa output dari kode berikut? ```js const a = 'a'; return typeof a; ```",
+      "jawaban": "string"
+   },
+   {
+      "pilihan": [
+         "array",
+         "object",
+         "undefined",
+         "null"
+      ],
+      "deskripsi": "Di JavaScript, array adalah objek, sehingga 'typeof []' akan mengembalikan 'object'.",
+      "soal": "Apa output dari kode berikut? ```js console.log(typeof []); ```",
+      "jawaban": "object"
+   },
+   {
+      "pilihan": [
+         "window (di browser) atau global (di Node.js)",
+         "undefined",
+         "null",
+         "function"
+      ],
+      "deskripsi": "'this' dalam fungsi biasa di mode non-strict akan merujuk ke objek global (window di browser atau global di Node.js).",
+      "soal": "Apa output dari kode berikut? ```js function test() { console.log(this); } test(); ```",
+      "jawaban": "window (di browser) atau global (di Node.js)"
+   },
+   {
+      "pilihan": [
+         "21",
+         "3",
+         "NaN",
+         "22"
+      ],
+      "deskripsi": "Operasi '2 + '2'' akan menghasilkan string '22', kemudian dikurangi 1 ('22' - 1) akan dikonversi ke angka, sehingga hasilnya 21.",
+      "soal": "Apa output dari kode berikut? ```js console.log(2 + '2' - 1); ```",
+      "jawaban": "21"
+   },
+   {
+      "pilihan": [
+         "null",
+         "object",
+         "undefined",
+         "boolean"
+      ],
+      "deskripsi": "Di JavaScript, 'typeof null' mengembalikan 'object' karena alasan historis.",
+      "soal": "Apa output dari kode berikut? ```js console.log(typeof null); ```",
+      "jawaban": "object"
+   },
+   {
+      "pilihan": [
+         "<class 'int'>",
+         "<class 'float'>",
+         "<class 'str'>",
+         "<class 'list'>"
+      ],
+      "deskripsi": "Di Python, angka 42 adalah integer, sehingga 'type(42)' mengembalikan '<class 'int'>'.",
+      "soal": "Apa output dari kode berikut? ```python print(type(42)) ```",
+      "jawaban": "<class 'int'>"
+   },
+   {
+      "pilihan": [
+         "5",
+         "10",
+         "15",
+         "20"
+      ],
+      "deskripsi": "Kode ini menjumlahkan dua variabel integer a dan b, hasilnya adalah 15.",
+      "soal": "Apa output dari kode berikut? ```c #include <stdio.h> int main() { int a = 5; int b = 10; printf(\"%d\", a + b); return 0; } ```",
+      "jawaban": "15"
+   },
+   {
+      "pilihan": [
+         "HelloWorld",
+         "Hello World",
+         "Hello",
+         "World"
+      ],
+      "deskripsi": "Kode ini menggabungkan dua string a dan b dengan spasi di antara mereka, hasilnya adalah 'Hello World'.",
+      "soal": "Apa output dari kode berikut? ```go package main import \"fmt\" func main() { var a string = \"Hello\" var b string = \"World\" fmt.Println(a + \" \" + b) } ```",
+      "jawaban": "Hello World"
+   },
+   {
+      "pilihan": [
+         "21",
+         "777",
+         "37",
+         "Error"
+      ],
+      "deskripsi": "Di Python, mengalikan string dengan angka akan mengulangi string tersebut, sehingga '3 * '7'' menghasilkan '777'.",
+      "soal": "Apa output dari kode berikut? ```python print(3 * '7') ```",
+      "jawaban": "777"
+   },
+   {
+      "pilihan": [
+         "function",
+         "object",
+         "undefined",
+         "string"
+      ],
+      "deskripsi": "Di JavaScript, 'typeof function(){}' mengembalikan 'function'.",
+      "soal": "Apa output dari kode berikut? ```js console.log(typeof function(){}); ```",
+      "jawaban": "function"
+   },
+   {
+      "pilihan": [
+         "7.7",
+         "12.1",
+         "11.0",
+         "Error"
+      ],
+      "deskripsi": "Kode ini mengalikan dua variabel float64 a dan b, hasilnya adalah 12.1.",
+      "soal": "Apa output dari kode berikut? ```go package main import \"fmt\" func main() { var a float64 = 5.5 var b float64 = 2.2 fmt.Println(a * b) } ```",
+      "jawaban": "12.1"
+   },
+   {
+      "pilihan": [
+         "10",
+         "11",
+         "12",
+         "13"
+      ],
+      "deskripsi": "Di Python, 'len' mengembalikan panjang string, sehingga 'len('Hello World')' adalah 11.",
+      "soal": "Apa output dari kode berikut? ```python print(len('Hello World')) ```",
+      "jawaban": "11"
+   },
+   {
+      "pilihan": [
+         "30",
+         "200",
+         "10",
+         "20"
+      ],
+      "deskripsi": "Kode ini mengalikan dua variabel integer a dan b, hasilnya adalah 200.",
+      "soal": "Apa output dari kode berikut? ```c #include <stdio.h> int main() { int a = 10; int b = 20; printf(\"%d\", a * b); return 0; } ```",
+      "jawaban": "200"
+   },
+   {
+      "pilihan": [
+         "true",
+         "false",
+         "undefined",
+         "NaN"
+      ],
+      "deskripsi": "Dalam JavaScript, 0.1 + 0.2 tidak persis sama dengan 0.3 karena masalah presisi floating-point.",
+      "soal": "Apa output dari kode berikut? ```js console.log(0.1 + 0.2 === 0.3); ```",
+      "jawaban": "false"
+   },
+   {
+      "pilihan": [
+         "true",
+         "false",
+         "undefined",
+         "Error"
+      ],
+      "deskripsi": "Kode ini melakukan operasi logika AND pada dua variabel boolean a dan b, hasilnya adalah false.",
+      "soal": "Apa output dari kode berikut? ```go package main import \"fmt\" func main() { var a bool = true var b bool = false fmt.Println(a && b) } ```",
+      "jawaban": "false"
+   },
+   {
+      "pilihan": [
+         "6",
+         "8",
+         "9",
+         "Error"
+      ],
+      "deskripsi": "Di Python, '**' adalah operator eksponensial, sehingga 2 ** 3 adalah 8.",
+      "soal": "Apa output dari kode berikut? ```python print(2 ** 3) ```",
+      "jawaban": "8"
+   },
+   {
+      "pilihan": [
+         "3",
+         "3.3333",
+         "10",
+         "Error"
+      ],
+      "deskripsi": "Dalam Go, pembagian dua integer menghasilkan integer, sehingga 10 / 3 adalah 3.",
+      "soal": "Apa output dari kode berikut? ```go package main import \"fmt\" func main() { var a int = 10 var b int = 3 fmt.Println(a / b) } ```",
+      "jawaban": "3"
+   },
+   {
+      "pilihan": [
+         "3",
+         "7",
+         "5",
+         "2"
+      ],
+      "deskripsi": "Kode ini mengurangi variabel integer b dari a, hasilnya adalah 3.",
+      "soal": "Apa output dari kode berikut? ```c #include <stdio.h> int main() { int a = 5; int b = 2; printf(\"%d\", a - b); return 0; } ```",
+      "jawaban": "3"
+   },
+   {
+      "pilihan": [
+         "HELLO",
+         "hello",
+         "Hello",
+         "Error"
+      ],
+      "deskripsi": "Dalam JavaScript, metode 'toUpperCase' mengubah semua huruf dalam string menjadi huruf besar, sehingga 'Hello'.toUpperCase() adalah 'HELLO'.",
+      "soal": "Apa output dari kode berikut? ```js console.log('Hello'.toUpperCase()); ```",
+      "jawaban": "HELLO"
+   },
+   {
+      "pilihan": [
+         "3",
+         "3.3333",
+         "10",
+         "Error"
+      ],
+      "deskripsi": "Di Python, operator '//' adalah operator pembagian integer, sehingga 10 // 3 adalah 3.",
+      "soal": "Apa output dari kode berikut? ```python print(10 // 3) ```",
+      "jawaban": "3"
+   },
+   {
+      "pilihan": [
+         "0",
+         "1",
+         "2",
+         "undefined"
+      ],
+      "deskripsi": "Dalam JavaScript, metode 'indexOf' mengembalikan indeks pertama dari elemen yang ditemukan dalam array, sehingga [1, 2, 3].indexOf(2) adalah 1.",
+      "soal": "Apa output dari kode berikut? ```js console.log([1, 2, 3].indexOf(2)); ```",
+      "jawaban": "1"
+   },
+   {
+      "pilihan": [
+         "hello",
+         "HELLO",
+         "Hello",
+         "Error"
+      ],
+      "deskripsi": "Di Python, metode 'lower' mengubah semua huruf dalam string menjadi huruf kecil, sehingga 'Hello'.lower() adalah 'hello'.",
+      "soal": "Apa output dari kode berikut? ```python print('Hello'.lower()) ```",
+      "jawaban": "hello"
+   },
+   {
+      "pilihan": [
+         "4",
+         "5",
+         "6",
+         "undefined"
+      ],
+      "deskripsi": "Dalam JavaScript, properti 'length' dari string mengembalikan jumlah karakter dalam string, sehingga 'Hello'.length adalah 5.",
+      "soal": "Apa output dari kode berikut? ```js console.log('Hello'.length); ```",
+      "jawaban": "5"
+   },
+   {
+      "pilihan": [
+         "Hello,World",
+         "HelloWorld",
+         "Hello, World",
+         "Error"
+      ],
+      "deskripsi": "Di Python, metode 'split' memisahkan string menjadi daftar berdasarkan spasi, sehingga 'Hello World'.split() adalah ['Hello', 'World'].",
+      "soal": "Apa output dari kode berikut? ```python print('Hello World'.split()) ```",
+      "jawaban": "Hello,World"
+   },
+   {
+      "pilihan": [
+         "number",
+         "NaN",
+         "undefined",
+         "object"
+      ],
+      "deskripsi": "Di JavaScript, 'typeof NaN' mengembalikan 'number' karena NaN adalah nilai numerik.",
+      "soal": "Apa output dari kode berikut? ```js console.log(typeof NaN); ```",
+      "jawaban": "number"
+   },
+   {
+      "pilihan": [
+         "1",
+         "2",
+         "3",
+         "Error"
+      ],
+      "deskripsi": "Kode ini menghitung sisa pembagian dua variabel integer a dan b, hasilnya adalah 1.",
+      "soal": "Apa output dari kode berikut? ```go package main import \"fmt\" func main() { var a int = 5 var b int = 2 fmt.Println(a % b) } ```",
+      "jawaban": "1"
+   },
+   {
+      "pilihan": [
+         "HelloHelloHello",
+         "Hello3",
+         "Hello",
+         "Error"
+      ],
+      "deskripsi": "Di Python, mengalikan string dengan angka akan mengulangi string tersebut, sehingga 'Hello' * 3 menghasilkan 'HelloHelloHello'.",
+      "soal": "Apa output dari kode berikut? ```python print('Hello' * 3) ```",
+      "jawaban": "HelloHelloHello"
+   },
+   {
+      "pilihan": [
+         "1",
+         "2",
+         "3",
+         "undefined"
+      ],
+      "deskripsi": "Dalam JavaScript, metode 'pop' menghapus elemen terakhir dari array dan mengembalikannya, sehingga [1, 2, 3].pop() adalah 3.",
+      "soal": "Apa output dari kode berikut? ```js console.log([1, 2, 3].pop()); ```",
+      "jawaban": "3"
+   },
+   {
+      "pilihan": [
+         "0",
+         "1",
+         "2",
+         "Error"
+      ],
+      "deskripsi": "Di Python, metode 'find' mengembalikan indeks pertama dari substring yang ditemukan dalam string, sehingga 'Hello'.find('e') adalah 1.",
+      "soal": "Apa output dari kode berikut? ```python print('Hello'.find('e')) ```",
+      "jawaban": "1"
+   },
+   {
+      "pilihan": [
+         "H",
+         "e",
+         "l",
+         "Error"
+      ],
+      "deskripsi": "Dalam JavaScript, metode 'charAt' mengembalikan karakter pada indeks tertentu dalam string, sehingga 'Hello'.charAt(1) adalah 'e'.",
+      "soal": "Apa output dari kode berikut? ```js console.log('Hello'.charAt(1)); ```",
+      "jawaban": "e"
+   },
+   {
+      "pilihan": [
+         "Hello Python",
+         "Hello World",
+         "Python World",
+         "Error"
+      ],
+      "deskripsi": "Di Python, metode 'replace' menggantikan substring dalam string dengan substring lain, sehingga 'Hello World'.replace('World', 'Python') adalah 'Hello Python'.",
+      "soal": "Apa output dari kode berikut? ```python print('Hello World'.replace('World', 'Python')) ```",
+      "jawaban": "Hello Python"
+   },
+   {
+      "pilihan": [
+         "True",
+         "False",
+         "Error",
+         "None"
+      ],
+      "deskripsi": "Di Python, metode 'startswith' memeriksa apakah string dimulai dengan substring tertentu, sehingga 'Hello'.startswith('H') adalah True.",
+      "soal": "Apa output dari kode berikut? ```python print('Hello'.startswith('H')) ```",
+      "jawaban": "True"
+   },
+   {
+      "pilihan": [
+         "0",
+         "1",
+         "2",
+         "4"
+      ],
+      "deskripsi": "Dalam JavaScript, metode 'unshift' menambahkan elemen ke awal array dan mengembalikan panjang baru array, sehingga [1, 2, 3].unshift(0) adalah 4.",
+      "soal": "Apa output dari kode berikut? ```js console.log([1, 2, 3].unshift(0)); ```",
+      "jawaban": "4"
+   },
+   {
+      "pilihan": [
+         "Jumlah total baris di tabel",
+         "Jumlah user dengan usia lebih dari 30",
+         "Nama semua user",
+         "Error"
+      ],
+      "deskripsi": "Query ini menghitung jumlah baris (COUNT) dari tabel users dengan kondisi age > 30.",
+      "soal": "Apa hasil dari query: SELECT COUNT(*) FROM users WHERE age > 30;",
+      "jawaban": "Jumlah user dengan usia lebih dari 30"
+   },
+   {
+      "pilihan": [
+         "Menghapus baris",
+         "Mengelompokkan hasil berdasarkan kolom",
+         "Mengurutkan data",
+         "Menambah data"
+      ],
+      "deskripsi": "GROUP BY digunakan untuk mengelompokkan hasil berdasarkan nilai kolom tertentu.",
+      "soal": "Apa fungsi dari klausa GROUP BY dalam SQL?",
+      "jawaban": "Mengelompokkan hasil berdasarkan kolom"
+   },
+   {
+      "pilihan": [
+         "Menghapus 5 data",
+         "Mengambil semua data",
+         "Mengambil 5 data pertama",
+         "Error"
+      ],
+      "deskripsi": "LIMIT digunakan untuk membatasi jumlah baris hasil query.",
+      "soal": "Apa arti dari query: SELECT * FROM orders LIMIT 5;",
+      "jawaban": "Mengambil 5 data pertama"
+   },
+   {
+      "pilihan": [
+         "Mengurutkan data",
+         "Menggabungkan dua tabel",
+         "Menghapus tabel",
+         "Menyimpan data"
+      ],
+      "deskripsi": "JOIN digunakan untuk menggabungkan data dari dua atau lebih tabel berdasarkan kolom yang terkait.",
+      "soal": "Fungsi dari JOIN dalam SQL adalah?",
+      "jawaban": "Menggabungkan dua tabel"
+   },
+   {
+      "pilihan": [
+         "Jumlah gaji tertinggi",
+         "Gaji terendah",
+         "Semua gaji",
+         "Nama pegawai"
+      ],
+      "deskripsi": "MAX digunakan untuk mengambil nilai maksimum dari kolom, dalam hal ini salary.",
+      "soal": "Apa arti dari: SELECT MAX(salary) FROM employees;",
+      "jawaban": "Jumlah gaji tertinggi"
+   },
+   {
+      "pilihan": [
+         "Produk dengan harga 0",
+         "Produk tanpa harga",
+         "Semua produk",
+         "Error"
+      ],
+      "deskripsi": "Kondisi IS NULL digunakan untuk memeriksa kolom yang tidak memiliki nilai.",
+      "soal": "Apa hasil dari: SELECT name FROM products WHERE price IS NULL;",
+      "jawaban": "Produk tanpa harga"
+   },
+   {
+      "pilihan": [
+         "Menentukan jumlah data",
+         "Mengurutkan hasil",
+         "Menghapus data",
+         "Menambah data"
+      ],
+      "deskripsi": "ORDER BY digunakan untuk mengurutkan hasil query berdasarkan satu atau lebih kolom.",
+      "soal": "Apa arti klausa ORDER BY dalam SQL?",
+      "jawaban": "Mengurutkan hasil"
+   },
+   {
+      "pilihan": [
+         "Menghapus semua pelanggan",
+         "Menghapus pelanggan dengan id 10",
+         "Menampilkan pelanggan",
+         "Error"
+      ],
+      "deskripsi": "DELETE digunakan untuk menghapus baris dari tabel berdasarkan kondisi tertentu.",
+      "soal": "Apa yang dilakukan query: DELETE FROM customers WHERE id = 10;",
+      "jawaban": "Menghapus pelanggan dengan id 10"
+   },
+   {
+      "pilihan": [
+         "Menghapus data duplikat",
+         "Mengurutkan data",
+         "Menggabungkan tabel",
+         "Menambah data"
+      ],
+      "deskripsi": "DISTINCT digunakan untuk menghapus duplikat dari hasil query.",
+      "soal": "Fungsi dari keyword DISTINCT dalam SQL?",
+      "jawaban": "Menghapus data duplikat"
+   },
+   {
+      "pilihan": [
+         "Nilai rata-rata skor",
+         "Nilai tertinggi",
+         "Semua skor",
+         "Error"
+      ],
+      "deskripsi": "AVG adalah fungsi agregat yang menghitung rata-rata nilai dari kolom numerik.",
+      "soal": "Apa arti dari: SELECT AVG(score) FROM tests;",
+      "jawaban": "Nilai rata-rata skor"
+   },
+   {
+      "pilihan": [
+         "Digunakan setelah WHERE",
+         "Digunakan untuk filter hasil agregat",
+         "Untuk mengurutkan data",
+         "Untuk menambah data"
+      ],
+      "deskripsi": "HAVING digunakan bersama GROUP BY untuk menyaring hasil setelah agregasi.",
+      "soal": "Apa arti dari klausa HAVING dalam SQL?",
+      "jawaban": "Digunakan untuk filter hasil agregat"
+   },
+   {
+      "pilihan": [
+         "Nama yang mengandung A",
+         "Nama yang dimulai dengan A",
+         "Nama yang berakhiran A",
+         "Semua nama"
+      ],
+      "deskripsi": "LIKE dengan 'A%' mencari data yang dimulai dengan huruf A.",
+      "soal": "Apa hasil dari query: SELECT * FROM users WHERE name LIKE 'A%';",
+      "jawaban": "Nama yang dimulai dengan A"
+   },
+   {
+      "pilihan": [
+         "Menampilkan waktu saat ini",
+         "Menghapus waktu",
+         "Mengubah tanggal",
+         "Error"
+      ],
+      "deskripsi": "NOW() adalah fungsi bawaan SQL yang mengembalikan waktu saat ini.",
+      "soal": "Apa hasil dari: SELECT NOW();",
+      "jawaban": "Menampilkan waktu saat ini"
+   },
+   {
+      "pilihan": [
+         "ADD INTO",
+         "UPDATE",
+         "INSERT INTO",
+         "JOIN INTO"
+      ],
+      "deskripsi": "INSERT INTO digunakan untuk menambahkan data baru ke tabel.",
+      "soal": "Query untuk menambah data ke tabel products?",
+      "jawaban": "INSERT INTO"
+   },
+   {
+      "pilihan": [
+         "Menggabungkan data",
+         "Memfilter data",
+         "Menambah data",
+         "Mengurutkan data"
+      ],
+      "deskripsi": "WHERE digunakan untuk menyaring baris yang sesuai dengan kondisi tertentu.",
+      "soal": "Fungsi dari klausa WHERE dalam SQL?",
+      "jawaban": "Memfilter data"
+   },
+   {
+      "pilihan": [
+         "Error",
+         "3",
+         "2",
+         "4"
+      ],
+      "deskripsi": "LENGTH() mengembalikan panjang string, dalam hal ini 'SQL' memiliki 3 karakter.",
+      "soal": "Apa hasil dari: SELECT LENGTH('SQL');",
+      "jawaban": "3"
+   },
+   {
+      "pilihan": [
+         "Memilih user dengan id 1, 3, atau 5",
+         "Memilih semua user",
+         "Menghapus user",
+         "Error"
+      ],
+      "deskripsi": "IN digunakan untuk mencocokkan nilai terhadap daftar nilai tertentu.",
+      "soal": "Apa maksud dari: SELECT * FROM users WHERE id IN (1, 3, 5);",
+      "jawaban": "Memilih user dengan id 1, 3, atau 5"
+   },
+   {
+      "pilihan": [
+         "ALTER TABLE",
+         "UPDATE COLUMN",
+         "CHANGE NAME",
+         "SET COLUMN"
+      ],
+      "deskripsi": "ALTER TABLE digunakan untuk mengubah struktur tabel, termasuk nama kolom.",
+      "soal": "Bagaimana cara mengubah nama kolom di SQL?",
+      "jawaban": "ALTER TABLE"
+   },
+   {
+      "pilihan": [
+         "Menggabungkan hasil dua query",
+         "Menghapus data",
+         "Mengurutkan hasil",
+         "Menambah kolom"
+      ],
+      "deskripsi": "UNION digunakan untuk menggabungkan hasil dari dua query SELECT dengan struktur yang sama.",
+      "soal": "Apa fungsi dari UNION dalam SQL?",
+      "jawaban": "Menggabungkan hasil dua query"
+   },
+   {
+      "pilihan": [
+         "10.7",
+         "10.6",
+         "10.67",
+         "11"
+      ],
+      "deskripsi": "ROUND digunakan untuk membulatkan angka ke jumlah desimal tertentu, dalam hal ini 1 angka desimal.",
+      "soal": "Apa hasil dari: SELECT ROUND(10.678, 1);",
+      "jawaban": "10.7"
+   },
+   {
+      "pilihan": [
+         "16",
+         "11",
+         "10",
+         "21"
+      ],
+      "deskripsi": "Operator * memiliki prioritas lebih tinggi dari +, jadi 3*2 dihitung terlebih dahulu, lalu ditambah 5.",
+      "soal": "Apa hasil dari kode: writeln(5 + 3 * 2);",
+      "jawaban": "11"
+   },
+   {
+      "pilihan": [
+         "65",
+         "66",
+         "97",
+         "A"
+      ],
+      "deskripsi": "Fungsi ord mengembalikan nilai ASCII dari karakter, 'A' adalah 65.",
+      "soal": "Apa output dari kode: writeln(ord('A'));",
+      "jawaban": "65"
+   },
+   {
+      "pilihan": [
+         "Menyimpan data",
+         "Membuat perulangan",
+         "Membuat subprogram tanpa nilai balik",
+         "Mengembalikan nilai"
+      ],
+      "deskripsi": "Procedure digunakan untuk menjalankan perintah tanpa mengembalikan nilai.",
+      "soal": "Apa fungsi dari procedure dalam Pascal?",
+      "jawaban": "Membuat subprogram tanpa nilai balik"
+   },
+   {
+      "pilihan": [
+         "Menampilkan nilai x",
+         "Membaca input ke variabel x",
+         "Menghapus x",
+         "Menambahkan x"
+      ],
+      "deskripsi": "readln digunakan untuk membaca input dari pengguna dan menyimpannya ke variabel.",
+      "soal": "Apa yang dilakukan perintah: readln(x);",
+      "jawaban": "Membaca input ke variabel x"
+   },
+   {
+      "pilihan": [
+         "array[1..5] of integer;",
+         "array(5) of integer;",
+         "int[5];",
+         "array integer[1..5];"
+      ],
+      "deskripsi": "Deklarasi array Pascal: array[index_range] of tipe_data;",
+      "soal": "Bagaimana mendeklarasikan array 1 dimensi berisi 5 integer?",
+      "jawaban": "array[1..5] of integer;"
+   },
+   {
+      "pilihan": [
+         "Untuk komentar",
+         "Untuk mendeklarasikan variabel",
+         "Menandai blok kode",
+         "Mengulang kode"
+      ],
+      "deskripsi": "Begin dan end digunakan untuk menandai awal dan akhir blok kode di Pascal.",
+      "soal": "Fungsi dari 'begin' dan 'end' di Pascal?",
+      "jawaban": "Menandai blok kode"
+   },
+   {
+      "pilihan": [
+         "8",
+         "16",
+         "4",
+         "2"
+      ],
+      "deskripsi": "Fungsi sqr(x) mengembalikan x kuadrat, jadi sqr(4) = 16.",
+      "soal": "Apa hasil dari kode: writeln(sqr(4));",
+      "jawaban": "16"
+   },
+   {
+      "pilihan": [
+         "HelloWorld",
+         "Hello World",
+         "Hello, World",
+         "Hello"
+      ],
+      "deskripsi": "Beberapa string di writeln otomatis digabung dengan spasi.",
+      "soal": "Apa hasil dari kode: writeln('Hello', ' World');",
+      "jawaban": "Hello World"
+   },
+   {
+      "pilihan": [
+         "while-do",
+         "for-do",
+         "repeat-until",
+         "if-then"
+      ],
+      "deskripsi": "repeat-until selalu menjalankan blok kode minimal satu kali sebelum memeriksa kondisi.",
+      "soal": "Statement untuk perulangan yang pasti dijalankan minimal 1 kali?",
+      "jawaban": "repeat-until"
+   },
+   {
+      "pilihan": [
+         "Operator aritmatika",
+         "Perbandingan",
+         "Penugasan nilai",
+         "Operator logika"
+      ],
+      "deskripsi": "Operator := digunakan untuk memberi nilai ke variabel (assignment).",
+      "soal": "Fungsi dari operator := di Pascal?",
+      "jawaban": "Penugasan nilai"
+   },
+   {
+      "pilihan": [
+         "Mendeklarasikan tipe data",
+         "Membuat variabel tetap",
+         "Mendeklarasikan prosedur",
+         "Menjalankan program"
+      ],
+      "deskripsi": "Const digunakan untuk mendeklarasikan nilai konstan yang tidak bisa diubah.",
+      "soal": "Apa fungsi dari 'const' di Pascal?",
+      "jawaban": "Membuat variabel tetap"
+   },
+   {
+      "pilihan": [
+         "4",
+         "5",
+         "4.6",
+         "Error"
+      ],
+      "deskripsi": "Fungsi round membulatkan angka ke bilangan bulat terdekat.",
+      "soal": "Apa hasil dari writeln(round(4.6));",
+      "jawaban": "5"
+   },
+   {
+      "pilihan": [
+         "string",
+         "char",
+         "text",
+         "byte"
+      ],
+      "deskripsi": "Tipe char menyimpan satu karakter tunggal, berbeda dengan string yang menyimpan banyak karakter.",
+      "soal": "Tipe data untuk karakter tunggal dalam Pascal?",
+      "jawaban": "char"
+   },
+   {
+      "pilihan": [
+         "//",
+         "(* *)",
+         "{}",
+         "--"
+      ],
+      "deskripsi": "Dalam Pascal modern (Free Pascal, Delphi), komentar satu baris bisa ditulis dengan //.",
+      "soal": "Perintah untuk membuat komentar satu baris?",
+      "jawaban": "//"
+   },
+   {
+      "pilihan": [
+         "9",
+         "10",
+         "9.8",
+         "Error"
+      ],
+      "deskripsi": "Fungsi trunc memotong bagian desimal tanpa pembulatan.",
+      "soal": "Apa output dari: writeln(trunc(9.8));",
+      "jawaban": "9"
+   },
+   {
+      "pilihan": [
+         "Menampilkan nilai integer",
+         "Mendeklarasikan variabel x bertipe integer",
+         "Mengubah tipe x",
+         "Membuat prosedur"
+      ],
+      "deskripsi": "Keyword 'var' digunakan untuk mendeklarasikan variabel.",
+      "soal": "Apa arti dari: var x: integer;",
+      "jawaban": "Mendeklarasikan variabel x bertipe integer"
+   },
+   {
+      "pilihan": [
+         "input()",
+         "print()",
+         "write()",
+         "scan()"
+      ],
+      "deskripsi": "Fungsi 'write' dan 'writeln' digunakan untuk mencetak ke layar di Pascal.",
+      "soal": "Bagaimana menampilkan output ke layar?",
+      "jawaban": "write()"
+   },
+   {
+      "pilihan": [
+         "2.5",
+         "2",
+         "3",
+         "2.0"
+      ],
+      "deskripsi": "Dalam Java, pembagian antara dua bilangan bulat menghasilkan bilangan bulat (integer division).",
+      "soal": "Apa output dari: System.out.println(10 / 4);",
+      "jawaban": "2"
+   },
+   {
+      "pilihan": [
+         "String",
+         "char",
+         "Character",
+         "text"
+      ],
+      "deskripsi": "Tipe data 'char' digunakan untuk menyimpan satu karakter dalam Java.",
+      "soal": "Apa tipe data untuk menyimpan karakter tunggal?",
+      "jawaban": "char"
+   },
+   {
+      "pilihan": [
+         "Menampilkan output",
+         "Memulai eksekusi program",
+         "Membuat objek",
+         "Deklarasi variabel"
+      ],
+      "deskripsi": "Method 'public static void main(String[] args)' adalah titik awal eksekusi program Java.",
+      "soal": "Apa fungsi dari method 'main' di Java?",
+      "jawaban": "Memulai eksekusi program"
+   },
+   {
+      "pilihan": [
+         "7Java",
+         "34Java",
+         "Java7",
+         "Java34"
+      ],
+      "deskripsi": "Operasi dilakukan dari kiri ke kanan: 3 + 4 = 7, lalu 7 + 'Java' = '7Java'.",
+      "soal": "Apa hasil dari: System.out.println(3 + 4 + \"Java\");",
+      "jawaban": "7Java"
+   },
+   {
+      "pilihan": [
+         "object",
+         "make",
+         "new",
+         "create"
+      ],
+      "deskripsi": "Keyword 'new' digunakan untuk membuat objek dari sebuah class.",
+      "soal": "Apa keyword untuk membuat objek di Java?",
+      "jawaban": "new"
+   },
+   {
+      "pilihan": [
+         "java.util",
+         "java.io",
+         "java.input",
+         "java.system"
+      ],
+      "deskripsi": "java.io berisi class-class untuk operasi input dan output seperti File, InputStream, dll.",
+      "soal": "Apa nama package dasar Java untuk input/output?",
+      "jawaban": "java.io"
+   },
+   {
+      "pilihan": [
+         "Input data",
+         "Menampilkan data ke layar",
+         "Membuat variabel",
+         "Menghitung nilai"
+      ],
+      "deskripsi": "System.out.println mencetak teks atau nilai ke layar konsol dengan baris baru.",
+      "soal": "Apa fungsi dari 'System.out.println();'?",
+      "jawaban": "Menampilkan data ke layar"
+   },
+   {
+      "pilihan": [
+         "int[] arr = new int[5];",
+         "int arr[5];",
+         "int arr = int[5];",
+         "array<int> arr = 5;"
+      ],
+      "deskripsi": "Deklarasi array di Java menggunakan sintaks: tipe[] nama = new tipe[ukuran];",
+      "soal": "Bagaimana mendeklarasikan array integer berisi 5 elemen?",
+      "jawaban": "int[] arr = new int[5];"
+   },
+   {
+      "pilihan": [
+         "implement",
+         "extend",
+         "inherits",
+         "super"
+      ],
+      "deskripsi": "Kata kunci 'extends' digunakan untuk pewarisan class (inheritance).",
+      "soal": "Apa keyword untuk mewarisi class lain?",
+      "jawaban": "extend"
+   },
+   {
+      "pilihan": [
+         "3",
+         "4",
+         "5",
+         "Error"
+      ],
+      "deskripsi": "Method length() mengembalikan jumlah karakter dalam string.",
+      "soal": "Apa hasil dari: \"Java\".length();",
+      "jawaban": "4"
+   },
+   {
+      "pilihan": [
+         "true dan false",
+         "1 dan 0",
+         "yes dan no",
+         "null dan not null"
+      ],
+      "deskripsi": "Tipe boolean hanya bisa bernilai true atau false.",
+      "soal": "Tipe data 'boolean' di Java dapat bernilai?",
+      "jawaban": "true dan false"
+   },
+   {
+      "pilihan": [
+         "Method yang menghapus objek",
+         "Method yang dipanggil saat objek dibuat",
+         "Method yang mengatur output",
+         "Method untuk looping"
+      ],
+      "deskripsi": "Constructor adalah method khusus yang dipanggil saat objek dari class dibuat.",
+      "soal": "Apa arti dari konstruktor di Java?",
+      "jawaban": "Method yang dipanggil saat objek dibuat"
+   },
+   {
+      "pilihan": [
+         "/* */",
+         "//",
+         "#",
+         "<!-- -->"
+      ],
+      "deskripsi": "Komentar satu baris di Java menggunakan dua garis miring (//).",
+      "soal": "Bagaimana membuat komentar satu baris di Java?",
+      "jawaban": "//"
+   },
+   {
+      "pilihan": [
+         "A1",
+         "66",
+         "B",
+         "Error"
+      ],
+      "deskripsi": "Karena 'A' adalah string, 1 juga akan dikonversi ke string sehingga hasilnya adalah 'A1'.",
+      "soal": "Apa hasil dari: System.out.println(\"A\" + 1);",
+      "jawaban": "A1"
+   },
+   {
+      "pilihan": [
+         "20",
+         "11",
+         "14",
+         "10"
+      ],
+      "deskripsi": "Operator * memiliki prioritas lebih tinggi dari +, jadi 2 * 4 = 8, lalu 3 + 8 = 11.",
+      "soal": "Apa hasil dari: print(3 + 2 * 4)",
+      "jawaban": "11"
+   },
+   {
+      "pilihan": [
+         "let",
+         "var",
+         "const",
+         "mutable"
+      ],
+      "deskripsi": "Kata kunci 'var' digunakan untuk variabel yang nilainya bisa diubah.",
+      "soal": "Bagaimana mendeklarasikan variabel yang dapat diubah di Swift?",
+      "jawaban": "var"
+   },
+   {
+      "pilihan": [
+         "SwiftLang",
+         "Swift Lang",
+         "Error",
+         "LangSwift"
+      ],
+      "deskripsi": "Operator + digunakan untuk menggabungkan dua string dalam Swift.",
+      "soal": "Apa hasil dari: print(\"Swift\" + \"Lang\")",
+      "jawaban": "SwiftLang"
+   },
+   {
+      "pilihan": [
+         "const",
+         "let",
+         "final",
+         "val"
+      ],
+      "deskripsi": "Kata kunci 'let' digunakan untuk mendeklarasikan konstanta (nilai tidak bisa diubah).",
+      "soal": "Bagaimana cara membuat konstanta di Swift?",
+      "jawaban": "let"
+   },
+   {
+      "pilihan": [
+         "text",
+         "String",
+         "Char",
+         "str"
+      ],
+      "deskripsi": "Tipe data 'String' digunakan untuk menyimpan teks di Swift.",
+      "soal": "Tipe data untuk menyimpan teks di Swift adalah?",
+      "jawaban": "String"
+   },
+   {
+      "pilihan": [
+         "Mengambil input",
+         "Menampilkan output",
+         "Mendeklarasikan variabel",
+         "Membuat objek"
+      ],
+      "deskripsi": "'print()' digunakan untuk mencetak nilai ke konsol.",
+      "soal": "Apa fungsi dari 'print()' di Swift?",
+      "jawaban": "Menampilkan output"
+   },
+   {
+      "pilihan": [
+         "let arr: [Int]",
+         "let arr = int[]",
+         "array Int[]",
+         "Int array[]"
+      ],
+      "deskripsi": "Deklarasi array integer menggunakan sintaks [Tipe].",
+      "soal": "Bagaimana mendeklarasikan array integer di Swift?",
+      "jawaban": "let arr: [Int]"
+   },
+   {
+      "pilihan": [
+         "Double",
+         "Float",
+         "Int",
+         "String"
+      ],
+      "deskripsi": "Angka desimal default di Swift bertipe Double.",
+      "soal": "Apa hasil dari: print(type(of: 3.14))",
+      "jawaban": "Double"
+   },
+   {
+      "pilihan": [
+         "Nilai pasti",
+         "Nilai bisa null atau ada",
+         "Tipe data tetap",
+         "Operator logika"
+      ],
+      "deskripsi": "Optional berarti sebuah variabel bisa menyimpan nilai atau nil.",
+      "soal": "Apa arti dari optional dalam Swift?",
+      "jawaban": "Nilai bisa null atau ada"
+   },
+   {
+      "pilihan": [
+         "!",
+         "if let",
+         "unwrap()",
+         "check()"
+      ],
+      "deskripsi": "if let digunakan untuk meng-unwrap optional dengan aman.",
+      "soal": "Bagaimana cara meng-unwrap optional dengan aman?",
+      "jawaban": "if let"
+   },
+   {
+      "pilihan": [
+         "Array",
+         "Function",
+         "Optional",
+         "Pointer"
+      ],
+      "deskripsi": "Tanda ? menunjukkan bahwa tipe tersebut adalah optional.",
+      "soal": "Apa arti dari simbol ? dalam deklarasi tipe di Swift?",
+      "jawaban": "Optional"
+   },
+   {
+      "pilihan": [
+         "Double",
+         "Float",
+         "Int",
+         "String"
+      ],
+      "deskripsi": "'Int' adalah tipe untuk bilangan bulat di Swift.",
+      "soal": "Tipe data untuk bilangan bulat?",
+      "jawaban": "Int"
+   },
+   {
+      "pilihan": [
+         "5",
+         "6",
+         "Error",
+         "0"
+      ],
+      "deskripsi": "Method .count mengembalikan panjang string.",
+      "soal": "Apa hasil dari: print(\"Swift\".count)",
+      "jawaban": "5"
+   },
+   {
+      "pilihan": [
+         "func",
+         "function",
+         "def",
+         "method"
+      ],
+      "deskripsi": "Swift menggunakan keyword 'func' untuk deklarasi fungsi.",
+      "soal": "Bagaimana cara mendeklarasikan fungsi di Swift?",
+      "jawaban": "func"
+   },
+   {
+      "pilihan": [
+         "--",
+         "//",
+         "#",
+         "%%"
+      ],
+      "deskripsi": "Komentar satu baris di Swift menggunakan // seperti di banyak bahasa C-style.",
+      "soal": "Bagaimana menampilkan komentar satu baris?",
+      "jawaban": "//"
+   },
+   {
+      "pilihan": [
+         "2",
+         "2.5",
+         "Error",
+         "2.0"
+      ],
+      "deskripsi": "Swift akan otomatis mengkonversi int ke double saat melakukan operasi dengan double.",
+      "soal": "Apa arti dari: let total = 5.0 / 2",
+      "jawaban": "2.5"
+   }
+]

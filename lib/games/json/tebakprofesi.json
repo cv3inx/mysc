@@ -1,0 +1,469 @@
+[
+   {
+      "soal": "Orang yang mengobati pasien ketika sakit",
+      "jawaban": [
+         "dokter"
+      ]
+   },
+   {
+      "soal": "Orang yang mengajar murid di sekolah",
+      "jawaban": [
+         "guru",
+         "pengajar"
+      ]
+   },
+   {
+      "soal": "Orang yang memasak makanan di restoran",
+      "jawaban": [
+         "koki",
+         "juru masak",
+         "chef"
+      ]
+   },
+   {
+      "soal": "Orang yang menerbangkan pesawat",
+      "jawaban": [
+         "pilot",
+         "penerbang"
+      ]
+   },
+   {
+      "soal": "Orang yang menjaga keamanan dan menangkap penjahat",
+      "jawaban": [
+         "polisi"
+      ]
+   },
+   {
+      "soal": "Orang yang memadamkan kebakaran",
+      "jawaban": [
+         "pemadam kebakaran",
+         "petugas pemadam"
+      ]
+   },
+   {
+      "soal": "Orang yang merancang bangunan",
+      "jawaban": [
+         "arsitek"
+      ]
+   },
+   {
+      "soal": "Orang yang mengadili perkara di pengadilan",
+      "jawaban": [
+         "hakim"
+      ]
+   },
+   {
+      "soal": "Orang yang menulis dan melaporkan berita",
+      "jawaban": [
+         "wartawan",
+         "jurnalis",
+         "reporter"
+      ]
+   },
+   {
+      "soal": "Orang yang menyanyi di atas panggung",
+      "jawaban": [
+         "penyanyi"
+      ]
+   },
+   {
+      "soal": "Orang yang memperbaiki kendaraan rusak",
+      "jawaban": [
+         "montir",
+         "mekanik"
+      ]
+   },
+   {
+      "soal": "Orang yang menanam padi di sawah",
+      "jawaban": [
+         "petani"
+      ]
+   },
+   {
+      "soal": "Orang yang menangkap ikan di laut",
+      "jawaban": [
+         "nelayan"
+      ]
+   },
+   {
+      "soal": "Orang yang memotong rambut pelanggan",
+      "jawaban": [
+         "tukang cukur",
+         "barber",
+         "kapster"
+      ]
+   },
+   {
+      "soal": "Orang yang merawat pasien di rumah sakit",
+      "jawaban": [
+         "perawat"
+      ]
+   },
+   {
+      "soal": "Orang yang mengemudikan bus atau mobil",
+      "jawaban": [
+         "sopir",
+         "pengemudi",
+         "driver"
+      ]
+   },
+   {
+      "soal": "Orang yang membuat roti dan kue",
+      "jawaban": [
+         "tukang roti",
+         "pembuat roti"
+      ]
+   },
+   {
+      "soal": "Orang yang menjaga perpustakaan",
+      "jawaban": [
+         "pustakawan"
+      ]
+   },
+   {
+      "soal": "Orang yang melukis karya seni",
+      "jawaban": [
+         "pelukis",
+         "seniman"
+      ]
+   },
+   {
+      "soal": "Orang yang membela klien di pengadilan",
+      "jawaban": [
+         "pengacara",
+         "advokat"
+      ]
+   },
+   {
+      "soal": "Orang yang menulis dan memperbaiki program komputer",
+      "jawaban": [
+         "programmer",
+         "pemrogram",
+         "pengembang perangkat lunak"
+      ]
+   },
+   {
+      "soal": "Orang yang mengolah dan memeriksa laporan keuangan",
+      "jawaban": [
+         "akuntan"
+      ]
+   },
+   {
+      "soal": "Orang yang menyiapkan dan menyerahkan obat",
+      "jawaban": [
+         "apoteker",
+         "asisten apoteker"
+      ]
+   },
+   {
+      "soal": "Orang yang membantu ibu melahirkan",
+      "jawaban": [
+         "bidan"
+      ]
+   },
+   {
+      "soal": "Orang yang membantu mengatasi masalah kejiwaan",
+      "jawaban": [
+         "psikolog"
+      ]
+   },
+   {
+      "soal": "Orang yang mengobati gangguan mental sebagai dokter spesialis",
+      "jawaban": [
+         "psikiater"
+      ]
+   },
+   {
+      "soal": "Orang yang mengambil gambar dengan kamera",
+      "jawaban": [
+         "fotografer",
+         "juru foto"
+      ]
+   },
+   {
+      "soal": "Orang yang merancang tampilan visual",
+      "jawaban": [
+         "desainer",
+         "perancang grafis"
+      ]
+   },
+   {
+      "soal": "Orang yang menjahit pakaian",
+      "jawaban": [
+         "penjahit"
+      ]
+   },
+   {
+      "soal": "Orang yang membuat perabot dari kayu",
+      "jawaban": [
+         "tukang kayu"
+      ]
+   },
+   {
+      "soal": "Orang yang mengemudikan kereta api",
+      "jawaban": [
+         "masinis"
+      ]
+   },
+   {
+      "soal": "Orang yang melayani penumpang pesawat",
+      "jawaban": [
+         "pramugari",
+         "pramugara",
+         "awak kabin"
+      ]
+   },
+   {
+      "soal": "Orang yang menjalankan misi ke luar angkasa",
+      "jawaban": [
+         "astronot",
+         "kosmonot"
+      ]
+   },
+   {
+      "soal": "Orang yang melakukan penelitian ilmiah",
+      "jawaban": [
+         "ilmuwan",
+         "peneliti"
+      ]
+   },
+   {
+      "soal": "Orang yang memelihara hewan ternak",
+      "jawaban": [
+         "peternak"
+      ]
+   },
+   {
+      "soal": "Orang yang menjaga dan merawat hutan",
+      "jawaban": [
+         "penjaga hutan",
+         "ranger"
+      ]
+   },
+   {
+      "soal": "Orang yang menerjemahkan bahasa secara lisan",
+      "jawaban": [
+         "penerjemah",
+         "interpreter",
+         "juru bahasa"
+      ]
+   },
+   {
+      "soal": "Orang yang memandu wisatawan",
+      "jawaban": [
+         "pemandu wisata",
+         "guide"
+      ]
+   },
+   {
+      "soal": "Orang yang melatih atlet atau tim olahraga",
+      "jawaban": [
+         "pelatih",
+         "coach",
+         "manajer tim"
+      ]
+   },
+   {
+      "soal": "Orang yang memimpin jalannya pertandingan",
+      "jawaban": [
+         "wasit",
+         "hakim garis",
+         "referee"
+      ]
+   },
+   {
+      "soal": "Orang yang bertugas di kapal dan membantu pelayaran",
+      "jawaban": [
+         "pelaut",
+         "anak buah kapal",
+         "abk"
+      ]
+   },
+   {
+      "soal": "Orang yang memimpin sebuah kapal",
+      "jawaban": [
+         "nahkoda",
+         "kapten kapal"
+      ]
+   },
+   {
+      "soal": "Orang yang memadamkan api di bandara",
+      "jawaban": [
+         "petugas pemadam bandara",
+         "pemadam kebakaran"
+      ]
+   },
+   {
+      "soal": "Orang yang menjaga keamanan sebuah gedung",
+      "jawaban": [
+         "satpam",
+         "petugas keamanan"
+      ]
+   },
+   {
+      "soal": "Orang yang membersihkan dan merapikan rumah",
+      "jawaban": [
+         "pembantu rumah tangga",
+         "art",
+         "pekerja rumah tangga"
+      ]
+   },
+   {
+      "soal": "Orang yang mengantar barang atau surat",
+      "jawaban": [
+         "kurir",
+         "pengantar barang"
+      ]
+   },
+   {
+      "soal": "Orang yang menjual barang di pasar",
+      "jawaban": [
+         "pedagang",
+         "penjual"
+      ]
+   },
+   {
+      "soal": "Orang yang membuat dan memasang genteng atau atap",
+      "jawaban": [
+         "tukang atap"
+      ]
+   },
+   {
+      "soal": "Orang yang memasang instalasi listrik",
+      "jawaban": [
+         "teknisi listrik",
+         "tukang listrik",
+         "elektrik"
+      ]
+   },
+   {
+      "soal": "Orang yang memperbaiki pipa dan saluran air",
+      "jawaban": [
+         "tukang ledeng",
+         "teknisi plumbing"
+      ]
+   },
+   {
+      "soal": "Orang yang mengoperasikan mesin pabrik",
+      "jawaban": [
+         "operator mesin",
+         "operator pabrik"
+      ]
+   },
+   {
+      "soal": "Orang yang menjaga dan merawat taman",
+      "jawaban": [
+         "tukang kebun",
+         "penjaga taman",
+         "gardener"
+      ]
+   },
+   {
+      "soal": "Orang yang menulis buku",
+      "jawaban": [
+         "penulis",
+         "pengarang"
+      ]
+   },
+   {
+      "soal": "Orang yang membuat berita atau acara televisi",
+      "jawaban": [
+         "produser",
+         "penyiar"
+      ]
+   },
+   {
+      "soal": "Orang yang menyampaikan berita di televisi",
+      "jawaban": [
+         "pembaca berita",
+         "presenter berita",
+         "news anchor"
+      ]
+   },
+   {
+      "soal": "Orang yang bermain musik sebagai pekerjaan",
+      "jawaban": [
+         "musisi",
+         "pemusik"
+      ]
+   },
+   {
+      "soal": "Orang yang memimpin orkes musik",
+      "jawaban": [
+         "dirigen",
+         "konduktor"
+      ]
+   },
+   {
+      "soal": "Orang yang memerankan tokoh dalam film atau sandiwara",
+      "jawaban": [
+         "aktor",
+         "aktris",
+         "pemeran"
+      ]
+   },
+   {
+      "soal": "Orang yang memimpin pembuatan film",
+      "jawaban": [
+         "sutradara"
+      ]
+   },
+   {
+      "soal": "Orang yang menata rias wajah",
+      "jawaban": [
+         "penata rias",
+         "makeup artist",
+         "mua"
+      ]
+   },
+   {
+      "soal": "Orang yang merancang dan membuat pakaian",
+      "jawaban": [
+         "perancang busana",
+         "desainer fashion"
+      ]
+   },
+   {
+      "soal": "Orang yang memeriksa dan merawat gigi",
+      "jawaban": [
+         "dokter gigi",
+         "dentist"
+      ]
+   },
+   {
+      "soal": "Orang yang memeriksa dan mengobati mata",
+      "jawaban": [
+         "dokter mata",
+         "oftalmolog"
+      ]
+   },
+   {
+      "soal": "Orang yang membantu operasi sebagai ahli bius",
+      "jawaban": [
+         "dokter anestesi",
+         "ahli anestesi",
+         "anestesiolog"
+      ]
+   },
+   {
+      "soal": "Orang yang merawat dan mengobati hewan",
+      "jawaban": [
+         "dokter hewan",
+         "veteriner"
+      ]
+   },
+   {
+      "soal": "Orang yang meramalkan cuaca",
+      "jawaban": [
+         "ahli cuaca",
+         "meteorolog"
+      ]
+   },
+   {
+      "soal": "Orang yang mengamati dan mempelajari bintang",
+      "jawaban": [
+         "astronom",
+         "ahli astronomi"
+      ]
+   }
+]
